@@ -259,3 +259,17 @@ export function categoriesOfGroup(group: GroupId, present?: ReadonlySet<string>)
     (category) => category.group === group && (!present || present.has(category.id)),
   );
 }
+
+/** Present categories of one group, registry order first; unregistered ones land in "Other". */
+export function kindsOfGroup(group: GroupId, presentKinds: readonly string[]): CategoryDef[] {
+  return sortKinds(presentKinds)
+    .map(categoryDef)
+    .filter((category) => category.group === group);
+}
+
+export function sortKinds(kinds: readonly string[]): string[] {
+  const order = new Map(CATEGORIES.map((category, index) => [category.id, index]));
+  return [...kinds].sort(
+    (a, b) => (order.get(a) ?? 10_000) - (order.get(b) ?? 10_000) || a.localeCompare(b),
+  );
+}

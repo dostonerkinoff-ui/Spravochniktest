@@ -1,0 +1,160 @@
+/**
+ * Source Manager registry. One entry per source of data or media, with what was actually
+ * checked. Swapping a data source means changing its entry and its loader, not the app.
+ */
+export interface SourceEntry {
+  id: string;
+  name: string;
+  url: string | null;
+  kindRu: string;
+  kindEn: string;
+  /** What the app takes from it right now. */
+  useRu: string;
+  useEn: string;
+  license: string;
+  termsRu: string;
+  termsEn: string;
+  /** Whether automated collection is permitted, as far as it was verified. */
+  automated: 'file' | 'allowed' | 'not-checked' | 'not-used';
+  status: 'in-use' | 'reference' | 'not-used';
+  checked: string;
+}
+
+export const SOURCES: SourceEntry[] = [
+  {
+    id: 'owner-json',
+    name: 'gta6_leonida_all_coordinates.json',
+    url: null,
+    kindRu: 'Координаты, названия и описания объектов',
+    kindEn: 'Coordinates, names and descriptions of places',
+    useRu: 'Все 6 512 объектов карты и базы, 115 категорий',
+    useEn: 'All 6,512 map and database places, 115 categories',
+    license: 'Не указана',
+    termsRu:
+      'Файл передан владельцем приложения. По составу (6 512 объектов, 115 категорий) совпадает с каталогом сайта gta-vi.duckdns.org, где лицензия и условия использования не опубликованы. Подходит для личного использования; перед открытой публикацией нужно согласие автора каталога.',
+    termsEn:
+      'Supplied by the app owner. Its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org, which publishes no licence or terms. Fine for personal use; public release needs the catalogue author\'s consent.',
+    automated: 'file',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'leonida-atlas',
+    name: 'Leonida Atlas (navanem/gta6-leonida-atlas)',
+    url: 'https://github.com/navanem/gta6-leonida-atlas',
+    kindRu: 'Исходный код: карта, координаты, хранение, офлайн, 3D',
+    kindEn: 'Source code: map, coordinates, storage, offline, 3D',
+    useRu: 'Основа приложения, версия 0.8.2',
+    useEn: 'The foundation of this app, version 0.8.2',
+    license: 'AGPL-3.0-only',
+    termsRu: 'Изменённый код должен оставаться открытым под той же лицензией и быть доступен пользователям опубликованного сайта.',
+    termsEn: 'Modified code must stay open under the same licence and be available to users of a published site.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'gtadb',
+    name: 'GTADB / Map GTA',
+    url: 'https://map.gtadb.org',
+    kindRu: 'Каталог сообщества и карта-реконструкция Yanis v16',
+    kindEn: 'Community catalogue and the Yanis v16 reconstruction map',
+    useRu: 'Слой сообщества (3 431 запись) и подложка «Атлас»',
+    useEn: 'The community layer (3,431 records) and the "Atlas" basemap',
+    license: 'CC BY 4.0',
+    termsRu: 'Нужно указывать авторство: gtadb.org и участники. Указано на карте и в этом разделе.',
+    termsEn: 'Attribution required: gtadb.org and contributors. Shown on the map and here.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'owner-poster',
+    name: 'Leonida_Map_Poster_Printable.jpg',
+    url: null,
+    kindRu: 'Изображение карты с сеткой',
+    kindEn: 'Map image with a grid',
+    useRu: 'Подложка «Постер», инструмент «Квадрат постера», просмотр целиком',
+    useEn: 'The "Poster" basemap, the poster grid tool, the full view',
+    license: 'Права принадлежат Rockstar Games',
+    termsRu:
+      'Файл передан владельцем приложения. Это художественная работа Rockstar Games; лицензии на распространение нет. Подходит для личного использования; для открытого сайта подложку стоит заменить на «Атлас» или получить разрешение.',
+    termsEn:
+      'Supplied by the app owner. It is Rockstar Games artwork with no redistribution licence. Fine for personal use; a public site should switch to the "Atlas" basemap or obtain permission.',
+    automated: 'file',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'tabler-icons',
+    name: 'Tabler Icons',
+    url: 'https://github.com/tabler/tabler-icons',
+    kindRu: 'Иконки интерфейса и категорий',
+    kindEn: 'Interface and category icons',
+    useRu: 'Все значки приложения; три значка (пистолеты, фламинго) нарисованы специально',
+    useEn: 'Every icon in the app; three glyphs (pistols, flamingo) are drawn for it',
+    license: 'MIT',
+    termsRu: 'Свободное использование с сохранением уведомления о лицензии.',
+    termsEn: 'Free use with the licence notice kept.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'fonts',
+    name: 'Golos Text, Oswald, Inter',
+    url: 'https://fontsource.org',
+    kindRu: 'Шрифты',
+    kindEn: 'Typefaces',
+    useRu: 'Текст интерфейса и заголовки',
+    useEn: 'Interface text and headings',
+    license: 'SIL Open Font License 1.1',
+    termsRu: 'Свободное использование и встраивание.',
+    termsEn: 'Free to use and embed.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
+    id: 'gta-vi-duckdns',
+    name: 'gta-vi.duckdns.org',
+    url: 'https://gta-vi.duckdns.org/',
+    kindRu: 'Интерактивная карта (образец)',
+    kindEn: 'Interactive map (reference)',
+    useRu: 'Только как образец; данные с сайта автоматически не собираются',
+    useEn: 'Reference only; nothing is collected from the site automatically',
+    license: 'Не указана',
+    termsRu: 'На странице нет лицензии и условий использования; автор указан как Andy. Обновлялась 27.11.2026.',
+    termsEn: 'The page states no licence or terms; the author is given as Andy. Last updated 27 Nov 2026.',
+    automated: 'not-checked',
+    status: 'reference',
+    checked: '2026-11-29',
+  },
+  ...[
+    ['gtabase', 'GTABase', 'https://www.gtabase.com/gta-6/map/'],
+    ['gtaclub', 'GTA Club', 'https://gtaclub.app/'],
+    ['leonidaguide', 'Leonida Guide', 'https://leonidaguide.gg/en/'],
+    ['gtaaddict', 'GTA Addict', 'https://gtaaddict.com/'],
+    ['leonidaexplorer', 'Leonida Explorer', 'https://leonidaexplorer.com/'],
+    ['gta-wiki', 'GTA Wiki', 'https://gta.wiki/'],
+    ['ign', 'IGN', 'https://www.ign.com/'],
+    ['reddit-gta6', 'r/GTA6', 'https://www.reddit.com/r/GTA6/'],
+    ['rockstar', 'Rockstar Games', 'https://www.rockstargames.com/VI'],
+  ].map(
+    ([id, name, url]): SourceEntry => ({
+      id: id!,
+      name: name!,
+      url: url!,
+      kindRu: id === 'rockstar' ? 'Официальные материалы' : 'Справочник или сообщество',
+      kindEn: id === 'rockstar' ? 'Official material' : 'Reference or community',
+      useRu: 'Пока не используется: намечен для миссий, оружия и транспорта',
+      useEn: 'Not used yet: planned for missions, weapons and vehicles',
+      license: 'Не проверена',
+      termsRu: 'Условия использования ещё не проверены. До проверки тексты и изображения отсюда не берутся.',
+      termsEn: 'Terms not reviewed yet. No text or images are taken from here until they are.',
+      automated: 'not-used',
+      status: 'not-used',
+      checked: '2026-11-29',
+    }),
+  ),
+];

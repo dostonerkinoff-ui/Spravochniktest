@@ -29,3 +29,5 @@ exports/
 leonida-atlas-backup-*.json
 .worktrees/
 .superpowers/
+dist-preview/
+dist-classic/

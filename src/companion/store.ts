@@ -28,7 +28,8 @@ export interface CompanionSettings {
   chapter: number | null;
   platform: 'ps5' | 'xbox' | null;
   gameVersion: string;
-  basemap: 'atlas' | 'poster';
+  /** auto: poster with place names in the overview, the sharper Atlas drawing up close. */
+  basemap: 'auto' | 'atlas' | 'poster';
   communityLayer: boolean;
 }
 
@@ -38,7 +39,7 @@ export const DEFAULT_SETTINGS: CompanionSettings = {
   chapter: null,
   platform: null,
   gameVersion: '',
-  basemap: 'poster',
+  basemap: 'auto',
   communityLayer: false,
 };
 
@@ -72,7 +73,8 @@ interface CompanionState {
   /** Where "Back" on the map returns to. */
   returnTo: Section | null;
   dbGroup: GroupId | null;
-  dbCategory: string | null;
+  /** True while the database shows the filtered list instead of the group overview. */
+  dbList: boolean;
   tool: ToolId | null;
   missionId: string | null;
   page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | null;
@@ -92,6 +94,7 @@ interface CompanionState {
   measure: { a: Position | null; b: Position | null };
   route: ActiveRoute | null;
   routeDraft: string[];
+  routeStart: Position | null;
   pick: PickMode;
   revealed: Record<string, true>;
   toast: { text: string; id: number } | null;
@@ -103,7 +106,7 @@ export const useCompanion = create<CompanionState>(() => ({
   section: 'home',
   returnTo: null,
   dbGroup: null,
-  dbCategory: null,
+  dbList: false,
   tool: null,
   missionId: null,
   page: null,
@@ -123,6 +126,7 @@ export const useCompanion = create<CompanionState>(() => ({
   measure: { a: null, b: null },
   route: null,
   routeDraft: [],
+  routeStart: null,
   pick: null,
   revealed: {},
   toast: null,
@@ -203,7 +207,7 @@ export function sanitizeSettings(input: unknown): CompanionSettings {
     chapter: chapter !== null && Number.isInteger(chapter) && chapter >= 1 && chapter <= 99 ? chapter : null,
     platform: item.platform === 'ps5' || item.platform === 'xbox' ? item.platform : null,
     gameVersion: safeText(item.gameVersion, 40),
-    basemap: item.basemap === 'atlas' ? 'atlas' : 'poster',
+    basemap: item.basemap === 'atlas' || item.basemap === 'poster' ? item.basemap : 'auto',
     communityLayer: item.communityLayer === true,
   };
 }

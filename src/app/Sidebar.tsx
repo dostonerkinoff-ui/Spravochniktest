@@ -232,6 +232,9 @@ export function Sidebar({ places }: { places: Place[] }) {
         <div>
           <h1>LEONIDA ATLAS</h1>
           <p>GTA VI INDEPENDENT COMMUNITY ATLAS</p>
+          <a className="text-button" href={`${import.meta.env.BASE_URL}?classic=0`}>
+            Back to LEONIDA companion
+          </a>
         </div>
         <button
           className="icon-button mobile-only"

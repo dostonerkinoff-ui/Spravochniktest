@@ -1,0 +1,590 @@
+import { useRef, useState } from 'react';
+import { atlasRepository } from '../../db/repository';
+import { MAX_BACKUP_BYTES } from '../../db/backup';
+import { saveLocal, usePersistenceStore, useUserStore } from '../../stores/atlas';
+import { useData } from '../context';
+import { leonidaMeta } from '../data/points';
+import georef from '../data/poster-georef.json';
+import { SOURCES, type SourceEntry } from '../data/sources';
+import {
+  exportCompanionBackup,
+  importCompanionBackup,
+  parseCompanionBackup,
+  summarizeBackup,
+  type CompanionBackup,
+} from '../db/backup';
+import { DEFAULT_COMPANION_FILTERS } from '../filters';
+import { formatNumber, useL, useLangStore } from '../i18n';
+import { go, setFoundMany, toast, updateSettings, useCompanion } from '../store';
+import { IS_PREVIEW, copyText } from './actions';
+import { Icon, type IconName } from './Icon';
+import { ChapterControl, SpoilerControl } from './Missions';
+import { Glyph, Note, PageHead, Segmented, Status, Switch } from './primitives';
+
+const SOURCE_URL = import.meta.env.VITE_LEONIDA_SOURCE_URL || 'https://github.com/navanem/gta6-leonida-atlas';
+
+function LinkRow({ icon, title, hint, onClick, trail }: { icon: IconName; title: string; hint?: string; onClick: () => void; trail?: string }) {
+  return (
+    <button className="lz-row" onClick={onClick}>
+      <Glyph icon={icon} color="#b1c6ce" />
+      <span className="body">
+        <span className="title">{title}</span>
+        {hint ? <span className="sub">{hint}</span> : null}
+      </span>
+      <span className="trail num">
+        {trail}
+        <Icon name="chevron-right" size={16} />
+      </span>
+    </button>
+  );
+}
+
+function SettingsPage() {
+  const L = useL();
+  const settings = useCompanion((state) => state.settings);
+  const preferences = useUserStore((state) => state.preferences);
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Настройки', 'Settings')} onBack={() => useCompanion.setState({ page: null })} />
+      <div className="lz-block" style={{ marginTop: 0 }}>
+        <h3>{L('Язык интерфейса', 'Interface language')}</h3>
+        <Segmented
+          label={L('Язык', 'Language')}
+          value={settings.lang}
+          onChange={(lang) => updateSettings({ lang })}
+          options={[
+            { value: 'ru', label: 'Русский' },
+            { value: 'en', label: 'English' },
+          ]}
+        />
+        <p className="lz-meta" style={{ marginTop: 6 }}>
+          {L(
+            'Названия и описания объектов остаются на английском, как в игре и в исходной базе. Поиск понимает оба языка.',
+            'Place names and descriptions stay in English, as in the game and the source base. Search understands both languages.',
+          )}
+        </p>
+      </div>
+      <div className="lz-block">
+        <h3>{L('Спойлеры', 'Spoilers')}</h3>
+        <div className="lz-panel is-pad">
+          <SpoilerControl />
+        </div>
+      </div>
+      <div className="lz-block">
+        <h3>{L('Моя игра', 'My game')}</h3>
+        <div className="lz-panel is-pad" style={{ display: 'grid', gap: 14 }}>
+          <ChapterControl />
+          <div>
+            <p style={{ marginBottom: 6 }}>{L('Платформа', 'Platform')}</p>
+            <Segmented
+              label={L('Платформа', 'Platform')}
+              value={settings.platform ?? 'none'}
+              onChange={(platform) => updateSettings({ platform: platform === 'none' ? null : platform })}
+              options={[
+                { value: 'ps5', label: 'PS5' },
+                { value: 'xbox', label: 'Xbox Series X|S' },
+                { value: 'none', label: L('Не указана', 'Not set') },
+              ]}
+            />
+          </div>
+          <label className="lz-field">
+            {L('Версия игры', 'Game version')}
+            <input
+              type="text"
+              value={settings.gameVersion}
+              maxLength={40}
+              placeholder={L('Например: 1.03', 'For example: 1.03')}
+              onChange={(event) => updateSettings({ gameVersion: event.target.value })}
+            />
+          </label>
+          <p className="lz-meta">
+            {L(
+              'Платформа и версия понадобятся для проверки глитчей и читов, когда они появятся в базе.',
+              'Platform and version will drive glitch and cheat checks once those are in the base.',
+            )}
+          </p>
+        </div>
+      </div>
+      <div className="lz-block">
+        <h3>{L('Отображение', 'Display')}</h3>
+        <div className="lz-panel" style={{ padding: '0 14px' }}>
+          <Switch
+            checked={preferences.reducedMotion}
+            onChange={(reducedMotion) => void saveLocal(() => atlasRepository.savePreferences({ ...preferences, reducedMotion }))}
+            label={L('Меньше анимации', 'Reduce motion')}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BackupPage() {
+  const L = useL();
+  const lang = useLangStore((state) => state.lang);
+  const data = useData();
+  const ready = usePersistenceStore((state) => state.ready);
+  const found = useCompanion((state) => state.found);
+  const [exported, setExported] = useState('');
+  const [pasted, setPasted] = useState('');
+  const [pending, setPending] = useState<CompanionBackup | null>(null);
+  const [mode, setMode] = useState<'merge' | 'replace'>('merge');
+  const [error, setError] = useState('');
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+  const file = useRef<HTMLInputElement>(null);
+
+  async function makeBackup(): Promise<string | null> {
+    try {
+      return JSON.stringify(await exportCompanionBackup());
+    } catch {
+      toast(L('Не удалось собрать копию', 'Could not build the backup'));
+      return null;
+    }
+  }
+  async function download() {
+    const text = await makeBackup();
+    if (!text) return;
+    const name = `leonida-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    if (IS_PREVIEW) {
+      setExported(text);
+      return;
+    }
+    const blob = new File([text], name, { type: 'application/json' });
+    try {
+      if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [blob] })) {
+        await navigator.share({ files: [blob], title: name });
+        return;
+      }
+    } catch {
+      /* Sharing was cancelled or is unavailable: fall through to a download link. */
+    }
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast(L('Файл копии сохранён', 'Backup file saved'));
+  }
+  function read(text: string) {
+    setError('');
+    setPending(null);
+    try {
+      if (new TextEncoder().encode(text).byteLength > MAX_BACKUP_BYTES * 2) throw new Error('too large');
+      setPending(parseCompanionBackup(JSON.parse(text)));
+    } catch {
+      setError(
+        L(
+          'Это не похоже на резервную копию LEONIDA или Leonida Atlas. Ничего не изменено.',
+          'This does not look like a LEONIDA or Leonida Atlas backup. Nothing was changed.',
+        ),
+      );
+    }
+  }
+  async function runImport() {
+    if (!pending) return;
+    try {
+      const summary = await importCompanionBackup(pending, mode);
+      setPending(null);
+      setPasted('');
+      toast(L(`Восстановлено: отметок ${summary.found}, заметок ${summary.notes}`, `Restored: ${summary.found} marks, ${summary.notes} notes`));
+    } catch {
+      setError(L('Импорт не удался. Данные на устройстве не изменены.', 'Import failed. Data on this device is unchanged.'));
+    }
+  }
+  const summary = pending ? summarizeBackup(pending) : null;
+  const foundCount = Object.keys(found).length;
+
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Резервная копия', 'Backup')} onBack={() => useCompanion.setState({ page: null })} />
+      <Note info>
+        {L(
+          'Прогресс хранится только на этом устройстве, без регистрации. Браузер может очистить его при нехватке места или удалении приложения, поэтому время от времени сохраняйте копию.',
+          'Progress lives on this device only, with no account. The browser may clear it when space runs low or the app is removed, so save a copy now and then.',
+        )}
+      </Note>
+
+      <h2 className="lz-h2">{L('Сохранить', 'Save')}</h2>
+      <button className="lz-btn is-primary is-wide" disabled={!ready} onClick={() => void download()}>
+        <Icon name="download" size={19} />
+        {IS_PREVIEW ? L('Показать копию для копирования', 'Show the backup to copy') : L('Сохранить файл копии', 'Save a backup file')}
+      </button>
+      <p className="lz-meta" style={{ marginTop: 6 }}>
+        {L(
+          'В копии: отметки «найдено», избранное, заметки, свои метки, коллекции, маршруты, наборы фильтров и настройки.',
+          'The copy holds found marks, favorites, notes, your markers, collections, routes, filter sets and settings.',
+        )}
+      </p>
+      {exported ? (
+        <div className="lz-block">
+          <textarea className="lz-code" readOnly value={exported} aria-label={L('Текст резервной копии', 'Backup text')} onFocus={(event) => event.target.select()} />
+          <button className="lz-btn is-wide" style={{ marginTop: 8 }} onClick={() => void copyText(exported, L('Копия скопирована — вставьте её в заметки', 'Backup copied: paste it into your notes'))}>
+            <Icon name="copy" size={19} />
+            {L('Скопировать', 'Copy')}
+          </button>
+        </div>
+      ) : null}
+
+      <h2 className="lz-h2">{L('Восстановить', 'Restore')}</h2>
+      <input
+        ref={file}
+        type="file"
+        accept="application/json,.json"
+        hidden
+        onChange={(event) => {
+          const chosen = event.target.files?.[0];
+          event.target.value = '';
+          if (!chosen) return;
+          if (chosen.size > MAX_BACKUP_BYTES * 2) {
+            setError(L('Файл слишком большой для резервной копии.', 'The file is too large to be a backup.'));
+            return;
+          }
+          void chosen.text().then(read);
+        }}
+      />
+      <button className="lz-btn is-wide" disabled={!ready} onClick={() => file.current?.click()}>
+        <Icon name="upload" size={19} />
+        {L('Выбрать файл копии', 'Choose a backup file')}
+      </button>
+      <div className="lz-block">
+        <h3>{L('Или вставьте текст копии', 'Or paste the backup text')}</h3>
+        <textarea className="lz-code" value={pasted} onChange={(event) => setPasted(event.target.value)} placeholder="{ ... }" aria-label={L('Текст копии для восстановления', 'Backup text to restore')} />
+        <button className="lz-btn is-wide" style={{ marginTop: 8 }} disabled={!pasted.trim()} onClick={() => read(pasted)}>
+          {L('Проверить текст', 'Check the text')}
+        </button>
+      </div>
+      {error ? (
+        <p role="alert" style={{ color: 'var(--coral)', marginTop: 10 }}>
+          {error}
+        </p>
+      ) : null}
+      {summary ? (
+        <div className="lz-panel is-pad" style={{ marginTop: 14, display: 'grid', gap: 12 }}>
+          <b style={{ fontWeight: 500 }}>
+            {L('Копия от', 'Backup from')} {new Date(summary.exportedAt).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}
+          </b>
+          <dl className="lz-facts num">
+            <dt>{L('Отметок «найдено»', 'Found marks')}</dt>
+            <dd>{formatNumber(summary.found)}</dd>
+            <dt>{L('Избранное', 'Favorites')}</dt>
+            <dd>{formatNumber(summary.favorites)}</dd>
+            <dt>{L('Заметки', 'Notes')}</dt>
+            <dd>{formatNumber(summary.notes)}</dd>
+            <dt>{L('Свои метки', 'My markers')}</dt>
+            <dd>{formatNumber(summary.markers)}</dd>
+            <dt>{L('Маршруты', 'Routes')}</dt>
+            <dd>{formatNumber(summary.routes)}</dd>
+          </dl>
+          <Segmented
+            label={L('Способ восстановления', 'How to restore')}
+            value={mode}
+            onChange={setMode}
+            options={[
+              { value: 'merge', label: L('Объединить', 'Merge') },
+              { value: 'replace', label: L('Заменить прогресс', 'Replace progress') },
+            ]}
+          />
+          {mode === 'replace' ? (
+            <Note>
+              {L(
+                `Сейчас на устройстве отметок «найдено»: ${formatNumber(foundCount)}. Они, а также маршруты, наборы фильтров и настройки будут заменены данными из копии. Избранное, заметки и метки объединятся.`,
+                `This device has ${formatNumber(foundCount)} found marks. They, along with routes, filter sets and settings, will be replaced by the backup. Favorites, notes and markers will merge.`,
+              )}
+            </Note>
+          ) : (
+            <p className="lz-sub">
+              {L('Всё, что уже есть на устройстве, сохранится; из копии добавится недостающее.', 'Everything already on the device stays; the backup adds what is missing.')}
+            </p>
+          )}
+          <div className="lz-row-btns">
+            <button className="lz-btn is-primary" onClick={() => void runImport()}>
+              {mode === 'replace' ? L('Заменить и восстановить', 'Replace and restore') : L('Восстановить', 'Restore')}
+            </button>
+            <button className="lz-btn is-quiet" onClick={() => setPending(null)}>
+              {L('Отмена', 'Cancel')}
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      <h2 className="lz-h2">{L('Хранение на устройстве', 'Storage on this device')}</h2>
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
+        <button
+          className="lz-btn"
+          onClick={() =>
+            void atlasRepository
+              .requestPersistence()
+              .then(setPersisted)
+              .catch(() => setPersisted(false))
+          }
+        >
+          <Icon name="lock" size={19} />
+          {L('Попросить браузер не очищать данные', 'Ask the browser to keep the data')}
+        </button>
+        {persisted !== null ? (
+          <p className="lz-sub">
+            {persisted
+              ? L('Браузер подтвердил: данные защищены от автоматической очистки.', 'Confirmed: the data is protected from automatic clearing.')
+              : L('Браузер не дал такой гарантии. Сохраняйте копию вручную.', 'The browser gave no such guarantee. Keep manual backups.')}
+          </p>
+        ) : null}
+      </div>
+
+      <h2 className="lz-h2">{L('Сбросить отметки', 'Reset marks')}</h2>
+      {confirmReset ? (
+        <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
+          <p>
+            {L(`Снять все отметки «найдено» (${formatNumber(foundCount)})? Это нельзя отменить без резервной копии.`, `Remove all ${formatNumber(foundCount)} found marks? This cannot be undone without a backup.`)}
+          </p>
+          <div className="lz-row-btns">
+            <button
+              className="lz-btn is-danger"
+              onClick={() => {
+                setFoundMany(data.all.map((place) => place.id).concat(Object.keys(found)), false);
+                setConfirmReset(false);
+                toast(L('Отметки сняты', 'Marks removed'));
+              }}
+            >
+              {L('Снять все отметки', 'Remove all marks')}
+            </button>
+            <button className="lz-btn" onClick={() => setConfirmReset(false)}>
+              {L('Оставить', 'Keep them')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button className="lz-btn is-wide is-quiet is-danger" disabled={!foundCount} onClick={() => setConfirmReset(true)}>
+          {L('Снять все отметки «найдено»', 'Remove all found marks')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+const STATUS: Record<SourceEntry['status'], [string, string, string]> = {
+  'in-use': ['Используется', 'In use', '#5fe0c2'],
+  reference: ['Только образец', 'Reference only', '#ffc04d'],
+  'not-used': ['Не используется', 'Not used', '#7f9aa5'],
+};
+const AUTOMATED: Record<SourceEntry['automated'], [string, string]> = {
+  file: ['Файл передан владельцем', 'File supplied by the owner'],
+  allowed: ['Разрешено лицензией', 'Permitted by the licence'],
+  'not-checked': ['Не проверено, автоматический сбор не ведётся', 'Not checked; nothing is collected automatically'],
+  'not-used': ['Не ведётся', 'None'],
+};
+
+function SourcesPage() {
+  const L = useL();
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Источники', 'Sources')} onBack={() => useCompanion.setState({ page: null })} />
+      <p className="lz-sub" style={{ marginBottom: 14 }}>
+        {L(
+          'Откуда взяты данные и изображения, на каких условиях и что именно было проверено. Сведения без подтверждения в приложение не попадают.',
+          'Where data and images come from, on what terms, and what was actually checked. Unverified material does not enter the app.',
+        )}
+      </p>
+      {SOURCES.map((source) => (
+        <div key={source.id} className="lz-panel is-pad" style={{ marginBottom: 10, display: 'grid', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', justifyContent: 'space-between' }}>
+            <b style={{ fontWeight: 500, overflowWrap: 'anywhere' }}>{source.name}</b>
+            <Status color={STATUS[source.status][2]}>{L(STATUS[source.status][0], STATUS[source.status][1])}</Status>
+          </div>
+          <dl className="lz-facts">
+            <dt>{L('Что это', 'What')}</dt>
+            <dd>{L(source.kindRu, source.kindEn)}</dd>
+            <dt>{L('В приложении', 'In the app')}</dt>
+            <dd>{L(source.useRu, source.useEn)}</dd>
+            <dt>{L('Лицензия', 'Licence')}</dt>
+            <dd>{source.license}</dd>
+            <dt>{L('Условия', 'Terms')}</dt>
+            <dd>{L(source.termsRu, source.termsEn)}</dd>
+            <dt>{L('Автосбор', 'Automation')}</dt>
+            <dd>{L(AUTOMATED[source.automated][0], AUTOMATED[source.automated][1])}</dd>
+            <dt>{L('Проверено', 'Checked')}</dt>
+            <dd className="num">{source.checked}</dd>
+          </dl>
+          {source.url ? (
+            <a href={source.url} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere', fontSize: 13.5 }}>
+              {source.url.replace(/^https?:\/\//, '')}
+            </a>
+          ) : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AboutPage() {
+  const L = useL();
+  const data = useData();
+  const meta = leonidaMeta();
+  const fit = georef.fit.allPoints;
+  return (
+    <div className="lz-col">
+      <PageHead title={L('О приложении', 'About')} onBack={() => useCompanion.setState({ page: null })} />
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
+        <span className="lz-wordmark">LEONIDA</span>
+        <p>
+          {L(
+            'Личный справочник и помощник по Grand Theft Auto VI: карта Леониды, база объектов, счётчик найденного и инструменты.',
+            'A personal Grand Theft Auto VI companion: the Leonida map, a place database, a found tracker and tools.',
+          )}
+        </p>
+        <p className="lz-sub">
+          {L(
+            'Независимый фанатский проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Названия и материалы игры принадлежат их владельцам.',
+            'An independent fan project, not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Game names and media belong to their owners.',
+          )}
+        </p>
+      </div>
+      <h2 className="lz-h2">{L('Данные', 'Data')}</h2>
+      <div className="lz-panel is-pad">
+        <dl className="lz-facts num">
+          <dt>{L('Объектов', 'Places')}</dt>
+          <dd>{formatNumber(data.stats.total)}</dd>
+          <dt>{L('Категорий', 'Categories')}</dt>
+          <dd>{data.kinds.length}</dd>
+          <dt>{L('Импорт базы', 'Base imported')}</dt>
+          <dd>{meta?.importedAt ?? '—'}</dd>
+          <dt>{L('Отпечаток файла', 'File fingerprint')}</dt>
+          <dd style={{ fontSize: 12 }}>{meta?.sha256.slice(0, 16) ?? '—'}</dd>
+          <dt>{L('Точность постера', 'Poster accuracy')}</dt>
+          <dd>
+            {L(
+              `${fit.onLandPercent}% наземных точек на суше; у дорог — в среднем ${fit.roadMedianUnits} ед., в 90% случаев до ${fit.roadP90Units} ед.`,
+              `${fit.onLandPercent}% of land points on land; road points within ${fit.roadMedianUnits} units on median, ${fit.roadP90Units} at the 90th percentile`,
+            )}
+          </dd>
+        </dl>
+      </div>
+      <h2 className="lz-h2">{L('Код и лицензии', 'Code and licences')}</h2>
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 8 }}>
+        <p className="lz-sub">
+          {L(
+            'Приложение построено на открытом проекте Leonida Atlas. Код распространяется по лицензии AGPL-3.0-only; данные GTADB — по CC BY 4.0.',
+            'Built on the open Leonida Atlas project. Code is licensed AGPL-3.0-only; GTADB data is CC BY 4.0.',
+          )}
+        </p>
+        <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere' }}>
+          {L('Исходный код', 'Source code')}: {SOURCE_URL.replace(/^https?:\/\//, '')}
+        </a>
+        <button className="lz-link" style={{ justifySelf: 'start', minHeight: 32 }} onClick={() => useCompanion.setState({ page: 'sources' })}>
+          {L('Все источники и условия', 'All sources and terms')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+export function MyGame() {
+  const L = useL();
+  const data = useData();
+  const page = useCompanion((state) => state.page);
+  const settings = useCompanion((state) => state.settings);
+  const found = useCompanion((state) => state.found);
+  const routes = useCompanion((state) => state.routes);
+  const storageError = useCompanion((state) => state.storageError);
+  const favorites = useUserStore((state) => state.favorites);
+  const notes = useUserStore((state) => state.notes);
+  const markers = useUserStore((state) => state.markers);
+  if (page === 'settings') return <SettingsPage />;
+  if (page === 'backup') return <BackupPage />;
+  if (page === 'sources') return <SourcesPage />;
+  if (page === 'about') return <AboutPage />;
+  const list = (filters: Partial<typeof DEFAULT_COMPANION_FILTERS>) =>
+    go('db', { dbGroup: null, dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['leonida', 'gtadb', 'personal'], ...filters } });
+  const foundCount = Object.keys(found).length;
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Моя игра', 'My game')}>
+        <button className="lz-iconbtn" aria-label={L('Настройки', 'Settings')} onClick={() => useCompanion.setState({ page: 'settings' })}>
+          <Icon name="settings" size={21} />
+        </button>
+      </PageHead>
+      {storageError ? (
+        <div style={{ marginBottom: 12 }}>
+          <Note>{storageError}</Note>
+        </div>
+      ) : null}
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 14 }}>
+        <ChapterControl />
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <Status color="#ffc04d" icon="eye-off">
+            {L('Спойлеры: уровень', 'Spoilers: level')} {settings.spoilerLevel}
+          </Status>
+          {settings.platform ? <Status color="#6bb6ff">{settings.platform === 'ps5' ? 'PS5' : 'Xbox Series X|S'}</Status> : null}
+          {settings.gameVersion ? (
+            <Status color="#b1c6ce">
+              {L('Версия', 'Version')} {settings.gameVersion}
+            </Status>
+          ) : null}
+        </div>
+      </div>
+
+      <h2 className="lz-h2">{L('Мой прогресс', 'My progress')}</h2>
+      <div className="lz-panel">
+        <LinkRow icon="trophy" title={L('Счётчик 100%', '100% tracker')} hint={L('По всем категориям', 'Across every category')} trail={`${formatNumber(data.stats.trackFound)} / ${formatNumber(data.stats.trackTotal)}`} onClick={() => go('tools', { tool: 'progress' })} />
+        <LinkRow icon="circle-check" title={L('Найдено', 'Found')} trail={formatNumber(foundCount)} onClick={() => list({ found: 'found' })} />
+        <LinkRow icon="heart" title={L('Избранное', 'Favorites')} trail={formatNumber(favorites.length)} onClick={() => list({ favoritesOnly: true })} />
+        <LinkRow icon="note" title={L('Заметки', 'Notes')} trail={formatNumber(notes.length)} onClick={() => list({ withNotes: true })} />
+        <LinkRow icon="map-pin" title={L('Мои метки', 'My markers')} trail={formatNumber(markers.length)} onClick={() => list({ datasets: ['personal'] })} />
+        <LinkRow icon="route" title={L('Маршруты', 'Routes')} trail={formatNumber(routes.length)} onClick={() => go('tools', { tool: 'route' })} />
+      </div>
+
+      <h2 className="lz-h2">{L('Данные и приложение', 'Data and app')}</h2>
+      <div className="lz-panel">
+        <LinkRow icon="device-floppy" title={L('Резервная копия', 'Backup')} hint={L('Сохранить и восстановить прогресс', 'Save and restore progress')} onClick={() => useCompanion.setState({ page: 'backup' })} />
+        <LinkRow icon="photo" title={L('Постер Леониды', 'Leonida poster')} hint={L('Открыть карту-постер целиком', 'Open the full poster map')} onClick={() => useCompanion.setState({ page: 'poster' })} />
+        <LinkRow icon="certificate" title={L('Источники и лицензии', 'Sources and licences')} onClick={() => useCompanion.setState({ page: 'sources' })} />
+        <LinkRow icon="settings" title={L('Настройки', 'Settings')} hint={L('Язык, спойлеры, платформа', 'Language, spoilers, platform')} onClick={() => useCompanion.setState({ page: 'settings' })} />
+        <LinkRow icon="info-circle" title={L('О приложении', 'About')} onClick={() => useCompanion.setState({ page: 'about' })} />
+        {IS_PREVIEW ? null : (
+          <LinkRow
+            icon="world"
+            title={L('Классический Leonida Atlas', 'Classic Leonida Atlas')}
+            hint={L('Исходный интерфейс: коллекции, 3D-прогулка', 'The original interface: collections, the 3D walk')}
+            onClick={() => {
+              location.href = `${import.meta.env.BASE_URL}?classic=1`;
+            }}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function PosterPage() {
+  const L = useL();
+  const [zoom, setZoom] = useState(1);
+  const base = import.meta.env.BASE_URL ?? '/';
+  return (
+    <div className="lz-poster" role="dialog" aria-modal="true" aria-label={L('Постер Леониды', 'Leonida poster')}>
+      <div className="bar">
+        <b>{L('Постер Леониды', 'Leonida poster')}</b>
+        <button className="lz-iconbtn" aria-label={L('Уменьшить', 'Zoom out')} disabled={zoom <= 1} onClick={() => setZoom(Math.max(1, zoom / 1.5))}>
+          <Icon name="minus" size={20} />
+        </button>
+        <button className="lz-iconbtn" aria-label={L('Увеличить', 'Zoom in')} disabled={zoom >= 5} onClick={() => setZoom(Math.min(5, zoom * 1.5))}>
+          <Icon name="plus" size={20} />
+        </button>
+        <button className="lz-iconbtn" aria-label={L('Закрыть', 'Close')} onClick={() => useCompanion.setState({ page: null })}>
+          <Icon name="x" size={22} />
+        </button>
+      </div>
+      <div className="canvas">
+        <img
+          src={`${base.endsWith('/') ? base : `${base}/`}assets/leonida/poster.webp`}
+          alt={L('Карта штата Леонида с координатной сеткой', 'Map of the state of Leonida with a grid')}
+          style={{ width: `${zoom * 100}%` }}
+          width={georef.image.width}
+          height={georef.image.height}
+        />
+      </div>
+    </div>
+  );
+}

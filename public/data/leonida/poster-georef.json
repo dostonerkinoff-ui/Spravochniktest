@@ -56,5 +56,62 @@
     ],
     "cvMaxDisagreementPx": 25.33,
     "selection": "A second local optimum (sy = 0.1209) scored worse on all points and misplaced Southwind and Abismo Key into water in close-up review; this solution was kept."
+  },
+  "grid": {
+    "columnEdgesPx": [
+      62.0,
+      256.0,
+      451.7,
+      647.4,
+      843.1,
+      1038.8,
+      1234.5,
+      1430.2,
+      1625.9,
+      1821.0
+    ],
+    "rowEdgesPx": [
+      61.0,
+      211.0,
+      406.7,
+      602.4,
+      798.1,
+      993.8,
+      1189.5,
+      1385.2,
+      1580.9,
+      1776.6,
+      1972.3,
+      2168.0,
+      2363.7,
+      2513.0
+    ],
+    "columnLabels": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "rowLabels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "I",
+      "J",
+      "K",
+      "L",
+      "M"
+    ],
+    "note": "Printed grid of the poster, measured from the image. Rows A and M are shorter than the rest."
   }
 }

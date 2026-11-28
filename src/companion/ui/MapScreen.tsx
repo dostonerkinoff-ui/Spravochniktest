@@ -1,0 +1,324 @@
+import { useCallback, useMemo } from 'react';
+import type { LayerDefinition, Position } from '../../domain/types';
+import MapView, { type MapText } from '../../features/map/MapView';
+import { useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
+import { useData } from '../context';
+import { GROUPS } from '../data/categories';
+import { LEONIDA_LAYER_PREFIX } from '../data/points';
+import georef from '../data/poster-georef.json';
+import { activeFilterCount, applyFilters, toggleValue } from '../filters';
+import { distance, formatDistance, formatPosition } from '../geo/coordinates';
+import { findNearby } from '../geo/nearby';
+import { formatNumber, pluralRu, useL, useLangStore } from '../i18n';
+import {
+  backFromMap,
+  go,
+  openSearch,
+  rememberMapView,
+  resetFilters,
+  setFilters,
+  useCompanion,
+  type Section,
+} from '../store';
+import { openPlace } from './actions';
+import { Icon } from './Icon';
+import { Chip } from './primitives';
+
+const SECTION_NAME: Record<Section, [string, string]> = {
+  home: ['Главная', 'Home'],
+  missions: ['Миссии', 'Missions'],
+  map: ['Карта', 'Map'],
+  db: ['База', 'Database'],
+  tools: ['Инструменты', 'Tools'],
+  me: ['Моя игра', 'My game'],
+};
+
+const base = import.meta.env.BASE_URL ?? '/';
+const POSTER = {
+  url: `${base.endsWith('/') ? base : `${base}/`}assets/leonida/poster.webp`,
+  bounds: georef.gameBounds,
+  alt: 'Leonida poster registered to game coordinates',
+  className: 'atlas-poster-basemap',
+};
+
+export function MapScreen() {
+  const L = useL();
+  const lang = useLangStore((state) => state.lang);
+  const data = useData();
+  const filters = useCompanion((state) => state.filters);
+  const hiddenKinds = useCompanion((state) => state.hiddenKinds);
+  const settings = useCompanion((state) => state.settings);
+  const found = data.context.found;
+  const returnTo = useCompanion((state) => state.returnTo);
+  const pick = useCompanion((state) => state.pick);
+  const nearby = useCompanion((state) => state.nearby);
+  const measure = useCompanion((state) => state.measure);
+  const route = useCompanion((state) => state.route);
+  const routeDraft = useCompanion((state) => state.routeDraft);
+  const initialView = useCompanion((state) => state.mapView);
+  const storeLayers = useMapStore((state) => state.layers);
+  const selectedId = useMapStore((state) => state.selectedId);
+  const focus = useMapStore((state) => state.focus);
+  const editorMode = useMapStore((state) => state.editorMode);
+  const preferences = useUserStore((state) => state.preferences);
+  const ready = usePersistenceStore((state) => state.ready);
+
+  const mapFilters = useMemo(
+    () =>
+      settings.communityLayer && !filters.datasets.includes('gtadb') && !filters.groups.length && !filters.categories.length
+        ? { ...filters, datasets: [...filters.datasets, 'gtadb' as const] }
+        : filters,
+    [filters, settings.communityLayer],
+  );
+  const places = useMemo(() => applyFilters(data.all, mapFilters, data.context), [data.all, data.context, mapFilters]);
+  const layers = useMemo<LayerDefinition[]>(() => {
+    const hidden = new Set(hiddenKinds);
+    return storeLayers.map((layer) => {
+      if (layer.id.startsWith(LEONIDA_LAYER_PREFIX))
+        return { ...layer, visible: !hidden.has(layer.id.slice(LEONIDA_LAYER_PREFIX.length)) };
+      if (layer.id === 'personal') return { ...layer, visible: true };
+      return { ...layer, visible: mapFilters.datasets.includes('gtadb') };
+    });
+  }, [storeLayers, hiddenKinds, mapFilters.datasets]);
+
+  const overlay = useMemo(
+    () => (settings.basemap === 'atlas' ? null : settings.basemap === 'poster' ? POSTER : { ...POSTER, fadeFrom: -3.25, fadeTo: -2.25 }),
+    [settings.basemap],
+  );
+  const routeLine = useMemo(() => {
+    if (!route) return null;
+    const points = route.order
+      .map((id) => data.byId.get(id)?.position)
+      .filter((position): position is Position => Boolean(position));
+    return route.start ? [route.start, ...points] : points;
+  }, [route, data.byId]);
+  const circle = useMemo(
+    () => (nearby.center ? { center: nearby.center, radius: nearby.radius } : null),
+    [nearby.center, nearby.radius],
+  );
+  const pins = useMemo(() => {
+    const list: { id: string; position: Position; label: string }[] = [];
+    if (measure.a) list.push({ id: 'a', position: measure.a, label: 'A' });
+    if (measure.b) list.push({ id: 'b', position: measure.b, label: 'B' });
+    if (route?.start) list.push({ id: 'start', position: route.start, label: 'S' });
+    return list;
+  }, [measure.a, measure.b, route?.start]);
+  const nearbyCount = useMemo(
+    () => (nearby.center ? findNearby(data.leonida, nearby.center, nearby.radius).length : 0),
+    [nearby.center, nearby.radius, data.leonida],
+  );
+
+  const takePoint = useCallback((position: Position) => {
+    const mode = useCompanion.getState().pick;
+    if (!mode) return false;
+    if (mode === 'nearby') useCompanion.setState({ pick: null, nearby: { ...useCompanion.getState().nearby, center: position } });
+    else if (mode === 'measure-a') useCompanion.setState({ pick: 'measure-b', measure: { a: position, b: null } });
+    else if (mode === 'measure-b') useCompanion.setState({ pick: null, measure: { ...useCompanion.getState().measure, b: position } });
+    else if (mode === 'route-start') {
+      go('tools', { tool: 'route' });
+      useCompanion.setState({ routeStart: position });
+    }
+    return true;
+  }, []);
+  const select = useCallback(
+    (id: string) => {
+      const place = data.byId.get(id);
+      if (!place) return;
+      if (place.position && takePoint(place.position)) return;
+      openPlace(place);
+    },
+    [data.byId, takePoint],
+  );
+  const placePosition = useCallback((position: Position) => {
+    useMapStore.getState().setPosition(position);
+    useUiStore.getState().setEditorOpen(true);
+  }, []);
+  const onViewport = useCallback(
+    (view: { center: Position; zoom: number }) => rememberMapView({ x: view.center.x, y: view.center.y, zoom: view.zoom }),
+    [],
+  );
+
+  const text = useMemo<Partial<MapText>>(
+    () =>
+      lang === 'ru'
+        ? {
+            inView: (count) => `${formatNumber(count, 'ru')} ${pluralRu(count, 'объект', 'объекта', 'объектов')} на экране`,
+            grouped: 'Значки сгруппированы для скорости',
+            zoomIn: 'Приблизить',
+            zoomOut: 'Отдалить',
+            fit: 'Показать весь штат',
+            explore: (count) => `Группа: ${formatNumber(count, 'ru')} ${pluralRu(count, 'объект', 'объекта', 'объектов')}`,
+            atPosition: (count) => `В этой точке: ${count}`,
+            approximate: 'Положение приблизительное',
+            useCenter: 'Поставить в центр экрана',
+          }
+        : {},
+    [lang],
+  );
+
+  const activeCount = activeFilterCount(filters);
+  const pickText: Record<string, string> = {
+    nearby: L('Нажмите на карту — покажу, что вокруг', 'Tap the map to see what is around'),
+    'measure-a': L('Нажмите первую точку', 'Tap the first point'),
+    'measure-b': L('Теперь вторую точку', 'Now the second point'),
+    'route-start': L('Нажмите, откуда начать маршрут', 'Tap where the route starts'),
+  };
+  const visited = route ? route.visited.filter((id) => route.order.includes(id)).length : 0;
+
+  return (
+    <div className="lz-mapscreen">
+      <MapView
+        places={places}
+        layers={layers}
+        selectedId={selectedId}
+        focus={focus}
+        editorMode={editorMode}
+        preferences={preferences}
+        onSelect={select}
+        onPlacePosition={placePosition}
+        onViewport={onViewport}
+        overlay={overlay}
+        initialView={initialView}
+        foundIds={found}
+        route={routeLine}
+        circle={circle}
+        pins={pins}
+        onMapClick={takePoint}
+        bottomInset={0.46}
+        labelMinZoom={0.5}
+        text={text}
+      />
+
+      <div className="lz-maptop">
+        <div className="bar">
+          {returnTo ? (
+            <button className="lz-back" onClick={backFromMap}>
+              <Icon name="chevron-left" size={20} />
+              <span>{L(...SECTION_NAME[returnTo])}</span>
+            </button>
+          ) : null}
+          <button className="lz-searchpill" onClick={() => openSearch()}>
+            <Icon name="search" size={19} />
+            <span>{L('Поиск по карте и базе', 'Search the map and database')}</span>
+          </button>
+          <button
+            className="lz-iconbtn"
+            aria-label={L('Фильтры', 'Filters')}
+            onClick={() => useCompanion.setState({ sheet: 'filters' })}
+          >
+            <Icon name="adjustments-horizontal" size={21} />
+            {activeCount ? <span className="lz-badge num">{activeCount}</span> : null}
+          </button>
+        </div>
+        <div className="lz-chips">
+          {activeCount ? (
+            <Chip onClick={resetFilters}>
+              <Icon name="x" size={15} />
+              {L('Сбросить фильтры', 'Clear filters')}
+            </Chip>
+          ) : null}
+          <Chip active={filters.found === 'missing'} onClick={() => setFilters({ found: filters.found === 'missing' ? 'all' : 'missing' })}>
+            {L('Не найдено', 'Not found')}
+          </Chip>
+          {GROUPS.filter((group) => data.stats.byGroup.has(group.id)).map((group) => (
+            <Chip
+              key={group.id}
+              color={group.color}
+              active={filters.groups.includes(group.id)}
+              onClick={() => setFilters({ groups: toggleValue(filters.groups, group.id) })}
+            >
+              {L(group.ru, group.en)}
+            </Chip>
+          ))}
+        </div>
+      </div>
+
+      <div className="lz-mapfabs">
+        <button className="lz-iconbtn" aria-label={L('Слои карты', 'Map layers')} onClick={() => useCompanion.setState({ sheet: 'layers' })}>
+          <Icon name="stack-2" size={21} />
+        </button>
+        <button
+          className="lz-iconbtn"
+          aria-label={L('Что рядом с точкой', 'What is near a point')}
+          onClick={() => useCompanion.setState({ pick: 'nearby' })}
+        >
+          <Icon name="radar-2" size={21} />
+        </button>
+        <button
+          className="lz-iconbtn"
+          disabled={!ready}
+          aria-label={L('Поставить свою метку', 'Add my marker')}
+          onClick={() => {
+            useMapStore.getState().select(null);
+            useMapStore.getState().setEditor('create');
+          }}
+        >
+          <Icon name="plus" size={22} />
+        </button>
+      </div>
+
+      {editorMode !== 'none' ? (
+        <div className="lz-mapbanner" role="status">
+          <Icon name="map-pin" size={20} />
+          <span className="grow">{L('Нажмите на карту, чтобы поставить метку', 'Tap the map to place your marker')}</span>
+          <button className="lz-link" onClick={() => useMapStore.getState().setEditor('none')}>
+            {L('Отмена', 'Cancel')}
+          </button>
+        </div>
+      ) : pick ? (
+        <div className="lz-mapbanner" role="status">
+          <Icon name="current-location" size={20} />
+          <span className="grow">{pickText[pick]}</span>
+          <button className="lz-link" onClick={() => useCompanion.setState({ pick: null })}>
+            {L('Отмена', 'Cancel')}
+          </button>
+        </div>
+      ) : measure.a && measure.b ? (
+        <div className="lz-mapbanner">
+          <Icon name="ruler-measure" size={20} />
+          <span className="grow">
+            {L('По прямой', 'Straight line')}: <b className="num">{formatDistance(distance(measure.a, measure.b), lang)}</b>
+          </span>
+          <button className="lz-link" onClick={() => useCompanion.setState({ measure: { a: null, b: null } })}>
+            {L('Убрать', 'Clear')}
+          </button>
+        </div>
+      ) : nearby.center ? (
+        <div className="lz-mapbanner">
+          <Icon name="radar-2" size={20} />
+          <button className="grow" style={{ minHeight: 28 }} onClick={() => go('tools', { tool: 'nearby' })}>
+            {L('Вокруг', 'Around')} {formatPosition(nearby.center)}:{' '}
+            <b className="num">
+              {formatNumber(nearbyCount)} {L(pluralRu(nearbyCount, 'объект', 'объекта', 'объектов'), 'places')}
+            </b>
+            <span className="lz-link"> {L('Список', 'List')}</span>
+          </button>
+          <button
+            className="lz-iconbtn is-plain"
+            style={{ width: 32, height: 32 }}
+            aria-label={L('Убрать круг', 'Clear the circle')}
+            onClick={() => useCompanion.setState({ nearby: { ...nearby, center: null } })}
+          >
+            <Icon name="x" size={18} />
+          </button>
+        </div>
+      ) : route ? (
+        <div className="lz-mapbanner">
+          <Icon name="route" size={20} />
+          <button className="grow" style={{ minHeight: 28 }} onClick={() => go('tools', { tool: 'route' })}>
+            {L('Маршрут', 'Route')}: <b className="num">{visited}</b> {L('из', 'of')} <b className="num">{route.order.length}</b>{' '}
+            <span className="lz-link">{L('Открыть', 'Open')}</span>
+          </button>
+        </div>
+      ) : routeDraft.length ? (
+        <div className="lz-mapbanner">
+          <Icon name="route" size={20} />
+          <button className="grow" style={{ minHeight: 28 }} onClick={() => go('tools', { tool: 'route' })}>
+            {L('В маршруте', 'In the route')}: <b className="num">{routeDraft.length}</b>{' '}
+            <span className="lz-link">{L('Построить', 'Plan it')}</span>
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}

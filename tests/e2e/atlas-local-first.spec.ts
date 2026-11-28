@@ -8,6 +8,8 @@ const search = (page: Page) =>
   page.getByRole('searchbox', { name: 'Search places, regions, tags' });
 
 async function openSidebar(page: Page): Promise<void> {
+  // In LEONIDA the classic shell is a separate chunk, so wait for it after a (re)load.
+  await expect(page.locator('main.atlas-app')).toBeVisible();
   if (!(await sidebar(page).isVisible())) {
     await page.getByRole('button', { name: 'Open sidebar', exact: true }).click();
   }

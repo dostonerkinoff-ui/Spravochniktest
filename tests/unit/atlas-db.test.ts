@@ -247,7 +247,8 @@ describe('real IndexedDB schema upgrade', () => {
     legacy.close();
     await db.open();
     const saved = await db.load();
-    expect(db.verno).toBe(2);
+    // Version 3 adds LEONIDA companion tables; the v1 → v2 data migration still runs on the way.
+    expect(db.verno).toBe(3);
     expect(saved.markers[0]).toMatchObject({
       id: 'custom:old',
       title: 'Old stop',

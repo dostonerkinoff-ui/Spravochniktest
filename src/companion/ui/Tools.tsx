@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react';
+import { useL } from '../i18n';
+import { go, useCompanion, type ToolId } from '../store';
+import { TOOLS } from '../tools/registry';
+import { Glyph, PageHead } from './primitives';
+import { CoordsTool, GridTool, MeasureTool, NearbyTool } from './tools/GeoTools';
+import { MoneyTool, RouteTool, SessionTool } from './tools/PlanTools';
+import { CardsTool, CompareAreasTool, ProgressTool, RandomTool, SecretsTool } from './tools/TrackerTools';
+
+const SCREENS: Record<ToolId, () => ReactNode> = {
+  progress: () => <ProgressTool />,
+  nearby: () => <NearbyTool />,
+  route: () => <RouteTool />,
+  session: () => <SessionTool />,
+  money: () => <MoneyTool />,
+  secrets: () => <SecretsTool />,
+  cards: () => <CardsTool />,
+  coords: () => <CoordsTool />,
+  measure: () => <MeasureTool />,
+  grid: () => <GridTool />,
+  'compare-areas': () => <CompareAreasTool />,
+  random: () => <RandomTool />,
+};
+
+export function Tools() {
+  const L = useL();
+  const toolId = useCompanion((state) => state.tool);
+  const tool = TOOLS.find((item) => item.id === toolId);
+  if (tool)
+    return (
+      <div className="lz-col">
+        <PageHead title={L(tool.ru, tool.en)} onBack={() => go('tools', { tool: null })} />
+        {SCREENS[tool.id]()}
+      </div>
+    );
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Инструменты', 'Tools')} />
+      <div className="lz-grid2">
+        {TOOLS.map((item) => (
+          <button key={item.id} className="lz-tile" onClick={() => go('tools', { tool: item.id })}>
+            <Glyph icon={item.icon} color="#5fe0c2" />
+            <b>{L(item.ru, item.en)}</b>
+            <small>{L(item.ruHint, item.enHint)}</small>
+          </button>
+        ))}
+      </div>
+      <h2 className="lz-h2">{L('В планах', 'Planned')}</h2>
+      <div className="lz-panel is-pad">
+        <p className="lz-sub">
+          {L(
+            'Симулятор сюжетных решений, «Не пропусти» перед миссией, проверка глитчей по версии игры, сравнение оружия и транспорта появятся вместе с данными о миссиях и характеристиках. Кнопок-пустышек здесь нет: каждый инструмент выше работает на реальных данных базы.',
+            'The story decision simulator, the pre-mission "Don\'t miss it" check, the glitch version checker and weapon and vehicle comparison arrive with mission and stat data. Nothing above is a placeholder: every tool works on the real base.',
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}

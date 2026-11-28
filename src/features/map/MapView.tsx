@@ -28,8 +28,17 @@ export interface MapViewProps {
   onSelect: (id: string) => void;
   onPlacePosition: (position: Position) => void;
   onViewport?: (viewport: { center: Position; zoom: number }) => void;
-  /** Alternative raster shown instead of the Atlas basemap, with its own game-unit bounds. */
-  overlay?: { url: string; bounds: MapBounds; alt: string; className?: string } | null;
+  /** A second raster drawn above the Atlas basemap, with its own game-unit bounds. */
+  overlay?: {
+    url: string;
+    bounds: MapBounds;
+    alt: string;
+    className?: string;
+    /** Fully visible up to this zoom… */
+    fadeFrom?: number;
+    /** …and fully transparent from this zoom on. */
+    fadeTo?: number;
+  } | null;
   /** Restores a remembered camera instead of fitting the whole state. */
   initialView?: { x: number; y: number; zoom: number } | null;
   /** Places the user has marked as found are drawn subdued with a check. */
@@ -184,15 +193,13 @@ export default function MapView(props: MapViewProps) {
         activeMap.setView(toMapCoordinate(remembered), remembered.zoom, { animate: false });
       else activeMap.fitBounds(leafletBounds(INITIAL_BOUNDS), { padding: [24, 24], animate: false });
       const base = import.meta.env.BASE_URL ?? '/';
-      const alternative = callbacks.current.overlay;
       const overlay = L.imageOverlay(
-        alternative?.url ??
-          `${base.endsWith('/') ? base : `${base}/`}assets/gta6-leonida-atlas/basemap.svg`,
-        leafletBounds(alternative?.bounds ?? BASEMAP_BOUNDS),
+        `${base.endsWith('/') ? base : `${base}/`}assets/gta6-leonida-atlas/basemap.svg`,
+        leafletBounds(BASEMAP_BOUNDS),
         {
           interactive: false,
-          alt: alternative?.alt ?? 'Approximate GTADB community reconstruction of Leonida',
-          className: alternative?.className ?? 'atlas-source-basemap',
+          alt: 'Approximate GTADB community reconstruction of Leonida',
+          className: 'atlas-source-basemap',
         },
       ).addTo(activeMap);
       overlay.on('error', () =>
@@ -256,7 +263,37 @@ export default function MapView(props: MapViewProps) {
           : 'The map could not be initialized.',
       );
     }
-  }, [attempt, props.overlay?.url]);
+  }, [attempt]);
+
+  // An optional second raster above the Atlas basemap. With fade zooms it shows in the overview
+  // and gives way to the sharper Atlas drawing as the user zooms in.
+  const overlayUrl = props.overlay?.url;
+  const overlayFadeFrom = props.overlay?.fadeFrom;
+  const overlayFadeTo = props.overlay?.fadeTo;
+  useEffect(() => {
+    const extra = callbacks.current.overlay;
+    if (!map || !extra) return;
+    const layer = L.imageOverlay(extra.url, leafletBounds(extra.bounds), {
+      interactive: false,
+      alt: extra.alt,
+      className: extra.className ?? 'atlas-extra-basemap',
+      zIndex: 2,
+    }).addTo(map);
+    const fade = () => {
+      if (overlayFadeFrom === undefined || overlayFadeTo === undefined) {
+        layer.setOpacity(1);
+        return;
+      }
+      const share = (map.getZoom() - overlayFadeFrom) / (overlayFadeTo - overlayFadeFrom);
+      layer.setOpacity(1 - Math.min(1, Math.max(0, share)));
+    };
+    fade();
+    map.on('zoom zoomend', fade);
+    return () => {
+      map.off('zoom zoomend', fade);
+      layer.remove();
+    };
+  }, [map, overlayUrl, overlayFadeFrom, overlayFadeTo]);
 
   useEffect(() => {
     if (!map) return;

@@ -4,7 +4,7 @@
   "private": false,
   "type": "module",
   "license": "AGPL-3.0-only",
-  "description": "Standalone local-first community map and optional 3D explorer for Leonida.",
+  "description": "LEONIDA \u2014 GTA VI companion built on Leonida Atlas: local-first map, point base, tracker and tools.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/navanem/gta6-leonida-atlas.git"
@@ -26,7 +26,10 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "build:basemap": "node scripts/build-leonida-atlas-basemap.mjs",
-    "test:fork": "node scripts/test-fork.mjs"
+    "test:fork": "node scripts/test-fork.mjs",
+    "data:import": "node scripts/import-leonida-points.mjs",
+    "icons:build": "node scripts/build-leonida-icons.mjs && node scripts/build-leonida-pwa-assets.mjs",
+    "build:preview": "node scripts/build-leonida-preview.mjs"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.3.0",

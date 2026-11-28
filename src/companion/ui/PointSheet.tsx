@@ -1,0 +1,320 @@
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import type { Place } from '../../domain/types';
+import { atlasRepository } from '../../db/repository';
+import { explorerPath } from '../../features/explorer/public-path';
+import { saveLocal, useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
+import { useData } from '../context';
+import { categoryDef, groupDef } from '../data/categories';
+import { datasetOf, kindOf, leonidaMeta } from '../data/points';
+import { formatCoordinate, formatDistance } from '../geo/coordinates';
+import { nearest } from '../geo/nearby';
+import { useL, useLangStore } from '../i18n';
+import { reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
+import { Icon } from './Icon';
+import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
+import { IS_PREVIEW, closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
+
+function NoteEditor({ place }: { place: Place }) {
+  const L = useL();
+  const saved = useUserStore((state) => state.notes.find((note) => note.placeId === place.id));
+  const ready = usePersistenceStore((state) => state.ready);
+  // The draft remembers which saved revision it started from, so a newer note is never overwritten.
+  const [draft, setDraft] = useState<{ text: string; base: string | null } | null>(null);
+  const text = draft?.text ?? saved?.text ?? '';
+  const dirty = draft !== null && draft.text !== (saved?.text ?? '');
+  const setText = (value: string) => setDraft({ text: value, base: draft?.base ?? saved?.updatedAt ?? null });
+  async function save() {
+    if (!draft) return;
+    const ok = await saveLocal(() => atlasRepository.saveNote(place.id, draft.text, draft.base));
+    if (ok) {
+      setDraft(null);
+      toast(L('Заметка сохранена', 'Note saved'));
+    } else
+      toast(
+        L(
+          'Не удалось сохранить: заметка могла измениться в другой вкладке',
+          'Could not save: the note may have changed in another tab',
+        ),
+      );
+  }
+  return (
+    <div className="lz-block">
+      <h3>{L('Моя заметка', 'My note')}</h3>
+      <textarea
+        value={text}
+        maxLength={5000}
+        placeholder={L('Например: код от сейфа, как забраться, что взять с собой', 'For example: the safe code, how to get up there, what to bring')}
+        onChange={(event) => setText(event.target.value)}
+      />
+      {dirty ? (
+        <div className="lz-row-btns" style={{ marginTop: 8 }}>
+          <button className="lz-btn is-primary" disabled={!ready} onClick={() => void save()}>
+            <Icon name="check" size={18} />
+            {L('Сохранить заметку', 'Save note')}
+          </button>
+          <button className="lz-btn is-quiet" onClick={() => setDraft(null)}>
+            {L('Отменить', 'Discard')}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function PointSheet() {
+  const L = useL();
+  const lang = useLangStore((state) => state.lang);
+  const data = useData();
+  const selectedId = useMapStore((state) => state.selectedId);
+  const section = useCompanion((state) => state.section);
+  const found = useCompanion((state) => (selectedId ? Boolean(state.found[selectedId]) : false));
+  const foundAt = useCompanion((state) => (selectedId ? state.found[selectedId] : undefined));
+  const spoilerLevel = useCompanion((state) => state.settings.spoilerLevel);
+  const revealed = useCompanion((state) => (selectedId ? Boolean(state.revealed[selectedId]) : false));
+  const inDraft = useCompanion((state) => (selectedId ? state.routeDraft.includes(selectedId) : false));
+  const favorite = useUserStore((state) => state.favorites.some((item) => item.placeId === selectedId));
+  const [expanded, setExpanded] = useState(false);
+  const kindName = usePlaceKindName();
+  const place = selectedId ? data.byId.get(selectedId) : undefined;
+  useEffect(() => setExpanded(false), [selectedId]);
+  const around = useMemo(
+    () => (place?.position ? nearest(data.leonida, place.position, 6, place.id) : []),
+    [place, data.leonida],
+  );
+  useEffect(() => {
+    if (!place) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closePlace();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [place]);
+  if (!place) return null;
+
+  const onMap = section === 'map';
+  const peek = onMap && !expanded;
+  const kind = kindOf(place);
+  const category = kind ? categoryDef(kind) : null;
+  const dataset = datasetOf(place);
+  const look = placeLook(place);
+  const hidden = Boolean(category?.spoiler && place.description && spoilerLevel === 0 && !revealed);
+  const meta = leonidaMeta();
+
+  return (
+    <>
+      {peek ? null : <div className="lz-scrim" onClick={onMap ? () => setExpanded(false) : closePlace} />}
+      <section className={`lz-sheet${peek ? ' is-peek' : ''}`} role="dialog" aria-label={place.title} aria-modal={!peek}>
+        <button
+          className="grab"
+          aria-label={peek ? L('Развернуть карточку', 'Expand details') : L('Свернуть карточку', 'Collapse details')}
+          onClick={() => (onMap ? setExpanded(!expanded) : closePlace())}
+        />
+        <div className="lz-place-head">
+          <PlaceGlyph place={place} large />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <h2>{place.title}</h2>
+            <p className="where">
+              {kindName(place)}
+              {place.region && dataset === 'leonida' ? L(`, рядом с ${place.region}`, `, near ${place.region}`) : ''}
+            </p>
+          </div>
+          <button className="lz-iconbtn is-plain" aria-label={L('Закрыть', 'Close')} onClick={closePlace}>
+            <Icon name="x" size={22} />
+          </button>
+        </div>
+        <div className="sheet-body">
+          <div className="lz-actions">
+            <button className="lz-action" aria-pressed={found} onClick={() => toggleFound(place.id)}>
+              <Icon name={found ? 'filled:circle-check' : 'circle-check'} size={22} />
+              {found ? L('Найдено', 'Found') : L('Отметить найденным', 'Mark found')}
+            </button>
+            <button className="lz-action is-fav" aria-pressed={favorite} onClick={() => toggleFavorite(place.id)}>
+              <Icon name={favorite ? 'filled:heart' : 'heart'} size={22} />
+              {favorite ? L('В избранном', 'Favorite') : L('В избранное', 'Add favorite')}
+            </button>
+            {onMap ? (
+              <button className="lz-action" aria-pressed={inDraft} onClick={() => toggleRouteDraft(place.id)}>
+                <Icon name="route" size={22} />
+                {inDraft ? L('В маршруте', 'In route') : L('В маршрут', 'Add to route')}
+              </button>
+            ) : (
+              <button className="lz-action" onClick={() => showMap()}>
+                <Icon name="map-2" size={22} />
+                {L('На карте', 'On map')}
+              </button>
+            )}
+            <button className="lz-action" onClick={() => void sharePlace(place)}>
+              <Icon name="share-2" size={22} />
+              {L('Поделиться', 'Share')}
+            </button>
+          </div>
+
+          {place.position ? (
+            <div className="lz-coords">
+              <dl>
+                <div>
+                  <dt>X</dt>
+                  <dd>{formatCoordinate(place.position.x)}</dd>
+                </div>
+                <div>
+                  <dt>Y</dt>
+                  <dd>{formatCoordinate(place.position.y)}</dd>
+                </div>
+              </dl>
+              <button className="lz-btn" onClick={() => copyCoordinates(place.position!)}>
+                <Icon name="copy" size={18} />
+                {L('Копировать', 'Copy')}
+              </button>
+            </div>
+          ) : (
+            <p className="lz-sub" style={{ marginTop: 12 }}>
+              {L('У этой записи нет координат в источнике.', 'The source has no coordinates for this record.')}
+            </p>
+          )}
+
+          {peek ? (
+            <button className="lz-btn is-wide is-quiet" style={{ marginTop: 10 }} onClick={() => setExpanded(true)}>
+              <Icon name="chevron-up" size={18} />
+              {L('Описание, заметка и что рядом', 'Description, note and nearby')}
+            </button>
+          ) : (
+            <>
+              <div className="lz-block">
+                <div className="lz-cover" style={{ '--c': look.color } as CSSProperties}>
+                  <Icon name={look.icon} size={54} />
+                  <small>{L('Фото пока нет', 'No photo yet')}</small>
+                </div>
+              </div>
+
+              <div className="lz-block">
+                <h3>{L('Описание', 'Description')}</h3>
+                {!place.description ? (
+                  <p className="lz-sub">{L('Пока нет подтверждённого описания.', 'No confirmed description yet.')}</p>
+                ) : hidden ? (
+                  <div className="lz-spoiler">
+                    <span>
+                      {L(
+                        'Описание может раскрывать решение или детали сюжета.',
+                        'The description may give away a solution or story details.',
+                      )}
+                    </span>
+                    <button className="lz-btn" onClick={() => reveal(place.id)}>
+                      <Icon name="eye" size={18} />
+                      {L('Показать спойлер', 'Show spoiler')}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="lz-desc" lang={dataset === 'personal' ? undefined : 'en'}>
+                    {place.description}
+                  </p>
+                )}
+                {place.description && dataset === 'leonida' && lang === 'ru' && !hidden ? (
+                  <p className="lz-meta" style={{ marginTop: 6 }}>
+                    Описание приведено как в исходной базе, на английском.
+                  </p>
+                ) : null}
+              </div>
+
+              <NoteEditor key={place.id} place={place} />
+
+              {around.length ? (
+                <div className="lz-block">
+                  <h3>{L('Рядом', 'Nearby')}</h3>
+                  <div className="lz-panel lz-list">
+                    {around.map((hit) => (
+                      <PlaceRow
+                        key={hit.place.id}
+                        place={hit.place}
+                        onOpen={() => openPlace(hit.place)}
+                        trailing={<span className="num">{formatDistance(hit.distance, lang)}</span>}
+                      />
+                    ))}
+                  </div>
+                  <p className="lz-meta" style={{ marginTop: 6 }}>
+                    {L('Расстояние по прямой, в игровых единицах.', 'Straight-line distance in game units.')}
+                  </p>
+                </div>
+              ) : null}
+
+              <div className="lz-block">
+                <h3>{L('Откуда данные', 'Where this comes from')}</h3>
+                <div className="lz-panel is-pad">
+                  <div style={{ marginBottom: 10 }}>
+                    {dataset === 'leonida' ? (
+                      <Status color="#ffc04d" icon="users">
+                        {L('Сообщается сообществом', 'Reported by the community')}
+                      </Status>
+                    ) : dataset === 'gtadb' ? (
+                      <Status color="#73cbbb" icon="users">
+                        {place.evidence === 'uncertain' ? L('Не подтверждено', 'Unconfirmed') : L('Приблизительное положение', 'Approximate position')}
+                      </Status>
+                    ) : (
+                      <Status color="#c9a9ef" icon="user-circle">
+                        {L('Ваша личная метка', 'Your personal marker')}
+                      </Status>
+                    )}
+                  </div>
+                  <dl className="lz-facts">
+                    <dt>{L('Источник', 'Source')}</dt>
+                    <dd>
+                      {dataset === 'leonida'
+                        ? L('База объектов, предоставленная владельцем приложения', 'Point base supplied by the app owner')
+                        : dataset === 'gtadb'
+                          ? 'GTADB / Map GTA, CC BY 4.0'
+                          : L('Сохранено на этом устройстве', 'Stored on this device')}
+                    </dd>
+                    {dataset === 'leonida' && meta ? (
+                      <>
+                        <dt>{L('Импорт', 'Imported')}</dt>
+                        <dd className="num">{meta.importedAt}</dd>
+                      </>
+                    ) : null}
+                    {category ? (
+                      <>
+                        <dt>{L('Раздел', 'Group')}</dt>
+                        <dd>{L(groupDef(category.group).ru, groupDef(category.group).en)}</dd>
+                      </>
+                    ) : null}
+                    <dt>ID</dt>
+                    <dd className="num">{place.id}</dd>
+                    {foundAt ? (
+                      <>
+                        <dt>{L('Найдено', 'Found')}</dt>
+                        <dd className="num">{new Date(foundAt).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US')}</dd>
+                      </>
+                    ) : null}
+                  </dl>
+                </div>
+              </div>
+
+              <div className="lz-block lz-row-btns">
+                {dataset === 'personal' ? (
+                  <button className="lz-btn" onClick={() => useUiStore.getState().setEditorOpen(true)}>
+                    <Icon name="pencil" size={18} />
+                    {L('Изменить метку', 'Edit marker')}
+                  </button>
+                ) : null}
+                {!IS_PREVIEW && place.position ? (
+                  <button
+                    className="lz-btn"
+                    onClick={() => {
+                      try {
+                        history.pushState({}, '', explorerPath(place.id));
+                        window.dispatchEvent(new PopStateEvent('popstate'));
+                      } catch {
+                        toast(L('3D недоступно в этом окне', '3D is unavailable in this window'));
+                      }
+                    }}
+                  >
+                    <Icon name="cube" size={18} />
+                    {L('Открыть в 3D', 'Open in 3D')}
+                  </button>
+                ) : null}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </>
+  );
+}

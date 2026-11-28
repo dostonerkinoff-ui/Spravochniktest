@@ -164,7 +164,21 @@ try {
   const { renderStaticPage } = await renderer.ssrLoadModule(
     "/src/features/project/static-page.tsx",
   );
-  html = documentHtml(renderStaticPage("", base, siteOrigin));
+  // LEONIDA opens straight into the app: the entry document carries a light splash instead of
+  // the Atlas introduction, and is not offered to search engines (a personal companion).
+  const entry = renderStaticPage("", base, siteOrigin);
+  const splash = {
+    metadata: {
+      ...entry.metadata,
+      title: "LEONIDA — GTA VI Companion",
+      description:
+        "LEONIDA — личный справочник по GTA VI: карта Леониды, база объектов с координатами, счётчик найденного и инструменты.",
+      robots: "noindex, follow",
+    },
+    markup:
+      '<main style="position:fixed;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:#06171f;color:#b1c6ce;font:500 15px system-ui,sans-serif"><b style="font:600 28px system-ui,sans-serif;letter-spacing:.14em;color:#ff6fae">LEONIDA</b><span>Загружаю карту…</span></main>',
+  };
+  html = documentHtml(splash);
   await writeFile(join(outDir, "index.html"), html);
   for (const page of pages) {
     await mkdir(join(outDir, page), { recursive: true });
@@ -176,7 +190,7 @@ try {
   const utility = renderStaticPage("", base, siteOrigin);
   utility.metadata.robots = "noindex, follow";
   await mkdir(join(outDir, "app"), { recursive: true });
-  await writeFile(join(outDir, "app/index.html"), documentHtml(utility));
+  await writeFile(join(outDir, "app/index.html"), documentHtml(splash));
   await writeFile(
     join(outDir, "404.html"),
     documentHtml({
@@ -206,6 +220,24 @@ const precache = [
   `${base}assets/gta6-leonida-atlas/basemap.svg`,
   `${base}assets/street-leonida/maps/gtadb-landmarks-5c1d69f.json`,
 ];
+// LEONIDA companion data and install assets are pinned too, when the build contains them.
+for (const file of [
+  "data/leonida/points.v1.json",
+  "assets/leonida/poster.webp",
+  "manifest.webmanifest",
+  "icons/leonida.svg",
+  "icons/icon-192.png",
+  "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
+]) {
+  if (
+    await readFile(join(outDir, file)).then(
+      () => true,
+      () => false,
+    )
+  )
+    precache.push(`${base}${file}`);
+}
 const contentHash = createHash("sha256").update(
   html + JSON.stringify([precache, threeDimensionalAssets]),
 );
