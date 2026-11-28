@@ -45,3 +45,16 @@ The following Poly Haven assets are licensed under **CC0-1.0** ([asset license](
 - [Sandy Gravel 02](https://polyhaven.com/a/sandy_gravel_02)
 
 Acquired on 6 September 2026 through the public asset API. Exact download URLs, source and converted SHA-256 checksums, dimensions and byte sizes are recorded in `public/assets/street-leonida/surfaces/manifest.json`. These generic surface materials are original Poly Haven assets, not textures extracted from GTA.
+
+## LEONIDA companion additions — November 2026
+
+- **Tabler Icons** 3.53.0, MIT, https://github.com/tabler/tabler-icons — interface and category
+  icons, bundled as generated SVG paths in `src/companion/icons/icons.generated.ts`. Three glyphs
+  (`leo:pistol`, `leo:pistol-star`, `leo:flamingo`) and the app icon are original to this fork.
+- **Golos Text** via Fontsource, SIL Open Font License 1.1.
+- **Owner-supplied point base** (`data/sources/owner/gta6_leonida_all_coordinates.json`): no licence
+  stated. Its contents match the catalogue of gta-vi.duckdns.org, which publishes no licence or
+  terms. Kept for the owner's personal use; not covered by this repository's licences.
+- **Owner-supplied poster** (`public/assets/leonida/poster.webp`): Rockstar Games artwork, not
+  licensed for redistribution. Kept for the owner's personal use; replace or remove it before
+  publishing a public copy.
