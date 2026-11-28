@@ -60,6 +60,29 @@ const schemaV2 = {
   collections: 'id, name, updatedAt, *placeIds',
   preferences: 'key',
 };
+/** Version 3 only adds LEONIDA companion tables; the five Atlas tables keep their v2 shape. */
+const schemaV3 = {
+  ...schemaV2,
+  found: 'placeId, foundAt',
+  kv: 'key',
+  routes: 'id, updatedAt',
+};
+export interface FoundRecord {
+  placeId: string;
+  foundAt: string;
+}
+export interface KeyValueRecord {
+  key: string;
+  value: unknown;
+}
+export interface SavedRouteRecord {
+  id: string;
+  name: string;
+  placeIds: string[];
+  visited: string[];
+  createdAt: string;
+  updatedAt: string;
+}
 
 async function migrateV1(transaction: Transaction): Promise<void> {
   const [favorites, notes, markers, collections, prefs] = await Promise.all([
@@ -106,11 +129,15 @@ export class AtlasDatabase extends Dexie {
   declare markers: Table<PersonalMarker, string>;
   declare collections: Table<Collection, string>;
   declare preferences: Table<PreferencesRecord, string>;
+  declare found: Table<FoundRecord, string>;
+  declare kv: Table<KeyValueRecord, string>;
+  declare routes: Table<SavedRouteRecord, string>;
 
   constructor(name = 'leonida-atlas') {
     super(name);
     this.version(1).stores(schemaV1);
     this.version(2).stores(schemaV2).upgrade(migrateV1);
+    this.version(3).stores(schemaV3);
   }
 
   private async snapshot(): Promise<UserData> {

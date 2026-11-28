@@ -8,10 +8,12 @@ import {
   MIN_ZOOM,
   fromMapCoordinate,
   getFocusCenter,
+  isPlaceablePosition,
   isValidPosition,
   toMapCoordinate,
   type MapBounds,
 } from './coordinates';
+import { ICONS, type IconName } from '../../companion/icons/icons.generated';
 import { buildSpatialIndex, clusterPlaces, querySpatialIndex, type PlaceCluster } from './spatial';
 import 'leaflet/dist/leaflet.css';
 import './map.css';
@@ -26,6 +28,55 @@ export interface MapViewProps {
   onSelect: (id: string) => void;
   onPlacePosition: (position: Position) => void;
   onViewport?: (viewport: { center: Position; zoom: number }) => void;
+  /** Alternative raster shown instead of the Atlas basemap, with its own game-unit bounds. */
+  overlay?: { url: string; bounds: MapBounds; alt: string; className?: string } | null;
+  /** Restores a remembered camera instead of fitting the whole state. */
+  initialView?: { x: number; y: number; zoom: number } | null;
+  /** Places the user has marked as found are drawn subdued with a check. */
+  foundIds?: ReadonlySet<string>;
+  /** Straight segments between stops of a planned route. */
+  route?: Position[] | null;
+  /** Search radius drawn in game units. */
+  circle?: { center: Position; radius: number } | null;
+  /** Extra reference pins (measurement ends, a route start). */
+  pins?: { id: string; position: Position; label: string }[];
+  /** Plain map taps outside marker editing, e.g. to pick a point for a tool. */
+  onMapClick?: (position: Position) => void;
+  /** Share of the viewport covered by a bottom sheet; the focused place is kept above it. */
+  bottomInset?: number;
+  labelMinZoom?: number;
+  text?: Partial<MapText>;
+}
+
+export interface MapText {
+  inView: (count: number) => string;
+  grouped: string;
+  zoomIn: string;
+  zoomOut: string;
+  fit: string;
+  explore: (count: number) => string;
+  atPosition: (count: number) => string;
+  approximate: string;
+  useCenter: string;
+}
+
+const DEFAULT_TEXT: MapText = {
+  inView: (count) => `${count.toLocaleString()} places in view`,
+  grouped: 'Grouped for map performance',
+  zoomIn: 'Zoom in',
+  zoomOut: 'Zoom out',
+  fit: 'Show full source coverage',
+  explore: (count) => `Explore ${count.toLocaleString()} places`,
+  atPosition: (count) => `${count} places at this position`,
+  approximate: 'Approximate community map',
+  useCenter: 'Use map center',
+};
+
+function glyph(name: string | undefined): string | null {
+  if (!name || !Object.hasOwn(ICONS, name)) return null;
+  const filled = name.startsWith('filled:');
+  // Generated at build time from the bundled icon set; never user-supplied markup.
+  return `<svg viewBox="0 0 24 24" width="16" height="16" fill="${filled ? 'currentColor' : 'none'}" stroke="${filled ? 'none' : 'currentColor'}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name as IconName]}</svg>`;
 }
 
 function leafletBounds(bounds: MapBounds): L.LatLngBoundsExpression {
@@ -39,12 +90,25 @@ function markerIcon(
   group: PlaceCluster,
   layer: LayerDefinition | undefined,
   selected: boolean,
+  found = false,
 ): L.DivIcon {
   const cluster = group.places.length > 1;
   const content = document.createElement('span');
   content.className = cluster ? 'atlas-cluster-face' : 'atlas-pin-face';
   content.style.setProperty('--pin-color', layer?.style.color ?? '#73cbbb');
   content.setAttribute('aria-hidden', 'true');
+  const symbol = cluster ? null : glyph(layer?.icon);
+  if (symbol) {
+    content.classList.add('has-glyph');
+    content.innerHTML = symbol;
+    const size = selected ? 38 : 30;
+    return L.divIcon({
+      html: content,
+      className: `atlas-map-marker is-glyph ${selected ? 'is-selected' : ''} ${found ? 'is-found' : ''}`,
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+    });
+  }
   content.textContent = cluster
     ? group.places.length.toLocaleString()
     : group.places[0]?.layerId === 'personal'
@@ -77,6 +141,11 @@ export default function MapView(props: MapViewProps) {
   const [counts, setCounts] = useState({ places: 0, groups: 0, groupedForPerformance: false });
   const descriptionId = useId();
   const index = useMemo(() => buildSpatialIndex(props.places), [props.places]);
+  const text: MapText = { ...DEFAULT_TEXT, ...props.text };
+  const textRef = useRef(text);
+  useEffect(() => {
+    textRef.current = text;
+  });
 
   useEffect(() => {
     callbacks.current = props;
@@ -110,15 +179,20 @@ export default function MapView(props: MapViewProps) {
         markerZoomAnimation: !callbacks.current.preferences.reducedMotion,
       });
       const activeMap = instance;
-      activeMap.fitBounds(leafletBounds(INITIAL_BOUNDS), { padding: [24, 24], animate: false });
+      const remembered = callbacks.current.initialView;
+      if (remembered && isValidPosition(remembered))
+        activeMap.setView(toMapCoordinate(remembered), remembered.zoom, { animate: false });
+      else activeMap.fitBounds(leafletBounds(INITIAL_BOUNDS), { padding: [24, 24], animate: false });
       const base = import.meta.env.BASE_URL ?? '/';
+      const alternative = callbacks.current.overlay;
       const overlay = L.imageOverlay(
-        `${base.endsWith('/') ? base : `${base}/`}assets/gta6-leonida-atlas/basemap.svg`,
-        leafletBounds(BASEMAP_BOUNDS),
+        alternative?.url ??
+          `${base.endsWith('/') ? base : `${base}/`}assets/gta6-leonida-atlas/basemap.svg`,
+        leafletBounds(alternative?.bounds ?? BASEMAP_BOUNDS),
         {
           interactive: false,
-          alt: 'Approximate GTADB community reconstruction of Leonida',
-          className: 'atlas-source-basemap',
+          alt: alternative?.alt ?? 'Approximate GTADB community reconstruction of Leonida',
+          className: alternative?.className ?? 'atlas-source-basemap',
         },
       ).addTo(activeMap);
       overlay.on('error', () =>
@@ -136,9 +210,13 @@ export default function MapView(props: MapViewProps) {
       };
       activeMap.on('moveend zoomend', reportViewport);
       activeMap.on('click', (event: L.LeafletMouseEvent) => {
-        if (callbacks.current.editorMode === 'none') return;
+        if (callbacks.current.editorMode === 'none') {
+          const tapped = fromMapCoordinate(event.latlng);
+          if (isValidPosition(tapped)) callbacks.current.onMapClick?.(tapped);
+          return;
+        }
         const position = fromMapCoordinate(event.latlng);
-        if (!isValidPosition(position)) {
+        if (!isPlaceablePosition(position)) {
           setPlacementMessage('Choose a point inside the source map.');
           return;
         }
@@ -178,7 +256,38 @@ export default function MapView(props: MapViewProps) {
           : 'The map could not be initialized.',
       );
     }
-  }, [attempt]);
+  }, [attempt, props.overlay?.url]);
+
+  useEffect(() => {
+    if (!map) return;
+    const shapes = L.layerGroup().addTo(map);
+    if (props.circle && isValidPosition(props.circle.center))
+      L.circle(toMapCoordinate(props.circle.center), {
+        radius: props.circle.radius,
+        className: 'atlas-radius',
+        interactive: false,
+      }).addTo(shapes);
+    if (props.route && props.route.length > 1)
+      L.polyline(props.route.filter(isValidPosition).map(toMapCoordinate), {
+        className: 'atlas-route',
+        interactive: false,
+      }).addTo(shapes);
+    for (const pin of props.pins ?? []) {
+      if (!isValidPosition(pin.position)) continue;
+      const face = document.createElement('span');
+      face.textContent = pin.label;
+      L.marker(toMapCoordinate(pin.position), {
+        icon: L.divIcon({ html: face, className: 'atlas-tool-pin', iconSize: [28, 28], iconAnchor: [14, 14] }),
+        interactive: false,
+        keyboard: false,
+        zIndexOffset: 1800,
+      }).addTo(shapes);
+    }
+    return () => {
+      shapes.clearLayers();
+      shapes.remove();
+    };
+  }, [map, props.circle, props.route, props.pins]);
 
   useEffect(() => {
     if (!map) return;
@@ -231,10 +340,10 @@ export default function MapView(props: MapViewProps) {
         );
         const draggable = selected && place.evidence === 'personal' && props.editorMode === 'move';
         const title = isCluster
-          ? `Explore ${group.places.length.toLocaleString()} places`
+          ? textRef.current.explore(group.places.length)
           : `${place.title}${selected ? ', selected' : ''}`;
         const marker = L.marker(toMapCoordinate(group.position), {
-          icon: markerIcon(group, layer, selected),
+          icon: markerIcon(group, layer, selected, !isCluster && Boolean(props.foundIds?.has(place.id))),
           title,
           alt: title,
           keyboard: interactive,
@@ -279,13 +388,14 @@ export default function MapView(props: MapViewProps) {
             const content = document.createElement('div');
             content.className = 'atlas-cluster-list';
             const heading = document.createElement('strong');
-            heading.textContent = `${group.places.length} places at this position`;
+            heading.textContent = textRef.current.atPosition(group.places.length);
             content.append(heading);
             for (const member of group.places.slice(0, 30)) {
               if (!layersById.get(member.layerId)?.interactive) continue;
               const button = document.createElement('button');
               button.type = 'button';
-              button.textContent = `${member.title} · ${member.id}`;
+              button.textContent = member.title;
+              button.title = member.id;
               button.addEventListener('click', () => {
                 callbacks.current.onSelect(member.id);
                 map.closePopup();
@@ -307,7 +417,7 @@ export default function MapView(props: MapViewProps) {
         if (draggable) {
           marker.on('dragend', () => {
             const position = fromMapCoordinate(marker.getLatLng());
-            if (!isValidPosition(position)) {
+            if (!isPlaceablePosition(position)) {
               marker.setLatLng(toMapCoordinate(place.position!));
               setPlacementMessage('Choose a point inside the source map.');
               return;
@@ -321,7 +431,7 @@ export default function MapView(props: MapViewProps) {
           !isCluster &&
           props.preferences.showLabels &&
           labelCount < 65 &&
-          (selected || place.layerId === 'regions' || currentZoom >= -1)
+          (selected || place.layerId === 'regions' || currentZoom >= (props.labelMinZoom ?? -1))
         ) {
           const label = document.createElement('span');
           label.textContent = place.title;
@@ -355,6 +465,8 @@ export default function MapView(props: MapViewProps) {
     props.editorMode,
     props.preferences.clusterMarkers,
     props.preferences.showLabels,
+    props.foundIds,
+    props.labelMinZoom,
   ]);
 
   useEffect(() => {
@@ -365,8 +477,9 @@ export default function MapView(props: MapViewProps) {
       const center = getFocusCenter(
         position,
         targetZoom,
-        map.getSize().y,
-        window.innerWidth <= 599 && callbacks.current.selectedId !== null,
+        map.getSize().y * ((callbacks.current.bottomInset ?? 0.44) / 0.44),
+        (window.innerWidth <= 599 || callbacks.current.bottomInset !== undefined) &&
+          callbacks.current.selectedId !== null,
       );
       map.setView(toMapCoordinate(center), targetZoom, {
         animate: !callbacks.current.preferences.reducedMotion,
@@ -421,7 +534,7 @@ export default function MapView(props: MapViewProps) {
         ? map.containerPointToLatLng([size.x / 2, size.y * 0.28])
         : map.getCenter();
     const position = fromMapCoordinate(center);
-    if (!isValidPosition(position)) {
+    if (!isPlaceablePosition(position)) {
       setPlacementMessage('Pan to a point inside the source map.');
       return;
     }
@@ -447,7 +560,7 @@ export default function MapView(props: MapViewProps) {
       {props.editorMode !== 'none' ? (
         <div className="atlas-map-editor-hint">
           <button type="button" onClick={useMapCenter}>
-            Use map center
+            {text.useCenter}
           </button>
           <span className="map-sr-only" role="status">
             {placementMessage ||
@@ -465,8 +578,8 @@ export default function MapView(props: MapViewProps) {
       <div className="atlas-map-navigation" aria-label="Map navigation">
         <button
           type="button"
-          aria-label="Zoom in"
-          title="Zoom in"
+          aria-label={text.zoomIn}
+          title={text.zoomIn}
           disabled={!map || zoom >= MAX_ZOOM}
           onClick={() => map?.zoomIn(0.5, { animate: !props.preferences.reducedMotion })}
         >
@@ -474,8 +587,8 @@ export default function MapView(props: MapViewProps) {
         </button>
         <button
           type="button"
-          aria-label="Zoom out"
-          title="Zoom out"
+          aria-label={text.zoomOut}
+          title={text.zoomOut}
           disabled={!map || zoom <= MIN_ZOOM}
           onClick={() => map?.zoomOut(0.5, { animate: !props.preferences.reducedMotion })}
         >
@@ -483,8 +596,8 @@ export default function MapView(props: MapViewProps) {
         </button>
         <button
           type="button"
-          aria-label="Show full source coverage"
-          title="Show full source coverage"
+          aria-label={text.fit}
+          title={text.fit}
           disabled={!map}
           onClick={() =>
             map?.fitBounds(leafletBounds(INITIAL_BOUNDS), {
@@ -497,8 +610,8 @@ export default function MapView(props: MapViewProps) {
         </button>
       </div>
       <div className="atlas-map-caption">
-        <span>{counts.places.toLocaleString()} places in view</span>
-        {counts.groupedForPerformance ? <span>Grouped for map performance</span> : null}
+        <span>{text.inView(counts.places)}</span>
+        {counts.groupedForPerformance ? <span>{text.grouped}</span> : null}
       </div>
       <div className="atlas-map-attribution">
         <a href="https://map.gtadb.org" target="_blank" rel="noreferrer">
@@ -508,7 +621,7 @@ export default function MapView(props: MapViewProps) {
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
           CC BY 4.0
         </a>
-        <span> · Approximate community map</span>
+        <span> · {text.approximate}</span>
       </div>
       {mapError ? (
         <div className="atlas-map-error" role="alert">

@@ -1,0 +1,109 @@
+import type { Place } from '../domain/types';
+import { categoryDef, type GroupId } from './data/categories';
+import { datasetOf, kindOf, type Dataset } from './data/points';
+import { queryTokens } from './search/engine';
+import { normalizeText, tokenize } from './search/text';
+
+export interface CompanionFilters {
+  query: string;
+  /** Which bases to show. */
+  datasets: Dataset[];
+  groups: GroupId[];
+  categories: string[];
+  /** Nearest named town, as stored in `place.region`. */
+  regions: string[];
+  found: 'all' | 'found' | 'missing';
+  favoritesOnly: boolean;
+  withNotes: boolean;
+  withDescription: boolean;
+  /** Only categories that count toward completion. */
+  trackableOnly: boolean;
+}
+
+export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
+  query: '',
+  datasets: ['leonida', 'personal'],
+  groups: [],
+  categories: [],
+  regions: [],
+  found: 'all',
+  favoritesOnly: false,
+  withNotes: false,
+  withDescription: false,
+  trackableOnly: false,
+};
+
+export interface FilterContext {
+  found: ReadonlySet<string>;
+  favorites: ReadonlySet<string>;
+  notes: ReadonlySet<string>;
+}
+
+export function activeFilterCount(filters: CompanionFilters): number {
+  return (
+    filters.groups.length +
+    filters.categories.length +
+    filters.regions.length +
+    (filters.found !== 'all' ? 1 : 0) +
+    (filters.favoritesOnly ? 1 : 0) +
+    (filters.withNotes ? 1 : 0) +
+    (filters.withDescription ? 1 : 0) +
+    (filters.trackableOnly ? 1 : 0) +
+    (filters.query.trim() ? 1 : 0)
+  );
+}
+
+const haystacks = new WeakMap<Place, string>();
+function haystack(place: Place): string {
+  let value = haystacks.get(place);
+  if (value === undefined) {
+    const kind = kindOf(place);
+    const category = kind ? categoryDef(kind) : null;
+    value = ` ${tokenize(
+      [place.title, place.description, place.region, place.id, category?.ru, category?.en, ...(category?.syn ?? []), ...place.tags].join(' '),
+    ).join(' ')} `;
+    haystacks.set(place, value);
+  }
+  return value;
+}
+
+/**
+ * Facets intersect: a place must satisfy every active facet at once. Inside the taxonomy facet
+ * selected groups and categories add up (a group or any chosen category), as do towns.
+ */
+export function applyFilters(places: readonly Place[], filters: CompanionFilters, context: FilterContext): Place[] {
+  const datasets = new Set(filters.datasets);
+  const groups = new Set(filters.groups);
+  const categories = new Set(filters.categories);
+  const regions = new Set(filters.regions);
+  const taxonomy = groups.size > 0 || categories.size > 0;
+  const terms = filters.query.trim() ? queryTokens(filters.query) : [];
+  const rawTerms = filters.query.trim() ? normalizeText(filters.query).split(' ') : [];
+  return places.filter((place) => {
+    const dataset = datasetOf(place);
+    if (!datasets.has(dataset)) return false;
+    const kind = kindOf(place);
+    const category = kind ? categoryDef(kind) : null;
+    if (taxonomy) {
+      if (!category) return false;
+      if (!categories.has(category.id) && !groups.has(category.group)) return false;
+    }
+    if (filters.trackableOnly && !category?.track) return false;
+    if (regions.size && !regions.has(place.region)) return false;
+    if (filters.found === 'found' && !context.found.has(place.id)) return false;
+    if (filters.found === 'missing' && context.found.has(place.id)) return false;
+    if (filters.favoritesOnly && !context.favorites.has(place.id)) return false;
+    if (filters.withNotes && !context.notes.has(place.id)) return false;
+    if (filters.withDescription && !place.description) return false;
+    if (terms.length) {
+      const text = haystack(place);
+      const matches = (list: string[]) => list.every((term) => text.includes(` ${term}`));
+      if (!matches(terms) && !matches(rawTerms)) return false;
+    }
+    return true;
+  });
+}
+
+export function toggleValue<T>(list: readonly T[], value: T): T[] {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}

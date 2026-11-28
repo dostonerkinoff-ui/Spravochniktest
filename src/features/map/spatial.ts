@@ -1,5 +1,5 @@
 import type { Place, Position } from '../../domain/types';
-import { BASEMAP_BOUNDS, containsPosition, isValidPosition, type MapBounds } from './coordinates';
+import { DATA_BOUNDS, containsPosition, isValidPosition, type MapBounds } from './coordinates';
 
 type PositionedPlace = Place & { position: Position };
 export interface SpatialIndex {
@@ -35,10 +35,10 @@ export function buildSpatialIndex(places: readonly Place[], cellSize = 512): Spa
 /** Cell lookup avoids scanning the full catalogue for each settled map movement. */
 export function querySpatialIndex(index: SpatialIndex, bounds: MapBounds): PositionedPlace[] {
   if (![bounds.west, bounds.east, bounds.south, bounds.north].every(Number.isFinite)) return [];
-  const west = Math.max(bounds.west, BASEMAP_BOUNDS.west);
-  const east = Math.min(bounds.east, BASEMAP_BOUNDS.east);
-  const south = Math.max(bounds.south, BASEMAP_BOUNDS.south);
-  const north = Math.min(bounds.north, BASEMAP_BOUNDS.north);
+  const west = Math.max(bounds.west, DATA_BOUNDS.west);
+  const east = Math.min(bounds.east, DATA_BOUNDS.east);
+  const south = Math.max(bounds.south, DATA_BOUNDS.south);
+  const north = Math.min(bounds.north, DATA_BOUNDS.north);
   if (west > east || south > north) return [];
   const result: PositionedPlace[] = [];
   for (

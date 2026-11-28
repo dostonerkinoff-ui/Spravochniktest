@@ -294,3 +294,75 @@
     animation-duration: 0s !important;
   }
 }
+
+/* LEONIDA: category glyph markers, found state, tool overlays */
+.atlas-map-marker.is-glyph .atlas-pin-face {
+  color: #08202b;
+  border: 1.5px solid #071a23;
+  box-shadow:
+    0 0 0 1.5px #ffffffd9,
+    0 3px 8px #00101899;
+}
+.atlas-map-marker.is-glyph .atlas-pin-face svg {
+  display: block;
+  width: 58%;
+  height: 58%;
+}
+.atlas-map-marker.is-glyph.is-selected .atlas-pin-face {
+  outline: 0;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 7px color-mix(in srgb, var(--pin-color) 45%, transparent),
+    0 4px 12px #001018b3;
+}
+.atlas-map-marker.is-glyph.is-found .atlas-pin-face {
+  color: color-mix(in srgb, var(--pin-color) 80%, #fff);
+  background: #12313f;
+  border-color: color-mix(in srgb, var(--pin-color) 55%, #12313f);
+  box-shadow: 0 2px 6px #00101880;
+  opacity: 0.72;
+}
+.atlas-map-marker.is-glyph.is-found::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #5fe0c2
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308202b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l9 -10'/%3E%3C/svg%3E")
+    center / 9px no-repeat;
+  border: 1.5px solid #08202b;
+}
+.atlas-map-canvas .atlas-radius {
+  stroke: #ff6fae;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  fill: #ff6fae;
+  fill-opacity: 0.1;
+}
+.atlas-map-canvas .atlas-route {
+  stroke: #ffc04d;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+  fill: none;
+  filter: drop-shadow(0 0 2px #08202b);
+}
+.atlas-tool-pin span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50% 50% 50% 4px;
+  background: #ff6fae;
+  color: #08202b;
+  border: 2px solid #fff;
+  box-shadow: 0 3px 9px #001018a6;
+  font: 700 13px/1 sans-serif;
+}
+.atlas-poster-basemap {
+  filter: saturate(0.82) brightness(0.9);
+}

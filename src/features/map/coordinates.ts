@@ -10,6 +10,11 @@ export interface MapBounds {
 
 /** The SVG viewBox is world x*2, y*-2; imageOverlay uses these original GTADB bounds. */
 export const BASEMAP_BOUNDS: MapBounds = CANONICAL_BOUNDS;
+/**
+ * Raw X/Y accepted for public data. The owner's point base reaches south of the Atlas raster
+ * (lighthouses and sea spots near y = -8300), so data bounds extend there; the raster does not.
+ */
+export const DATA_BOUNDS: MapBounds = { ...CANONICAL_BOUNDS, south: -10000 };
 /** Fits the source's occupied extent, including the Keys and northern community coverage. */
 export const INITIAL_BOUNDS: MapBounds = { west: -10000, east: 3300, south: -8000, north: 9200 };
 export const MIN_ZOOM = -7;
@@ -29,11 +34,16 @@ export function isValidPosition(position: Position | null | undefined): position
     position &&
     Number.isFinite(position.x) &&
     Number.isFinite(position.y) &&
-    position.x >= BASEMAP_BOUNDS.west &&
-    position.x <= BASEMAP_BOUNDS.east &&
-    position.y >= BASEMAP_BOUNDS.south &&
-    position.y <= BASEMAP_BOUNDS.north,
+    position.x >= DATA_BOUNDS.west &&
+    position.x <= DATA_BOUNDS.east &&
+    position.y >= DATA_BOUNDS.south &&
+    position.y <= DATA_BOUNDS.north,
   );
+}
+
+/** Personal markers stay inside the original Atlas frame so backups remain portable. */
+export function isPlaceablePosition(position: Position | null | undefined): position is Position {
+  return isValidPosition(position) && position.y >= BASEMAP_BOUNDS.south;
 }
 
 export function containsPosition(bounds: MapBounds, position: Position): boolean {

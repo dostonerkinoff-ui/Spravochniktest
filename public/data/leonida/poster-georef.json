@@ -1,0 +1,60 @@
+{
+  "image": {
+    "width": 1883,
+    "height": 2576
+  },
+  "transform": {
+    "sx": 0.12139232301638328,
+    "sy": 0.12343378825402962,
+    "tx": 1382.6111198426838,
+    "ty": 1383.2180819113278,
+    "formula": "px = sx*X + tx; py = -sy*Y + ty  (X,Y: game units; px,py: poster pixels from the top-left corner)"
+  },
+  "gameBounds": {
+    "west": -11389.609206638914,
+    "east": 4122.0801095451725,
+    "north": 11206.154339722869,
+    "south": -9663.333961961041
+  },
+  "unitsPerPixel": {
+    "x": 8.237753221552886,
+    "y": 8.101509433883505
+  },
+  "fit": {
+    "method": "Axis-aligned affine fit (no rotation). Land-category points must fall on poster land, fishing/shipwreck points on water, bus stops, gas stations, EV chargers and car washes on road pixels. Multi-start Nelder-Mead on bilinear-sampled distance fields.",
+    "allPoints": {
+      "landN": 1838,
+      "onLandPercent": 98.6,
+      "within3pxPercent": 99.7,
+      "roadN": 476,
+      "roadMedianPx": 2.75,
+      "roadP90Px": 7.93,
+      "roadMedianUnits": 22,
+      "roadP90Units": 65
+    },
+    "crossValidation": [
+      {
+        "landN": 960,
+        "onLandPercent": 99.0,
+        "within3pxPercent": 99.4,
+        "roadN": 235,
+        "roadMedianPx": 3.13,
+        "roadP90Px": 8.25,
+        "roadMedianUnits": 26,
+        "roadP90Units": 67
+      },
+      {
+        "landN": 878,
+        "onLandPercent": 96.7,
+        "within3pxPercent": 99.2,
+        "roadN": 241,
+        "roadMedianPx": 3.06,
+        "roadP90Px": 8.61,
+        "roadMedianUnits": 25,
+        "roadP90Units": 71
+      }
+    ],
+    "cvMaxDisagreementPx": 25.33,
+    "selection": "A second local optimum (sy = 0.1209) scored worse on all points and misplaced Southwind and Abismo Key into water in close-up review; this solution was kept."
+  }
+}
