@@ -111,14 +111,30 @@ export function pointsToPlaces(input: unknown): Place[] {
   return places;
 }
 
+export class MissingBaseError extends Error {
+  constructor() {
+    super('No point base is available yet.');
+    this.name = 'MissingBaseError';
+  }
+}
+
 let request: Promise<Place[]> | undefined;
+/** Fetches the base bundled with the app. A build without one reports MissingBaseError. */
 export function loadLeonidaPoints(): Promise<Place[]> {
   if (!request) {
     const base = import.meta.env.BASE_URL ?? '/';
     request = fetch(`${base.endsWith('/') ? base : `${base}/`}data/leonida/points.v1.json`)
       .then(async (response) => {
+        if (response.status === 404) throw new MissingBaseError();
         if (!response.ok) throw new Error(`Could not load the point base (${response.status}).`);
-        return pointsToPlaces(await response.json());
+        let body: unknown;
+        try {
+          body = await response.json();
+        } catch {
+          // Static hosts with an index fallback answer 200 with HTML for a missing file.
+          throw new MissingBaseError();
+        }
+        return pointsToPlaces(body);
       })
       .catch((error: unknown) => {
         request = undefined;

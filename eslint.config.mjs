@@ -6,6 +6,8 @@ export default tseslint.config(
   {
     ignores: [
       'dist/**',
+      'dist-preview/**',
+      'dist-classic/**',
       '.astro/**',
       'node_modules/**',
       'playwright-report/**',

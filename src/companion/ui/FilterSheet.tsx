@@ -4,6 +4,7 @@ import { GROUPS, kindsOfGroup, type GroupId } from '../data/categories';
 import { activeFilterCount, applyFilters, toggleValue, type CompanionFilters } from '../filters';
 import { formatNumber, useL } from '../i18n';
 import { deletePreset, resetFilters, savePreset, setFilters, useCompanion } from '../store';
+import { IS_PREVIEW } from './actions';
 import { Icon } from './Icon';
 import { Chip, Segmented, Sheet, Switch } from './primitives';
 
@@ -153,6 +154,7 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
             label={L('Только то, что идёт в счётчик', 'Only what counts toward the tracker')}
             hint={L('Коллекционное, разовые активности, уникальное оружие', 'Collectibles, one-time activities, unique weapons')}
           />
+          {IS_PREVIEW ? null : (
           <Switch
             checked={filters.datasets.includes('gtadb')}
             onChange={(on) =>
@@ -161,6 +163,7 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
             label={L('Добавить базу сообщества GTADB', 'Include the GTADB community base')}
             hint={L('3 437 записей исходного Leonida Atlas, положение приблизительное', '3,437 records from the original Leonida Atlas, approximate positions')}
           />
+          )}
         </div>
       </div>
 

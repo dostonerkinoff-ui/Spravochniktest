@@ -77,7 +77,9 @@ interface CompanionState {
   dbList: boolean;
   tool: ToolId | null;
   missionId: string | null;
-  page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | null;
+  page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | 'base' | null;
+  /** True in a build that ships without a point base until the owner loads their file. */
+  needsBase: boolean;
   searchOpen: boolean;
   searchSeed: string;
   sheet: 'filters' | 'layers' | null;
@@ -110,6 +112,7 @@ export const useCompanion = create<CompanionState>(() => ({
   tool: null,
   missionId: null,
   page: null,
+  needsBase: false,
   searchOpen: false,
   searchSeed: '',
   sheet: null,

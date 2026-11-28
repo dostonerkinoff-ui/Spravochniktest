@@ -27,6 +27,9 @@ const files = [
   'docs',
   'LICENSE',
   'THIRD_PARTY_LICENSES.md',
+  // LEONIDA: the owner's source point base (read by the import script and its tests) and notes.
+  'data',
+  'LEONIDA.md',
 ];
 for (const file of files) await cp(file, join(target, file), { recursive: true });
 for (const file of ['.env', '.env.local', '.env.production', '.git', '.deploy-keys']) {
@@ -43,7 +46,14 @@ const env = {
   CI: 'true',
   PLAYWRIGHT_BROWSERS_PATH: process.env.PLAYWRIGHT_BROWSERS_PATH ?? '',
   E2E_BASE_URL: 'http://127.0.0.1:4331',
+  // Optional: E2E_CHANNEL=chrome uses an installed Chrome; E2E_PROJECTS limits the projects run
+  // (for machines without WebKit), e.g. "chromium,leonida-phone".
+  E2E_CHANNEL: process.env.E2E_CHANNEL ?? '',
 };
+const projects = (process.env.E2E_PROJECTS ?? '')
+  .split(',')
+  .filter((name) => /^[a-z0-9-]+$/.test(name))
+  .map((name) => `--project=${name}`);
 function spawnPnpm(args, options) {
   if (process.platform !== 'win32') return spawn('pnpm', args, options);
 
@@ -100,7 +110,7 @@ try {
     await new Promise((r) => setTimeout(r, 250));
   }
   if (!ready) throw new Error('Fork preview did not start');
-  await run(['exec', 'playwright', 'test', '--workers=2']);
+  await run(['exec', 'playwright', 'test', '--workers=2', ...projects]);
   console.log(
     `PASS: isolated install, types, lint, unit tests, build, browser flows, offline, no private configuration. ${target}`,
   );

@@ -40,6 +40,11 @@ pnpm build:preview       # sandbox-friendly build without service worker and 3D 
 
 ## Updating the point base
 
+From the app, without rebuilding: My game → Point base → Update from a file. The file is checked,
+a summary of what changes is shown, and nothing is replaced until confirmed.
+
+In the repository (changes the bundled base for everyone):
+
 1. Replace `data/sources/owner/gta6_leonida_all_coordinates.json` (same record shape:
    `id`, `name`, `category`, `x`, `y`, `description`).
 2. Run `pnpm data:import`. The import stops if a record is invalid or if an id that was published

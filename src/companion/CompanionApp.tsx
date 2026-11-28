@@ -16,10 +16,11 @@ import type { Place } from '../domain/types';
 import { registerLeonida } from './bootstrap';
 import { CompanionDataProvider, computeStats, computeTowns, splitLeonida, type CompanionData } from './context';
 import { sortKinds } from './data/categories';
-import { kindOf } from './data/points';
+import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
 import { useL } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
 import { IS_PREVIEW, openPlace } from './ui/actions';
+import { BaseManager } from './ui/BaseManager';
 import { Database } from './ui/Database';
 import { FilterSheet } from './ui/FilterSheet';
 import { Home } from './ui/Home';
@@ -42,7 +43,9 @@ export function registerCompanionSources(): void {
   for (const layer of DEFAULT_LAYERS) {
     if (!atlasRegistry.layers.has(layer.id)) atlasRegistry.registerLayer(layer);
   }
-  if (!atlasRegistry.sources.has('public')) atlasRegistry.registerDataSource({ id: 'public', load: loadCatalogue });
+  // The sandbox preview ships without the Atlas community catalogue.
+  if (!IS_PREVIEW && !atlasRegistry.sources.has('public'))
+    atlasRegistry.registerDataSource({ id: 'public', load: loadCatalogue });
   registerLeonida();
 }
 
@@ -55,26 +58,26 @@ const TABS: { id: Section; icon: IconName; ru: string; en: string }[] = [
   { id: 'me', icon: 'user-circle', ru: 'Моя игра', en: 'My game' },
 ];
 
-let catalogue: Promise<{ places: Place[]; partial: boolean }> | undefined;
+let catalogue: Promise<{ places: Place[]; missingBase: boolean }> | undefined;
 /** The point base is required; the Atlas community catalogue is optional. */
 function loadEverything() {
   catalogue ??= Promise.allSettled(
     [...atlasRegistry.sources.entries()].map(async ([id, source]) => ({ id, places: await source.load() })),
   ).then((results) => {
     const places: Place[] = [];
-    let partial = false;
     let leonida = false;
+    let missingBase = false;
     for (const result of results) {
       if (result.status === 'fulfilled') {
         places.push(...result.value.places);
-        if (result.value.id === 'leonida-points') leonida = true;
-      } else partial = true;
+        if (result.value.id === LEONIDA_SOURCE_ID) leonida = true;
+      } else if (result.reason instanceof MissingBaseError) missingBase = true;
     }
-    if (!leonida) {
+    if (!leonida && !missingBase) {
       catalogue = undefined;
       throw new Error('point base unavailable');
     }
-    return { places, partial };
+    return { places, missingBase };
   });
   return catalogue;
 }
@@ -100,6 +103,7 @@ export default function CompanionApp() {
   const sheet = useCompanion((state) => state.sheet);
   const searchOpen = useCompanion((state) => state.searchOpen);
   const toastState = useCompanion((state) => state.toast);
+  const needsBase = useCompanion((state) => state.needsBase);
   const selectedId = useMapStore((state) => state.selectedId);
   const draftPosition = useMapStore((state) => state.draftPosition);
   const editorOpen = useUiStore((state) => state.editorOpen);
@@ -137,7 +141,10 @@ export default function CompanionApp() {
     useMapStore.getState().setLayers([...atlasRegistry.layers.values()]);
     void hydrateUserData().then(() => hydrateCompanion());
     void loadEverything()
-      .then((result) => useDomainStore.getState().setPlaces(result.places))
+      .then((result) => {
+        useCompanion.setState({ needsBase: result.missingBase });
+        useDomainStore.getState().setPlaces(result.places);
+      })
       .catch(() => useDomainStore.getState().fail('load'));
     const initial = sectionFromHash();
     if (initial) useCompanion.setState({ section: initial });
@@ -243,7 +250,21 @@ export default function CompanionApp() {
     <CompanionDataProvider value={data}>
       <div className="lz" data-section={section} data-sheet={hasSheet}>
         <div className="lz-stage">
-          {status === 'ready' ? (
+          {status === 'ready' && needsBase ? (
+            <main className="lz-page">
+              <div className="lz-col" style={{ display: 'grid', gap: 16, paddingTop: 24 }}>
+                <span className="lz-wordmark">LEONIDA</span>
+                <h1 style={{ font: '500 27px/1.2 var(--display)' }}>{L('Загрузите базу объектов', 'Load the point base')}</h1>
+                <p className="lz-sub">
+                  {L(
+                    'В этом предпросмотре база объектов не встроена. Выберите ваш файл с координатами — карта, поиск и инструменты заработают сразу. В устанавливаемой версии база уже внутри.',
+                    'This preview ships without the point base. Choose your coordinates file and the map, search and tools start working at once. The installable version has the base built in.',
+                  )}
+                </p>
+                <BaseManager first />
+              </div>
+            </main>
+          ) : status === 'ready' ? (
             <>
               <div className="lz-mapwrap" hidden={section !== 'map'} aria-hidden={section !== 'map'}>
                 <MapScreen />
@@ -280,7 +301,7 @@ export default function CompanionApp() {
           )}
         </div>
 
-        <nav className="lz-tabs" aria-label={L('Разделы', 'Sections')}>
+        <nav className="lz-tabs" aria-label={L('Разделы', 'Sections')} hidden={needsBase}>
           {TABS.map((tab) => (
             <button
               key={tab.id}
@@ -301,7 +322,7 @@ export default function CompanionApp() {
           ))}
         </nav>
 
-        {status === 'ready' ? <PointSheet /> : null}
+        {status === 'ready' && !needsBase ? <PointSheet /> : null}
         {sheet === 'filters' ? (
           <FilterSheet
             onClose={() => useCompanion.setState({ sheet: null })}

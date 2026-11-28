@@ -235,6 +235,7 @@ export function Database() {
 
       <h2 className="lz-h2">{L('Другие базы', 'Other bases')}</h2>
       <div className="lz-panel">
+        {communityCount ? (
         <button
           className="lz-row"
           onClick={() => useCompanion.setState({ dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['gtadb'] } })}
@@ -249,6 +250,7 @@ export function Database() {
             <Icon name="chevron-right" size={16} />
           </span>
         </button>
+        ) : null}
         <button
           className="lz-row"
           onClick={() => useCompanion.setState({ dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['personal'] } })}

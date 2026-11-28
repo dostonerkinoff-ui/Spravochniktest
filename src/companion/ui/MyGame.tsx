@@ -17,6 +17,7 @@ import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { formatNumber, useL, useLangStore } from '../i18n';
 import { go, setFoundMany, toast, updateSettings, useCompanion } from '../store';
 import { IS_PREVIEW, copyText } from './actions';
+import { BaseManager } from './BaseManager';
 import { Icon, type IconName } from './Icon';
 import { ChapterControl, SpoilerControl } from './Missions';
 import { Glyph, Note, PageHead, Segmented, Status, Switch } from './primitives';
@@ -496,6 +497,13 @@ export function MyGame() {
   if (page === 'backup') return <BackupPage />;
   if (page === 'sources') return <SourcesPage />;
   if (page === 'about') return <AboutPage />;
+  if (page === 'base')
+    return (
+      <div className="lz-col">
+        <PageHead title={L('База объектов', 'Point base')} onBack={() => useCompanion.setState({ page: null })} />
+        <BaseManager />
+      </div>
+    );
   const list = (filters: Partial<typeof DEFAULT_COMPANION_FILTERS>) =>
     go('db', { dbGroup: null, dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['leonida', 'gtadb', 'personal'], ...filters } });
   const foundCount = Object.keys(found).length;
@@ -539,6 +547,7 @@ export function MyGame() {
       <h2 className="lz-h2">{L('Данные и приложение', 'Data and app')}</h2>
       <div className="lz-panel">
         <LinkRow icon="device-floppy" title={L('Резервная копия', 'Backup')} hint={L('Сохранить и восстановить прогресс', 'Save and restore progress')} onClick={() => useCompanion.setState({ page: 'backup' })} />
+        <LinkRow icon="database" title={L('База объектов', 'Point base')} hint={L('Обновить из файла без переустановки', 'Update from a file without reinstalling')} onClick={() => useCompanion.setState({ page: 'base' })} />
         <LinkRow icon="photo" title={L('Постер Леониды', 'Leonida poster')} hint={L('Открыть карту-постер целиком', 'Open the full poster map')} onClick={() => useCompanion.setState({ page: 'poster' })} />
         <LinkRow icon="certificate" title={L('Источники и лицензии', 'Sources and licences')} onClick={() => useCompanion.setState({ page: 'sources' })} />
         <LinkRow icon="settings" title={L('Настройки', 'Settings')} hint={L('Язык, спойлеры, платформа', 'Language, spoilers, platform')} onClick={() => useCompanion.setState({ page: 'settings' })} />

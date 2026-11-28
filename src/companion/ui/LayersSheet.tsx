@@ -5,6 +5,7 @@ import { useData } from '../context';
 import { GROUPS, kindsOfGroup, type GroupId } from '../data/categories';
 import { formatNumber, useL } from '../i18n';
 import { setHiddenKinds, updateSettings, useCompanion } from '../store';
+import { IS_PREVIEW } from './actions';
 import { Icon } from './Icon';
 import { Glyph, Segmented, Sheet, Switch } from './primitives';
 
@@ -68,12 +69,14 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
             onChange={(showLabels) => savePreference({ showLabels })}
             label={L('Подписи при приближении', 'Labels when zoomed in')}
           />
+          {IS_PREVIEW ? null : (
           <Switch
             checked={settings.communityLayer}
             onChange={(communityLayer) => updateSettings({ communityLayer })}
             label={L('Слой сообщества GTADB', 'GTADB community layer')}
             hint={L('Здания и места из исходного Atlas, положение приблизительное', 'Buildings and places from the original Atlas, approximate')}
           />
+          )}
         </div>
       </div>
 
