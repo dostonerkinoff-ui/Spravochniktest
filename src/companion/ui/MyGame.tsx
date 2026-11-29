@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { atlasRepository } from '../../db/repository';
 import { MAX_BACKUP_BYTES } from '../../db/backup';
-import { saveLocal, usePersistenceStore, useUserStore } from '../../stores/atlas';
+import { saveLocal, useMapStore, usePersistenceStore, useUserStore } from '../../stores/atlas';
+import { APP_NAME_EN, APP_NAME_RU, DISCLAIMER_EN, DISCLAIMER_RU } from '../brand';
 import { useData } from '../context';
 import { leonidaMeta } from '../data/points';
 import georef from '../data/poster-georef.json';
@@ -18,14 +19,16 @@ import {
 } from '../db/backup';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { formatNumber, useL, useLangStore } from '../i18n';
-import { go, setFoundMany, toast, updateSettings, useCompanion } from '../store';
+import { closeSources, go, openSources, setFoundMany, toast, updateSettings, useCompanion } from '../store';
 import { IS_PREVIEW, copyText } from './actions';
 import { BaseManager } from './BaseManager';
 import { Icon, type IconName } from './Icon';
 import { ChapterControl, SpoilerControl } from './Missions';
 import { Glyph, Note, PageHead, Segmented, Status, Switch } from './primitives';
+import { Wordmark } from './Wordmark';
 
-const SOURCE_URL = import.meta.env.VITE_LEONIDA_SOURCE_URL || 'https://github.com/navanem/gta6-leonida-atlas';
+// The source of this modified version, which AGPL requires to be offered to its users.
+const SOURCE_URL = import.meta.env.VITE_LEONIDA_SOURCE_URL || 'https://github.com/dostonerkinoff-ui/Spravochniktest';
 
 function LinkRow({ icon, title, hint, onClick, trail }: { icon: IconName; title: string; hint?: string; onClick: () => void; trail?: string }) {
   return (
@@ -182,8 +185,8 @@ function BackupPage() {
     } catch {
       setError(
         L(
-          'Это не похоже на резервную копию LEONIDA или Leonida Atlas. Ничего не изменено.',
-          'This does not look like a LEONIDA or Leonida Atlas backup. Nothing was changed.',
+          'Это не похоже на резервную копию этого приложения. Ничего не изменено.',
+          'This does not look like a backup of this app. Nothing was changed.',
         ),
       );
     }
@@ -383,9 +386,62 @@ const AUTOMATED: Record<SourceEntry['automated'], [string, string]> = {
 
 function SourcesPage() {
   const L = useL();
+  const data = useData();
+  const focus = useCompanion((state) => state.sourceFocus);
+  const focused = (focus?.ids ?? []).map((id) => GUIDE_SOURCES.find((source) => source.id === id)).filter((source) => source !== undefined);
+  const back = () => {
+    const placeId = closeSources();
+    const place = placeId ? data.byId.get(placeId) : undefined;
+    if (place) useMapStore.getState().select(place);
+  };
   return (
     <div className="lz-col">
-      <PageHead title={L('Источники', 'Sources')} onBack={() => useCompanion.setState({ page: null })} />
+      <PageHead title={L('Источники и авторы', 'Sources and credits')} onBack={back} />
+      {focused.length ? (
+        <>
+          <h2 className="lz-h2" style={{ marginTop: 0 }}>
+            {L('Источники этой записи', 'Sources of this record')}
+          </h2>
+          <div className="lz-panel" style={{ marginBottom: 18 }}>
+            {focused.map((source) => (
+              <a key={source.id} className="lz-row" href={source.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <span className="body">
+                  <span className="title is-wrap">{source.name}</span>
+                  <span className="sub" style={{ whiteSpace: 'normal' }}>
+                    {source.what}
+                  </span>
+                </span>
+                {source.official ? <Status color="#ffd76a">{L('Официально', 'Official')}</Status> : null}
+              </a>
+            ))}
+          </div>
+          <p className="lz-meta" style={{ marginBottom: 18 }}>
+            {L('Проверено', 'Checked')} {GUIDE_CHECKED}. {L('Ниже перечислено всё, на чём построено приложение.', 'Everything the app is built on is listed below.')}
+          </p>
+        </>
+      ) : null}
+      <div className="lz-panel is-pad" style={{ marginBottom: 14, display: 'grid', gap: 8 }}>
+        <b style={{ fontWeight: 500 }}>{L(APP_NAME_RU, APP_NAME_EN)}</b>
+        <p className="lz-sub">{L(DISCLAIMER_RU, DISCLAIMER_EN)}</p>
+        <p className="lz-sub">
+          {L(
+            'Правообладателям и авторам: если материал нужно убрать или подписать иначе, напишите в обращениях репозитория. Просьба будет выполнена без спора.',
+            'Rights holders and authors: if anything should be removed or credited differently, open an issue in the repository. It will be done without argument.',
+          )}
+        </p>
+        <a href={`${SOURCE_URL}/issues`} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere', fontSize: 13.5 }}>
+          {L('Написать', 'Get in touch')}: {`${SOURCE_URL}/issues`.replace(/^https?:\/\//, '')}
+        </a>
+        <p className="lz-sub">
+          {L(
+            'Приложение построено на открытом проекте Leonida Atlas (автор navanem). Код распространяется по лицензии AGPL-3.0-only, поэтому исходный код этой версии открыт; данные GTADB — по CC BY 4.0.',
+            'Built on the open Leonida Atlas project by navanem. Code is licensed AGPL-3.0-only, so the source of this version is public; GTADB data is CC BY 4.0.',
+          )}
+        </p>
+        <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere', fontSize: 13.5 }}>
+          {L('Исходный код', 'Source code')}: {SOURCE_URL.replace(/^https?:\/\//, '')}
+        </a>
+      </div>
       <p className="lz-sub" style={{ marginBottom: 14 }}>
         {L(
           'Откуда взяты данные и изображения, на каких условиях и что именно было проверено. Сведения без подтверждения в приложение не попадают.',
@@ -453,19 +509,14 @@ function AboutPage() {
     <div className="lz-col">
       <PageHead title={L('О приложении', 'About')} onBack={() => useCompanion.setState({ page: null })} />
       <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
-        <span className="lz-wordmark">LEONIDA</span>
+        <Wordmark />
         <p>
           {L(
-            'Личный справочник и помощник по Grand Theft Auto VI: карта Леониды, база объектов, счётчик найденного и инструменты.',
-            'A personal Grand Theft Auto VI companion: the Leonida map, a place database, a found tracker and tools.',
+            'Справочник и помощник для игры Grand Theft Auto VI: карта, база объектов, счётчик найденного и инструменты.',
+            'A reference and helper for the game Grand Theft Auto VI: a map, a place database, a found tracker and tools.',
           )}
         </p>
-        <p className="lz-sub">
-          {L(
-            'Независимый фанатский проект. Не связан с Rockstar Games и Take-Two Interactive и не одобрен ими. Названия и материалы игры принадлежат их владельцам.',
-            'An independent fan project, not affiliated with or endorsed by Rockstar Games or Take-Two Interactive. Game names and media belong to their owners.',
-          )}
-        </p>
+        <p className="lz-sub">{L(DISCLAIMER_RU, DISCLAIMER_EN)}</p>
       </div>
       <h2 className="lz-h2">{L('Данные', 'Data')}</h2>
       <div className="lz-panel is-pad">
@@ -487,19 +538,16 @@ function AboutPage() {
           </dd>
         </dl>
       </div>
-      <h2 className="lz-h2">{L('Код и лицензии', 'Code and licences')}</h2>
+      <h2 className="lz-h2">{L('На чём построено', 'What it is built on')}</h2>
       <div className="lz-panel is-pad" style={{ display: 'grid', gap: 8 }}>
         <p className="lz-sub">
           {L(
-            'Приложение построено на открытом проекте Leonida Atlas. Код распространяется по лицензии AGPL-3.0-only; данные GTADB — по CC BY 4.0.',
-            'Built on the open Leonida Atlas project. Code is licensed AGPL-3.0-only; GTADB data is CC BY 4.0.',
+            'Код, данные, карта, значки и публикации, по которым написан справочник, перечислены в одном разделе вместе с условиями использования.',
+            'The code, data, map, icons and the publications behind the guide are listed in one place with their terms.',
           )}
         </p>
-        <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere' }}>
-          {L('Исходный код', 'Source code')}: {SOURCE_URL.replace(/^https?:\/\//, '')}
-        </a>
-        <button className="lz-link" style={{ justifySelf: 'start', minHeight: 32 }} onClick={() => useCompanion.setState({ page: 'sources' })}>
-          {L('Все источники и условия', 'All sources and terms')}
+        <button className="lz-link" style={{ justifySelf: 'start', minHeight: 32 }} onClick={() => openSources([])}>
+          {L('Источники и авторы', 'Sources and credits')}
         </button>
       </div>
     </div>
@@ -573,13 +621,13 @@ export function MyGame() {
         <LinkRow icon="device-floppy" title={L('Резервная копия', 'Backup')} hint={L('Сохранить и восстановить прогресс', 'Save and restore progress')} onClick={() => useCompanion.setState({ page: 'backup' })} />
         <LinkRow icon="database" title={L('База объектов', 'Point base')} hint={L('Обновить из файла без переустановки', 'Update from a file without reinstalling')} onClick={() => useCompanion.setState({ page: 'base' })} />
         <LinkRow icon="photo" title={L('Постер Леониды', 'Leonida poster')} hint={L('Открыть карту-постер целиком', 'Open the full poster map')} onClick={() => useCompanion.setState({ page: 'poster' })} />
-        <LinkRow icon="certificate" title={L('Источники и лицензии', 'Sources and licences')} onClick={() => useCompanion.setState({ page: 'sources' })} />
+        <LinkRow icon="certificate" title={L('Источники и авторы', 'Sources and credits')} onClick={() => useCompanion.setState({ page: 'sources', sourceFocus: null })} />
         <LinkRow icon="settings" title={L('Настройки', 'Settings')} hint={L('Язык, спойлеры, платформа', 'Language, spoilers, platform')} onClick={() => useCompanion.setState({ page: 'settings' })} />
         <LinkRow icon="info-circle" title={L('О приложении', 'About')} onClick={() => useCompanion.setState({ page: 'about' })} />
         {IS_PREVIEW ? null : (
           <LinkRow
             icon="world"
-            title={L('Классический Leonida Atlas', 'Classic Leonida Atlas')}
+            title={L('Классический интерфейс', 'Classic interface')}
             hint={L('Исходный интерфейс: коллекции, 3D-прогулка', 'The original interface: collections, the 3D walk')}
             onClick={() => {
               location.href = `${import.meta.env.BASE_URL}?classic=1`;

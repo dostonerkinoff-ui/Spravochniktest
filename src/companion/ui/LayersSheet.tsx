@@ -43,8 +43,8 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
       <p className="lz-meta" style={{ marginTop: 6 }}>
         {settings.basemap === 'auto'
           ? L(
-              'Издалека — ваш постер с названиями районов, вблизи — более чёткий рисунок улиц из Leonida Atlas.',
-              'From afar, your poster with district names; up close, the sharper street drawing from Leonida Atlas.',
+              'Издалека — ваш постер с названиями районов, вблизи — более чёткий рисунок улиц.',
+              'From afar, your poster with district names; up close, the sharper street drawing.',
             )
           : settings.basemap === 'poster'
             ? L(
@@ -52,8 +52,8 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
                 'Your poster, registered to game coordinates. A marker usually sits within 20–30 game units of the drawing; it blurs up close.',
               )
             : L(
-                'Реконструкция сообщества GTADB (CC BY 4.0) из исходного Leonida Atlas. Не доходит до самых южных точек.',
-                'The GTADB community reconstruction (CC BY 4.0) from the original Leonida Atlas. It stops short of the southernmost points.',
+                'Схематичная карта, собранная сообществом. Не доходит до самых южных точек.',
+                'A schematic map reconstructed by the community. It stops short of the southernmost points.',
               )}
       </p>
 
@@ -73,7 +73,7 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
           <Switch
             checked={settings.communityLayer}
             onChange={(communityLayer) => updateSettings({ communityLayer })}
-            label={L('Слой сообщества GTADB', 'GTADB community layer')}
+            label={L('Слой сообщества', 'Community layer')}
             hint={L('Здания и места из исходного Atlas, положение приблизительное', 'Buildings and places from the original Atlas, approximate')}
           />
           )}

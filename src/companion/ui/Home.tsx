@@ -10,6 +10,7 @@ import { go, openSearch, showMap, useCompanion, type GuideId } from '../store';
 import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
 import { Icon, type IconName } from './Icon';
+import { Wordmark } from './Wordmark';
 import { useStoryProgress } from './Missions';
 import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
@@ -99,7 +100,8 @@ export function Home() {
     <div className="lz-col">
       <header className="lz-head">
         <h1>
-          <span className="lz-wordmark">LEONIDA</span>
+          <Wordmark />
+          <span className="lz-tagline">{L('неофициальный любительский помощник по GTA VI', 'an unofficial fan helper for GTA VI')}</span>
         </h1>
         <button className="lz-iconbtn" aria-label={L('Настройки', 'Settings')} onClick={() => go('me', { page: 'settings' })}>
           <Icon name="settings" size={21} />

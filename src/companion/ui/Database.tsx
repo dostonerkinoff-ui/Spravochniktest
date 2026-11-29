@@ -25,7 +25,7 @@ function listTitle(filters: CompanionFilters, L: (ru: string, en: string) => str
     return L(group.ru, group.en);
   }
   if (filters.favoritesOnly && !filters.categories.length && !filters.groups.length) return L('Избранное', 'Favorites');
-  if (filters.datasets.length === 1 && filters.datasets[0] === 'gtadb') return L('Сообщество GTADB', 'GTADB community');
+  if (filters.datasets.length === 1 && filters.datasets[0] === 'gtadb') return L('База сообщества', 'Community base');
   return L('Объекты', 'Places');
 }
 
@@ -278,8 +278,8 @@ export function Database() {
         >
           <Glyph icon="users" color="#73cbbb" large />
           <span className="body">
-            <span className="title">{L('Сообщество GTADB', 'GTADB community')}</span>
-            <span className="sub">{L('Здания и места из исходного Leonida Atlas', 'Buildings and places from the original Leonida Atlas')}</span>
+            <span className="title">{L('База сообщества', 'Community base')}</span>
+            <span className="sub">{L('Здания и места из открытых данных сообщества', 'Buildings and places from open community data')}</span>
           </span>
           <span className="trail num">
             {formatNumber(communityCount)}

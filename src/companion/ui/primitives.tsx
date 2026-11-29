@@ -40,7 +40,7 @@ export function usePlaceKindName(): (place: Place) => string {
       const category = categoryDef(kind);
       return L(category.ru, category.en);
     }
-    return datasetOf(place) === 'personal' ? L('Моя метка', 'My marker') : L('Сообщество GTADB', 'GTADB community');
+    return datasetOf(place) === 'personal' ? L('Моя метка', 'My marker') : L('База сообщества', 'Community base');
   };
 }
 

@@ -98,7 +98,7 @@ export function pointsToPlaces(input: unknown): Place[] {
       tags: [kind, category.group],
       // Nearest named town: an orientation aid, not an administrative border.
       region: nearestTown(x, y, towns),
-      source: { title: 'LEONIDA point base (publicly available)', url: '' },
+      source: { title: 'Point base (matches the GTABase map)', url: '' },
       evidence: 'approximate',
     });
   }

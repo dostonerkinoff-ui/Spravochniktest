@@ -11,7 +11,7 @@ import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { nearest } from '../geo/nearby';
 import { useL, useLangStore } from '../i18n';
-import { reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
+import { openSources, reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
 import { EventGuideBlock, RussianOnlyNote } from './guide/parts';
 import { Icon } from './Icon';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
@@ -320,7 +320,7 @@ export function PointSheet() {
                       {dataset === 'leonida'
                         ? L('Общедоступная база объектов', 'Publicly available point base')
                         : dataset === 'gtadb'
-                          ? 'GTADB / Map GTA, CC BY 4.0'
+                          ? L('Открытая база сообщества', 'Open community base')
                           : L('Сохранено на этом устройстве', 'Stored on this device')}
                     </dd>
                     {dataset === 'leonida' && meta ? (
@@ -344,6 +344,18 @@ export function PointSheet() {
                       </>
                     ) : null}
                   </dl>
+                  {dataset === 'personal' ? null : (
+                    <button
+                      className="lz-link lz-srcbtn"
+                      onClick={() => {
+                        closePlace();
+                        openSources([], place.id);
+                      }}
+                    >
+                      <Icon name="certificate" size={16} />
+                      {L('Источники и авторы', 'Sources and credits')}
+                    </button>
+                  )}
                 </div>
               </div>
 

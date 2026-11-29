@@ -16,7 +16,9 @@ import type { Place } from '../domain/types';
 import { registerLeonida } from './bootstrap';
 import { CompanionDataProvider, computeStats, computeTowns, splitLeonida, type CompanionData } from './context';
 import { sortKinds } from './data/categories';
+import { APP_TITLE } from './brand';
 import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
+import { Wordmark } from './ui/Wordmark';
 import { useL, useLangStore } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
 import { IS_PREVIEW, openPlace } from './ui/actions';
@@ -165,7 +167,7 @@ export default function CompanionApp() {
   }, [places, markers, found, favorites, notes, russian, russianNames]);
 
   useEffect(() => {
-    document.title = 'LEONIDA — GTA VI Companion';
+    document.title = APP_TITLE;
     document.documentElement.lang = 'ru';
     useMapStore.getState().setLayers([...atlasRegistry.layers.values()]);
     void hydrateUserData().then(() => hydrateCompanion());
@@ -290,7 +292,7 @@ export default function CompanionApp() {
           {status === 'ready' && needsBase ? (
             <main className="lz-page">
               <div className="lz-col" style={{ display: 'grid', gap: 16, paddingTop: 24 }}>
-                <span className="lz-wordmark">LEONIDA</span>
+                <Wordmark />
                 <h1 style={{ font: '500 27px/1.2 var(--display)' }}>{L('Загрузите базу объектов', 'Load the point base')}</h1>
                 <p className="lz-sub">
                   {L(
@@ -341,7 +343,7 @@ export default function CompanionApp() {
             </div>
           ) : (
             <div className="lz-loading" role="status">
-              <span className="lz-wordmark">LEONIDA</span>
+              <Wordmark />
               <p>{L('Загружаю карту и базу объектов…', 'Loading the map and the point base…')}</p>
             </div>
           )}

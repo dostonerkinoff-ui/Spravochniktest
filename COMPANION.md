@@ -1,4 +1,4 @@
-# LEONIDA — GTA VI Companion
+# Companion: an unofficial fan guide app for GTA VI
 
 A personal GTA VI companion built on [Leonida Atlas](https://github.com/navanem/gta6-leonida-atlas) v0.8.2.
 This fork keeps the Atlas map engine, coordinate frame, local storage, backups, offline worker
@@ -128,14 +128,13 @@ The published build includes two files that are not covered by the project's lic
 
 - the point base (`data/sources/public-base/gta6_leonida_all_coordinates.json`, the generated
   `public/data/leonida/points.v1.json` and the Russian descriptions derived from it): loaded from
-  a publicly available base whose contents match the catalogue of gta-vi.duckdns.org, which
-  publishes no licence or terms;
+  a publicly available base whose contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; a permission request to GTABase is being prepared);
 - the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork.
 
 They are not AGPL or CC BY material and are included without a redistribution licence. If a
 rights holder objects, delete the files and push: nothing else has to change. Without them the
 app asks for the point base on first launch (My game → Point base), offers to load the poster
-from a file (My game → Leonida poster), and the build drops the poster automatically
+from a file (My game → Poster), and the build drops the poster automatically
 (`vite.config.ts`). `pnpm test:unit` then skips the suites that check the real 6,512 records
 (`vitest.config.ts`), and the browser tests switch to `tests/e2e/leonida-public.spec.ts`.
 

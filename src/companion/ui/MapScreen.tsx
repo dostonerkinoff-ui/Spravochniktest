@@ -19,8 +19,7 @@ import {
   resetFilters,
   setFilters,
   useCompanion,
-  type Section,
-} from '../store';
+  type Section, openSources } from '../store';
 import { openPlace } from './actions';
 import { Icon } from './Icon';
 import { Chip } from './primitives';
@@ -201,6 +200,9 @@ export function MapScreen() {
         text={text}
       />
 
+      <button className="lz-mapcredit" onClick={() => openSources([])}>
+        {L('Авторы данных', 'Data credits')}
+      </button>
       <div className="lz-maptop">
         <div className="bar">
           {returnTo ? (

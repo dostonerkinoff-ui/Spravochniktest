@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { CONFIDENCE, CONFIDENCE_ORDER } from '../../guide';
-import { GUIDE_CHECKED, guideSource } from '../../guide/sources';
+import { guideSource } from '../../guide/sources';
 import type { Choice, Confidence, EventGuide } from '../../guide/types';
 import { useL, useLangStore } from '../../i18n';
-import { reveal, toggleFound, useCompanion } from '../../store';
+import { useMapStore } from '../../../stores/atlas';
+import { openSources, reveal, toggleFound, useCompanion } from '../../store';
 import { Icon, type IconName } from '../Icon';
 import { Note, Status } from '../primitives';
 
@@ -32,24 +33,27 @@ export function ConfLegend({ only }: { only?: Confidence[] }) {
   );
 }
 
+/**
+ * Sources are named in one place, the credits page. A record only says how many stand behind
+ * it and links there; the page then lists exactly these first.
+ */
 export function SourceLinks({ ids }: { ids: readonly string[] }) {
   const L = useL();
-  const sources = [...new Set(ids)].map(guideSource).filter((item) => item !== undefined);
-  if (!sources.length) return null;
+  const known = [...new Set(ids)].filter((id) => guideSource(id) !== undefined);
+  if (!known.length) return null;
   return (
-    <div>
-      <p className="lz-meta" style={{ marginBottom: 8 }}>
-        {L('Источники, проверено', 'Sources, checked')} {GUIDE_CHECKED}
-      </p>
-      <div className="lz-srcs">
-        {sources.map((source) => (
-          <a key={source.id} href={source.url} target="_blank" rel="noopener noreferrer" className={source.official ? 'is-official' : undefined} title={source.what}>
-            <Icon name={source.official ? 'shield-check' : 'external-link'} size={13} />
-            {source.name}
-          </a>
-        ))}
-      </div>
-    </div>
+    <button
+      className="lz-link lz-srcbtn"
+      onClick={() => {
+        const map = useMapStore.getState();
+        const placeId = map.selectedId;
+        if (placeId) map.select(null);
+        openSources(known, placeId);
+      }}
+    >
+      <Icon name="certificate" size={16} />
+      {L(`Источники: ${known.length}`, `Sources: ${known.length}`)}
+    </button>
   );
 }
 

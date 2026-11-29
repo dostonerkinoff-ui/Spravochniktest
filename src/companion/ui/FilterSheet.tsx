@@ -172,8 +172,8 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
             onChange={(on) =>
               patch({ datasets: on ? [...new Set([...filters.datasets, 'gtadb' as const])] : filters.datasets.filter((item) => item !== 'gtadb') })
             }
-            label={L('Добавить базу сообщества GTADB', 'Include the GTADB community base')}
-            hint={L('3 437 записей исходного Leonida Atlas, положение приблизительное', '3,437 records from the original Leonida Atlas, approximate positions')}
+            label={L('Добавить базу сообщества', 'Include the community base')}
+            hint={L('3 437 записей из открытых данных, положение приблизительное', '3,437 records from open data, approximate positions')}
           />
           )}
         </div>

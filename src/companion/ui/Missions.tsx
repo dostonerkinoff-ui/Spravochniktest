@@ -394,7 +394,7 @@ function MissionPage({ mission }: { mission: Mission }) {
           <div className="lz-srcs" style={{ marginTop: 6 }}>
             <a href={mission.link} target="_blank" rel="noopener noreferrer">
               <Icon name="external-link" size={13} />
-              {L('PowerPyx: разбор этой миссии', 'PowerPyx: this mission')}
+              {L('Разбор этой миссии в источнике', 'This mission in the source')}
             </a>
           </div>
         ) : null}

@@ -5,7 +5,7 @@ const placeSheet = (page: Page, name: string) => page.getByRole('dialog', { name
 
 async function open(page: Page, path = '/'): Promise<void> {
   await page.goto(path);
-  await expect(page).toHaveTitle(/LEONIDA/);
+  await expect(page).toHaveTitle(/Справочник/);
   await expect(page.getByRole('navigation', { name: 'Разделы' })).toBeVisible();
   await expect(page.getByText('Загружаю карту и базу объектов…')).toHaveCount(0);
 }
@@ -159,7 +159,16 @@ test('random events and easter eggs say what to do, behind spoiler protection', 
   await expect(sheet.getByText('$12 500 по одним руководствам, $15 000 по другим.')).toBeVisible();
   await expect(sheet.getByText('советуют руководства')).toBeVisible();
   await expect(sheet.getByText('Несколько источников').first()).toBeVisible();
-  await expect(sheet.getByRole('link', { name: /GTABase: No Paws Clause/ })).toBeVisible();
+  // The card names no other site: it says how many sources there are and links to the one credits page.
+  await expect(sheet.getByRole('link', { name: /GTABase/ })).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Источники: 3' }).click();
+  await expect(page.getByRole('heading', { name: 'Источники этой записи' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /GTABase: No Paws Clause/ }).first()).toBeVisible();
+  await expect(page.getByText(/Неофициальный любительский проект/).first()).toBeVisible();
+  await expect(page.getByText(/совпадает с картой GTABase/)).toBeVisible();
+  // Back returns to the same card.
+  await page.getByRole('button', { name: 'Назад' }).click();
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Описание, заметка и что рядом' })).toBeVisible();
   await page.keyboard.press('Escape');
 
   // An event nobody has described gets an honest "no data", not invented steps.

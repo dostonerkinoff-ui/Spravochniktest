@@ -1613,3 +1613,36 @@
 .lz-event > .lz-meta + div {
   margin-top: 10px;
 }
+
+/* Credits live on one page; records and the map only link to it */
+.lz-srcbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 10px;
+  font-size: 13.5px;
+}
+.lz-mapscreen .atlas-map-attribution {
+  display: none;
+}
+.lz-mapcredit {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  z-index: 500;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--lagoon) 82%, transparent);
+  color: var(--mist);
+  font: 500 11.5px/1.3 var(--text);
+}
+
+.lz-tagline {
+  display: block;
+  margin-top: 7px;
+  font: 400 12px/1.3 var(--text);
+  letter-spacing: 0;
+  color: var(--mist);
+}

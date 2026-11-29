@@ -97,5 +97,5 @@ export const VEHICLE_RULES: string[] = [
 
 export const VEHICLE_NOTES: string[] = [
   'Сколько в игре транспорта, источники считают по-разному: LibertyCity пишет 557, включая 280 особых вариантов, Insider Gaming пишет 590.',
-  'Самая быстрая машина по игровой шкале скорости — Andrew Node’s Thrax (9,2): так считают Insider Gaming, Tracker.gg и GamesRadar. Dexerto в своём рейтинге ставит первой Seaspray Emerus (8,9).',
+  'Самая быстрая машина по игровой шкале скорости — Andrew Node’s Thrax (9,2): так считают три издания. Ещё одно в своём рейтинге ставит первой Seaspray Emerus (8,9).',
 ];

@@ -29,7 +29,7 @@ const files = [
   'THIRD_PARTY_LICENSES.md',
   // LEONIDA: the source point base (read by the import script and its tests) and notes.
   'data',
-  'LEONIDA.md',
+  'COMPANION.md',
 ];
 for (const file of files) await cp(file, join(target, file), { recursive: true });
 for (const file of ['.env', '.env.local', '.env.production', '.git', '.deploy-keys']) {

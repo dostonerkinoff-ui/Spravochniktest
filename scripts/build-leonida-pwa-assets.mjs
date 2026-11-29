@@ -1,4 +1,4 @@
-// Renders the LEONIDA app icons (original artwork) from one SVG. Run after changing the design.
+// Renders the app icons (original artwork) from one SVG. Run after changing the design.
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -52,4 +52,4 @@ for (const [name, size, svg] of [
 ]) {
   await sharp(Buffer.from(svg)).resize(size, size).png({ compressionLevel: 9 }).toFile(join(root, 'public/icons', name));
 }
-console.log('LEONIDA icons written to public/icons');
+console.log('App icons written to public/icons');

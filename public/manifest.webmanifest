@@ -1,7 +1,7 @@
 {
-  "name": "LEONIDA — GTA VI Companion",
-  "short_name": "LEONIDA",
-  "description": "Карта Леониды, база объектов, счётчик найденного и инструменты для GTA VI.",
+  "name": "Справочник — неофициальный помощник по GTA VI",
+  "short_name": "Справочник",
+  "description": "Неофициальный любительский справочник по GTA VI: карта, база объектов, счётчик найденного и инструменты. Не связан с Rockstar Games.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,23 @@
   "background_color": "#06171f",
   "theme_color": "#06171f",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

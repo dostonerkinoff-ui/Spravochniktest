@@ -23,17 +23,17 @@ export interface SourceEntry {
 export const SOURCES: SourceEntry[] = [
   {
     id: 'public-base',
-    name: 'Общедоступная база объектов GTA VI',
-    url: null,
+    name: 'База объектов: совпадает с картой GTABase',
+    url: 'https://www.gtabase.com/gta-6/map/',
     kindRu: 'Координаты, названия и описания объектов',
     kindEn: 'Coordinates, names and descriptions of places',
     useRu: 'Все 6 512 объектов карты и базы, 115 категорий',
     useEn: 'All 6,512 map and database places, 115 categories',
-    license: 'Не указана',
+    license: 'Не указана; готовится запрос разрешения',
     termsRu:
-      'Залито с общедоступной базы: по составу (6 512 объектов, 115 категорий) она совпадает с каталогом сайта gta-vi.duckdns.org. Лицензия и условия использования на сайте каталога не опубликованы. Если автор каталога попросит, база будет убрана: приложение умеет работать и с файлом, загруженным на устройстве.',
+      'Файл получен из общедоступного каталога gta-vi.duckdns.org. По названиям категорий и числу объектов в них он совпадает с интерактивной картой сайта GTABase, а описания написаны её участниками, поэтому источником считается GTABase. Лицензии на повторное использование нет: владелец готовит письмо GTABase с просьбой о разрешении, до ответа база используется только в этом бесплатном любительском проекте. Будет убрана по первой просьбе: приложение работает и с файлом, который владелец загружает сам.',
     termsEn:
-      'Loaded from a publicly available base: its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org. The catalogue site publishes no licence or terms. It will be removed if the catalogue author asks: the app also works with a file loaded on the device.',
+      'The file was obtained from the publicly available catalogue at gta-vi.duckdns.org. Its category names and the number of places in each match the interactive map of GTABase, and the descriptions were written by its members, so GTABase is treated as the source. There is no licence for reuse: the owner is preparing a request to GTABase for permission, and until an answer the base is used only in this free amateur project. It will be removed on the first request; the app also works with a file the owner loads.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',
@@ -141,8 +141,8 @@ export const SOURCES: SourceEntry[] = [
     useRu: 'Только как образец; данные с сайта автоматически не собираются',
     useEn: 'Reference only; nothing is collected from the site automatically',
     license: 'Не указана',
-    termsRu: 'На странице нет лицензии и условий использования; автор указан как Andy. Обновлялась 27.11.2026.',
-    termsEn: 'The page states no licence or terms; the author is given as Andy. Last updated 27 Nov 2026.',
+    termsRu: 'На странице нет лицензии и условий использования; автор указан как Andy. По логотипу MyBase и входу через аккаунт GTABase похоже на копию карты GTABase. Обновлялась 27.11.2026.',
+    termsEn: 'The page states no licence or terms; the author is given as Andy. Its MyBase logo and GTABase sign-in suggest a copy of the GTABase map. Last updated 27 Nov 2026.',
     automated: 'not-checked',
     status: 'reference',
     checked: '2026-11-29',

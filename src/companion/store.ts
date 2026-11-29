@@ -87,6 +87,8 @@ interface CompanionState {
   /** A record to scroll to and open on the current guide page, e.g. a glitch id. */
   guideFocus: string | null;
   page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | 'base' | null;
+  /** Set when the credits page was opened from a record: its sources come first, Back returns there. */
+  sourceFocus: { ids: string[]; back: { section: Section; page: CompanionState['page']; placeId: string | null } } | null;
   /** True in a build that ships without a point base until the owner loads their file. */
   needsBase: boolean;
   searchOpen: boolean;
@@ -125,6 +127,7 @@ export const useCompanion = create<CompanionState>(() => ({
   guide: null,
   guideFocus: null,
   page: null,
+  sourceFocus: null,
   needsBase: false,
   searchOpen: false,
   searchSeed: '',
@@ -355,7 +358,7 @@ export async function hydrateCompanion(): Promise<void> {
 // ---------- navigation ----------
 
 export function go(section: Section, extra: Partial<CompanionState> = {}): void {
-  set({ section, returnTo: null, page: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, ...extra });
+  set({ section, returnTo: null, page: null, sourceFocus: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, ...extra });
 }
 
 export function openSearch(seed = ''): void {
@@ -367,6 +370,32 @@ export function closeSearch(): void {
 }
 
 /** Opens the map and remembers where the user came from, so "Back" restores that screen. */
+/**
+ * Opens the one page that names every source and project the app is built on. Called from a
+ * record, it lists that record's sources first and remembers where to return.
+ */
+export function openSources(ids: readonly string[] = [], placeId: string | null = null): void {
+  const state = useCompanion.getState();
+  set({
+    sourceFocus: { ids: [...new Set(ids)], back: { section: state.section, page: state.page === 'sources' ? null : state.page, placeId } },
+    section: 'me',
+    page: 'sources',
+    sheet: null,
+    searchOpen: false,
+  });
+}
+
+/** Leaves the credits page; returns the place whose card should be reopened, if any. */
+export function closeSources(): string | null {
+  const focus = useCompanion.getState().sourceFocus;
+  if (!focus) {
+    set({ page: null });
+    return null;
+  }
+  set({ sourceFocus: null, section: focus.back.section, page: focus.back.page });
+  return focus.back.placeId;
+}
+
 export function showMap(from?: Section | null): void {
   const state = get();
   const origin = from === undefined ? state.section : from;
