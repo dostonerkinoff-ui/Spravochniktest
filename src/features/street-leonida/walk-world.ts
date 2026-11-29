@@ -1,6 +1,11 @@
 import * as THREE from 'three';
 import { createWalkOutdoorEnvironment } from './walk-outdoor-lighting';
-import { createWalkPostprocessing, type WalkPostprocessing } from './walk-postprocessing';
+import {
+  createWalkPostprocessing,
+  isBlankWalkFrame,
+  prefersDirectWalkRendering,
+  type WalkPostprocessing,
+} from './walk-postprocessing';
 
 import {
   collidesWithBuildings,
@@ -1323,12 +1328,26 @@ export function initializeWalkableWorld(
   camera.rotation.order = 'YXZ';
   scene.add(camera);
   let postprocessing: WalkPostprocessing | null = null;
+  // The first frames are read back once: a pipeline that draws nothing is replaced, not shown.
+  let postprocessFramesToVerify = 3;
   try {
+    if (prefersDirectWalkRendering(navigator)) throw new Error('Direct rendering preferred.');
     postprocessing = createWalkPostprocessing(renderer, coarsePointer);
     root.dataset.walkPostprocessing = 'depth-contact';
   } catch {
     root.dataset.walkPostprocessing = 'direct-fallback';
   }
+
+  // A browser under memory pressure drops the context and leaves a black canvas behind.
+  // Say so instead: the map view and the way back keep working.
+  let contextLost = false;
+  const onContextLost = (event: Event) => {
+    event.preventDefault();
+    contextLost = true;
+    root.dataset.walkContext = 'lost';
+    overlays.showWebglFallback();
+  };
+  dom.canvas.addEventListener('webglcontextlost', onContextLost);
 
   const oceanMaterial = createStateWaterContinuityMaterial();
   const ocean = new THREE.Mesh(
@@ -2019,7 +2038,7 @@ export function initializeWalkableWorld(
     const overlayOpen = Boolean(
       dom.mapDialog?.open || dom.evidenceDialog?.open || dom.sceneDialog?.open,
     );
-    const simulationActive = !overlayOpen && document.visibilityState !== 'hidden';
+    const simulationActive = !contextLost && !overlayOpen && document.visibilityState !== 'hidden';
     root.dataset.walkSimulationActive = String(simulationActive);
     const axes = active && simulationActive ? keyboardAxes() : { right: 0, forward: 0 };
     const moving = Math.abs(axes.right) > 0.01 || Math.abs(axes.forward) > 0.01;
@@ -2139,6 +2158,12 @@ export function initializeWalkableWorld(
       if (postprocessing) {
         try {
           postprocessing.render(scene, camera);
+          if (postprocessFramesToVerify > 0) {
+            postprocessFramesToVerify -= 1;
+            const gl = renderer.getContext();
+            if (isBlankWalkFrame(gl, gl.drawingBufferWidth, gl.drawingBufferHeight))
+              throw new Error('Walk postprocessing produced a blank frame.');
+          }
         } catch {
           postprocessing.dispose();
           postprocessing = null;
@@ -2188,6 +2213,7 @@ export function initializeWalkableWorld(
       scene.environment = null;
       outdoorEnvironment.dispose();
       postprocessing?.dispose();
+      dom.canvas.removeEventListener('webglcontextlost', onContextLost);
       if (document.pointerLockElement === dom.canvas) document.exitPointerLock();
 
       const geometries = new Set<THREE.BufferGeometry>();

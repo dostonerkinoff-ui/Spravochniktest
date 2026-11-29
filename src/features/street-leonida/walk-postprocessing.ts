@@ -139,6 +139,40 @@ export interface WalkPostprocessing {
   dispose(): void;
 }
 
+/**
+ * WebKit on iPhone and iPad has repeatedly shipped black output for half-float and multisampled
+ * depth targets (WebKit bug 264404 is one example) without raising any error. The direct path
+ * needs neither, so those devices use it from the start instead of showing a black world.
+ */
+export function prefersDirectWalkRendering(agent: {
+  readonly userAgent: string;
+  readonly platform?: string;
+  readonly maxTouchPoints?: number;
+}): boolean {
+  if (/\b(?:iPhone|iPad|iPod)\b/.test(agent.userAgent)) return true;
+  // iPadOS introduces itself as a Mac; only the tablet has a multi-touch screen.
+  return agent.platform === 'MacIntel' && (agent.maxTouchPoints ?? 0) > 1;
+}
+
+/**
+ * True when nine pixels spread over the drawing buffer are all black. The sky always covers
+ * the view, so a black frame means the offscreen pipeline produced nothing on this device.
+ */
+export function isBlankWalkFrame(
+  gl: Pick<WebGLRenderingContext, 'readPixels' | 'RGBA' | 'UNSIGNED_BYTE'>,
+  width: number,
+  height: number,
+): boolean {
+  const pixel = new Uint8Array(4);
+  for (const v of [0.2, 0.5, 0.8]) {
+    for (const u of [0.2, 0.5, 0.8]) {
+      gl.readPixels(Math.floor(width * u), Math.floor(height * v), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      if (pixel[0]! > 3 || pixel[1]! > 3 || pixel[2]! > 3) return false;
+    }
+  }
+  return true;
+}
+
 /** One scene render; depth reconstruction avoids an extra normal/geometry pass. */
 export function createWalkPostprocessing(
   renderer: THREE.WebGLRenderer,
