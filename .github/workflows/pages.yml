@@ -46,7 +46,7 @@ jobs:
           VITE_LEONIDA_POSTER: ${{ hashFiles('public/assets/leonida/poster.webp') != '' && '1' || '0' }}
         run: pnpm build
       - name: Upload the site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
   deploy:
