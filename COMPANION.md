@@ -104,6 +104,25 @@ The 3,370 distinct English descriptions and the 4,182 distinct names of the poin
 - Translations are looked up by the English text, not by record id: an edited description, or
   a base loaded from a file, falls back to the original instead of showing a stale text.
 
+## Characters
+
+`src/companion/guide/characters.ts` lists 277 characters: the 57 main-cast roles, supporting
+and side-mission characters, people met in random encounters, the remaining credited roles,
+and the radio, podcast and TV voices, each with the credited performer.
+
+- The page (Database → Characters, also a tile on Home) has its own search: every word of the
+  query must occur in the name, other names, Russian spelling, performer, description,
+  station or group. Russian words match by stem. The app-wide search lists characters too,
+  with the performer in the title.
+- Names and performers follow the game's credits as relayed by several publications. Who a
+  character is comes from the publications named in the record, retold in the app's own
+  words; where nobody has described a role, the record says so.
+- Anything that gives the story away sits in `secret` and opens on request (automatically at
+  spoiler level 2). It is searchable but not shown.
+- A record links to the missions whose guide names the character (whole-word match on the
+  `find` words), to the character's side-mission line and to the encounter on the map.
+- No portraits: images of the characters are Rockstar artwork.
+
 ## What to do at random events and easter eggs
 
 Cards of the `random-event` and `easter-egg` categories have a "What to do" block.

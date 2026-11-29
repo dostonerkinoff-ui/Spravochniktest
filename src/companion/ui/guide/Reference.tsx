@@ -10,6 +10,7 @@ import { formatNumber, useL } from '../../i18n';
 import { go, openSearch, useCompanion, type GuideId } from '../../store';
 import { Icon, type IconName } from '../Icon';
 import { Bar, Chip, Glyph, Note, PageHead, Status } from '../primitives';
+import { CharactersPage } from './Characters';
 import { Check, Conf, ConfLegend, DPad, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips, statWidth } from './parts';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
@@ -634,6 +635,7 @@ function GlitchesPage() {
 // ---------- entry points ----------
 
 const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
+  { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто, актёры, поиск по имени и слову', subEn: 'Who is who, performers, search by name or word', count: GUIDE_COUNTS.characters },
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики, цены, уникальные варианты', subEn: 'Stats, prices, unique variants', count: GUIDE_COUNTS.weapons + GUIDE_COUNTS.unique },
   { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые, каталог по классам', subEn: 'The fastest, catalogue by class', count: GUIDE_COUNTS.vehicles },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
@@ -666,6 +668,7 @@ export function ReferenceIndex() {
 }
 
 export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings' | 'side'> }) {
+  if (id === 'characters') return <CharactersPage />;
   if (id === 'weapons') return <WeaponsPage />;
   if (id === 'vehicles') return <VehiclesPage />;
   if (id === 'trophies') return <TrophiesPage />;

@@ -79,6 +79,10 @@ export const GUIDE_SOURCES: GuideSource[] = [
   { id: 'vgc-marbelle', name: 'VGC: отель Marbelle и код сейфа', url: 'https://www.videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg/', what: 'Сверка входа и кода' },
   { id: 'push-tourists', name: 'Push Square: пропавшие туристы', url: 'https://www.pushsquare.com/guides/gta-6-gellhorn-missing-tourists-locations', what: 'Склад с фотографиями и три места' },
   { id: 'beebom-killer', name: 'Beebom: серийный убийца', url: 'https://beebom.com/gta-6-serial-killer-missing-persons-quest/', what: 'Порядок задания, развязка, награды' },
+  { id: 'gtabase-chars', name: 'GTABase: персонажи GTA 6', url: 'https://www.gtabase.com/gta-6/characters/', what: 'Кто есть кто: занятие, связи, первое появление персонажей' },
+  { id: 'ol-cast', name: 'Output Lag: актёры и роли', url: 'https://outputlag.com/guides/gta-6-cast-voice-actors/', what: 'Полный список ролей и актёров по официальным титрам Rockstar, радиоведущие, краткие роли' },
+  { id: 'beebom-cast', name: 'Beebom: актёрский состав', url: 'https://beebom.com/gta-6-voice-actors-cast/', what: 'Главный и полный состав по титрам Rockstar, возвращающиеся персонажи' },
+  { id: 'gr-cast', name: 'GamesRadar: персонажи и актёры', url: 'https://www.gamesradar.com/games/grand-theft-auto/gta-6-characters-cast/', what: 'Сверка главного состава из 57 ролей' },
 ];
 
 const BY_ID = new Map(GUIDE_SOURCES.map((source) => [source.id, source]));

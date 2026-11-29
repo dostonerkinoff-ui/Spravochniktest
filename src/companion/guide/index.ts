@@ -1,5 +1,6 @@
 import type { IconName } from '../icons/icons.generated';
 import type { SearchDoc } from '../search/engine';
+import { CHARACTERS, CHARACTER_GROUPS } from './characters';
 import { CHEATS } from './cheats';
 import { GLITCHES } from './glitches';
 import { CHAPTERS, MISSIONS } from './missions';
@@ -30,9 +31,11 @@ export const GUIDE_COUNTS = {
   unique: UNIQUE_WEAPONS.length,
   vehicles: VEHICLE_CLASSES.reduce((sum, item) => sum + item.list.length, 0),
   glitches: GLITCHES.length,
+  characters: CHARACTERS.length,
 };
 
 const PAGE_DOCS: SearchDoc[] = [
+  { ref: 'page:characters', kind: 'guide', title: 'Персонажи', fields: [[4, 'Персонажи герои актёры актеры озвучка кто играет Characters cast voice actors радио ведущие']], boost: 34 },
   { ref: 'page:weapons', kind: 'guide', title: 'Оружие', fields: [[4, 'Оружие Weapons пушки стволы характеристики урон цена guns stats уникальное оружие']], boost: 34 },
   { ref: 'page:vehicles', kind: 'guide', title: 'Транспорт', fields: [[4, 'Транспорт Vehicles машины автомобили мотоциклы лодки самолёты самые быстрые cars fastest']], boost: 34 },
   { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
@@ -51,6 +54,20 @@ export function buildGuideDocs(): SearchDoc[] {
   for (const item of MISSIONS)
     docs.push({ ref: item.id, kind: 'mission', title: item.name, fields: [[4, `${item.name} ${item.aka ?? ''}`], [1.5, item.goal], [1, `миссия mission глава ${item.ch} chapter ${CHAPTERS[item.ch - 1]!.name}`]], boost: 22 });
   for (const line of SIDE_LINES) docs.push({ ref: `side:${line.id}`, kind: 'guide', title: line.who, fields: [[3.5, `${line.who} ${line.missions.join(' ')}`], [1, 'побочное задание незнакомец side mission stranger']], boost: 12 });
+  for (const item of CHARACTERS) {
+    const group = CHARACTER_GROUPS.find((entry) => entry.id === item.group);
+    docs.push({
+      ref: `char:${item.id}`,
+      kind: 'guide',
+      title: item.actor && item.actor !== item.name ? `${item.name} — ${item.actor}` : item.name,
+      fields: [
+        [3.5, `${item.name} ${item.aka ?? ''} ${item.ru ?? ''}`],
+        [3, item.actor ?? ''],
+        [1, `персонаж герой актёр актер роль озвучка character actor cast ${group?.ru ?? ''} ${item.station ?? ''} ${item.bio ?? ''} ${item.secret ?? ''}`],
+      ],
+      boost: item.group === 'credit' || item.group === 'radio' ? 2 : 12,
+    });
+  }
   for (const item of WEAPONS) docs.push({ ref: `weapon:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `оружие weapon ${item.sub} ${item.where}`]], boost: 16 });
   for (const item of UNIQUE_WEAPONS) docs.push({ ref: `unique:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `уникальное оружие unique weapon ${item.how}`]], boost: 14 });
   for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });

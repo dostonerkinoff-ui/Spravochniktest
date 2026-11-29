@@ -15,6 +15,8 @@ import { useStoryProgress } from './Missions';
 import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
 const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string }[] = [
+  { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто и кто играет', subEn: 'Who is who and who plays them' },
+  { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Условия и отметки', subEn: 'Conditions and a tracker' },
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики и где взять', subEn: 'Stats and where to get it' },
   { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые и каталог', subEn: 'The fastest and the catalogue' },
   { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'Комбинации и как открыть', subEn: 'Inputs and how to unlock' },

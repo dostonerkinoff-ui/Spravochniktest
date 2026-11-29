@@ -185,6 +185,45 @@ test('random events and easter eggs say what to do, behind spoiler protection', 
   await expect(atm.getByRole('heading', { name: 'Что делать' })).toHaveCount(0);
 });
 
+test('characters can be searched by name, performer and word, with story twists closed', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: /Персонажи/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Персонажи' })).toBeVisible();
+  const search = page.getByRole('searchbox', { name: 'Поиск по персонажам' });
+
+  // By performer.
+  await search.fill('Stephen Root');
+  await expect(page.getByText('Найдено: 1')).toBeVisible();
+  await page.locator('#g-brian-heder summary').click();
+  await expect(page.locator('#g-brian-heder')).toContainText('Контрабандист старой школы');
+  await expect(page.locator('#g-brian-heder')).toContainText('Несколько источников');
+
+  // By a Russian word in the description, in any of its forms.
+  await search.fill('мотель');
+  await expect(page.locator('#g-vicki')).toBeVisible();
+  await expect(page.locator('#g-linda')).toBeVisible();
+
+  // A twist stays closed until asked for, although the record is found by it.
+  await search.fill('niko');
+  await expect(page.getByText('Найдено: 1')).toBeVisible();
+  await page.locator('#g-the-hitman summary').click();
+  await expect(page.locator('#g-the-hitman')).not.toContainText('Niko Bellic');
+  await page.locator('#g-the-hitman').getByRole('button', { name: 'Показать спойлер' }).click();
+  await expect(page.locator('#g-the-hitman')).toContainText('Niko Bellic');
+
+  // Radio hosts are found by the real name behind them.
+  await search.fill('lana del rey');
+  await expect(page.locator('#g-air-delta-dawne')).toContainText('Back Country Radio');
+
+  // The app-wide search finds a character by the performer and opens the record.
+  await page.goto('/');
+  await page.getByRole('button', { name: /Найти место/ }).click();
+  await page.getByRole('searchbox').first().fill('Taryn Manning');
+  await page.getByRole('button', { name: /Vicki — Taryn Manning/ }).click();
+  await expect(page.locator('#g-vicki')).toHaveAttribute('open', '');
+  await expect(page.locator('#g-vicki')).toContainText('Starlet');
+});
+
 test('tools work on real data: nearby, route and money', async ({ page }) => {
   await open(page);
   await tab(page, 'Инструменты').click();
