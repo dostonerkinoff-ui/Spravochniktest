@@ -223,6 +223,7 @@ const precache = [
 // LEONIDA companion data and install assets are pinned too, when the build contains them.
 for (const file of [
   "data/leonida/points.v1.json",
+  "data/leonida/descriptions.ru.v1.json",
   "assets/leonida/poster.webp",
   "manifest.webmanifest",
   "icons/leonida.svg",

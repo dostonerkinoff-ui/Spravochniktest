@@ -6,6 +6,7 @@ import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { formatPosition } from '../geo/coordinates';
 import { formatNumber, useL, useLangStore } from '../i18n';
 import { buildDocs } from '../search/docs';
+import { useDescriptions } from '../data/descriptions';
 import { buildIndex, search, type DocKind, type SearchHit } from '../search/engine';
 import { detectActions, type SearchAction } from '../search/intent';
 import { clearHistory, closeSearch, go, pushHistory, useCompanion, type GuideId, type Section, type ToolId } from '../store';
@@ -53,6 +54,7 @@ export function SearchOverlay() {
   const found = useCompanion((state) => state.found);
   const notes = useUserStore((state) => state.notes);
   const [query, setQuery] = useState(seed);
+  const russian = useDescriptions((state) => state.ru);
   const [scope, setScope] = useState<Scope>('all');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -67,8 +69,8 @@ export function SearchOverlay() {
   }, []);
 
   const index = useMemo(
-    () => buildIndex(buildDocs(data.all, new Map(notes.map((note) => [note.placeId, note.text])))),
-    [data.all, notes],
+    () => buildIndex(buildDocs(data.all, new Map(notes.map((note) => [note.placeId, note.text])), russian)),
+    [data.all, notes, russian],
   );
   const trimmed = query.trim();
   const hits = useMemo<SearchHit[]>(

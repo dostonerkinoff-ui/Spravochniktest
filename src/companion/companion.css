@@ -908,6 +908,33 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+.lz-translated {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 10px;
+}
+.lz-original {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+  background: color-mix(in srgb, var(--tide) 55%, transparent);
+  border-radius: 0 10px 10px 0;
+}
+.lz-original small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.lz-original p {
+  color: var(--mist);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
 .lz-spoiler {
   display: grid;
   gap: 10px;

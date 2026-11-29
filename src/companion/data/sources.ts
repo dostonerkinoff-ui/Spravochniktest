@@ -39,6 +39,23 @@ export const SOURCES: SourceEntry[] = [
     checked: '2026-11-29',
   },
   {
+    id: 'ru-descriptions',
+    name: 'Русский перевод описаний объектов',
+    url: null,
+    kindRu: 'Машинный перевод описаний с английского',
+    kindEn: 'Machine translation of the descriptions from English',
+    useRu: '3 370 описаний: показываются при русском языке с пометкой «Переведено», оригинал открывается кнопкой',
+    useEn: '3,370 descriptions: shown when Russian is chosen, marked as translated, with the original one tap away',
+    license: 'Как у исходного файла',
+    termsRu:
+      'Перевод сделан Claude по описаниям из файла владельца; это производный текст с тем же статусом, что и у исходного файла, и он будет убран вместе с ним. Оригинал не изменён. Названия мест, машин, оружия и карточек оставлены как в игре. Цифры, коды и суммы сверены с оригиналом автоматически при сборке; смысл перевода человеком не проверялся.',
+    termsEn:
+      'Made by Claude from the descriptions in the owner file; a derived text with the same standing as that file, to be removed together with it. The original is unchanged. Names of places, vehicles, weapons and cards are kept as in the game. Numbers, codes and sums are checked against the original at build time; the meaning has not been reviewed by a person.',
+    automated: 'file',
+    status: 'in-use',
+    checked: '2026-11-29',
+  },
+  {
     id: 'leonida-atlas',
     name: 'Leonida Atlas (navanem/gta6-leonida-atlas)',
     url: 'https://github.com/navanem/gta6-leonida-atlas',

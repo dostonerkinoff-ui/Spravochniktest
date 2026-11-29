@@ -17,7 +17,7 @@ import { registerLeonida } from './bootstrap';
 import { CompanionDataProvider, computeStats, computeTowns, splitLeonida, type CompanionData } from './context';
 import { sortKinds } from './data/categories';
 import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
-import { useL } from './i18n';
+import { useL, useLangStore } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
 import { IS_PREVIEW, openPlace } from './ui/actions';
 import { BaseManager } from './ui/BaseManager';
@@ -28,6 +28,7 @@ import { Icon, type IconName } from './ui/Icon';
 import { LayersSheet } from './ui/LayersSheet';
 import { MapScreen } from './ui/MapScreen';
 import { restorePoster } from './poster';
+import { loadDescriptions, useDescriptions } from './data/descriptions';
 import { Missions } from './ui/Missions';
 import { MyGame, PosterPage } from './ui/MyGame';
 import { PointSheet } from './ui/PointSheet';
@@ -128,6 +129,13 @@ export default function CompanionApp() {
   const workspaceRevision = useWorkspaceStore((state) => state.revision);
   const offline = usePersistenceStore((state) => state.offline);
   const scroll = useRef<HTMLDivElement>(null);
+  const lang = useLangStore((state) => state.lang);
+  const russian = useDescriptions((state) => state.ru);
+
+  // Russian descriptions are a separate file: fetched only when Russian is the chosen language.
+  useEffect(() => {
+    if (lang === 'ru') void loadDescriptions();
+  }, [lang]);
 
   const data = useMemo<CompanionData>(() => {
     const all = [...places, ...markers.map(markerToPlace)];
@@ -146,12 +154,13 @@ export default function CompanionApp() {
         found: foundSet,
         favorites: new Set(favorites.map((item) => item.placeId)),
         notes: new Set(notes.map((item) => item.placeId)),
+        russian,
       },
       stats: computeStats(leonida, foundSet),
       kinds: sortKinds([...kinds]),
       towns: computeTowns(leonida),
     };
-  }, [places, markers, found, favorites, notes]);
+  }, [places, markers, found, favorites, notes, russian]);
 
   useEffect(() => {
     document.title = 'LEONIDA — GTA VI Companion';

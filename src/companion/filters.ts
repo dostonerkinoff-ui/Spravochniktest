@@ -1,6 +1,7 @@
 import type { Place } from '../domain/types';
 import { categoryDef, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
+import { russianText } from './data/descriptions';
 import { datasetOf, kindOf, type Dataset } from './data/points';
 import { queryTokens } from './search/engine';
 import { normalizeText, tokenize } from './search/text';
@@ -41,6 +42,8 @@ export interface FilterContext {
   found: ReadonlySet<string>;
   favorites: ReadonlySet<string>;
   notes: ReadonlySet<string>;
+  /** Russian descriptions, once loaded: a text filter matches them as well as the originals. */
+  russian?: ReadonlyMap<string, string> | null;
 }
 
 export function activeFilterCount(filters: CompanionFilters): number {
@@ -58,17 +61,27 @@ export function activeFilterCount(filters: CompanionFilters): number {
   );
 }
 
-const haystacks = new WeakMap<Place, string>();
-function haystack(place: Place): string {
-  let value = haystacks.get(place);
-  if (value === undefined) {
-    const kind = kindOf(place);
-    const category = kind ? categoryDef(kind) : null;
-    value = ` ${tokenize(
-      [place.title, place.description, place.region, place.id, category?.ru, category?.en, ...(category?.syn ?? []), ...place.tags].join(' '),
-    ).join(' ')} `;
-    haystacks.set(place, value);
-  }
+type Russian = ReadonlyMap<string, string> | null;
+const haystacks = new WeakMap<Place, { russian: Russian; value: string }>();
+function haystack(place: Place, russian: Russian): string {
+  const cached = haystacks.get(place);
+  if (cached && cached.russian === russian) return cached.value;
+  const kind = kindOf(place);
+  const category = kind ? categoryDef(kind) : null;
+  const value = ` ${tokenize(
+    [
+      place.title,
+      place.description,
+      russianText(place, russian),
+      place.region,
+      place.id,
+      category?.ru,
+      category?.en,
+      ...(category?.syn ?? []),
+      ...place.tags,
+    ].join(' '),
+  ).join(' ')} `;
+  haystacks.set(place, { russian, value });
   return value;
 }
 
@@ -103,7 +116,7 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
     if (filters.withNotes && !context.notes.has(place.id)) return false;
     if (filters.withDescription && !place.description) return false;
     if (terms.length) {
-      const text = haystack(place);
+      const text = haystack(place, context.russian ?? null);
       const matches = (list: string[]) => list.every((term) => text.includes(` ${term}`));
       if (!matches(terms) && !matches(rawTerms)) return false;
     }

@@ -5,6 +5,7 @@ import { explorerPath } from '../../features/explorer/public-path';
 import { saveLocal, useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
+import { describe, useDescriptions } from '../data/descriptions';
 import { datasetOf, kindOf, leonidaMeta } from '../data/points';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { nearest } from '../geo/nearby';
@@ -74,6 +75,7 @@ export function PointSheet() {
   const inDraft = useCompanion((state) => (selectedId ? state.routeDraft.includes(selectedId) : false));
   const favorite = useUserStore((state) => state.favorites.some((item) => item.placeId === selectedId));
   const [expanded, setExpanded] = useState(false);
+  const russian = useDescriptions((state) => state.ru);
   const kindName = usePlaceKindName();
   const place = selectedId ? data.byId.get(selectedId) : undefined;
   useEffect(() => setExpanded(false), [selectedId]);
@@ -99,6 +101,7 @@ export function PointSheet() {
   const look = placeLook(place);
   const hidden = Boolean(category?.spoiler && place.description && spoilerLevel === 0 && !revealed);
   const meta = leonidaMeta();
+  const described = describe(place, lang, russian);
 
   return (
     <>
@@ -204,15 +207,37 @@ export function PointSheet() {
                     </button>
                   </div>
                 ) : (
-                  <p className="lz-desc" lang={dataset === 'personal' ? undefined : 'en'}>
-                    {place.description}
-                  </p>
+                  <>
+                    <p
+                      className="lz-desc"
+                      lang={dataset === 'personal' ? undefined : described.translated ? 'ru' : 'en'}
+                    >
+                      {described.text}
+                    </p>
+                    {described.translated ? (
+                      <>
+                        <div className="lz-translated">
+                          <Status color="#8fb8ff" icon="language">
+                            Переведено с английского
+                          </Status>
+                          <span className="lz-meta">перевод Claude, машинный</span>
+                        </div>
+                        <div className="lz-original">
+                          <small>Оригинал</small>
+                          <p lang="en">{described.original}</p>
+                        </div>
+                        <p className="lz-meta" style={{ marginTop: 8 }}>
+                          Перевод может быть неточным. Названия оставлены как в игре, цифры и коды сверены с
+                          оригиналом.
+                        </p>
+                      </>
+                    ) : dataset !== 'personal' && lang === 'ru' ? (
+                      <p className="lz-meta" style={{ marginTop: 6 }}>
+                        Перевода пока нет: описание показано как в источнике, на английском.
+                      </p>
+                    ) : null}
+                  </>
                 )}
-                {place.description && dataset === 'leonida' && lang === 'ru' && !hidden ? (
-                  <p className="lz-meta" style={{ marginTop: 6 }}>
-                    Описание приведено как в исходной базе, на английском.
-                  </p>
-                ) : null}
               </div>
 
               <NoteEditor key={place.id} place={place} />

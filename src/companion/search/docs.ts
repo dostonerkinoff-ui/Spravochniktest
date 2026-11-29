@@ -1,6 +1,7 @@
 import type { Place } from '../../domain/types';
 import { CATEGORIES, GROUPS, categoryDef, groupDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
+import { russianText } from '../data/descriptions';
 import { buildGuideDocs } from '../guide';
 import { TOOLS } from '../tools/registry';
 import type { SearchDoc } from './engine';
@@ -29,7 +30,11 @@ const GROUP_WORDS: Record<string, string> = {
 };
 
 /** One document per searchable thing. Titles here are for scoring; screens render their own. */
-export function buildDocs(all: readonly Place[], notes: ReadonlyMap<string, string>): SearchDoc[] {
+export function buildDocs(
+  all: readonly Place[],
+  notes: ReadonlyMap<string, string>,
+  russian: ReadonlyMap<string, string> | null = null,
+): SearchDoc[] {
   const docs: SearchDoc[] = [...SECTION_DOCS, ...buildGuideDocs()];
   for (const tool of TOOLS)
     docs.push({ ref: tool.id, kind: 'tool', title: tool.ru, fields: [[4, `${tool.ru} ${tool.en}`], [2.5, tool.keywords], [1, `${tool.ruHint} ${tool.enHint}`]], boost: 35 });
@@ -64,6 +69,8 @@ export function buildDocs(all: readonly Place[], notes: ReadonlyMap<string, stri
         [3, place.title],
         [1.5, category ? `${category.ru} ${category.en}` : place.tags.join(' ')],
         [1, place.description],
+        // Machine-translated wording, so a Russian query finds the record too.
+        [1, russianText(place, russian)],
         [1, place.region],
         [1.5, place.id],
         [1, notes.get(place.id) ?? ''],

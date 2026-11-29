@@ -104,6 +104,36 @@ test('spoiler protection hides risky descriptions until asked', async ({ page })
   await expect(sheet.getByText(/Chapter 1/)).toHaveCount(0);
   await sheet.getByRole('button', { name: 'Показать спойлер' }).click();
   await expect(sheet.getByText(/first safehouse, in Chapter 1/)).toBeVisible();
+  await expect(sheet.getByText(/Первое убежище Jason и Lucia, в главе 1/)).toBeVisible();
+});
+
+test('descriptions are in Russian, marked as translated, with the original underneath', async ({ page }) => {
+  await open(page, '/?place=safe-087');
+  const sheet = placeSheet(page, 'Safe: Balsero');
+  await sheet.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
+  // Safe codes count as spoilers, so neither language is shown before the reader asks.
+  await expect(sheet.getByText(/5721/)).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Показать спойлер' }).click();
+  await expect(sheet.getByText('В офисе на втором этаже склада. Код: 5721.')).toBeVisible();
+  await expect(sheet.getByText('Переведено с английского')).toBeVisible();
+  await expect(sheet.getByText('перевод Claude, машинный')).toBeVisible();
+  const original = sheet.locator('.lz-original');
+  await expect(original).toContainText('Оригинал');
+  await expect(original).toContainText('In the upstairs office of the warehouse. Code: 5721.');
+  await page.keyboard.press('Escape');
+
+
+  // English shows the description exactly as supplied, with no translation mark.
+  await tab(page, 'Моя игра').click();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('group', { name: 'Язык' }).getByRole('button', { name: 'English' }).click();
+  await page.goto('/?place=safe-087');
+  const english = placeSheet(page, 'Safe: Balsero');
+  await english.getByRole('button', { name: 'Description, note and nearby' }).click();
+  await english.getByRole('button', { name: 'Show spoiler' }).click();
+  await expect(english.getByText('In the upstairs office of the warehouse. Code: 5721.')).toBeVisible();
+  await expect(english.getByText('Переведено с английского')).toHaveCount(0);
+  await expect(english.locator('.lz-original')).toHaveCount(0);
 });
 
 test('tools work on real data: nearby, route and money', async ({ page }) => {

@@ -28,6 +28,7 @@
     "build:basemap": "node scripts/build-leonida-atlas-basemap.mjs",
     "test:fork": "node scripts/test-fork.mjs",
     "data:import": "node scripts/import-leonida-points.mjs",
+    "data:descriptions": "node scripts/build-leonida-descriptions.mjs",
     "icons:build": "node scripts/build-leonida-icons.mjs && node scripts/build-leonida-pwa-assets.mjs",
     "build:preview": "node scripts/build-leonida-preview.mjs"
   },
