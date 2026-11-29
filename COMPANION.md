@@ -119,8 +119,26 @@ and the radio, podcast and TV voices, each with the credited performer.
   words; where nobody has described a role, the record says so.
 - Anything that gives the story away sits in `secret` and opens on request (automatically at
   spoiler level 2). It is searchable but not shown.
-- A record links to the missions whose guide names the character (whole-word match on the
-  `find` words), to the character's side-mission line and to the encounter on the map.
+- An open record has a section "Где встречается" (where they appear): tappable rows for story
+  missions, the character's side-mission line, encounters and map points. A mission or side
+  line opens with "Back" returning to the same card; a place opens as a card over the page.
+  The lookup is in `src/companion/guide/whereabouts.ts` and has no UI in it, so it is tested
+  directly.
+- Story-mission links come from two places. `APPEARS` in `characters.ts` holds, by character
+  name, the missions whose description on the GTA Wiki mission list names the character or
+  which sit under the character as their giver (source `wiki-missions`). The page was read
+  twice, mission by mission and name by name, and a link was kept only where both readings
+  agreed. On top of that, a mission is linked when its guide in the app names the character
+  (whole-word match on the `find` words). The card says the list may be incomplete.
+- Map points are matched by the same `find` words against the title and description of a
+  point. `not` lists phrases that belong to a namesake (a collectible card "Kyle Lewicki" is
+  not Kyle McKittrick). The first six points are listed; the rest are summed up.
+- The two leads get one row to the full mission list with the number of missions played as
+  them, instead of some seventy rows. Radio hosts have no such section.
+- Known gap: the wiki, PowerPyx and GTABase list a story mission "Blood Sweat and Gear"
+  (chapter 4, Lucia, with Nate) that the app's 91-mission list does not have, and the wiki
+  lists "If the Clothes Fit" in chapter 1 where PowerPyx and GTABase have the optional job
+  "Get Lucia's Clothes". Neither is added yet, so neither is linked.
 - No portraits: images of the characters are Rockstar artwork.
 
 ## What to do at random events and easter eggs

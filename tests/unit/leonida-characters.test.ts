@@ -1,12 +1,19 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildGuideDocs } from '../../src/companion/guide';
-import { CHARACTERS, CHARACTER_GROUPS, findCharacters, mentions } from '../../src/companion/guide/characters';
+import { APPEARS_UNMATCHED, CHARACTERS, CHARACTER_GROUPS, findCharacters, mentions, missionNameKey } from '../../src/companion/guide/characters';
 import { EVENT_GUIDES } from '../../src/companion/guide/events';
 import { MISSIONS } from '../../src/companion/guide/missions';
 import { SIDE_LINES } from '../../src/companion/guide/side';
 import { guideSource } from '../../src/companion/guide/sources';
+import { whereabouts } from '../../src/companion/guide/whereabouts';
 
 const byName = (name: string) => CHARACTERS.find((item) => item.name === name)!;
+
+const base = JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')) as { points: [string, string, number, number, number, string | null][] };
+const places = base.points.map((point) => ({ id: point[0], title: point[1], description: point[5] }));
+const placeById = new Map(places.map((place) => [place.id, place]));
+const where = (name: string) => whereabouts(byName(name), places, placeById);
 
 describe('characters', () => {
   it('has unique ids, known groups, sources and working links', () => {
@@ -78,5 +85,55 @@ describe('characters', () => {
     const docs = buildGuideDocs().filter((doc) => doc.ref.startsWith('char:'));
     expect(docs.length).toBe(CHARACTERS.length);
     expect(docs.find((doc) => doc.ref === 'char:brian-heder')!.title).toBe('Brian Heder — Stephen Root');
+  });
+
+  it('links every named mission to a real one', () => {
+    expect(APPEARS_UNMATCHED).toEqual([]);
+    const keys = new Set(MISSIONS.map((mission) => missionNameKey(mission.name)));
+    for (const item of CHARACTERS) {
+      for (const name of item.in ?? []) expect(keys.has(missionNameKey(name)), `${item.id}: ${name}`).toBe(true);
+      if (item.in?.length) expect(item.src.length, item.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('shows where a character appears: missions, side missions, encounters, map points', () => {
+    // The example from the request: the card has to lead to the mission.
+    expect(where('Benedict Halifax').missions.map((mission) => mission.name)).toEqual(['Dubious Provenance']);
+    expect(byName('Benedict Halifax').src).toContain('wiki-missions');
+
+    const raul = where('Raul Bautista');
+    expect(raul.missions.length).toBeGreaterThan(15);
+    expect(raul.missions.map((mission) => mission.n)).toEqual([...raul.missions.map((mission) => mission.n)].sort((a, b) => a - b));
+
+    const kenton = where('Kenton Rees');
+    expect(kenton.missions.map((mission) => mission.name)).toContain('Island Dreams');
+    expect(kenton.sides.map((line) => line.id)).toEqual(['kenton']);
+    expect(kenton.places.length).toBeGreaterThan(20);
+
+    const shirley = where('Shirley Baker');
+    expect(shirley.events.map((entry) => entry.guide.id)).toContain('shirley');
+    // A point that already opens through its encounter is not listed twice.
+    const viaEvents = new Set(shirley.events.flatMap((entry) => entry.guide.points));
+    expect(shirley.places.some((place) => viaEvents.has(place.id))).toBe(false);
+
+    // Credit-only roles get their missions from the mission list too.
+    expect(where('Senator Camila Fuentes').missions.map((mission) => mission.name)).toContain('VCIA Takedown');
+  });
+
+  it('counts the missions of the two leads and keeps namesakes out', () => {
+    const total = MISSIONS.length;
+    const jason = where('Jason Duval');
+    const lucia = where('Lucia Caminos');
+    expect(jason.played).toBe(MISSIONS.filter((mission) => mission.who === 'J' || mission.who === 'JL').length);
+    expect(lucia.played).toBe(MISSIONS.filter((mission) => mission.who === 'L' || mission.who === 'JL').length);
+    expect(jason.played).toBeLessThanOrEqual(total);
+    expect(where('Benedict Halifax').played).toBe(0);
+
+    // Collectible cards carry other people's names.
+    expect(where('Kyle McKittrick').places.some((place) => place.title.includes('Lewicki'))).toBe(false);
+    expect(where('Dodo Noah').places.some((place) => place.title.includes('Noah Marcus'))).toBe(false);
+    expect(where('Nicole Park').places).toEqual([]);
+    expect(where('Brian Heder').places.some((place) => place.title.includes('Fridge'))).toBe(false);
+    expect(where('Lori Heder').places.some((place) => place.title.includes('Lori Scott'))).toBe(false);
   });
 });

@@ -86,6 +86,8 @@ interface CompanionState {
   guide: GuideId | null;
   /** A record to scroll to and open on the current guide page, e.g. a glitch id. */
   guideFocus: string | null;
+  /** The guide record a mission or side-mission page was opened from: "Back" returns to it. */
+  origin: { section: Section; guide: GuideId; guideFocus: string } | null;
   page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | 'base' | null;
   /** Set when the credits page was opened from a record: its sources come first, Back returns there. */
   sourceFocus: { ids: string[]; back: { section: Section; page: CompanionState['page']; placeId: string | null } } | null;
@@ -126,6 +128,7 @@ export const useCompanion = create<CompanionState>(() => ({
   missionId: null,
   guide: null,
   guideFocus: null,
+  origin: null,
   page: null,
   sourceFocus: null,
   needsBase: false,
@@ -358,7 +361,14 @@ export async function hydrateCompanion(): Promise<void> {
 // ---------- navigation ----------
 
 export function go(section: Section, extra: Partial<CompanionState> = {}): void {
-  set({ section, returnTo: null, page: null, sourceFocus: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, ...extra });
+  set({ section, returnTo: null, page: null, sourceFocus: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, origin: null, ...extra });
+}
+
+/** "Back" on a mission or side-mission page: to the record that led here, else to the mission list. */
+export function backFromMission(): void {
+  const origin = get().origin;
+  if (origin) go(origin.section, { guide: origin.guide, guideFocus: origin.guideFocus });
+  else go('missions');
 }
 
 export function openSearch(seed = ''): void {

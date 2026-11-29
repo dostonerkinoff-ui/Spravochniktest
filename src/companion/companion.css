@@ -1700,3 +1700,19 @@
   border-radius: 50%;
   color: var(--mist);
 }
+
+/* Character card: where the character appears */
+.lz-where {
+  margin-top: 14px;
+}
+.lz-where .lz-h4 {
+  margin: 0 0 8px;
+}
+.lz-where .lz-panel {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.lz-where .lz-row {
+  min-height: 56px;
+  padding: 8px 12px;
+  text-align: left;
+}

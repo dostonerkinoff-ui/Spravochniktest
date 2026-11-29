@@ -42,8 +42,14 @@ export interface Character {
   side?: string;
   /** "What to do" guide of the encounter with this character. */
   event?: string;
-  /** Words that find the character in the mission texts. */
+  /** Set for the two leads: the mission letter of the character you play as. */
+  plays?: 'J' | 'L';
+  /** Story missions the sources name for this character, by mission name. */
+  in?: string[];
+  /** Words that find the character in mission, side-mission and encounter texts and on the map. */
   find?: string[];
+  /** Phrases with the same word that mean somebody else, e.g. a namesake on a collectible card. */
+  not?: string[];
   conf: Confidence;
   src: SourceId[];
 }
@@ -84,54 +90,54 @@ function who(name: string, group: CharacterGroup, actor: string | undefined, bio
 
 const PEOPLE: Character[] = [
   // ----- protagonists -----
-  who('Jason Duval', 'lead', 'Dylan Rourke', 'Вырос среди мошенников и мелких преступников, отслужил в армии и теперь работает на наркоторговцев на островах Leonida Keys. Один из двух героев, за которых вы играете: ведёт первую главу, начиная с миссии Gone Fishing.', { ru: 'Джейсон Дюваль Джейсон', find: [] }),
-  who('Lucia Caminos', 'lead', 'Manni L. Perez', 'Родом из Liberty City. Попала в тюрьму, защищая семью, и хочет лучшей жизни для матери. Игра начинается с её освобождения в миссии Prologue; она ведёт большую часть второй главы.', { ru: 'Люсия Лусия Каминос', find: [] }),
+  who('Jason Duval', 'lead', 'Dylan Rourke', 'Вырос среди мошенников и мелких преступников, отслужил в армии и теперь работает на наркоторговцев на островах Leonida Keys. Один из двух героев, за которых вы играете: ведёт первую главу, начиная с миссии Gone Fishing.', { plays: 'J', in: ['Gone Fishing'], ru: 'Джейсон Дюваль Джейсон', find: [] }),
+  who('Lucia Caminos', 'lead', 'Manni L. Perez', 'Родом из Liberty City. Попала в тюрьму, защищая семью, и хочет лучшей жизни для матери. Игра начинается с её освобождения в миссии Prologue; она ведёт большую часть второй главы.', { plays: 'L', in: ['Prologue'], ru: 'Люсия Лусия Каминос', find: [] }),
 
   // ----- Leonida Keys -----
-  who('Brian Heder', 'keys', 'Stephen Root', 'Контрабандист старой школы, держит лодочную верфь на Leonida Keys. Пускает Jason жить в один из своих домов в обмен на помощь с должниками и даёт большинство заданий первой главы.', { ru: 'Брайан Хедер', find: ['Brian'] }),
-  who('Lori Heder', 'keys', 'Orlagh Cassidy', 'Третья жена Brian, вместе с ним ведёт дела на верфи. Называет себя «неофициальной тётей» Jason.', { ru: 'Лори Хедер', find: ['Lori'] }),
-  who('Cal', 'keys', 'Bobby Moynihan', 'Друг Jason и помощник Brian. Подозрителен ко всему на свете, сидит дома и слушает переговоры береговой охраны.', { aka: 'Cal Hampton', ru: 'Кэл Хэмптон', side: 'cal', find: ['Cal'] }),
-  who('Donnie', 'keys', 'Brad Carter', 'Пилот Brian: сбрасывает груз с воздуха. Даёт задание Clear Skies.', { ru: 'Донни', secret: 'В миссии Gone Fishing сброс срывается, и Jason вытаскивает Donnie из лагеря банды Kingfishers на болоте.', find: ['Donnie'] }),
-  who('Arnold', 'keys', 'Caesar Samayoa', 'Давний посредник Brian. Перестал выходить на связь после стычки с бандой Kingfishers.', { ru: 'Арнольд', secret: 'В миссии Hey Arnold! его судьбу решает игрок.', find: ['Arnold'] }),
-  who('Joey', 'keys', 'Michael S. King', 'Работает в автосервисе Coastal Auto Care, где Jason чинит свой Ganado в миссии Just a Scratch.', { ru: 'Джоуи', find: ['Joey'] }),
-  who('Mandy', 'keys', 'Lexie Shoaibi', 'Снимает жильё у Brian на Keys и неравнодушна к Jason. В миссии Pipework у неё засорилась раковина.', { ru: 'Мэнди', find: ['Mandy'] }),
-  who('Kenton Rees', 'keys', 'Machel Montano', 'Держит дайв-туры Island Dreams на Key Lento и ищет сокровища: зовёт Jason на подводные поиски.', { ru: 'Кентон Риз', side: 'kenton', find: ['Kenton'] }),
+  who('Brian Heder', 'keys', 'Stephen Root', 'Контрабандист старой школы, держит лодочную верфь на Leonida Keys. Пускает Jason жить в один из своих домов в обмен на помощь с должниками и даёт большинство заданий первой главы.', { ru: 'Брайан Хедер', not: ['Brian Bradley'], find: ['Brian', 'Heders'] }),
+  who('Lori Heder', 'keys', 'Orlagh Cassidy', 'Третья жена Brian, вместе с ним ведёт дела на верфи. Называет себя «неофициальной тётей» Jason.', { ru: 'Лори Хедер', not: ['Lori Scott'], find: ['Lori', 'Heders'] }),
+  who('Cal', 'keys', 'Bobby Moynihan', 'Друг Jason и помощник Brian. Подозрителен ко всему на свете, сидит дома и слушает переговоры береговой охраны.', { in: ['Gone Fishing', 'Feng Shui'], aka: 'Cal Hampton', ru: 'Кэл Хэмптон', side: 'cal', find: ['Cal'] }),
+  who('Donnie', 'keys', 'Brad Carter', 'Пилот Brian: сбрасывает груз с воздуха. Даёт задание Clear Skies.', { in: ['Gone Fishing', 'Clear Skies'], ru: 'Донни', secret: 'В миссии Gone Fishing сброс срывается, и Jason вытаскивает Donnie из лагеря банды Kingfishers на болоте.', find: ['Donnie'] }),
+  who('Arnold', 'keys', 'Caesar Samayoa', 'Давний посредник Brian. Перестал выходить на связь после стычки с бандой Kingfishers.', { in: ['Hey Arnold!'], ru: 'Арнольд', secret: 'В миссии Hey Arnold! его судьбу решает игрок.', find: ['Arnold'] }),
+  who('Joey', 'keys', 'Michael S. King', 'Работает в автосервисе Coastal Auto Care, где Jason чинит свой Ganado в миссии Just a Scratch.', { in: ['Just a Scratch'], ru: 'Джоуи', find: ['Joey'] }),
+  who('Mandy', 'keys', 'Lexie Shoaibi', 'Снимает жильё у Brian на Keys и неравнодушна к Jason. В миссии Pipework у неё засорилась раковина.', { in: ['Pipework'], ru: 'Мэнди', find: ['Mandy'] }),
+  who('Kenton Rees', 'keys', 'Machel Montano', 'Держит дайв-туры Island Dreams на Key Lento и ищет сокровища: зовёт Jason на подводные поиски.', { in: ['Island Dreams'], ru: 'Кентон Риз', side: 'kenton', find: ['Kenton'] }),
   who('Shirley Baker', 'keys', 'Carolee Carmello', 'Соседка Jason на Key Lento. В первой главе просит о двух одолжениях; позже они недоступны.', { ru: 'Ширли', side: 'shirley', event: 'shirley', find: ['Shirley'] }),
 
   // ----- Port Gellhorn and Kelly County -----
-  who('Vicki', 'gellhorn', 'Taryn Manning', 'Соседка Lucia по мотелю Starlet (номер 10), танцовщица в клубе Delights в Port Gellhorn. Знакомит Lucia с местными дельцами; в миссии Girls’ Trip просит достать обезболивающее.', { ru: 'Вики', find: ['Vicki'] }),
+  who('Vicki', 'gellhorn', 'Taryn Manning', 'Соседка Lucia по мотелю Starlet (номер 10), танцовщица в клубе Delights в Port Gellhorn. Знакомит Lucia с местными дельцами; в миссии Girls’ Trip просит достать обезболивающее.', { in: ['Girls’ Trip'], ru: 'Вики', find: ['Vicki'] }),
   who('Linda', 'gellhorn', 'Lisa Emery', 'Управляющая мотелем Starlet в округе Kelly County.', { ru: 'Линда', conf: 'single', src: ['gtabase-chars'], secret: 'В этот мотель Lucia привозит Jason восстанавливаться.', find: ['Linda'] }),
-  who('Dunk', 'gellhorn', 'Brad Fleischer', 'Мелкий торговец из трейлера в Port Gellhorn, знакомый Vicki. Едет с Lucia в миссии Slam Dunk; после неё скупает товар.', { ru: 'Данк', side: 'dunk', find: ['Dunk'] }),
-  who('Dr. Bill', 'gellhorn', 'J. Anthony Crane', 'Врач на пенсии: через него Dunk доставал рецептурные обезболивающие. Появляется в миссии Slam Dunk.', { aka: 'Doctor Bill', ru: 'доктор Билл', find: ['Dr. Bill', 'Doctor Bill'] }),
-  who('Moses "Mo" Watkins', 'gellhorn', 'Aaron Morton', 'Механик из Port Gellhorn, скупает угнанные машины. После его задания в Watkins Auto Parts можно регистрировать машины.', { ru: 'Мозес Мо Уоткинс', side: 'moses', find: ['Moses'] }),
+  who('Dunk', 'gellhorn', 'Brad Fleischer', 'Мелкий торговец из трейлера в Port Gellhorn, знакомый Vicki. Едет с Lucia в миссии Slam Dunk; после неё скупает товар.', { in: ['Slam Dunk'], ru: 'Данк', side: 'dunk', find: ['Dunk'] }),
+  who('Dr. Bill', 'gellhorn', 'J. Anthony Crane', 'Врач на пенсии: через него Dunk доставал рецептурные обезболивающие. Появляется в миссии Slam Dunk.', { in: ['Slam Dunk'], aka: 'Doctor Bill', ru: 'доктор Билл', find: ['Dr. Bill', 'Doctor Bill'] }),
+  who('Moses "Mo" Watkins', 'gellhorn', 'Aaron Morton', 'Механик из Port Gellhorn, скупает угнанные машины. После его задания в Watkins Auto Parts можно регистрировать машины.', { in: ['Moses'], ru: 'Мозес Мо Уоткинс', side: 'moses', find: ['Moses'] }),
   who('Frankie Delight', 'gellhorn', 'Eric William Morris', 'Хозяин стрип-клуба Delights в Port Gellhorn, начальник Vicki.', { ru: 'Фрэнки', conf: 'single', src: ['gtabase-chars'], find: ['Frankie'] }),
   who('Wyman', 'gellhorn', 'David Stishan', 'Хозяин автосвалки Wyman’s World Auto Salvage Co.', { ru: 'Уайман', conf: 'single', src: ['gtabase-chars'], find: ['Wyman'] }),
   who('Raymond', 'gellhorn', 'Jaime Lincoln Smith', 'Держит наркопритон и связан с бандой San4San.', { ru: 'Рэймонд', conf: 'single', src: ['gtabase-chars'], find: ['Raymond'] }),
 
   // ----- Vice City -----
   who('Boobie Ike', 'vice', 'Mike Forbs', 'Местная легенда Vice City: недвижимость, стрип-клуб Jack of Hearts и студия звукозаписи. Вместе с Dre’Quan владеет лейблом Only Raw Records.', { ru: 'Буби Айк', find: ['Boobie'] }),
-  who('Dre’Quan', 'vice', 'Naiqui Macabroad', 'Уличный делец, который всегда хотел в музыку: с Boobie Ike ведёт лейбл Only Raw Records. В его клуб герои попадают в миссии Welcome to Vice City, первой в третьей главе.', { aka: 'Dre’Quan Priest, Dre\'Quan', ru: 'Дрекван Прист', find: ['Dre’Quan', "Dre'Quan"] }),
+  who('Dre’Quan', 'vice', 'Naiqui Macabroad', 'Уличный делец, который всегда хотел в музыку: с Boobie Ike ведёт лейбл Only Raw Records. В его клуб герои попадают в миссии Welcome to Vice City, первой в третьей главе.', { in: ['Welcome to Vice City'], aka: 'Dre’Quan Priest, Dre\'Quan', ru: 'Дрекван Прист', find: ['Dre’Quan', "Dre'Quan"] }),
   who('Bae-Luxe', 'vice', 'Hood Brat', 'Половина рэп-дуэта Real Dimez, подписанного на Only Raw Records.', { aka: 'Real Dimez', ru: 'Бэй-Люкс', find: ['Bae-Luxe', 'Real Dimez'] }),
   who('Roxy Rashad', 'vice', 'Krissy Celess', 'Вторая половина Real Dimez. Дружит с Bae-Luxe со школы: начинали с того, что трясли местных торговцев.', { aka: 'Real Dimez', ru: 'Рокси Рашад', find: ['Roxy'] }),
   who('DWNPLY', 'vice', 'Denzel Curry', 'Рэпер из Vice City: несколько лет назад записал хит с Real Dimez. Гость подкаста Drunk Kings.', { ru: 'Даунплей', find: ['DWNPLY'] }),
-  who('Katerina Rosselli', 'vice', 'Edwina Rai', 'Kat сидела с Lucia в одной камере, теперь она девушка Mattia Tauro и ждёт ребёнка. Герои встречаются с ней на яхте в миссии Day Release.', { aka: 'Kat', ru: 'Катерина Росселли Кэт', find: ['Kat', 'Katerina'] }),
-  who('Mattia Tauro', 'vice', 'Massi Pregoni', 'Состоятельный парень Kat со связями среди влиятельных людей; работает на Giorgio Gallo. Его предложение запускает миссию Tourist Trap.', { ru: 'Маттиа Тауро', find: ['Mattia'] }),
+  who('Katerina Rosselli', 'vice', 'Edwina Rai', 'Kat сидела с Lucia в одной камере, теперь она девушка Mattia Tauro и ждёт ребёнка. Герои встречаются с ней на яхте в миссии Day Release.', { in: ['Day Release'], aka: 'Kat', ru: 'Катерина Росселли Кэт', find: ['Kat', 'Katerina'] }),
+  who('Mattia Tauro', 'vice', 'Massi Pregoni', 'Состоятельный парень Kat со связями среди влиятельных людей; работает на Giorgio Gallo. Его предложение запускает миссию Tourist Trap.', { in: ['Day Release', 'Tourist Trap'], ru: 'Маттиа Тауро', find: ['Mattia'] }),
   who('Giorgio Gallo', 'vice', 'Sergio Castellitto', 'Богатый судовладелец из Vice City, начальник Mattia.', { ru: 'Джорджо Галло', conf: 'single', src: ['gtabase-chars'], find: ['Giorgio', 'Gallo'] }),
   who('Vinny Capsik', 'vice', 'Roger Wayne', 'Один из трёх специалистов, которые работают с Giorgio Gallo в поздней главе.', { ru: 'Винни Капсик', conf: 'single', src: ['gtabase-chars'], find: ['Vinny'] }),
-  who('Benedict Halifax', 'vice', 'Ian Scott McGregor', 'Торговец антиквариатом, выдаёт себя за британца. Работает с Evelyn Andrews в Capri; герои знакомятся с ним в миссии Dubious Provenance.', { ru: 'Бенедикт Галифакс', conf: 'single', src: ['gtabase-chars'], find: ['Benedict', 'Halifax'] }),
-  who('Evelyn Andrews', 'vice', 'Anne Carney', 'Хозяйка антикварного магазина Evelyn Andrews Antiques в Capri. Участвует в сделке со статуей в миссии Dubious Provenance.', { ru: 'Эвелин Эндрюс', conf: 'single', src: ['gtabase-chars'], find: ['Evelyn'] }),
+  who('Benedict Halifax', 'vice', 'Ian Scott McGregor', 'Торговец антиквариатом, выдаёт себя за британца. Работает с Evelyn Andrews в Capri; герои знакомятся с ним в миссии Dubious Provenance.', { in: ['Dubious Provenance'], ru: 'Бенедикт Галифакс', conf: 'single', src: ['gtabase-chars'], find: ['Benedict', 'Halifax'] }),
+  who('Evelyn Andrews', 'vice', 'Anne Carney', 'Хозяйка антикварного магазина Evelyn Andrews Antiques в Capri. Участвует в сделке со статуей в миссии Dubious Provenance.', { in: ['Dubious Provenance'], ru: 'Эвелин Эндрюс', conf: 'single', src: ['gtabase-chars'], find: ['Evelyn'] }),
   who('Abraham Gonzalez', 'vice', 'Nick Pupo', 'Адвокат из Vice City, фирма Lucretia Law Group.', { aka: 'Abe Gonzalez', ru: 'Абрахам Эйб Гонсалес', conf: 'single', src: ['gtabase-chars'], find: ['Abe', 'Abraham'] }),
   who('Santino', 'vice', 'Samuel Maria Gomez', 'Консьерж отеля Y Hotel на Ocean Beach, куда переезжают герои.', { ru: 'Сантино', conf: 'single', src: ['gtabase-chars'], find: ['Santino'] }),
   who('Manuel', 'vice', undefined, 'Знакомый Dre’Quan: добавляет Jason в чат уличных гонщиков Hit ’n’ Run VC.', { ru: 'Мануэль', conf: 'single', src: ['gtabase-chars'], find: ['Manuel'] }),
 
   // ----- crews -----
-  who('Raul Bautista', 'crews', 'Manny Perez', 'Опытный грабитель банков: ищет людей, готовых рисковать ради большого куша, и собирает команду для дела в Sinfrontera National Bank.', { ru: 'Рауль Баутиста', find: ['Raul'] }),
+  who('Raul Bautista', 'crews', 'Manny Perez', 'Опытный грабитель банков: ищет людей, готовых рисковать ради большого куша, и собирает команду для дела в Sinfrontera National Bank.', { in: ['Sinfrontera National Bank'], ru: 'Рауль Баутиста', find: ['Raul'] }),
   who('Karim', 'crews', 'Rafi Silver', 'Из команды Raul: отвечает за снаряжение и технику.', { ru: 'Карим', conf: 'single', src: ['gtabase-chars'], find: ['Karim'] }),
   who('Andrea', 'crews', 'Christine Spang', 'Из команды Raul: помогает готовить ограбление Sinfrontera.', { ru: 'Андреа', conf: 'single', src: ['gtabase-chars'], find: ['Andrea'] }),
   who('Felipe', 'crews', 'Alfredo Diaz', 'Из команды Raul: занят подготовкой перед банком.', { ru: 'Фелипе', conf: 'single', src: ['gtabase-chars'], find: ['Felipe'] }),
-  who('Nicole Park', 'crews', 'Sierra Katow', 'Специалист по безопасности, знает системы банка Sinfrontera. Raul хочет заполучить её в команду.', { ru: 'Николь Пак', conf: 'single', src: ['gtabase-chars'], find: ['Nicole'] }),
+  who('Nicole Park', 'crews', 'Sierra Katow', 'Специалист по безопасности, знает системы банка Sinfrontera. Raul хочет заполучить её в команду.', { ru: 'Николь Пак', conf: 'single', src: ['gtabase-chars'], not: ['Delights card: Nicole', 'Nicole card'], find: ['Nicole'] }),
   who('Kordell Grant', 'crews', 'Michael Jai White', 'Бодибилдер, руководит собственной командой: она собирается в зале Ajax Gym на Washington Beach.', { ru: 'Корделл Грант', find: ['Kordell'] }),
-  who('Nathan "Nate" Bozer', 'crews', 'Brendan Sagalow', 'Бодибилдер из зала Ajax Gym, человек Kordell Grant.', { ru: 'Нейт Нейтан Бозер', secret: 'В миссии Making Gainz в четвёртой главе Lucia втирается к нему в доверие, чтобы попасть в команду Kordell.', find: ['Nate'] }),
+  who('Nathan "Nate" Bozer', 'crews', 'Brendan Sagalow', 'Бодибилдер из зала Ajax Gym, человек Kordell Grant.', { in: ['Making Gainz'], ru: 'Нейт Нейтан Бозер', secret: 'В миссии Making Gainz в четвёртой главе Lucia втирается к нему в доверие, чтобы попасть в команду Kordell.', find: ['Nate'] }),
   who('Francisco "Cisco" Delgado', 'crews', 'Mario D’Leon', 'Бодибилдер из команды Kordell Grant.', { ru: 'Франсиско Сиско Дельгадо', conf: 'single', src: ['gtabase-chars'], find: ['Cisco'] }),
 
   // ----- Megamundo -----
@@ -141,7 +147,7 @@ const PEOPLE: Character[] = [
   who('Rafa de León Navarro', 'megamundo', 'Sebastian Montañez', 'Сын Andrés и Petra: не отрывается от игр на своём iFruit.', { aka: 'Rafa', ru: 'Рафа', conf: 'single', src: ['gtabase-chars'], find: ['Rafa'] }),
 
   // ----- police and officials -----
-  who('Captain Aldo Méndez', 'law', 'Chris McKinney', 'Офицер полиции Vice City. Появляется в миссии Tourist Trap.', { aka: 'Aldo Mendez', ru: 'капитан Альдо Мендес', secret: 'Издания называют его главным злодеем сюжета.', find: ['Méndez', 'Mendez'] }),
+  who('Captain Aldo Méndez', 'law', 'Chris McKinney', 'Офицер полиции Vice City. Появляется в миссии Tourist Trap.', { in: ['Tourist Trap'], aka: 'Aldo Mendez', ru: 'капитан Альдо Мендес', secret: 'Издания называют его главным злодеем сюжета.', find: ['Méndez', 'Mendez'] }),
   who('Deputy Sarah Fitzroy', 'law', 'Kelly Grago', 'Судя по званию, помощник шерифа. Кто она по сюжету, издания пока не уточняют.', { ru: 'Сара Фицрой', conf: 'single', src: CAST, find: ['Fitzroy'] }),
   who('Counselor Stefanie Gates', 'law', 'Kimberly S. Fairbanks', 'Соцработник службы исполнения наказаний Leonida.', { aka: 'Stefanie Gates', ru: 'Стефани Гейтс', conf: 'single', src: ['gtabase-chars'], find: ['Gates'] }),
 
@@ -165,10 +171,10 @@ const PEOPLE: Character[] = [
   who('Kirk', 'strangers', 'Jim Burke', 'Чудаковатый охотник с изуродованным лицом, одержим поисками Skunk Ape.', { ru: 'Кирк', side: 'kirk', event: 'skunk-ape-quest', conf: 'single', src: ['gtabase-chars'], find: ['Kirk'] }),
   who('Mister Mangrove', 'strangers', undefined, 'Так Kirk называет Skunk Ape, за которым охотится.', { aka: 'Mr. Mangrove, Skunk Ape', ru: 'мистер Мангров скунсовая обезьяна', event: 'skunk-ape-sighting', conf: 'single', src: ['gtabase-chars'], find: ['Mangrove'] }),
   who('Alvan West', 'strangers', 'David Beach', 'Его голос отвечает на горячей линии округа Kelly County, указанной в объявлениях о пропавших.', { ru: 'Алван Уэст', side: 'alvan', event: 'missing-tourists', conf: 'single', src: ['gtabase-chars'], find: ['Alvan'] }),
-  who('Kyle McKittrick', 'strangers', 'Jared Canfield', 'Пилот-опылитель с фермы McKittrick Farm рядом с мотелем Starlet.', { aka: 'Kyle', ru: 'Кайл Маккиттрик', side: 'kyle', event: 'kyle-returns', conf: 'single', src: ['gtabase-chars'], find: ['Kyle'] }),
+  who('Kyle McKittrick', 'strangers', 'Jared Canfield', 'Пилот-опылитель с фермы McKittrick Farm рядом с мотелем Starlet.', { aka: 'Kyle', ru: 'Кайл Маккиттрик', side: 'kyle', event: 'kyle-returns', conf: 'single', src: ['gtabase-chars'], not: ['Kyle Lewicki'], find: ['Kyle'] }),
   who('Freddie', 'strangers', 'Freddie Gibbs', 'Выживальщик и подкастер: живёт в укреплённом лагере на севере Leonard County и ведёт подкаст The Safe Trap.', { ru: 'Фредди', side: 'freddie', station: 'The Safe Trap', find: ['Freddie'] }),
   who('Mother Dodo Yvonne', 'strangers', 'Kit Flanagan', 'Глава движения защитников животных Dodos Rising: за ней стоят протесты, с которыми сталкиваются герои.', { aka: 'Yvonne, Dodos Rising', ru: 'Ивонн мать Додо', side: 'dodos', event: 'polar-bear', conf: 'single', src: ['gtabase-chars'], find: ['Yvonne'] }),
-  who('Dodo Noah', 'strangers', 'Zane Pais', 'Активист Dodos Rising, ведёт демонстрацию в защиту животных.', { aka: 'Noah, Dodos Rising', ru: 'Ной Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Noah'] }),
+  who('Dodo Noah', 'strangers', 'Zane Pais', 'Активист Dodos Rising, ведёт демонстрацию в защиту животных.', { aka: 'Noah, Dodos Rising', ru: 'Ной Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], not: ['Noah Marcus'], find: ['Noah'] }),
   who('Dodo Rosebud', 'strangers', 'Alexandra Zellerbach', 'Активистка Dodos Rising, защищает морских животных.', { aka: 'Rosebud, Dodos Rising', ru: 'Роузбад Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Rosebud'] }),
   who('Dodo Tyler', 'strangers', 'Niguel Quinn', 'Активист Dodos Rising, выступает против добычи газа гидроразрывом; действует вместе со Steve.', { aka: 'Tyler, Dodos Rising', ru: 'Тайлер Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Tyler'] }),
   who('Dodo Steve', 'strangers', 'Gunnar Manchester', 'Активист Dodos Rising, напарник Tyler.', { aka: 'Steve, Dodos Rising', ru: 'Стив Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars', 'beebom-cast'] }),
@@ -193,7 +199,7 @@ const PEOPLE: Character[] = [
 
   // ----- guests and returning characters -----
   who('The Hitman', 'guest', 'Michael Hollick', 'Появляется ближе к концу сюжета.', { ru: 'киллер наёмник', secret: 'Издания связывают его с Niko Bellic из GTA IV: роль исполняет тот же актёр. По одному изданию, он никого не убивал с 2012 года.', find: ['Hitman'] }),
-  who('Jimmy De Santa', 'guest', 'Danny Tamberelli', 'Сын Michael из GTA V: возвращается в эпизодической роли.', { ru: 'Джимми Де Санта', conf: 'single', src: ['beebom-cast'], find: ['De Santa'] }),
+  who('Jimmy De Santa', 'guest', 'Danny Tamberelli', 'Сын Michael из GTA V: возвращается в эпизодической роли.', { ru: 'Джимми Де Санта', conf: 'single', src: ['beebom-cast'], find: ['Jimmy De Santa'] }),
   who('Dardan', 'guest', 'Jake Ventimiglia', 'Персонаж из албанской линии GTA IV; здесь его играет другой актёр.', { ru: 'Дардан', conf: 'single', src: ['beebom-cast'], find: ['Dardan'] }),
   who('Bledar', 'guest', 'Gabriel Furman', 'Албанский персонаж из полного списка ролей; подробностей издания не приводят.', { ru: 'Бледар', conf: 'single', src: ['beebom-cast'], find: ['Bledar'] }),
   who('Little Sam', 'guest', 'Little Sam', 'Уборщик в одной из миссий третьей главы с Boobie Ike. По одному изданию, это камео сооснователя Rockstar Sam Houser.', { ru: 'маленький Сэм Хаузер', conf: 'single', src: ['beebom-cast'] }),
@@ -278,11 +284,90 @@ const ON_AIR: [string, string, string][] = [
   ['Dr. Ray DeAngelo Harris', 'J.B. Smoove', 'ТВ: The Doctor Will See You Now'], ['Officer Buttski', 'Henry Zebrowski', 'ТВ: Macca’s Magical Smoke Boat Tour'], ['Macca the Gator', 'Darius Marquis Johnson', 'ТВ: Macca Friends'],
 ];
 
+/**
+ * Story missions that involve a character, by character name. Taken from the mission list of
+ * GTA Wiki: the mission's description names the character, or the mission sits under the
+ * character's heading as its giver. The page was read twice, forwards (mission by mission) and
+ * backwards (name by name); a link is kept only where both readings agree.
+ */
+const APPEARS: Record<string, string[]> = {
+  'Brian Heder': ['Unwanted Attention', 'Lab Fees', 'Pipework', 'Hey Arnold!', 'Down to Earth', 'Clear Skies', 'Swamped', 'Don Gone', 'Meet the Heders', 'Company Property'],
+  'Lori Heder': ['Swamped', 'Meet the Heders'],
+  Cal: ['Gone Fishing', 'Unwanted Attention', 'Hey Arnold!', 'Feng Shui', 'Recalibration', 'Tourist Trap', 'Dealer’s Choice'],
+  Donnie: ['Gone Fishing', 'Clean Up After Donnie', 'Clear Skies', 'Swamped', 'Don Gone'],
+  Arnold: ['Hey Arnold!'],
+  Joey: ['Just a Scratch'],
+  Mandy: ['Pipework'],
+  'Kenton Rees': ['Island Dreams'],
+  'Katerina Rosselli': ['Coming Home', 'Day Release', 'Tourist Trap', 'VC Baby'],
+  'Mattia Tauro': ['Coming Home', 'Day Release', 'Tourist Trap', 'Starting From Zero', 'VC Baby'],
+  'Captain Aldo Méndez': ['What’s in the Bag?', 'Bricked Up', 'Sunset', 'Protective Custody'],
+  Vicki: ['Girls’ Trip', 'Afternoon Delight'],
+  Dunk: ['Girls’ Trip', 'Slam Dunk'],
+  'Dr. Bill': ['Slam Dunk'],
+  'Moses "Mo" Watkins': ['Moses', 'Daily Driver'],
+  'Dre’Quan': ['Coffee Break', 'Checking Out', 'Welcome to Vice City', 'Dealer’s Choice', 'Top Billing', 'Ride or Die', 'Cooties', 'Photo/Shoot', 'Watch It', 'Fresh Evidence'],
+  'Boobie Ike': ['Welcome to Vice City', 'Dealer’s Choice', 'Boobie Time', 'Bricked Up'],
+  'Tyrone Russo': ['Dealer’s Choice', 'Tyrone', 'Here, Kitty Kitty'],
+  'Yasmani Cabrera': ['Boobie Time'],
+  'Mia Caminos': ['Mami Knows Best', 'South Leonida Real Estate'],
+  'Tomas Caminos': ['Hidden Charges', 'Another Life', 'Fully Catered'],
+  'Raul Bautista': ['Meet the Heders', 'Car Service', 'First Impressions', 'Crosstown Traffic', 'Credit Check', 'Sinfrontera National Bank', 'Security Expert', 'Company Property', 'Hidden Charges', 'The Cartel Heist', 'Ocean Beach', 'Heavy Lifting', 'Making Gainz', 'Power Play', 'Fully Catered', 'VCIA Takedown', 'Sunset'],
+  'Randy Kozlov': ['Car Service', 'Clonin’ Keys, Makin’ GS'],
+  Felipe: ['Credit Check'],
+  Karim: ['Credit Check', 'Hidden Charges', 'Heavy Lifting', 'Too Much Baggage', 'Close Surveillance'],
+  Andrea: ['Credit Check', 'Sinfrontera National Bank', 'The Missing Link', 'Dirty Work', 'Too Much Baggage', 'Starting From Zero'],
+  'Nicole Park': ['Sinfrontera National Bank', 'Security Expert', 'Safe Word'],
+  'Pilot Pete': ['Company Property'],
+  'Roxy Rashad': ['Top Billing'],
+  'Bae-Luxe': ['Top Billing'],
+  DWNPLY: ['Top Billing', 'Ride or Die', 'Cooties', 'Headliners'],
+  'Benedict Halifax': ['Dubious Provenance'],
+  'Evelyn Andrews': ['Dubious Provenance'],
+  Valentina: ['Ocean Beach', 'Company Cars', 'Party Hard', 'VCIA Takedown', 'Sunset'],
+  Santino: ['Ocean Beach', 'Company Cars'],
+  'Abraham Gonzalez': ['Ocean Beach', 'Lawyer Up', 'Child’s Play', 'VCIA Takedown', 'Protective Custody'],
+  'Andrés de León': ['Party Hard', 'Adventures in Babysitting', 'Child’s Play'],
+  'César Navarro': ['Party Hard'],
+  'Petra Navarro': ['Party Hard', 'Child’s Play'],
+  'Rafa de León Navarro': ['Adventures in Babysitting', 'Child’s Play'],
+  'Gustavo Herrera': ['Child’s Play'],
+  'Kordell Grant': ['Heavy Lifting', 'Making Gainz', 'Cash Injections', 'Power Play', 'Team Building', 'VCIA Takedown'],
+  'Nathan "Nate" Bozer': ['Making Gainz', 'Cash Injections', 'Dirty Work', 'Close Surveillance'],
+  'Francisco "Cisco" Delgado': ['Amateur Hour', 'Dirty Work', 'Close Surveillance', 'Team Building'],
+  'Raina Koleva': ['Dirty Work'],
+  'Omar Dawoud': ['Too Much Baggage', 'Close Surveillance'],
+  KD: ['Photo/Shoot'],
+  'Giorgio Gallo': ['Heavy Lifting', 'VCIA Takedown', 'Starting From Zero', 'Bird in the Hand', 'Taking Liberties', 'Doggie Bag', 'Operation Savage Glory', 'Protective Custody', 'The End of the Road'],
+  'Vinny Capsik': ['Bird in the Hand', 'Doggie Bag', 'Operation Savage Glory'],
+  'Kevin Kueh': ['Bird in the Hand'],
+  'Liz Jackson': ['Bird in the Hand', 'Operation Savage Glory'],
+  'Senator Camila Fuentes': ['Close Surveillance', 'VCIA Takedown', 'Bird in the Hand', 'Operation Savage Glory'],
+  'Royce Jones': ['Photo/Shoot', 'Watch It', 'Fresh Evidence'],
+  'Dante Fresh': ['Watch It', 'Fresh Evidence'],
+  Briana: ['Fresh Evidence'],
+  Bush: ['Ride or Die'],
+  Terro: ['South Leonida Real Estate'],
+  Viper: ['South Leonida Real Estate'],
+  'Danica Howard': ['Protective Custody'],
+};
+
+/** Adds the wiki's mission links to a record and names the wiki among its sources. */
+function withMissions(item: Character): Character {
+  const extra = APPEARS[item.name];
+  if (!extra) return item;
+  const src: SourceId[] = item.src.includes('wiki-missions') ? item.src : [...item.src, 'wiki-missions'];
+  return { ...item, in: [...new Set([...(item.in ?? []), ...extra])], src };
+}
+
 export const CHARACTERS: Character[] = [
   ...PEOPLE,
   ...CREDITS.map(([name, actor]): Character => ({ id: `credit-${slug(name)}`, name, group: 'credit', actor, conf: 'single', src: ['beebom-cast'] })),
   ...ON_AIR.map(([name, actor, station]): Character => ({ id: `air-${slug(name)}`, name, group: 'radio', actor, station, conf: 'multi', src: ['ol-cast', 'beebom-cast'] })),
-];
+].map(withMissions);
+
+/** Names in the mission table that match no record: a typo there would silently drop the links. */
+export const APPEARS_UNMATCHED: string[] = Object.keys(APPEARS).filter((name) => !CHARACTERS.some((item) => item.name === name));
 
 export const CHARACTER_NOTES: string[] = [
   'Имена и актёры приведены по титрам игры в пересказе нескольких изданий: в главном составе 57 ролей.',
@@ -317,8 +402,21 @@ export function findCharacters(query: string, group: CharacterGroup | 'all' = 'a
 }
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const MATCHERS = new Map<string, RegExp | null>();
 
-/** True when a mission text names the character as a whole word. */
+/** True when a text names the character as a whole word. */
 export function mentions(item: Character, text: string): boolean {
-  return (item.find ?? []).some((word) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(word)}(?![\\p{L}\\p{N}])`, 'u').test(text));
+  let matcher = MATCHERS.get(item.id);
+  if (matcher === undefined) {
+    const words = item.find ?? [];
+    matcher = words.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${words.map(escape).join('|')})(?![\\p{L}\\p{N}])`, 'u') : null;
+    MATCHERS.set(item.id, matcher);
+  }
+  if (matcher === null) return false;
+  // Namesakes are cut out first, so that only the character's own mentions are left.
+  const own = item.not ? item.not.reduce((rest, phrase) => rest.split(phrase).join(' '), text) : text;
+  return matcher.test(own);
 }
+
+/** Folds a mission name so that case, apostrophe styles and punctuation do not matter. */
+export const missionNameKey = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');

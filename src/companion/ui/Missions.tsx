@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
 import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
 import { SIDE_LINES, SIDE_NOTES, type SideLine } from '../guide/side';
@@ -6,7 +6,7 @@ import type { Chapter, Mission, Playable } from '../guide/types';
 import { useData } from '../context';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { useL } from '../i18n';
-import { go, openSearch, reveal, showMap, toggleFound, updateSettings, useCompanion } from '../store';
+import { backFromMission, go, openSearch, reveal, showMap, toggleFound, updateSettings, useCompanion } from '../store';
 import { Check, ChoiceCard, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
 import { Icon, type IconName } from './Icon';
 import { Bar, Note, PageHead, Segmented, Status } from './primitives';
@@ -279,7 +279,7 @@ function MissionPage({ mission }: { mission: Mission }) {
   const choiceSources = (mission.choices ?? []).flatMap((item) => item.src);
   return (
     <div className="lz-col">
-      <PageHead title={mission.name} onBack={() => go('missions')} />
+      <PageHead title={mission.name} onBack={backFromMission} />
       <p className="lz-sub">
         {L('Глава', 'Chapter')} {mission.ch}, {chapter.name}. {L('Миссия', 'Mission')} {mission.n} {L('из', 'of')} {MISSIONS.length}
         {mission.who ? `. ${L(...WHO[mission.who])}` : ''}
@@ -430,6 +430,16 @@ function SidePage() {
   const L = useL();
   const data = useData();
   const hasBase = data.stats.total > 0;
+  // A character card or a search hit points at one giver: open that line and bring it into view.
+  const focus = useCompanion((state) => state.guideFocus);
+  useEffect(() => {
+    if (!focus) return;
+    const element = document.getElementById(`g-side-${focus}`);
+    if (element instanceof HTMLDetailsElement) {
+      element.open = true;
+      element.scrollIntoView({ block: 'center' });
+    }
+  }, [focus]);
   const chapters: [SideLine['ch'], string, string][] = [
     [0, 'В любой главе', 'Any chapter'],
     [1, 'С главы 1', 'From chapter 1'],
@@ -439,7 +449,7 @@ function SidePage() {
   ];
   return (
     <div className="lz-col">
-      <PageHead title={L('Побочные задания', 'Side missions')} onBack={() => go('missions')} />
+      <PageHead title={L('Побочные задания', 'Side missions')} onBack={backFromMission} />
       <RussianOnlyNote />
       <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
         <Tips items={SIDE_NOTES} icon="info-circle" />
@@ -452,7 +462,7 @@ function SidePage() {
           <h2 className="lz-h2">{L(ru, en)}</h2>
           <div className="lz-panel">
             {SIDE_LINES.filter((line) => line.ch === ch).map((line) => (
-              <details key={line.id} className="lz-item">
+              <details key={line.id} id={`g-side-${line.id}`} className="lz-item">
                 <summary>
                   <span className="body">
                     <span className="title">{line.who}</span>

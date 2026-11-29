@@ -224,6 +224,61 @@ test('characters can be searched by name, performer and word, with story twists 
   await expect(page.locator('#g-vicki')).toContainText('Starlet');
 });
 
+test('a character card lists where the character appears and leads there and back', async ({ page }) => {
+  await open(page);
+  // Found through the app-wide search, in Russian.
+  await searchFor(page, 'Галифакс');
+  await page.getByRole('button', { name: /Benedict Halifax/ }).click();
+  const halifax = page.locator('#g-benedict-halifax');
+  await expect(halifax).toHaveAttribute('open', '');
+  await expect(halifax.getByRole('heading', { name: 'Где встречается' })).toBeVisible();
+
+  // A story mission opens from the card, and Back returns to the same card.
+  await halifax.getByRole('button', { name: /Dubious Provenance/ }).click();
+  await expect(page.getByRole('heading', { name: 'Dubious Provenance' })).toBeVisible();
+  await page.getByRole('button', { name: 'Назад' }).click();
+  await expect(page.locator('#g-benedict-halifax')).toHaveAttribute('open', '');
+
+  // A character with everything: missions, a side line, an encounter and map points.
+  const search = page.getByRole('searchbox', { name: 'Поиск по персонажам' });
+  await search.fill('Shirley');
+  const shirley = page.locator('#g-shirley-baker');
+  await shirley.locator('summary').click();
+  await expect(shirley.getByRole('button', { name: /Tourist Trap/ })).toBeVisible();
+  await expect(shirley.getByRole('button', { name: /Встреча на карте/ })).toBeVisible();
+  await expect(shirley.getByRole('button', { name: /Точка на карте/ })).toBeVisible();
+
+  // Side missions open on the right line.
+  await shirley.getByRole('button', { name: /Побочные задания/ }).click();
+  await expect(page.getByRole('heading', { name: 'Побочные задания' })).toBeVisible();
+  await expect(page.locator('#g-side-shirley')).toHaveAttribute('open', '');
+  await page.getByRole('button', { name: 'Назад' }).click();
+  await expect(page.locator('#g-shirley-baker')).toHaveAttribute('open', '');
+
+  // A map point opens as a place card over the page; closing it leaves the character card as it was.
+  await page.locator('#g-shirley-baker').getByRole('button', { name: /Точка на карте/ }).click();
+  const place = page.getByRole('dialog');
+  await expect(place).toContainText('Shirley');
+  await expect(place.getByRole('button', { name: 'На карте' })).toBeVisible();
+  await place.getByRole('button', { name: 'Закрыть' }).click();
+  await expect(page.locator('#g-shirley-baker')).toHaveAttribute('open', '');
+
+  // The encounter opens with its "what to do" block.
+  await page.locator('#g-shirley-baker').getByRole('button', { name: /Встреча на карте/ }).click();
+  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Что делать' })).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
+
+  // A lead gets a way to the full mission list instead of ninety rows.
+  await search.fill('Dylan Rourke');
+  await page.locator('#g-jason-duval summary').click();
+  await expect(page.locator('#g-jason-duval')).toContainText(/вы играете в \d+ миссиях из 91/);
+
+  // A role known only from the credits says so honestly.
+  await search.fill('Donatello Lambrini');
+  await page.locator('#g-credit-donatello-lambrini summary').click();
+  await expect(page.locator('#g-credit-donatello-lambrini')).toContainText('пока не упоминается');
+});
+
 test('tools work on real data: nearby, route and money', async ({ page }) => {
   await open(page);
   await tab(page, 'Инструменты').click();
