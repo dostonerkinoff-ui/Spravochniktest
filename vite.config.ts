@@ -1,6 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { existsSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
+
+// The poster is not kept in the public repository. A build without the file must not point
+// the map at a missing image, so the flag follows the file unless it is set explicitly.
+process.env.VITE_LEONIDA_POSTER ||= existsSync('public/assets/leonida/poster.webp') ? '1' : '0';
 
 export default defineConfig({
   base: process.env.ATLAS_BASE_PATH || '/',

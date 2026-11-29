@@ -42,8 +42,6 @@ jobs:
           ATLAS_BASE_PATH: /${{ github.event.repository.name }}/
           VITE_LEONIDA_SOURCE_URL: ${{ github.server_url }}/${{ github.repository }}
           VITE_ANALYTICS_ID: ""
-          # The poster is Rockstar artwork and is not kept in the repository; the owner loads their own copy in the app.
-          VITE_LEONIDA_POSTER: ${{ hashFiles('public/assets/leonida/poster.webp') != '' && '1' || '0' }}
         run: pnpm build
       - name: Upload the site
         uses: actions/upload-pages-artifact@v4
