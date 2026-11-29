@@ -52,7 +52,9 @@ describe('global search', () => {
     expect(top('заработок')).toContain('tool:money');
     expect(top('моя игра')[0]).toBe('section:me');
     expect(top('тайник с наличкой')).toContain('point:atm-001');
-    expect(search(index, 'Kingfishers', 30).every((hit) => hit.doc.kind === 'point')).toBe(true);
+    // The gang appears among map points, in the weapons reference and in mission goals.
+    expect(search(index, 'Kingfishers', 30).every((hit) => ['point', 'guide', 'mission'].includes(hit.doc.kind))).toBe(true);
+    expect(search(index, 'Kingfishers', 30).some((hit) => hit.doc.kind === 'point')).toBe(true);
   });
 
   it('can be limited to one result type', () => {

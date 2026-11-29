@@ -7,6 +7,8 @@ import { DEFAULT_COMPANION_FILTERS, type CompanionFilters } from './filters';
 
 export type Section = 'home' | 'missions' | 'map' | 'db' | 'tools' | 'me';
 export const SECTIONS: Section[] = ['home', 'missions', 'map', 'db', 'tools', 'me'];
+/** Reference pages that open inside Missions (endings) or the Database (everything else). */
+export type GuideId = 'endings' | 'weapons' | 'vehicles' | 'trophies' | 'cheats' | 'glitches';
 export type ToolId =
   | 'nearby'
   | 'route'
@@ -77,6 +79,9 @@ interface CompanionState {
   dbList: boolean;
   tool: ToolId | null;
   missionId: string | null;
+  guide: GuideId | null;
+  /** A record to scroll to and open on the current guide page, e.g. a glitch id. */
+  guideFocus: string | null;
   page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | 'base' | null;
   /** True in a build that ships without a point base until the owner loads their file. */
   needsBase: boolean;
@@ -111,6 +116,8 @@ export const useCompanion = create<CompanionState>(() => ({
   dbList: false,
   tool: null,
   missionId: null,
+  guide: null,
+  guideFocus: null,
   page: null,
   needsBase: false,
   searchOpen: false,
@@ -341,7 +348,7 @@ export async function hydrateCompanion(): Promise<void> {
 // ---------- navigation ----------
 
 export function go(section: Section, extra: Partial<CompanionState> = {}): void {
-  set({ section, returnTo: null, page: null, sheet: null, pick: null, ...extra });
+  set({ section, returnTo: null, page: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, ...extra });
 }
 
 export function openSearch(seed = ''): void {

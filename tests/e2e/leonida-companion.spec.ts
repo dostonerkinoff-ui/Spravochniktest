@@ -75,7 +75,8 @@ test('found marks, favorites and notes survive a reload and feed the tracker', a
 test('filters combine, show on the map, and Back returns to the same list', async ({ page }) => {
   await open(page);
   await tab(page, 'База').click();
-  await page.getByRole('button', { name: /Оружие/ }).click();
+  // «Оружие» is both a reference page and a group of map places; this is the group.
+  await page.getByRole('button', { name: /Оружие Категорий/ }).click();
   await page.getByRole('button', { name: /Уникальное оружие/ }).click();
   await expect(page.getByText(/^117 в списке/)).toBeVisible();
   await page.getByRole('button', { name: 'Фильтры' }).click();
@@ -144,4 +145,68 @@ test('the installed app reloads offline with its data and progress', async ({ pa
   await tab(page, 'База').click();
   await expect(page.getByRole('button', { name: /Коллекционное и секреты/ })).toBeVisible();
   await context.setOffline(false);
+});
+
+test('missions keep spoilers closed until asked and remember progress', async ({ page }) => {
+  await open(page);
+  await tab(page, 'Миссии').click();
+  await expect(page.getByText('0 / 91')).toBeVisible();
+  // Later chapters are closed at spoiler level 0: no mission names from chapter 2 are on screen.
+  await expect(page.getByText('Checking Out')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Показать главу 2' })).toBeVisible();
+
+  await page.getByRole('button', { name: /Hey Arnold!/ }).click();
+  await expect(page.getByRole('heading', { name: 'Hey Arnold!' })).toBeVisible();
+  await expect(page.getByText('Найти пропавшего брокера Брайана.')).toBeVisible();
+  // Walkthrough, outcomes and story each wait for their own button.
+  await expect(page.getByText(/Crastenburg Hotel/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать прохождение' }).click();
+  await expect(page.getByText(/Crastenburg Hotel/)).toBeVisible();
+  await expect(page.getByText(/Брайан передаст \$10 000/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать последствия' }).click();
+  await expect(page.getByText(/Брайан передаст \$10 000/)).toBeVisible();
+  await expect(page.getByText('советуют руководства')).toBeVisible();
+  await expect(page.getByText(/настигают его в доках/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать спойлер' }).click();
+  await expect(page.getByText(/настигают его в доках/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Отметить пройденной' }).click();
+  await expect(page.getByRole('button', { name: /Пройдена\. Снять отметку/ })).toBeVisible();
+  await page.reload();
+  await open(page, '/#missions');
+  await expect(page.getByText('1 / 91')).toBeVisible();
+  // The endings page gives the factors but not the endings themselves.
+  await page.getByRole('button', { name: /Концовки и что на них влияет/ }).click();
+  await expect(page.getByText('Криминальный профиль')).toBeVisible();
+  await expect(page.getByText('Two Years Later')).toHaveCount(0);
+});
+
+test('reference pages label what is official and what is only reported', async ({ page }) => {
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Баги и глитчи/ }).click();
+  await expect(page.getByText(/01\.002\.002/).first()).toBeVisible();
+  const fixed = page.locator('details', { hasText: 'Розыск не сбрасывался' });
+  await expect(fixed.getByText('Официально')).toBeVisible();
+  const reported = page.locator('details', { hasText: 'Переполнение сумки' });
+  await expect(reported.getByText('Из обсуждений')).toBeVisible();
+  await expect(reported.getByText('Не подтверждено')).toBeVisible();
+
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Чит-коды/ }).click();
+  await expect(page.getByRole('button', { name: 'Все 61' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'вверх, вправо, вниз, влево, вверх, влево, вниз, вправо' })).toBeVisible();
+
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Трофеи/ }).click();
+  await expect(page.getByText('0 / 55')).toBeVisible();
+  await page.locator('details', { hasText: 'Cunning Stunts' }).getByRole('button', { name: 'Отметить полученным' }).click();
+  await expect(page.getByText('1 / 55')).toBeVisible();
+
+  // Search reaches missions and reference records, typos included.
+  await page.getByRole('button', { name: 'Поиск' }).click();
+  await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill('hey arnlod');
+  await page.getByRole('button', { name: /Hey Arnold!.*Миссия, глава 1/ }).click();
+  await expect(page.getByRole('heading', { name: 'Hey Arnold!' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

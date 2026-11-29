@@ -6,6 +6,8 @@ import { useData } from '../context';
 import { leonidaMeta } from '../data/points';
 import georef from '../data/poster-georef.json';
 import { SOURCES, type SourceEntry } from '../data/sources';
+import { isGuideKey } from '../guide';
+import { GUIDE_CHECKED, GUIDE_SOURCES } from '../guide/sources';
 import {
   exportCompanionBackup,
   importCompanionBackup,
@@ -197,7 +199,7 @@ function BackupPage() {
     }
   }
   const summary = pending ? summarizeBackup(pending) : null;
-  const foundCount = Object.keys(found).length;
+  const foundCount = Object.keys(found).filter((id) => !isGuideKey(id)).length;
 
   return (
     <div className="lz-col">
@@ -345,7 +347,7 @@ function BackupPage() {
             <button
               className="lz-btn is-danger"
               onClick={() => {
-                setFoundMany(data.all.map((place) => place.id).concat(Object.keys(found)), false);
+                setFoundMany(data.all.map((place) => place.id).concat(Object.keys(found).filter((id) => !isGuideKey(id))), false);
                 setConfirmReset(false);
                 toast(L('Отметки сняты', 'Marks removed'));
               }}
@@ -416,6 +418,27 @@ function SourcesPage() {
           ) : null}
         </div>
       ))}
+
+      <h2 className="lz-h2">{L('Источники справочника', 'Guide sources')}</h2>
+      <p className="lz-sub" style={{ marginBottom: 12 }}>
+        {L(
+          `Миссии, оружие, транспорт, трофеи, читы и баги собраны из этих публикаций и сверены между собой ${GUIDE_CHECKED}. Тексты написаны заново, дословно ничего не скопировано; сайты читались как обычные страницы, без обхода защиты. Официальным считается только то, что опубликовала Rockstar.`,
+          `Missions, weapons, vehicles, trophies, cheats and bugs were gathered from these publications and compared on ${GUIDE_CHECKED}. All texts are rewritten, nothing is copied verbatim; sites were read as ordinary pages, with no protection bypassed. Only what Rockstar published counts as official.`,
+        )}
+      </p>
+      <div className="lz-panel">
+        {GUIDE_SOURCES.map((source) => (
+          <a key={source.id} className="lz-row" href={source.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit' }}>
+            <span className="body">
+              <span className="title is-wrap">{source.name}</span>
+              <span className="sub" style={{ whiteSpace: 'normal' }}>
+                {source.what}
+              </span>
+            </span>
+            {source.official ? <Status color="#ffd76a">{L('Официально', 'Official')}</Status> : null}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -506,7 +529,7 @@ export function MyGame() {
     );
   const list = (filters: Partial<typeof DEFAULT_COMPANION_FILTERS>) =>
     go('db', { dbGroup: null, dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['leonida', 'gtadb', 'personal'], ...filters } });
-  const foundCount = Object.keys(found).length;
+  const foundCount = Object.keys(found).filter((id) => !isGuideKey(id)).length;
   return (
     <div className="lz-col">
       <PageHead title={L('Моя игра', 'My game')}>

@@ -1,16 +1,18 @@
-import { useMemo, useState } from 'react';
-import { useData } from '../context';
-import { formatNumber, useL } from '../i18n';
-import { updateSettings, useCompanion } from '../store';
-import { openPlace } from './actions';
+import { useMemo } from 'react';
+import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
+import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
+import type { Chapter, Choice, Mission, Playable } from '../guide/types';
+import { useL } from '../i18n';
+import { go, openSearch, reveal, toggleFound, updateSettings, useCompanion } from '../store';
+import { Check, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
 import { Icon } from './Icon';
-import { Note, PageHead, PlaceRow, Segmented } from './primitives';
+import { Bar, Note, PageHead, Segmented, Status } from './primitives';
 
 export const SPOILER_LEVELS: [ru: string, en: string, ruHint: string, enHint: string][] = [
-  ['Без спойлеров', 'No spoilers', 'Только вводная информация. Описания пасхалок, событий и убежищ скрыты, пока вы сами их не откроете.', 'Intro information only. Easter egg, event and safehouse descriptions stay hidden until you open them.'],
-  ['Текущая миссия', 'Current mission', 'Полные описания объектов и прохождение выбранного задания, без дальнейшего сюжета.', 'Full place descriptions and the walkthrough of the chosen mission, without later story.'],
-  ['Последствия решений', 'Decision outcomes', 'Дополнительно — подтверждённые последствия сюжетных выборов.', 'Also the confirmed outcomes of story choices.'],
-  ['Всё открыто', 'Everything', 'Весь дальнейший сюжет, персонажи и развязки.', 'All later story, characters and endings.'],
+  ['Без спойлеров', 'No spoilers', 'Видна только цель миссии. Прохождение, последствия решений, сюжет и названия миссий следующих глав закрыты, пока вы сами их не откроете.', 'Only the mission goal is shown. Walkthroughs, decision outcomes, story and the mission names of later chapters stay closed until you open them.'],
+  ['Прохождение', 'Walkthrough', 'Шаги прохождения открыты сразу. Последствия решений и сюжет открываются по нажатию.', 'Walkthrough steps are open. Decision outcomes and story open on tap.'],
+  ['Последствия решений', 'Decision outcomes', 'Дополнительно сразу видно, к чему ведёт каждый вариант выбора.', 'You also see right away what each option leads to.'],
+  ['Всё открыто', 'Everything', 'Открыто всё: сюжет каждой миссии, все главы и концовки.', 'Everything is open: the story of every mission, all chapters and the endings.'],
 ];
 
 export function SpoilerControl() {
@@ -40,43 +42,178 @@ export function ChapterControl() {
       <span style={{ flex: 1 }}>
         {L('Текущая глава', 'Current chapter')}
         <small className="lz-meta" style={{ display: 'block' }}>
-          {L('Сведения о следующих главах не показываются без вашего разрешения', 'Nothing about later chapters is shown without your say-so')}
+          {L('Миссии следующих глав скрыты, пока вы не дойдёте до них', 'Missions of later chapters stay hidden until you reach them')}
         </small>
       </span>
       <button className="lz-iconbtn" aria-label={L('Предыдущая глава', 'Previous chapter')} disabled={!chapter} onClick={() => updateSettings({ chapter: chapter && chapter > 1 ? chapter - 1 : null })}>
         <Icon name="minus" size={20} />
       </button>
       <b className="lz-stat num" style={{ minWidth: 34, textAlign: 'center' }}>
-        {chapter ?? '—'}
+        {chapter ?? L('авто', 'auto')}
       </b>
-      <button className="lz-iconbtn" aria-label={L('Следующая глава', 'Next chapter')} onClick={() => updateSettings({ chapter: Math.min(99, (chapter ?? 0) + 1) })}>
+      <button className="lz-iconbtn" aria-label={L('Следующая глава', 'Next chapter')} disabled={chapter === 5} onClick={() => updateSettings({ chapter: Math.min(5, (chapter ?? 0) + 1) })}>
         <Icon name="plus" size={20} />
       </button>
     </div>
   );
 }
 
-export function Missions() {
-  const L = useL();
-  const data = useData();
-  const level = useCompanion((state) => state.settings.spoilerLevel);
+const WHO: Record<Playable, [string, string]> = {
+  J: ['Джейсон', 'Jason'],
+  L: ['Люсия', 'Lucia'],
+  JL: ['Джейсон и Люсия', 'Jason and Lucia'],
+  '': ['', ''],
+};
+
+/** Progress derived from the shared "found" table. */
+export function useStoryProgress() {
   const found = useCompanion((state) => state.found);
-  const [open, setOpen] = useState(false);
-  const [limit, setLimit] = useState(30);
-  const related = useMemo(
-    () => data.leonida.filter((place) => /\b(mission|chapter)\b/i.test(place.description)),
-    [data.leonida],
+  const chapterSetting = useCompanion((state) => state.settings.chapter);
+  return useMemo(() => {
+    const done = new Set(MISSIONS.filter((item) => found[missionKey(item.id)]).map((item) => item.id));
+    const next = MISSIONS.find((item) => !done.has(item.id)) ?? null;
+    const chapter = Math.min(5, chapterSetting ?? next?.ch ?? 5);
+    return { done, next, chapter };
+  }, [found, chapterSetting]);
+}
+
+function openMission(id: string) {
+  go('missions', { missionId: id });
+}
+
+function MissionRow({ mission, done }: { mission: Mission; done: boolean }) {
+  const L = useL();
+  return (
+    <div className={`lz-row${done ? ' is-done' : ''}`} style={{ padding: 0 }}>
+      <button className="lz-row" style={{ border: 0, flex: 1, minWidth: 0 }} onClick={() => openMission(mission.id)}>
+        <span className="lz-num num">{mission.n}</span>
+        <span className="body">
+          <span className="title is-wrap">{mission.name}</span>
+          <span className="sub">{L(...WHO[mission.who])}</span>
+        </span>
+        <span className="trail flags">
+          {mission.noReturn ? <Icon name="door-exit" size={18} className="warn" /> : null}
+          {mission.choices?.length ? <Icon name="git-fork" size={18} /> : null}
+        </span>
+      </button>
+      <Check id={missionKey(mission.id)} labelOn={L('Пройдена, снять отметку', 'Completed, remove the mark')} labelOff={L('Отметить пройденной', 'Mark as completed')} />
+    </div>
   );
-  const visible = level > 0 || open;
+}
+
+function ChapterBlock({ chapter, open, done }: { chapter: Chapter; open: boolean; done: Set<string> }) {
+  const L = useL();
+  const missions = MISSIONS.filter((item) => item.ch === chapter.n);
+  const doneHere = missions.filter((item) => done.has(item.id)).length;
+  return (
+    <section>
+      <div className="lz-chaphead">
+        <b>
+          {L('ГЛАВА', 'CHAPTER')} {chapter.n}
+        </b>
+        <h2>{open ? chapter.name : L('Название скрыто', 'Title hidden')}</h2>
+        <span className="lz-meta num">
+          {doneHere} / {missions.length}
+        </span>
+      </div>
+      {open ? (
+        <>
+          <p className="lz-sub" style={{ marginBottom: 8 }}>
+            {chapter.place}
+          </p>
+          <Bar value={doneHere} total={missions.length} color="#ffc04d" />
+          <div className="lz-panel lz-list" style={{ marginTop: 10 }}>
+            {missions.map((item) => (
+              <MissionRow key={item.id} mission={item} done={done.has(item.id)} />
+            ))}
+          </div>
+          <div className="lz-panel" style={{ marginTop: 10 }}>
+            <details className="lz-item">
+              <summary>
+                <Icon name="door-exit" size={20} />
+                <span className="body">
+                  <span className="title">{L('Что сделать до конца главы', 'What to do before the chapter ends')}</span>
+                </span>
+                <Icon name="chevron-right" size={18} className="chev" />
+              </summary>
+              <div className="inner">
+                <Tips items={chapter.before} icon="alert-triangle" />
+              </div>
+            </details>
+            <details className="lz-item">
+              <summary>
+                <Icon name="list-details" size={20} />
+                <span className="body">
+                  <span className="title">{L('Необязательные задания', 'Optional tasks')}</span>
+                </span>
+                <span className="lz-meta num">{chapter.optional.length}</span>
+                <Icon name="chevron-right" size={18} className="chev" />
+              </summary>
+              <div className="inner">
+                <ul className="lz-namelist">
+                  {chapter.optional.map((name) => (
+                    <li key={name}>
+                      {name}
+                      {chapter.missable.includes(name) ? <small style={{ color: 'var(--coral)' }}>{L('Можно пропустить навсегда', 'Can be missed for good')}</small> : null}
+                    </li>
+                  ))}
+                </ul>
+                <Conf level="multi" />
+              </div>
+            </details>
+          </div>
+        </>
+      ) : (
+        <div className="lz-reveal">
+          <span>
+            {L(
+              `Вы ещё не дошли до этой главы. Названия ${missions.length} миссий могут намекать на события сюжета.`,
+              `You have not reached this chapter yet. The names of its ${missions.length} missions may hint at story events.`,
+            )}
+          </span>
+          <button className="lz-btn" onClick={() => reveal(`ch:${chapter.n}`)}>
+            <Icon name="eye" size={18} />
+            {L(`Показать главу ${chapter.n}`, `Show chapter ${chapter.n}`)}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function MissionList() {
+  const L = useL();
+  const level = useCompanion((state) => state.settings.spoilerLevel);
+  const revealed = useCompanion((state) => state.revealed);
+  const { done, next, chapter } = useStoryProgress();
   return (
     <div className="lz-col">
-      <PageHead title={L('Миссии', 'Missions')} />
-      <Note>
-        {L(
-          'Пошаговых прохождений пока нет. Игра вышла 19 ноября 2026 года, и список миссий с целями, наградами и развилками ещё не сверен по нескольким независимым источникам. Выдуманных миссий и последствий здесь не будет.',
-          'There are no walkthroughs yet. The game came out on 19 November 2026, and the mission list with objectives, rewards and branches has not been cross-checked against several independent sources. Nothing here will be invented.',
+      <PageHead title={L('Миссии', 'Missions')}>
+        <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
+          <Icon name="search" size={21} />
+        </button>
+      </PageHead>
+      <RussianOnlyNote />
+
+      <div className="lz-panel is-pad">
+        <p style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
+          <span>{L('Сюжет пройден', 'Story completed')}</span>
+          <b className="num" style={{ fontWeight: 500 }}>
+            {done.size} / {MISSIONS.length}
+          </b>
+        </p>
+        <Bar value={done.size} total={MISSIONS.length} color="#ffc04d" />
+        {next ? (
+          <button className="lz-btn is-primary is-wide" style={{ marginTop: 14 }} onClick={() => openMission(next.id)}>
+            <Icon name="player-play" size={19} />
+            {L('Следующая', 'Next')}: {next.name}
+          </button>
+        ) : (
+          <p className="lz-sub" style={{ marginTop: 12 }}>
+            {L('Все 91 миссия отмечены пройденными.', 'All 91 missions are marked completed.')}
+          </p>
         )}
-      </Note>
+      </div>
 
       <h2 className="lz-h2">{L('Защита от спойлеров', 'Spoiler protection')}</h2>
       <div className="lz-panel is-pad">
@@ -86,47 +223,274 @@ export function Missions() {
         <ChapterControl />
       </div>
 
-      <h2 className="lz-h2">{L('Что будет на странице миссии', 'What a mission page will hold')}</h2>
+      {CHAPTERS.map((item) => (
+        <ChapterBlock key={item.n} chapter={item} open={level === 3 || item.n <= chapter || Boolean(revealed[`ch:${item.n}`])} done={done} />
+      ))}
+
+      <h2 className="lz-h2">{L('Финал', 'The finale')}</h2>
+      <div className="lz-panel">
+        <button className="lz-row" onClick={() => go('missions', { guide: 'endings' })}>
+          <Icon name="flag" size={22} />
+          <span className="body">
+            <span className="title">{L('Концовки и что на них влияет', 'Endings and what decides them')}</span>
+            <span className="sub">{L('Сами концовки скрыты до нажатия', 'The endings stay hidden until you tap')}</span>
+          </span>
+          <Icon name="chevron-right" size={18} />
+        </button>
+      </div>
+
+      <h2 className="lz-h2">{L('Как читать пометки', 'How to read the labels')}</h2>
       <div className="lz-panel is-pad">
-        <p className="lz-sub">
+        <ConfLegend only={['multi', 'single', 'disputed', 'community']} />
+        <p className="lz-sub" style={{ marginTop: 12 }}>
           {L(
-            'Название и оригинальное название, глава, кто выдаёт, место начала на карте, условия, цели, награды, пошаговое прохождение, пропускаемые предметы и дерево решений с последствиями. У каждого факта — источник, дата проверки и статус: «подтверждено», «сообщается» или «не проверено».',
-            'Title and original title, chapter, giver, start point on the map, requirements, objectives, rewards, a step-by-step walkthrough, missable items and a decision tree with outcomes. Each fact carries a source, a check date and a status: confirmed, reported or unverified.',
+            'Rockstar не публикует прохождений, поэтому пометки «Официально» у миссий нет: названия и порядок сверены по трём спискам, шаги по двум руководствам. Значки в списке: дверь означает точку невозврата, развилка означает выбор с последствиями.',
+            'Rockstar publishes no walkthroughs, so missions carry no "Official" label: names and order were checked against three lists, steps against two guides. In the list, a door marks a point of no return and a fork marks a choice with consequences.',
           )}
         </p>
       </div>
+    </div>
+  );
+}
 
-      <h2 className="lz-h2">
-        {L('Объекты, связанные с сюжетом', 'Places tied to the story')}
-        <span className="lz-meta num">{formatNumber(related.length)}</span>
-      </h2>
-      {visible ? (
+function ChoiceCard({ choice, id, auto }: { choice: Choice; id: string; auto: boolean }) {
+  const L = useL();
+  const opened = useCompanion((state) => Boolean(state.revealed[id])) || auto;
+  return (
+    <div className="lz-choice">
+      <h3>{choice.q}</h3>
+      {choice.opts.map((option) => (
+        <div key={option.a} className={`lz-opt${opened && choice.best === option.a ? ' is-best' : ''}`}>
+          <b>
+            {option.a}
+            {opened && choice.best === option.a ? <span className="best">{L('советуют руководства', 'guides recommend')}</span> : null}
+          </b>
+          {opened ? <p>{option.r}</p> : null}
+        </div>
+      ))}
+      {opened ? (
         <>
-          <div className="lz-panel lz-list">
-            {related.slice(0, limit).map((place) => (
-              <PlaceRow key={place.id} place={place} found={Boolean(found[place.id])} onOpen={() => openPlace(place)} onMap={() => openPlace(place, { map: true })} />
-            ))}
+          {choice.note ? <p className="lz-sub">{choice.note}</p> : null}
+          <div className="lz-badges">
+            <Conf level={choice.conf} />
           </div>
-          {related.length > limit ? (
-            <button className="lz-btn is-wide" style={{ marginTop: 12 }} onClick={() => setLimit(limit + 30)}>
-              {L('Показать ещё', 'Show more')}
-            </button>
-          ) : null}
         </>
       ) : (
-        <div className="lz-spoiler">
-          <span>
-            {L(
-              'В описаниях этих объектов из базы упоминаются миссии или главы. Названия могут намекать на события сюжета.',
-              'Descriptions of these places mention missions or chapters. Their names may hint at story events.',
-            )}
-          </span>
-          <button className="lz-btn" onClick={() => setOpen(true)}>
-            <Icon name="eye" size={18} />
-            {L('Показать список', 'Show the list')}
-          </button>
-        </div>
+        <button className="lz-btn" onClick={() => reveal(id)}>
+          <Icon name="git-fork" size={18} />
+          {L('Показать последствия', 'Show the outcomes')}
+        </button>
       )}
     </div>
   );
+}
+
+function MissionPage({ mission }: { mission: Mission }) {
+  const L = useL();
+  const level = useCompanion((state) => state.settings.spoilerLevel);
+  const done = useCompanion((state) => Boolean(state.found[missionKey(mission.id)]));
+  const chapter = CHAPTERS[mission.ch - 1]!;
+  const previous = MISSIONS[mission.n - 2];
+  const following = MISSIONS[mission.n];
+  const bugs = (mission.bugs ?? []).map((id) => GLITCH_BY_ID.get(id)).filter((item) => item !== undefined);
+  const choiceSources = (mission.choices ?? []).flatMap((item) => item.src);
+  return (
+    <div className="lz-col">
+      <PageHead title={mission.name} onBack={() => go('missions')} />
+      <p className="lz-sub">
+        {L('Глава', 'Chapter')} {mission.ch}, {chapter.name}. {L('Миссия', 'Mission')} {mission.n} {L('из', 'of')} {MISSIONS.length}
+        {mission.who ? `. ${L(...WHO[mission.who])}` : ''}
+      </p>
+      {mission.aka ? (
+        <p className="lz-meta" style={{ marginTop: 4 }}>
+          {L('В других руководствах', 'Also listed as')}: {mission.aka}
+        </p>
+      ) : null}
+      <div className="lz-badges" style={{ margin: '12px 0' }}>
+        <Conf level="multi" />
+        <Status color={mission.detail === 'full' ? '#5fe0c2' : '#b1c6ce'} icon={mission.detail === 'full' ? 'list-check' : 'info-circle'}>
+          {mission.detail === 'full' ? L('Есть пошаговый разбор', 'Step-by-step available') : L('Известна только цель', 'Only the objective is known')}
+        </Status>
+      </div>
+
+      <button className={`lz-btn is-wide${done ? '' : ' is-primary'}`} aria-pressed={done} onClick={() => toggleFound(missionKey(mission.id))}>
+        <Icon name={done ? 'filled:circle-check' : 'circle-check'} size={20} />
+        {done ? L('Пройдена. Снять отметку', 'Completed. Remove the mark') : L('Отметить пройденной', 'Mark as completed')}
+      </button>
+
+      {mission.noReturn ? (
+        <div style={{ marginTop: 12 }}>
+          <Note icon="door-exit">{L('Точка невозврата. Сделайте отдельное ручное сохранение до начала миссии.', 'Point of no return. Make a separate manual save before starting.')}</Note>
+        </div>
+      ) : null}
+
+      <h2 className="lz-h2">{L('Цель', 'Objective')}</h2>
+      <div className="lz-panel is-pad">
+        <p>{mission.goal}</p>
+      </div>
+
+      <h2 className="lz-h2">{L('Как пройти', 'How to complete it')}</h2>
+      <Reveal id={`how:${mission.id}`} auto={level >= 1} hint={L('Шаги называют места и противников миссии.', 'The steps name the places and enemies of the mission.')} label={L('Показать прохождение', 'Show the walkthrough')} icon="list-check">
+        <div className="lz-panel is-pad" style={{ display: 'grid', gap: 16 }}>
+          <Steps items={mission.how} />
+          {mission.detail === 'brief' ? (
+            <Note info>
+              {L(
+                'Подробного разбора этой миссии в сверенных источниках пока нет: здесь только её цель. Шаги появятся, когда их можно будет сравнить хотя бы по двум руководствам.',
+                'The checked sources have no detailed walkthrough of this mission yet: only its objective is given. Steps will be added once two guides can be compared.',
+              )}
+            </Note>
+          ) : null}
+          {mission.reward ? (
+            <p>
+              <span className="lz-meta">{L('Награда', 'Reward')}: </span>
+              {mission.reward}
+            </p>
+          ) : null}
+          {mission.tips?.length ? <Tips items={mission.tips} /> : null}
+          {mission.trophy ? (
+            <p style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <Icon name="trophy" size={18} />
+              <span>
+                <span className="lz-meta">{L('Трофей', 'Trophy')}: </span>
+                {mission.trophy}
+              </span>
+            </p>
+          ) : null}
+        </div>
+      </Reveal>
+
+      {mission.choices?.length ? (
+        <>
+          <h2 className="lz-h2">{mission.choices.length > 1 ? L('Решения', 'Decisions') : L('Решение', 'Decision')}</h2>
+          {mission.choices.map((item, index) => (
+            <ChoiceCard key={item.q} choice={item} id={`choice:${mission.id}:${index}`} auto={level >= 2} />
+          ))}
+        </>
+      ) : null}
+
+      <h2 className="lz-h2">{L('Что произойдёт', 'What happens')}</h2>
+      <Reveal id={`story:${mission.id}`} auto={level >= 3} hint={L('Здесь пересказан сюжет миссии.', 'This retells the story of the mission.')} label={L('Показать спойлер', 'Show the spoiler')}>
+        <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
+          <p>{mission.spoiler}</p>
+          <div className="lz-badges">
+            <Conf level="multi" />
+          </div>
+        </div>
+      </Reveal>
+
+      {bugs.length ? (
+        <>
+          <h2 className="lz-h2">{L('Известные баги', 'Known bugs')}</h2>
+          <div className="lz-panel">
+            {bugs.map((bug) => (
+              <button key={bug.id} className="lz-row" onClick={() => go('db', { guide: 'glitches', guideFocus: bug.id })}>
+                <Icon name="bug" size={20} />
+                <span className="body">
+                  <span className="title is-wrap">{bug.name}</span>
+                  <span className="sub">{GLITCH_STATES[bug.state].name}</span>
+                </span>
+                <Icon name="chevron-right" size={18} />
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
+
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={[...mission.src, ...choiceSources]} />
+      </div>
+
+      <div className="lz-row-btns" style={{ marginTop: 22 }}>
+        <button className="lz-btn" disabled={!previous} onClick={() => previous && openMission(previous.id)}>
+          <Icon name="chevron-left" size={18} />
+          {L('Предыдущая', 'Previous')}
+        </button>
+        <button className="lz-btn" disabled={!following} onClick={() => following && openMission(following.id)}>
+          {L('Следующая', 'Next')}
+          <Icon name="chevron-right" size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+const TONE: Record<'best' | 'good' | 'bad', { color: string; ru: string; en: string }> = {
+  best: { color: '#ffd76a', ru: 'Лучшая', en: 'Best' },
+  good: { color: '#5fe0c2', ru: 'Хорошая', en: 'Good' },
+  bad: { color: '#ff8f70', ru: 'Плохая', en: 'Bad' },
+};
+
+function EndingsPage() {
+  const L = useL();
+  const level = useCompanion((state) => state.settings.spoilerLevel);
+  const best = ENDINGS[0]!;
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Концовки', 'Endings')} onBack={() => go('missions')} />
+      <RussianOnlyNote />
+      <h2 className="lz-h2">{L('Что решает исход', 'What decides the outcome')}</h2>
+      <div className="lz-panel">
+        {ENDING_FACTORS.map((factor) => (
+          <div key={factor.name} className="lz-ending">
+            <b style={{ fontWeight: 500 }}>{factor.name}</b>
+            <p>{factor.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="lz-h2">{L('Как получить лучшую концовку', 'How to get the best ending')}</h2>
+      <Reveal id="ending:best" auto={level >= 2} hint={L('Условия называют финальный выбор, но не то, чем всё закончится.', 'The conditions name the final choice, not how it all ends.')} label={L('Показать условия', 'Show the conditions')} icon="list-check">
+        <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
+          <p>{best.need}</p>
+          <div className="lz-badges">
+            <Conf level="multi" />
+          </div>
+        </div>
+      </Reveal>
+
+      <h2 className="lz-h2">{L('Все концовки', 'All endings')}</h2>
+      <Reveal id="ending:all" auto={level >= 3} hint={L('Дальше идут развязки истории и судьбы героев.', 'What follows gives away how the story and its characters end.')} label={L('Показать концовки', 'Show the endings')}>
+        <div className="lz-panel">
+          {ENDINGS.map((ending) => (
+            <div key={ending.id} className="lz-ending">
+              <div className="lz-badges">
+                <Status color={TONE[ending.tone].color}>{L(TONE[ending.tone].ru, TONE[ending.tone].en)}</Status>
+                <Status color="#b1c6ce">{ending.route === 'bridge' ? L('Линия моста', 'Bridge route') : L('Линия башни', 'Tower route')}</Status>
+              </div>
+              <b style={{ fontWeight: 500 }}>{ending.name}</b>
+              <p>
+                <span className="lz-meta">{L('Условия', 'Requires')}: </span>
+                {ending.need}
+              </p>
+              <p>
+                <span className="lz-meta">{L('Итог', 'Outcome')}: </span>
+                {ending.result}
+              </p>
+            </div>
+          ))}
+        </div>
+        <div className="lz-badges" style={{ marginTop: 12 }}>
+          <Conf level="disputed" />
+        </div>
+      </Reveal>
+
+      <h2 className="lz-h2">{L('Важно знать', 'Good to know')}</h2>
+      <div className="lz-panel is-pad">
+        <Tips items={ENDING_NOTES} icon="info-circle" />
+      </div>
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['gtabase-end', 'beebom-end', 'gr-choices']} />
+      </div>
+    </div>
+  );
+}
+
+export function Missions() {
+  const missionId = useCompanion((state) => state.missionId);
+  const guide = useCompanion((state) => state.guide);
+  if (guide === 'endings') return <EndingsPage />;
+  const mission = missionId ? MISSION_BY_ID.get(missionId) : undefined;
+  if (mission) return <MissionPage mission={mission} />;
+  return <MissionList />;
 }

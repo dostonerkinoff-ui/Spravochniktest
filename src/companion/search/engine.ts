@@ -9,7 +9,7 @@ import {
   transliterate,
 } from './text';
 
-export type DocKind = 'section' | 'tool' | 'group' | 'category' | 'mission' | 'point' | 'place' | 'marker';
+export type DocKind = 'section' | 'tool' | 'group' | 'category' | 'mission' | 'guide' | 'point' | 'place' | 'marker';
 
 export interface SearchDoc {
   /** Stable reference: a place id, category slug, tool id… */

@@ -205,6 +205,13 @@ export default function CompanionApp() {
     scroll.current?.scrollTo(0, 0);
   }, [section]);
 
+  // Opening a mission or a reference page starts it from the top.
+  const missionId = useCompanion((state) => state.missionId);
+  const guide = useCompanion((state) => state.guide);
+  useEffect(() => {
+    scroll.current?.scrollTo(0, 0);
+  }, [missionId, guide]);
+
   // Deep link: ?place=<id> opens that place on the map once data is ready.
   useEffect(() => {
     if (appliedPlace.current || !route.placeId || status !== 'ready') return;
@@ -311,7 +318,7 @@ export default function CompanionApp() {
                 closeSearch();
                 if (tab.id === section) {
                   // A second tap on the active tab returns to that section's start.
-                  useCompanion.setState({ page: null, tool: null, dbGroup: null, dbList: false, missionId: null });
+                  useCompanion.setState({ page: null, tool: null, dbGroup: null, dbList: false, missionId: null, guide: null, guideFocus: null });
                   scroll.current?.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
                 } else go(tab.id);
               }}

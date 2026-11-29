@@ -1,0 +1,63 @@
+import type { IconName } from '../icons/icons.generated';
+import type { SearchDoc } from '../search/engine';
+import { CHEATS } from './cheats';
+import { GLITCHES } from './glitches';
+import { CHAPTERS, MISSIONS } from './missions';
+import { TROPHIES } from './trophies';
+import type { Confidence } from './types';
+import { FASTEST, VEHICLE_CLASSES } from './vehicles';
+import { UNIQUE_WEAPONS, WEAPONS } from './weapons';
+
+export const CONFIDENCE: Record<Confidence, { ru: string; en: string; hintRu: string; hintEn: string; color: string; icon: IconName }> = {
+  official: { ru: 'Официально', en: 'Official', hintRu: 'Опубликовано самой Rockstar Games.', hintEn: 'Published by Rockstar Games itself.', color: '#ffd76a', icon: 'shield-check' },
+  multi: { ru: 'Несколько источников', en: 'Several sources', hintRu: 'Одно и то же пишут два и более независимых издания.', hintEn: 'Stated the same way by two or more independent outlets.', color: '#5fe0c2', icon: 'circle-check' },
+  single: { ru: 'Один источник', en: 'One source', hintRu: 'Пишет одно издание, сверить пока не с чем.', hintEn: 'One outlet only, nothing to compare with yet.', color: '#7fc8ff', icon: 'info-circle' },
+  community: { ru: 'Из обсуждений', en: 'From discussions', hintRu: 'Сообщения игроков. Никем не подтверждено.', hintEn: 'Player reports. Not confirmed by anyone.', color: '#ff6fae', icon: 'messages' },
+  disputed: { ru: 'Источники расходятся', en: 'Sources disagree', hintRu: 'Издания противоречат друг другу, показаны обе версии.', hintEn: 'Outlets contradict each other; both versions are shown.', color: '#ffc04d', icon: 'arrows-split-2' },
+};
+
+export const CONFIDENCE_ORDER: Confidence[] = ['official', 'multi', 'single', 'community', 'disputed'];
+
+/** Keys under which guide progress shares the "found" table with map places. */
+export const isGuideKey = (id: string) => /^(mission|trophy|cheat):/.test(id);
+
+export const GUIDE_COUNTS = {
+  missions: MISSIONS.length,
+  trophies: TROPHIES.length,
+  cheats: CHEATS.length,
+  weapons: WEAPONS.length,
+  unique: UNIQUE_WEAPONS.length,
+  vehicles: VEHICLE_CLASSES.reduce((sum, item) => sum + item.list.length, 0),
+  glitches: GLITCHES.length,
+};
+
+const PAGE_DOCS: SearchDoc[] = [
+  { ref: 'page:weapons', kind: 'guide', title: 'Оружие', fields: [[4, 'Оружие Weapons пушки стволы характеристики урон цена guns stats уникальное оружие']], boost: 34 },
+  { ref: 'page:vehicles', kind: 'guide', title: 'Транспорт', fields: [[4, 'Транспорт Vehicles машины автомобили мотоциклы лодки самолёты самые быстрые cars fastest']], boost: 34 },
+  { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
+  { ref: 'page:cheats', kind: 'guide', title: 'Чит-коды', fields: [[4, 'Чит-коды читы коды Cheats cheat codes PS5 Xbox']], boost: 34 },
+  { ref: 'page:glitches', kind: 'guide', title: 'Баги и глитчи', fields: [[4, 'Баги глитчи эксплойты ошибки патч обновление исправления Bugs glitches exploits patch денежный глитч']], boost: 34 },
+  { ref: 'page:endings', kind: 'guide', title: 'Концовки', fields: [[4, 'Концовки финал лучшая концовка Endings best ending отношения криминальный профиль сбережения']], boost: 34 },
+];
+
+/**
+ * Search documents for the guide. Story text is deliberately left out of the index:
+ * a search for a character's name must not surface what happens to them.
+ */
+export function buildGuideDocs(): SearchDoc[] {
+  const docs: SearchDoc[] = [...PAGE_DOCS];
+  for (const item of MISSIONS)
+    docs.push({ ref: item.id, kind: 'mission', title: item.name, fields: [[4, `${item.name} ${item.aka ?? ''}`], [1.5, item.goal], [1, `миссия mission глава ${item.ch} chapter ${CHAPTERS[item.ch - 1]!.name}`]], boost: 22 });
+  for (const item of WEAPONS) docs.push({ ref: `weapon:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `оружие weapon ${item.sub} ${item.where}`]], boost: 16 });
+  for (const item of UNIQUE_WEAPONS) docs.push({ ref: `unique:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `уникальное оружие unique weapon ${item.how}`]], boost: 14 });
+  for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });
+  for (const item of CHEATS) docs.push({ ref: `cheat:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `чит код cheat ${item.effect}`], [1, item.unlock]], boost: 14 });
+  for (const item of GLITCHES) docs.push({ ref: `glitch:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `баг глитч bug glitch ${item.what}`]], boost: 14 });
+  for (const group of VEHICLE_CLASSES)
+    for (const line of group.list) {
+      const name = line.split(' — ')[0]!;
+      docs.push({ ref: `vehicle:${group.id}:${name}`, kind: 'guide', title: name, fields: [[3.5, name], [1, `транспорт машина vehicle ${group.name}`]], boost: 10 });
+    }
+  for (const item of FASTEST) docs.push({ ref: `fast:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, `${item.name} ${item.make}`], [1, 'самая быстрая машина fastest car особая standout']], boost: 12 });
+  return docs;
+}

@@ -1,6 +1,7 @@
 import type { Place } from '../../domain/types';
 import { CATEGORIES, GROUPS, categoryDef, groupDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
+import { buildGuideDocs } from '../guide';
 import { TOOLS } from '../tools/registry';
 import type { SearchDoc } from './engine';
 
@@ -8,7 +9,7 @@ const SECTION_DOCS: SearchDoc[] = [
   { ref: 'home', kind: 'section', title: 'Главная', fields: [[4, 'Главная Home домой старт']], boost: 40 },
   { ref: 'missions', kind: 'section', title: 'Миссии', fields: [[4, 'Миссии Missions прохождение сюжет задания walkthrough story']], boost: 40 },
   { ref: 'map', kind: 'section', title: 'Карта', fields: [[4, 'Карта Map карта Леониды Leonida']], boost: 40 },
-  { ref: 'db', kind: 'section', title: 'База', fields: [[4, 'База Database энциклопедия справочник категории encyclopedia']], boost: 40 },
+  { ref: 'db', kind: 'section', title: 'База', fields: [[4, 'База Database энциклопедия категории encyclopedia']], boost: 40 },
   { ref: 'tools', kind: 'section', title: 'Инструменты', fields: [[4, 'Инструменты Tools утилиты']], boost: 40 },
   { ref: 'me', kind: 'section', title: 'Моя игра', fields: [[4, 'Моя игра My game прогресс настройки резервная копия backup settings избранное заметки']], boost: 40 },
 ];
@@ -29,7 +30,7 @@ const GROUP_WORDS: Record<string, string> = {
 
 /** One document per searchable thing. Titles here are for scoring; screens render their own. */
 export function buildDocs(all: readonly Place[], notes: ReadonlyMap<string, string>): SearchDoc[] {
-  const docs: SearchDoc[] = [...SECTION_DOCS];
+  const docs: SearchDoc[] = [...SECTION_DOCS, ...buildGuideDocs()];
   for (const tool of TOOLS)
     docs.push({ ref: tool.id, kind: 'tool', title: tool.ru, fields: [[4, `${tool.ru} ${tool.en}`], [2.5, tool.keywords], [1, `${tool.ruHint} ${tool.enHint}`]], boost: 35 });
   for (const group of GROUPS)

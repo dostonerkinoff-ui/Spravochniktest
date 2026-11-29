@@ -8,18 +8,31 @@ import { formatNumber, useL, useLangStore } from '../i18n';
 import { buildDocs } from '../search/docs';
 import { buildIndex, search, type DocKind, type SearchHit } from '../search/engine';
 import { detectActions, type SearchAction } from '../search/intent';
-import { clearHistory, closeSearch, go, pushHistory, useCompanion, type Section, type ToolId } from '../store';
+import { clearHistory, closeSearch, go, pushHistory, useCompanion, type GuideId, type Section, type ToolId } from '../store';
+import { MISSION_BY_ID } from '../guide/missions';
 import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
 import { Icon, type IconName } from './Icon';
 import { Chip, Empty, Glyph, PlaceRow } from './primitives';
 
-type Scope = 'all' | 'places' | 'categories' | 'tools';
+type Scope = 'all' | 'places' | 'guide' | 'categories' | 'tools';
 const SCOPES: Record<Scope, ReadonlySet<DocKind> | undefined> = {
   all: undefined,
   places: new Set<DocKind>(['point', 'place', 'marker']),
+  guide: new Set<DocKind>(['mission', 'guide']),
   categories: new Set<DocKind>(['category', 'group']),
-  tools: new Set<DocKind>(['tool', 'section', 'mission']),
+  tools: new Set<DocKind>(['tool', 'section']),
+};
+/** How a reference hit is labelled and which page it opens. */
+const GUIDE_HITS: Record<string, { page: GuideId; icon: IconName; color: string; ru: string; en: string }> = {
+  page: { page: 'weapons', icon: 'book-2', color: '#b1c6ce', ru: 'Раздел справочника', en: 'Reference page' },
+  weapon: { page: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapon' },
+  unique: { page: 'weapons', icon: 'leo:pistol-star', color: '#ff8f70', ru: 'Уникальное оружие', en: 'Unique weapon' },
+  trophy: { page: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофей', en: 'Trophy' },
+  cheat: { page: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-код', en: 'Cheat code' },
+  glitch: { page: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баг или глитч', en: 'Bug or glitch' },
+  vehicle: { page: 'vehicles', icon: 'car', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicle' },
+  fast: { page: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Самые быстрые машины', en: 'Fastest cars' },
 };
 const SECTION_ICON: Record<Section, IconName> = {
   home: 'home',
@@ -84,8 +97,8 @@ export function SearchOverlay() {
   }
 
   const suggestions = lang === 'ru'
-    ? ['уникальное оружие', 'банкоматы в Вайс-Сити', 'пасхалки', '-260, 715', 'Starlet Motel', 'как заработать']
-    : ['unique weapons', 'ATMs in Vice City', 'easter eggs', '-260, 715', 'Starlet Motel', 'money'];
+    ? ['Hey Arnold', 'чит на деньги', 'самая быстрая машина', 'банкоматы в Вайс-Сити', 'трофеи', '-260, 715', 'денежный глитч']
+    : ['Hey Arnold', 'cheat codes', 'Thrax', 'ATMs in Vice City', 'trophies', '-260, 715', 'glitches'];
 
   return (
     <div className="lz-search" role="dialog" aria-modal="true" aria-label={L('Поиск', 'Search')}>
@@ -101,7 +114,7 @@ export function SearchOverlay() {
             spellCheck={false}
             maxLength={250}
             value={query}
-            placeholder={L('Места, категории, координаты, инструменты', 'Places, categories, coordinates, tools')}
+            placeholder={L('Миссии, оружие, места, координаты', 'Missions, weapons, places, coordinates')}
             aria-label={L('Поиск по всей базе', 'Search everything')}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={(event) => {
@@ -156,6 +169,7 @@ export function SearchOverlay() {
                 [
                   ['all', L('Всё', 'All')],
                   ['places', L('Места', 'Places')],
+                  ['guide', L('Миссии и справочник', 'Missions & reference')],
                   ['categories', L('Категории', 'Categories')],
                   ['tools', L('Разделы и инструменты', 'Sections & tools')],
                 ] as [Scope, string][]
@@ -293,6 +307,54 @@ export function SearchOverlay() {
                         <span className="body">
                           <span className="title">{L(tool.ru, tool.en)}</span>
                           <span className="sub">{L('Инструмент', 'Tool')}</span>
+                        </span>
+                        <Icon name="chevron-right" size={18} />
+                      </button>
+                    );
+                  }
+                  if (doc.kind === 'mission') {
+                    const mission = MISSION_BY_ID.get(doc.ref);
+                    if (!mission) return null;
+                    return (
+                      <button
+                        key={`m:${doc.ref}`}
+                        className="lz-row"
+                        onClick={() => {
+                          finish();
+                          go('missions', { missionId: mission.id });
+                        }}
+                      >
+                        <Glyph icon="list-check" color="#ffc04d" />
+                        <span className="body">
+                          <span className="title">{mission.name}</span>
+                          <span className="sub">
+                            {L('Миссия, глава', 'Mission, chapter')} {mission.ch}
+                          </span>
+                        </span>
+                        <Icon name="chevron-right" size={18} />
+                      </button>
+                    );
+                  }
+                  if (doc.kind === 'guide') {
+                    const [type, ...rest] = doc.ref.split(':');
+                    const target = GUIDE_HITS[type!];
+                    if (!target) return null;
+                    const id = rest.join(':');
+                    const page = type === 'page' ? (id as GuideId) : target.page;
+                    const focus = type === 'page' ? null : type === 'unique' ? `u-${id}` : type === 'fast' ? `fast-${id}` : type === 'vehicle' ? `class-${rest[0]}` : id;
+                    return (
+                      <button
+                        key={`r:${doc.ref}`}
+                        className="lz-row"
+                        onClick={() => {
+                          finish();
+                          go(page === 'endings' ? 'missions' : 'db', { guide: page, guideFocus: focus });
+                        }}
+                      >
+                        <Glyph icon={target.icon} color={target.color} />
+                        <span className="body">
+                          <span className="title">{doc.title}</span>
+                          <span className="sub">{L(target.ru, target.en)}</span>
                         </span>
                         <Icon name="chevron-right" size={18} />
                       </button>

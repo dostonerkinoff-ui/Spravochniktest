@@ -1,0 +1,674 @@
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { GUIDE_COUNTS } from '../../guide';
+import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../guide/cheats';
+import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH } from '../../guide/glitches';
+import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
+import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
+import { FASTEST, VEHICLE_CLASSES, VEHICLE_NOTES, VEHICLE_RULES } from '../../guide/vehicles';
+import { GUN_STORES, OTHER_WEAPONS, UNIQUE_KINDS, UNIQUE_WEAPONS, WEAPONS, WEAPON_CLASSES, WEAPON_NOTES } from '../../guide/weapons';
+import { formatNumber, useL } from '../../i18n';
+import { go, openSearch, useCompanion, type GuideId } from '../../store';
+import { Icon, type IconName } from '../Icon';
+import { Bar, Chip, Glyph, Note, PageHead, Status } from '../primitives';
+import { Check, Conf, ConfLegend, DPad, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips, statWidth } from './parts';
+
+const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
+const money = (value: number) => `$${formatNumber(value)}`;
+
+function Head({ title }: { title: string }) {
+  const L = useL();
+  return (
+    <>
+      <PageHead title={title} onBack={() => go('db')}>
+        <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
+          <Icon name="search" size={21} />
+        </button>
+      </PageHead>
+      <RussianOnlyNote />
+    </>
+  );
+}
+
+/** Scrolls to and opens the record a search hit or a mission page pointed at. */
+function useFocus(): string | null {
+  const focus = useCompanion((state) => state.guideFocus);
+  useEffect(() => {
+    if (!focus) return;
+    const element = document.getElementById(`g-${focus}`);
+    if (element) {
+      if (element instanceof HTMLDetailsElement) element.open = true;
+      element.scrollIntoView({ block: 'center' });
+    }
+  }, [focus]);
+  return focus;
+}
+
+// ---------- weapons ----------
+
+function StatBars({ weapon }: { weapon: Weapon }) {
+  const L = useL();
+  const stats: [string, number][] = [
+    [L('Урон', 'Damage'), weapon.dmg],
+    [L('Точность', 'Accuracy'), weapon.acc],
+    [L('Управл.', 'Handling'), weapon.hnd],
+    [L('Дальность', 'Range'), weapon.rng],
+  ];
+  return (
+    <span className="lz-stats4">
+      {stats.map(([label, value]) => (
+        <span key={label}>
+          <b className="num">{value.toLocaleString('ru-RU', { minimumFractionDigits: 1 })}</b>
+          <i style={statWidth(value)} />
+          {label}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Compare({ pair, onClear }: { pair: Weapon[]; onClear: () => void }) {
+  const L = useL();
+  const [a, b] = pair as [Weapon, Weapon];
+  const rows: [string, number, number, boolean][] = [
+    [L('Урон', 'Damage'), a.dmg, b.dmg, true],
+    [L('Точность', 'Accuracy'), a.acc, b.acc, true],
+    [L('Управляемость', 'Handling'), a.hnd, b.hnd, true],
+    [L('Дальность', 'Range'), a.rng, b.rng, true],
+    [L('Магазин', 'Magazine'), a.mag, b.mag, true],
+    [L('Цена, $', 'Price, $'), a.price ?? 0, b.price ?? 0, false],
+  ];
+  return (
+    <div className="lz-panel is-pad" style={{ marginBottom: 12 }}>
+      <table className="lz-cmp">
+        <thead>
+          <tr>
+            <th />
+            <th>{a.name}</th>
+            <th>{b.name}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, left, right, higher]) => {
+            const leftWins = left !== right && (higher ? left > right : left < right) && left > 0;
+            const rightWins = left !== right && (higher ? right > left : right < left) && right > 0;
+            return (
+              <tr key={label}>
+                <td>{label}</td>
+                <td className={leftWins ? 'win' : undefined}>{left ? formatNumber(left) : '—'}</td>
+                <td className={rightWins ? 'win' : undefined}>{right ? formatNumber(right) : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <button className="lz-link" style={{ marginTop: 10, minHeight: 32 }} onClick={onClear}>
+        {L('Убрать сравнение', 'Clear the comparison')}
+      </button>
+    </div>
+  );
+}
+
+const UNIQUE_ICON: Record<UniqueWeapon['kind'], IconName> = { find: 'map-pin', buy: 'cash-banknote', mission: 'list-check', operation: 'skull', edition: 'gift' };
+
+function WeaponsPage() {
+  const L = useL();
+  const focus = useFocus();
+  const [cls, setCls] = useState<WeaponClass | 'all'>('all');
+  const [sort, setSort] = useState<'list' | 'dmg' | 'price'>('list');
+  const [picked, setPicked] = useState<string[]>([]);
+  const [uniqueLimit, setUniqueLimit] = useState(20);
+  const list = useMemo(() => {
+    const rows = WEAPONS.filter((item) => cls === 'all' || item.cls === cls);
+    if (sort === 'dmg') return [...rows].sort((a, b) => b.dmg - a.dmg);
+    if (sort === 'price') return [...rows].sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+    return rows;
+  }, [cls, sort]);
+  const unique = UNIQUE_WEAPONS.filter((item) => cls === 'all' || item.cls === cls);
+  const pair = picked.map((id) => WEAPONS.find((item) => item.id === id)).filter((item) => item !== undefined);
+  const toggle = (id: string) => setPicked((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current.slice(-1), id]));
+  const sortNames = { list: L('Как в магазине', 'Store order'), dmg: L('По урону', 'By damage'), price: L('По цене', 'By price') };
+  useEffect(() => {
+    if (focus?.startsWith('u-')) setUniqueLimit(1000);
+  }, [focus]);
+  return (
+    <div className="lz-col">
+      <Head title={L('Оружие', 'Weapons')} />
+      <div className="lz-chips" style={{ marginBottom: 12 }}>
+        <Chip active={cls === 'all'} onClick={() => setCls('all')}>
+          {L('Все', 'All')}
+        </Chip>
+        {WEAPON_CLASSES.map((item) => (
+          <Chip key={item.id} active={cls === item.id} onClick={() => setCls(item.id)}>
+            {item.name}
+          </Chip>
+        ))}
+      </div>
+
+      {pair.length === 2 ? (
+        <Compare pair={pair} onClear={() => setPicked([])} />
+      ) : (
+        <p className="lz-sub" style={{ marginBottom: 10 }}>
+          {pair.length === 1 ? L(`Выбрано: ${pair[0]!.name}. Отметьте второй ствол для сравнения.`, `Picked: ${pair[0]!.name}. Pick a second gun to compare.`) : L('Значок весов сравнивает два ствола.', 'The scale icon compares two guns.')}
+        </p>
+      )}
+
+      <p className="lz-sub" style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
+        <span className="num">
+          {L('В продаже', 'On sale')}: {list.length}
+        </span>
+        <button className="lz-link" onClick={() => setSort(sort === 'list' ? 'dmg' : sort === 'dmg' ? 'price' : 'list')}>
+          {sortNames[sort]}
+        </button>
+      </p>
+      <div className="lz-panel">
+        {list.map((weapon) => (
+          <details key={weapon.id} id={`g-${weapon.id}`} className="lz-item">
+            <summary>
+              <span className="body">
+                <span className="title">{weapon.name}</span>
+                <span className="lz-meta">
+                  {weapon.sub}
+                  {weapon.price ? `, ${money(weapon.price)}` : ''}
+                </span>
+                <StatBars weapon={weapon} />
+              </span>
+              <button
+                className="lz-check"
+                aria-pressed={picked.includes(weapon.id)}
+                aria-label={L('Сравнить', 'Compare')}
+                onClick={(event) => {
+                  event.preventDefault();
+                  toggle(weapon.id);
+                }}
+              >
+                <Icon name="scale" size={22} />
+              </button>
+            </summary>
+            <div className="inner">
+              <dl className="lz-facts">
+                <dt>{L('Магазин', 'Magazine')}</dt>
+                <dd>{weapon.mag}</dd>
+                <dt>{L('Цена', 'Price')}</dt>
+                <dd>{weapon.price ? money(weapon.price) : L('Не продаётся или цена не опубликована', 'Not sold or price not published')}</dd>
+                <dt>{L('Где взять', 'Where')}</dt>
+                <dd>{weapon.where}</dd>
+              </dl>
+              {weapon.note ? <p>{weapon.note}</p> : null}
+            </div>
+          </details>
+        ))}
+      </div>
+      <div className="lz-badges" style={{ marginTop: 10 }}>
+        <Conf level="multi" />
+      </div>
+
+      <h2 className="lz-h2">
+        {L('Уникальные варианты', 'Unique variants')}
+        <span className="lz-meta num">{unique.length}</span>
+      </h2>
+      {unique.length ? (
+        <div className="lz-panel">
+          {unique.slice(0, uniqueLimit).map((item) => (
+            <div key={item.name} id={`g-u-${item.name}`} className="lz-row" style={{ alignItems: 'flex-start' }}>
+              <Glyph icon={UNIQUE_ICON[item.kind]} color={item.kind === 'buy' ? '#ffc04d' : item.kind === 'operation' ? '#ff8f70' : '#5fe0c2'} round />
+              <span className="body">
+                <span className="title is-wrap">{item.name}</span>
+                <span className="sub" style={{ whiteSpace: 'normal' }}>
+                  {UNIQUE_KINDS[item.kind]}. {item.how}
+                </span>
+                <span className="lz-badges" style={{ marginTop: 6 }}>
+                  <Conf level={item.conf} />
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="lz-sub">{L('Для этого класса уникальных вариантов с известным местом нет.', 'No unique variants with a known location for this class.')}</p>
+      )}
+      {unique.length > uniqueLimit ? (
+        <button className="lz-btn is-wide" style={{ marginTop: 12 }} onClick={() => setUniqueLimit(uniqueLimit + 40)}>
+          {L('Показать ещё', 'Show more')}
+        </button>
+      ) : null}
+
+      {cls === 'all' ? (
+        <>
+          <h2 className="lz-h2">{L('Ближний бой и метательное', 'Melee and throwables')}</h2>
+          <div className="lz-panel">
+            {OTHER_WEAPONS.map((item) => (
+              <div key={item.name} className="lz-row">
+                <span className="body">
+                  <span className="title is-wrap">{item.name}</span>
+                  <span className="sub" style={{ whiteSpace: 'normal' }}>
+                    {item.kind}. {item.how}
+                  </span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <h2 className="lz-h2">{L('Магазины', 'Stores')}</h2>
+          <div className="lz-panel is-pad">
+            <Tips items={GUN_STORES} icon="map-pin" />
+          </div>
+          <h2 className="lz-h2">{L('Важно знать', 'Good to know')}</h2>
+          <div className="lz-panel is-pad">
+            <Tips items={WEAPON_NOTES} icon="info-circle" />
+          </div>
+        </>
+      ) : null}
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['ever-weap', 'mob-weap', 'keen-weap', 's4g-weap']} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- vehicles ----------
+
+function VehiclesPage() {
+  const L = useL();
+  useFocus();
+  return (
+    <div className="lz-col">
+      <Head title={L('Транспорт', 'Vehicles')} />
+      <h2 className="lz-h2" style={{ marginTop: 0 }}>
+        {L('20 самых быстрых машин', 'The 20 fastest cars')}
+      </h2>
+      <div className="lz-panel">
+        {FASTEST.map((car, index) => (
+          <details key={car.name} id={`g-fast-${car.name}`} className="lz-item">
+            <summary>
+              <span className="lz-num num">{index + 1}</span>
+              <span className="body">
+                <span className="title">{car.name}</span>
+                <span className="lz-meta">
+                  {car.make}
+                  {car.set ? `, ${L('набор', 'set')} ${car.set}` : ''}
+                </span>
+              </span>
+              <span className="lz-fast">
+                <span className="spd num">{car.speed.toLocaleString('ru-RU', { minimumFractionDigits: 1 })}</span>
+              </span>
+              <Icon name="chevron-right" size={18} className="chev" />
+            </summary>
+            <div className="inner">
+              <p>{car.how}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p className="lz-sub" style={{ margin: '10px 0' }}>
+        {L('Скорость по игровой шкале от 0 до 10.', 'Speed on the in-game 0 to 10 bar.')}
+      </p>
+      <div className="lz-badges">
+        <Conf level="multi" />
+      </div>
+
+      <h2 className="lz-h2">
+        {L('Каталог по классам', 'Catalogue by class')}
+        <span className="lz-meta num">{GUIDE_COUNTS.vehicles}</span>
+      </h2>
+      <div className="lz-panel">
+        {VEHICLE_CLASSES.map((group) => (
+          <details key={group.id} id={`g-class-${group.id}`} className="lz-item">
+            <summary>
+              <Glyph icon={group.icon} color="#7fc8ff" />
+              <span className="body">
+                <span className="title">{group.name}</span>
+              </span>
+              <span className="lz-meta num">{group.list.length}</span>
+              <Icon name="chevron-right" size={18} className="chev" />
+            </summary>
+            <div className="inner">
+              <ul className="lz-namelist">
+                {group.list.map((line) => {
+                  const [name, note] = line.split(' — ');
+                  return (
+                    <li key={line}>
+                      {name}
+                      {note ? <small>{note}</small> : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div className="lz-badges" style={{ marginTop: 10 }}>
+        <Conf level="single" />
+      </div>
+
+      <h2 className="lz-h2">{L('Как сделать машину своей', 'How to make a car yours')}</h2>
+      <div className="lz-panel is-pad">
+        <Tips items={VEHICLE_RULES} icon="key" />
+      </div>
+      <h2 className="lz-h2">{L('Где источники расходятся', 'Where sources disagree')}</h2>
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
+        <Tips items={VEHICLE_NOTES} icon="arrows-split-2" />
+        <div className="lz-badges">
+          <Conf level="disputed" />
+        </div>
+      </div>
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['ig-cars', 'tracker-cars', 'lc-cars']} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- trophies ----------
+
+const GRADE: Record<Trophy['grade'], { color: string; ru: string; en: string }> = {
+  platinum: { color: '#cfe6ff', ru: 'Платина', en: 'Platinum' },
+  gold: { color: '#ffd76a', ru: 'Золото', en: 'Gold' },
+  silver: { color: '#c9d3d8', ru: 'Серебро', en: 'Silver' },
+  bronze: { color: '#d99a6c', ru: 'Бронза', en: 'Bronze' },
+};
+
+function TrophyRow({ trophy, open }: { trophy: Trophy; open: boolean }) {
+  const L = useL();
+  const got = useCompanion((state) => Boolean(state.found[trophyKey(trophy.id)]));
+  const grade = GRADE[trophy.grade];
+  return (
+    <details id={`g-${trophy.id}`} className="lz-item">
+      <summary>
+        <span className="lz-glyph is-round" style={tone(grade.color)}>
+          <Icon name={trophy.grade === 'platinum' ? 'award' : 'trophy'} size={20} />
+        </span>
+        <span className="body">
+          <span className="title" style={got ? { color: 'var(--mist)' } : undefined}>
+            {trophy.name}
+          </span>
+          <span className="lz-meta">
+            {L(grade.ru, grade.en)}, {trophy.g}G{trophy.hidden ? `, ${L('скрытый', 'hidden')}` : ''}
+          </span>
+        </span>
+        <Check id={trophyKey(trophy.id)} labelOn={L('Получен, снять отметку', 'Earned, remove the mark')} labelOff={L('Отметить полученным', 'Mark as earned')} />
+      </summary>
+      <div className="inner">
+        <Reveal id={`trophy:${trophy.id}`} auto={open || !trophy.hidden} hint={L('Условие называет сюжетную миссию или главу.', 'The condition names a story mission or chapter.')} label={L('Показать условие', 'Show the condition')}>
+          <p style={{ color: 'var(--sand)' }}>{trophy.how}</p>
+        </Reveal>
+        {trophy.note ? <p>{trophy.note}</p> : null}
+        <div className="lz-badges">
+          {trophy.missable ? (
+            <Status color="#ff8f70" icon="hourglass">
+              {L('Можно упустить', 'Missable')}
+            </Status>
+          ) : null}
+          <Conf level={trophy.conf} />
+        </div>
+      </div>
+    </details>
+  );
+}
+
+function TrophiesPage() {
+  const L = useL();
+  useFocus();
+  const found = useCompanion((state) => state.found);
+  const level = useCompanion((state) => state.settings.spoilerLevel);
+  const got = TROPHIES.filter((item) => found[trophyKey(item.id)]).length;
+  return (
+    <div className="lz-col">
+      <Head title={L('Трофеи', 'Trophies')} />
+      <div className="lz-panel is-pad">
+        <p style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
+          <span>{L('Получено', 'Earned')}</span>
+          <b className="num" style={{ fontWeight: 500 }}>
+            {got} / {TROPHIES.length}
+          </b>
+        </p>
+        <Bar value={got} total={TROPHIES.length} color="#ffd76a" />
+        <p className="lz-sub" style={{ marginTop: 12 }}>
+          {L('1 платина, 2 золота, 6 серебра, 46 бронзы. Сетевых трофеев нет: всё берётся за одно прохождение.', '1 platinum, 2 gold, 6 silver, 46 bronze. No online trophies: everything can be earned in one playthrough.')}
+        </p>
+      </div>
+
+      {TROPHY_GROUPS.map((group) => {
+        const rows = TROPHIES.filter((item) => item.group === group.id);
+        return (
+          <section key={group.id}>
+            <h2 className="lz-h2">
+              {group.name}
+              <span className="lz-meta num">{rows.length}</span>
+            </h2>
+            <div className="lz-panel">
+              {rows.map((item) => (
+                <TrophyRow key={item.id} trophy={item} open={level >= 1} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      <h2 className="lz-h2">{L('План на платину', 'Platinum roadmap')}</h2>
+      <div className="lz-panel is-pad">
+        <Steps items={TROPHY_ROADMAP} />
+      </div>
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['keen-troph', 'gr-troph']} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- cheats ----------
+
+function CheatRow({ cheat }: { cheat: Cheat }) {
+  const L = useL();
+  return (
+    <details id={`g-${cheat.id}`} className="lz-item">
+      <summary>
+        <span className="body">
+          <span className="title">{cheat.name}</span>
+          <span className="lz-meta" style={{ whiteSpace: 'normal' }}>
+            {cheat.effect}
+          </span>
+          <DPad code={cheat.code} />
+        </span>
+        <Check id={cheatKey(cheat.id)} labelOn={L('Открыт, снять отметку', 'Unlocked, remove the mark')} labelOff={L('Отметить открытым', 'Mark as unlocked')} />
+      </summary>
+      <div className="inner">
+        <p>
+          <span className="lz-meta">{L('Как открыть', 'How to unlock')}: </span>
+          <span style={{ color: 'var(--sand)' }}>{cheat.unlock}</span>
+        </p>
+        {cheat.note ? <p>{cheat.note}</p> : null}
+        <div className="lz-badges">
+          <Conf level={cheat.conf} />
+        </div>
+      </div>
+    </details>
+  );
+}
+
+function CheatsPage() {
+  const L = useL();
+  useFocus();
+  const platform = useCompanion((state) => state.settings.platform);
+  const [cat, setCat] = useState<Cheat['cat'] | 'all'>('all');
+  const hold = platform === 'xbox' ? CHEAT_HOLD.xbox : platform === 'ps5' ? CHEAT_HOLD.ps5 : `${CHEAT_HOLD.ps5} (${CHEAT_HOLD.xbox} на Xbox)`;
+  return (
+    <div className="lz-col">
+      <Head title={L('Чит-коды', 'Cheat codes')} />
+      <div className="lz-panel is-pad">
+        <Steps items={CHEAT_RULES.map((rule) => rule.replace('{hold}', hold))} />
+      </div>
+      <div className="lz-chips" style={{ margin: '14px -16px 12px' }}>
+        <Chip active={cat === 'all'} onClick={() => setCat('all')}>
+          {L('Все', 'All')} {CHEATS.length}
+        </Chip>
+        {CHEAT_CATS.map((item) => (
+          <Chip key={item.id} active={cat === item.id} onClick={() => setCat(item.id)}>
+            {item.name}
+          </Chip>
+        ))}
+      </div>
+      {CHEAT_CATS.filter((item) => cat === 'all' || cat === item.id).map((group) => (
+        <section key={group.id}>
+          <h2 className="lz-h2">{group.name}</h2>
+          <div className="lz-panel">
+            {CHEATS.filter((item) => item.cat === group.id).map((item) => (
+              <CheatRow key={item.id} cheat={item} />
+            ))}
+          </div>
+        </section>
+      ))}
+      <h2 className="lz-h2">{L('Насколько это проверено', 'How well this is checked')}</h2>
+      <div className="lz-panel is-pad">
+        <ConfLegend only={['multi', 'single', 'disputed']} />
+        <p className="lz-sub" style={{ marginTop: 12 }}>
+          {L(
+            'Условия открытия совпадают в двух изданиях. Комбинации для 18 читов опубликованы несколькими изданиями, остальные пока приводит только GamesRadar.',
+            'Unlock conditions match in two outlets. Inputs for 18 cheats are published by several outlets; the rest are given by GamesRadar alone so far.',
+          )}
+        </p>
+      </div>
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['keen-cheats', 'gr-cheats', 'vice-cheats']} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- bugs and glitches ----------
+
+function GlitchRow({ glitch }: { glitch: Glitch }) {
+  const L = useL();
+  const state = GLITCH_STATES[glitch.state];
+  return (
+    <details id={`g-${glitch.id}`} className="lz-item">
+      <summary>
+        <span className="body">
+          <span className="title">{glitch.name}</span>
+          <span className="lz-badges">
+            <Status color={state.color}>{state.name}</Status>
+            <Conf level={glitch.conf} />
+          </span>
+        </span>
+        <Icon name="chevron-right" size={18} className="chev" />
+      </summary>
+      <div className="inner">
+        <p style={{ color: 'var(--sand)' }}>{glitch.what}</p>
+        {glitch.how?.length ? <Steps items={glitch.how} /> : null}
+        {glitch.note ? <p>{glitch.note}</p> : null}
+        <dl className="lz-facts">
+          {glitch.platform ? (
+            <>
+              <dt>{L('Платформа', 'Platform')}</dt>
+              <dd>{glitch.platform}</dd>
+            </>
+          ) : null}
+          <dt>{L('Версия игры', 'Game version')}</dt>
+          <dd>{glitch.version}</dd>
+        </dl>
+        <SourceLinks ids={glitch.src} />
+      </div>
+    </details>
+  );
+}
+
+function GlitchesPage() {
+  const L = useL();
+  useFocus();
+  const [type, setType] = useState<Glitch['type'] | 'all'>('all');
+  return (
+    <div className="lz-col">
+      <Head title={L('Баги и глитчи', 'Bugs and glitches')} />
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
+        <p>
+          {L('Последнее обновление', 'Latest update')}: <b style={{ fontWeight: 500 }}>{PATCH.version}</b> ({PATCH.xbox} {L('на Xbox', 'on Xbox')}), {PATCH.date}
+        </p>
+        <p className="lz-sub">
+          {L(`Размер: ${PATCH.size}. Rockstar перечислила семь исправлений; денежных эксплойтов среди них нет.`, `Size: ${PATCH.size}. Rockstar listed seven fixes; no money exploit is among them.`)}
+        </p>
+        <div className="lz-badges">
+          <Conf level="official" />
+        </div>
+      </div>
+      <div style={{ margin: '12px 0' }}>
+        <Note>
+          {L(
+            'Розовая пометка «Из обсуждений» означает сообщения игроков, которые никто не подтвердил. Перед любым трюком сохраняйтесь в отдельный слот: эксплойты могут сломать сохранение, и Rockstar закрывает их обновлениями.',
+            'The pink "From discussions" label marks player reports nobody has confirmed. Save to a separate slot before trying any trick: exploits can break a save, and Rockstar closes them with updates.',
+          )}
+        </Note>
+      </div>
+      <div className="lz-chips" style={{ marginBottom: 4 }}>
+        <Chip active={type === 'all'} onClick={() => setType('all')}>
+          {L('Все', 'All')} {GLITCHES.length}
+        </Chip>
+        {GLITCH_TYPES.map((item) => (
+          <Chip key={item.id} active={type === item.id} onClick={() => setType(item.id)}>
+            {item.name}
+          </Chip>
+        ))}
+      </div>
+      {GLITCH_TYPES.filter((item) => type === 'all' || type === item.id).map((group) => {
+        const rows = GLITCHES.filter((item) => item.type === group.id);
+        return (
+          <section key={group.id}>
+            <h2 className="lz-h2">
+              {group.name}
+              <span className="lz-meta num">{rows.length}</span>
+            </h2>
+            <div className="lz-panel">
+              {rows.map((item) => (
+                <GlitchRow key={item.id} glitch={item} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      <h2 className="lz-h2">{L('Как читать пометки', 'How to read the labels')}</h2>
+      <div className="lz-panel is-pad">
+        <ConfLegend only={['official', 'multi', 'single', 'community']} />
+      </div>
+    </div>
+  );
+}
+
+// ---------- entry points ----------
+
+const PAGES: { id: Exclude<GuideId, 'endings'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
+  { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики, цены, уникальные варианты', subEn: 'Stats, prices, unique variants', count: GUIDE_COUNTS.weapons + GUIDE_COUNTS.unique },
+  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые, каталог по классам', subEn: 'The fastest, catalogue by class', count: GUIDE_COUNTS.vehicles },
+  { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
+  { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'PS5 и Xbox, как открыть каждый', subEn: 'PS5 and Xbox, how to unlock each', count: GUIDE_COUNTS.cheats },
+  { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено, что работает, как обойти', subEn: 'What is fixed, what works, workarounds', count: GUIDE_COUNTS.glitches },
+];
+
+/** The block on the Database screen that leads to the reference pages. */
+export function ReferenceIndex() {
+  const L = useL();
+  return (
+    <div className="lz-panel">
+      {PAGES.map((page) => (
+        <button key={page.id} className="lz-row" onClick={() => go('db', { guide: page.id })}>
+          <Glyph icon={page.icon} color={page.color} large />
+          <span className="body">
+            <span className="title">{L(page.ru, page.en)}</span>
+            <span className="sub" style={{ whiteSpace: 'normal' }}>
+              {L(page.subRu, page.subEn)}
+            </span>
+          </span>
+          <span className="trail num">
+            {formatNumber(page.count)}
+            <Icon name="chevron-right" size={16} />
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings'> }) {
+  if (id === 'weapons') return <WeaponsPage />;
+  if (id === 'vehicles') return <VehiclesPage />;
+  if (id === 'trophies') return <TrophiesPage />;
+  if (id === 'cheats') return <CheatsPage />;
+  return <GlitchesPage />;
+}

@@ -61,3 +61,22 @@ Enable it once under repository Settings → Pages → Source: GitHub Actions. T
 
 Before making a copy public, read "Rights" in the audit: the point base and the poster were
 supplied by the owner for personal use and carry no redistribution licence.
+
+## Guide data (missions, reference, bugs)
+
+`src/companion/guide/` holds the hand-written guide: 91 story missions with walkthrough steps,
+choices and outcomes, endings, 55 trophies, 61 cheats, 53 guns with stats, unique weapon
+variants, vehicles, and bugs and glitches.
+
+- Every text is written for this app; nothing is copied verbatim. The publications it was
+  written from are listed in `guide/sources.ts` and shown in the app under My game → Sources.
+- Every record carries a confirmation level (`guide/types.ts`): `official` (published by
+  Rockstar itself), `multi` (two or more independent outlets agree), `single`, `community`
+  (player reports nobody confirmed) and `disputed` (outlets disagree; both versions are kept).
+  Only Rockstar's own pages may be marked official; `tests/unit/leonida-guide.test.ts` enforces it.
+- Spoilers: the walkthrough, the outcome of each choice and the story of a mission open
+  separately, on tap or through the spoiler level setting. Story text is never put into the
+  search index.
+- To update after a patch: change `GAME_VERSION` and `PATCH` (`guide/sources.ts`,
+  `guide/glitches.ts`), move fixed entries to `official-fix` only when Rockstar's notes say so,
+  and set `GUIDE_CHECKED` to the date the sources were re-read.

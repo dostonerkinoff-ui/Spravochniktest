@@ -1,0 +1,204 @@
+import { describe, expect, it } from 'vitest';
+import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/companion/guide';
+import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
+import { GLITCHES, GLITCH_BY_ID } from '../../src/companion/guide/glitches';
+import { CHAPTERS, ENDINGS, MISSIONS, missionKey } from '../../src/companion/guide/missions';
+import { GUIDE_SOURCES, guideSource } from '../../src/companion/guide/sources';
+import { TROPHIES, trophyKey } from '../../src/companion/guide/trophies';
+import { FASTEST, VEHICLE_CLASSES } from '../../src/companion/guide/vehicles';
+import { UNIQUE_WEAPONS, WEAPONS } from '../../src/companion/guide/weapons';
+import { buildIndex, search } from '../../src/companion/search/engine';
+
+/** The same pattern the store uses before writing progress. */
+const SAFE_ID = /^[a-zA-Z0-9][a-zA-Z0-9:_-]{0,127}$/;
+const unique = <T>(items: T[]) => new Set(items).size === items.length;
+
+describe('guide sources', () => {
+  it('marks only Rockstar pages as official', () => {
+    const official = GUIDE_SOURCES.filter((source) => source.official);
+    expect(official.map((source) => source.id)).toEqual(['rs']);
+    expect(official[0]!.url).toContain('support.rockstargames.com');
+  });
+
+  it('has unique ids and https links', () => {
+    expect(unique(GUIDE_SOURCES.map((source) => source.id))).toBe(true);
+    for (const source of GUIDE_SOURCES) expect(source.url).toMatch(/^https:\/\//);
+  });
+});
+
+describe('missions', () => {
+  it('lists 91 missions in story order across five chapters', () => {
+    expect(MISSIONS).toHaveLength(91);
+    expect(MISSIONS.map((item) => item.n)).toEqual(Array.from({ length: 91 }, (_, index) => index + 1));
+    for (const chapter of CHAPTERS) expect(MISSIONS.filter((item) => item.ch === chapter.n)).toHaveLength(chapter.count);
+    expect(CHAPTERS.map((chapter) => chapter.count)).toEqual([22, 11, 26, 25, 7]);
+    // Chapters never interleave.
+    expect(MISSIONS.map((item) => item.ch)).toEqual([...MISSIONS.map((item) => item.ch)].sort());
+  });
+
+  it('gives every mission a goal, steps, a story note and known sources', () => {
+    expect(unique(MISSIONS.map((item) => item.id))).toBe(true);
+    for (const item of MISSIONS) {
+      expect(missionKey(item.id)).toMatch(SAFE_ID);
+      expect(item.goal.length).toBeGreaterThan(8);
+      expect(item.how.length).toBeGreaterThan(0);
+      expect(item.spoiler.length).toBeGreaterThan(15);
+      expect(item.src.length).toBeGreaterThanOrEqual(5);
+      for (const id of item.src) expect(guideSource(id), `${item.name}: ${id}`).toBeDefined();
+      // "full" is only claimed when a step-by-step guide was actually read for it.
+      expect(item.detail === 'full').toBe(item.src.some((id) => /^(zero1|fex|click)/.test(id)));
+    }
+  });
+
+  it('describes every choice with outcomes, a confirmation level and sources', () => {
+    const choices = MISSIONS.flatMap((item) => (item.choices ?? []).map((choice) => ({ mission: item.name, choice })));
+    expect(choices.length).toBeGreaterThanOrEqual(25);
+    for (const { mission, choice } of choices) {
+      expect(choice.opts.length, mission).toBeGreaterThan(0);
+      for (const option of choice.opts) expect(option.r.length, mission).toBeGreaterThan(5);
+      expect(CONFIDENCE[choice.conf]).toBeDefined();
+      expect(choice.conf).not.toBe('official');
+      for (const id of choice.src) expect(guideSource(id), `${mission}: ${id}`).toBeDefined();
+      if (choice.best) expect(choice.opts.map((option) => option.a), mission).toContain(choice.best);
+    }
+  });
+
+  it('links missions only to bugs that exist', () => {
+    for (const item of MISSIONS) for (const id of item.bugs ?? []) expect(GLITCH_BY_ID.get(id), `${item.name}: ${id}`).toBeDefined();
+  });
+
+  it('marks the three points of no return', () => {
+    expect(MISSIONS.filter((item) => item.noReturn).map((item) => item.name)).toEqual(['Tourist Trap', 'Checking Out', 'VCIA Takedown']);
+  });
+
+  it('names trophies that are in the trophy list', () => {
+    const names = new Set(TROPHIES.map((item) => item.name));
+    for (const item of MISSIONS) if (item.trophy) expect(names.has(item.trophy), item.trophy).toBe(true);
+  });
+
+  it('has one best ending and both routes', () => {
+    expect(ENDINGS).toHaveLength(8);
+    expect(ENDINGS.filter((item) => item.tone === 'best')).toHaveLength(1);
+    expect(new Set(ENDINGS.map((item) => item.route))).toEqual(new Set(['bridge', 'tower']));
+  });
+});
+
+describe('trophies', () => {
+  it('matches the published grade split and the 1000G total', () => {
+    expect(TROPHIES).toHaveLength(55);
+    const count = (grade: string) => TROPHIES.filter((item) => item.grade === grade).length;
+    expect([count('platinum'), count('gold'), count('silver'), count('bronze')]).toEqual([1, 2, 6, 46]);
+    expect(TROPHIES.reduce((sum, item) => sum + item.g, 0)).toBe(1000);
+    expect(unique(TROPHIES.map((item) => item.id))).toBe(true);
+    for (const item of TROPHIES) expect(trophyKey(item.id)).toMatch(SAFE_ID);
+  });
+});
+
+describe('cheats', () => {
+  it('lists 61 cheats in the published categories', () => {
+    expect(CHEATS).toHaveLength(61);
+    const count = (cat: string) => CHEATS.filter((item) => item.cat === cat).length;
+    expect([count('player'), count('combat'), count('vehicle'), count('world'), count('filter')]).toEqual([10, 11, 21, 3, 16]);
+    expect(unique(CHEATS.map((item) => item.id))).toBe(true);
+    for (const item of CHEATS) expect(cheatKey(item.id)).toMatch(SAFE_ID);
+  });
+
+  it('has a distinct D-pad input for every cheat', () => {
+    for (const item of CHEATS) expect(item.code, item.name).toMatch(/^[UDLR]{7,10}$/);
+    expect(unique(CHEATS.map((item) => item.code))).toBe(true);
+  });
+
+  it('labels as confirmed only the inputs several outlets publish', () => {
+    expect(CHEATS.filter((item) => item.conf === 'multi')).toHaveLength(17);
+    expect(CHEATS.filter((item) => item.conf === 'disputed').map((item) => item.name)).toEqual(['Cycle Weather']);
+    expect(CHEATS.find((item) => item.name === '$250,000')!.code).toBe('URDLULDR');
+  });
+});
+
+describe('weapons and vehicles', () => {
+  it('lists 53 guns with stats on the 0 to 10 scale', () => {
+    expect(WEAPONS).toHaveLength(53);
+    expect(unique(WEAPONS.map((item) => item.id))).toBe(true);
+    for (const item of WEAPONS) {
+      for (const value of [item.dmg, item.acc, item.hnd, item.rng]) {
+        expect(value).toBeGreaterThan(0);
+        expect(value).toBeLessThanOrEqual(10);
+      }
+      expect(item.mag).toBeGreaterThan(0);
+      if (item.price !== null) expect(item.price).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps unique variants with a stated way to get them', () => {
+    expect(UNIQUE_WEAPONS.length).toBeGreaterThan(100);
+    expect(unique(UNIQUE_WEAPONS.map((item) => item.name))).toBe(true);
+    for (const item of UNIQUE_WEAPONS) expect(item.how.length, item.name).toBeGreaterThan(8);
+  });
+
+  it('ranks the fastest cars by speed', () => {
+    expect(FASTEST).toHaveLength(20);
+    const speeds = FASTEST.map((item) => item.speed);
+    expect(speeds).toEqual([...speeds].sort((a, b) => b - a));
+    expect(GUIDE_COUNTS.vehicles).toBeGreaterThan(250);
+    for (const group of VEHICLE_CLASSES) expect(unique(group.list), group.id).toBe(true);
+  });
+});
+
+describe('bugs and glitches', () => {
+  it('has unique ids and known sources', () => {
+    expect(unique(GLITCHES.map((item) => item.id))).toBe(true);
+    for (const item of GLITCHES) {
+      expect(item.src.length, item.id).toBeGreaterThan(0);
+      for (const id of item.src) expect(guideSource(id), `${item.id}: ${id}`).toBeDefined();
+    }
+  });
+
+  it('calls official only what Rockstar published, and fixed only what Rockstar fixed', () => {
+    const official = GLITCHES.filter((item) => item.conf === 'official');
+    expect(official).toHaveLength(7);
+    for (const item of official) {
+      expect(item.src).toContain('rs');
+      expect(item.state).toBe('fixed');
+    }
+    for (const item of GLITCHES) {
+      if (item.state === 'fixed') expect(item.conf, item.id).toBe('official');
+      if (item.src.includes('rs') && item.conf !== 'official') expect(item.src.length, item.id).toBeGreaterThan(1);
+    }
+  });
+
+  it('never presents a player report as confirmed', () => {
+    for (const item of GLITCHES.filter((glitch) => glitch.src.length === 1 && glitch.src[0] === 'meow')) expect(item.conf, item.id).toBe('community');
+    for (const item of GLITCHES.filter((glitch) => glitch.conf === 'multi')) expect(item.src.length, item.id).toBeGreaterThan(1);
+  });
+});
+
+describe('guide search and progress keys', () => {
+  const docs = buildGuideDocs();
+  const index = buildIndex(docs);
+  const top = (query: string) => search(index, query, 5)[0]?.doc;
+
+  it('finds missions, cheats, weapons, cars and glitches', () => {
+    expect(top('hey arnold')?.ref).toBe('hey-arnold');
+    expect(top('Hey Arnlod')?.ref).toBe('hey-arnold');
+    expect(top('чит коды')?.ref).toBe('page:cheats');
+    expect(top('Kalinga')?.ref).toMatch(/^(weapon|unique):/);
+    expect(search(index, 'thrax', 5).map((hit) => hit.doc.title)).toContain('Andrew Node’s Thrax');
+    expect(search(index, 'Apollo Aggregates', 5).map((hit) => hit.doc.ref)).toContain('glitch:apollo');
+    expect(top('трофеи')?.ref).toBe('page:trophies');
+    expect(top('концовки')?.ref).toBe('page:endings');
+  });
+
+  it('keeps story text and hidden trophy conditions out of the index', () => {
+    const text = docs.map((doc) => doc.fields.map(([, value]) => value).join(' ')).join('\n');
+    for (const item of MISSIONS) expect(text.includes(item.spoiler), item.name).toBe(false);
+    for (const item of TROPHIES.filter((trophy) => trophy.hidden)) expect(text.includes(item.how), item.name).toBe(false);
+  });
+
+  it('tells guide progress apart from map places', () => {
+    expect(isGuideKey(missionKey('prologue'))).toBe(true);
+    expect(isGuideKey(trophyKey('trust'))).toBe(true);
+    expect(isGuideKey(cheatKey('drunk'))).toBe(true);
+    expect(isGuideKey('leonida:123')).toBe(false);
+    expect(isGuideKey('gtadb:abc')).toBe(false);
+  });
+});

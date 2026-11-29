@@ -7,6 +7,7 @@ import { formatNumber, useL } from '../i18n';
 import { go, openSearch, resetFilters, setFilters, showMap, toast, useCompanion } from '../store';
 import { openPlace } from './actions';
 import { Icon } from './Icon';
+import { ReferenceIndex, ReferencePage } from './guide/Reference';
 import { Bar, Empty, Glyph, PageHead, PlaceRow, Segmented } from './primitives';
 
 const PAGE = 60;
@@ -186,6 +187,8 @@ export function Database() {
   const data = useData();
   const dbGroup = useCompanion((state) => state.dbGroup);
   const dbList = useCompanion((state) => state.dbList);
+  const guide = useCompanion((state) => state.guide);
+  if (guide && guide !== 'endings') return <ReferencePage id={guide} />;
   if (dbList) return <PlaceList />;
   if (dbGroup) return <GroupView />;
   const communityCount = data.all.filter((place) => datasetOf(place) === 'gtadb').length;
@@ -201,8 +204,11 @@ export function Database() {
         <span>{L('Поиск по всей базе', 'Search the whole database')}</span>
       </button>
 
+      <h2 className="lz-h2">{L('Справочник', 'Reference')}</h2>
+      <ReferenceIndex />
+
       <h2 className="lz-h2">
-        {L('Разделы', 'Groups')}
+        {L('Объекты на карте', 'Places on the map')}
         <button
           className="lz-link"
           onClick={() => useCompanion.setState({ dbList: true, filters: DEFAULT_COMPANION_FILTERS })}
@@ -264,12 +270,12 @@ export function Database() {
         </button>
       </div>
 
-      <h2 className="lz-h2">{L('Скоро в базе', 'Coming to the database')}</h2>
+      <h2 className="lz-h2">{L('Чего пока нет', 'What is still missing')}</h2>
       <div className="lz-panel is-pad">
         <p className="lz-sub">
           {L(
-            'Оружие, транспорт, предметы и персонажи пока не внесены: по ним ещё нет данных, проверенных по нескольким источникам. Пустых страниц с выдуманными характеристиками здесь не будет.',
-            'Weapons, vehicles, items and characters are not in yet: there is no data verified across several sources. There will be no pages with made-up stats.',
+            'Персонажи, предметы и одежда пока не внесены: по ним нет данных, сверенных хотя бы по двум источникам. Страниц с выдуманными сведениями здесь не будет.',
+            'Characters, items and clothing are not in yet: there is no data checked against at least two sources. There will be no pages with made-up facts.',
           )}
         </p>
       </div>

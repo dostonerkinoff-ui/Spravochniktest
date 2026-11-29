@@ -4,12 +4,21 @@ import { useData } from '../context';
 import { GROUPS } from '../data/categories';
 import { leonidaMeta } from '../data/points';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
+import { GUIDE_COUNTS, isGuideKey } from '../guide';
 import { formatNumber, pluralRu, useL } from '../i18n';
-import { go, openSearch, showMap, useCompanion } from '../store';
+import { go, openSearch, showMap, useCompanion, type GuideId } from '../store';
 import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
+import { useStoryProgress } from './Missions';
 import { Bar, Glyph, PlaceRow } from './primitives';
+
+const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string }[] = [
+  { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики и где взять', subEn: 'Stats and where to get it' },
+  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые и каталог', subEn: 'The fastest and the catalogue' },
+  { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'Комбинации и как открыть', subEn: 'Inputs and how to unlock' },
+  { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено и что работает', subEn: 'What is fixed and what works' },
+];
 
 /** The sun's height over the gulf is the share of trackable items already found. */
 function SunDial({ share }: { share: number }) {
@@ -59,10 +68,12 @@ export function Home() {
   const share = stats.trackTotal ? stats.trackFound / stats.trackTotal : 0;
   const percent = Math.floor(share * 1000) / 10;
   const meta = leonidaMeta();
+  const story = useStoryProgress();
 
   const lastFound = useMemo(
     () =>
       Object.entries(found)
+        .filter(([id]) => !isGuideKey(id))
         .sort((a, b) => b[1].localeCompare(a[1]))
         .slice(0, 4)
         .map(([id]) => data.byId.get(id))
@@ -122,6 +133,37 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <h2 className="lz-h2">
+        {L('Сюжет', 'Story')}
+        <button className="lz-link" onClick={() => go('missions')}>
+          {L('Все миссии', 'All missions')}
+        </button>
+      </h2>
+      <div className="lz-panel">
+        <button className="lz-row" onClick={() => go('missions', story.next ? { missionId: story.next.id } : {})}>
+          <Glyph icon="list-check" color="#ffc04d" round />
+          <span className="body">
+            <span className="title">{story.next ? story.next.name : L('Сюжет пройден', 'Story completed')}</span>
+            <span className="sub">
+              {story.next ? `${L('Следующая миссия, глава', 'Next mission, chapter')} ${story.next.ch}` : L('Все 91 миссия отмечены', 'All 91 missions are marked')}
+            </span>
+            <Bar value={story.done.size} total={GUIDE_COUNTS.missions} color="#ffc04d" />
+          </span>
+          <span className="trail num">
+            {story.done.size} / {GUIDE_COUNTS.missions}
+          </span>
+        </button>
+      </div>
+      <div className="lz-grid2" style={{ marginTop: 10 }}>
+        {REFERENCE_TILES.map((tile) => (
+          <button key={tile.id} className="lz-tile" onClick={() => go('db', { guide: tile.id })}>
+            <Glyph icon={tile.icon} color={tile.color} />
+            <b>{L(tile.ru, tile.en)}</b>
+            <small>{L(tile.subRu, tile.subEn)}</small>
+          </button>
+        ))}
+      </div>
 
       {route || lastViewed ? (
         <>
@@ -224,8 +266,8 @@ export function Home() {
         <p className="lz-meta" style={{ marginTop: 6 }}>
           {L('Импорт', 'Imported')}: {meta?.importedAt ?? '—'}.{' '}
           {L(
-            'Миссии, оружие и транспорт появятся, когда будут собраны из проверенных источников.',
-            'Missions, weapons and vehicles will appear once gathered from verified sources.',
+            `Справочник: ${GUIDE_COUNTS.missions} миссия, ${GUIDE_COUNTS.weapons} ствола и ${GUIDE_COUNTS.unique} уникальных вариантов, ${GUIDE_COUNTS.trophies} трофеев, ${GUIDE_COUNTS.cheats} чит-код, ${GUIDE_COUNTS.glitches} багов и глитчей.`,
+            `Reference: ${GUIDE_COUNTS.missions} missions, ${GUIDE_COUNTS.weapons} guns and ${GUIDE_COUNTS.unique} unique variants, ${GUIDE_COUNTS.trophies} trophies, ${GUIDE_COUNTS.cheats} cheats, ${GUIDE_COUNTS.glitches} bugs and glitches.`,
           )}
         </p>
         <button className="lz-link" style={{ marginTop: 10, minHeight: 32 }} onClick={() => go('me', { page: 'sources' })}>
