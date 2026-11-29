@@ -27,6 +27,7 @@ import { Home } from './ui/Home';
 import { Icon, type IconName } from './ui/Icon';
 import { LayersSheet } from './ui/LayersSheet';
 import { MapScreen } from './ui/MapScreen';
+import { restorePoster } from './poster';
 import { Missions } from './ui/Missions';
 import { MyGame, PosterPage } from './ui/MyGame';
 import { PointSheet } from './ui/PointSheet';
@@ -140,6 +141,7 @@ export default function CompanionApp() {
     document.documentElement.lang = 'ru';
     useMapStore.getState().setLayers([...atlasRegistry.layers.values()]);
     void hydrateUserData().then(() => hydrateCompanion());
+    void restorePoster();
     void loadEverything()
       .then((result) => {
         useCompanion.setState({ needsBase: result.missingBase });
@@ -264,11 +266,14 @@ export default function CompanionApp() {
                 <h1 style={{ font: '500 27px/1.2 var(--display)' }}>{L('Загрузите базу объектов', 'Load the point base')}</h1>
                 <p className="lz-sub">
                   {L(
-                    'В этом предпросмотре база объектов не встроена. Выберите ваш файл с координатами — карта, поиск и инструменты заработают сразу. В устанавливаемой версии база уже внутри.',
-                    'This preview ships without the point base. Choose your coordinates file and the map, search and tools start working at once. The installable version has the base built in.',
+                    'База объектов в приложение не встроена: её файл хранится только у вас. Выберите ваш файл с координатами, и карта, поиск и инструменты заработают сразу. База сохранится на этом устройстве.',
+                    'The point base is not built into the app: its file stays with you. Choose your coordinates file and the map, search and tools start working at once. The base is kept on this device.',
                   )}
                 </p>
                 <BaseManager first />
+                <button className="lz-btn is-quiet" onClick={() => go('missions', { needsBase: false })}>
+                  {L('Пока без карты: открыть миссии и справочник', 'Skip the map for now: open missions and the reference')}
+                </button>
               </div>
             </main>
           ) : status === 'ready' ? (

@@ -31,3 +31,10 @@ leonida-atlas-backup-*.json
 .superpowers/
 dist-preview/
 dist-classic/
+
+# Owner data and third-party artwork: kept on the owner's device, never in the public repository.
+# The app asks for the point base on first launch and can load the poster from a file.
+data/sources/owner/*.json
+public/data/leonida/points.v1.json
+public/data/leonida/import-report.json
+public/assets/leonida/poster.webp

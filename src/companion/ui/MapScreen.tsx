@@ -33,9 +33,7 @@ const SECTION_NAME: Record<Section, [string, string]> = {
   me: ['Моя игра', 'My game'],
 };
 
-const base = import.meta.env.BASE_URL ?? '/';
 const POSTER = {
-  url: `${base.endsWith('/') ? base : `${base}/`}assets/leonida/poster.webp`,
   bounds: georef.gameBounds,
   alt: 'Leonida poster registered to game coordinates',
   className: 'atlas-poster-basemap',
@@ -81,9 +79,10 @@ export function MapScreen() {
     });
   }, [storeLayers, hiddenKinds, mapFilters.datasets]);
 
+  const posterUrl = useCompanion((state) => state.posterUrl);
   const overlay = useMemo(
-    () => (settings.basemap === 'atlas' ? null : settings.basemap === 'poster' ? POSTER : { ...POSTER, fadeFrom: -3.25, fadeTo: -2.25 }),
-    [settings.basemap],
+    () => (!posterUrl || settings.basemap === 'atlas' ? null : settings.basemap === 'poster' ? { ...POSTER, url: posterUrl } : { ...POSTER, url: posterUrl, fadeFrom: -3.25, fadeTo: -2.25 }),
+    [settings.basemap, posterUrl],
   );
   const routeLine = useMemo(() => {
     if (!route) return null;

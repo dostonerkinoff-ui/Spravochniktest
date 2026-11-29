@@ -7,6 +7,7 @@ import { leonidaMeta } from '../data/points';
 import georef from '../data/poster-georef.json';
 import { SOURCES, type SourceEntry } from '../data/sources';
 import { isGuideKey } from '../guide';
+import { checkPoster, setCustomPoster } from '../poster';
 import { GUIDE_CHECKED, GUIDE_SOURCES } from '../guide/sources';
 import {
   exportCompanionBackup,
@@ -593,30 +594,68 @@ export function MyGame() {
 export function PosterPage() {
   const L = useL();
   const [zoom, setZoom] = useState(1);
-  const base = import.meta.env.BASE_URL ?? '/';
+  const [problem, setProblem] = useState('');
+  const posterUrl = useCompanion((state) => state.posterUrl);
+  const custom = useCompanion((state) => state.posterCustom);
+  const input = useRef<HTMLInputElement>(null);
+  async function pick(file: File | undefined) {
+    if (!file) return;
+    const error = await checkPoster(file);
+    if (error) {
+      setProblem(
+        error === 'not-image'
+          ? L('Это не изображение. Нужен файл постера в формате JPG, PNG или WebP.', 'This is not an image. A JPG, PNG or WebP poster file is needed.')
+          : L('У картинки другие пропорции. Подходит только оригинальный постер Leonida_Map_Poster_Printable: по нему рассчитана привязка к координатам.', 'The picture has different proportions. Only the original Leonida_Map_Poster_Printable fits: the coordinate registration was computed for it.'),
+      );
+      return;
+    }
+    setProblem('');
+    const kept = await setCustomPoster(file);
+    toast(kept ? L('Постер загружен и сохранён на устройстве', 'Poster loaded and kept on this device') : L('Постер загружен до перезапуска: хранилище недоступно', 'Poster loaded until restart: storage is unavailable'));
+  }
   return (
     <div className="lz-poster" role="dialog" aria-modal="true" aria-label={L('Постер Леониды', 'Leonida poster')}>
       <div className="bar">
         <b>{L('Постер Леониды', 'Leonida poster')}</b>
-        <button className="lz-iconbtn" aria-label={L('Уменьшить', 'Zoom out')} disabled={zoom <= 1} onClick={() => setZoom(Math.max(1, zoom / 1.5))}>
-          <Icon name="minus" size={20} />
-        </button>
-        <button className="lz-iconbtn" aria-label={L('Увеличить', 'Zoom in')} disabled={zoom >= 5} onClick={() => setZoom(Math.min(5, zoom * 1.5))}>
-          <Icon name="plus" size={20} />
-        </button>
+        {posterUrl ? (
+          <>
+            <button className="lz-iconbtn" aria-label={L('Уменьшить', 'Zoom out')} disabled={zoom <= 1} onClick={() => setZoom(Math.max(1, zoom / 1.5))}>
+              <Icon name="minus" size={20} />
+            </button>
+            <button className="lz-iconbtn" aria-label={L('Увеличить', 'Zoom in')} disabled={zoom >= 5} onClick={() => setZoom(Math.min(5, zoom * 1.5))}>
+              <Icon name="plus" size={20} />
+            </button>
+          </>
+        ) : null}
         <button className="lz-iconbtn" aria-label={L('Закрыть', 'Close')} onClick={() => useCompanion.setState({ page: null })}>
           <Icon name="x" size={22} />
         </button>
       </div>
-      <div className="canvas">
-        <img
-          src={`${base.endsWith('/') ? base : `${base}/`}assets/leonida/poster.webp`}
-          alt={L('Карта штата Леонида с координатной сеткой', 'Map of the state of Leonida with a grid')}
-          style={{ width: `${zoom * 100}%` }}
-          width={georef.image.width}
-          height={georef.image.height}
-        />
-      </div>
+      <input ref={input} type="file" accept="image/*" hidden onChange={(event) => void pick(event.target.files?.[0])} />
+      {posterUrl ? (
+        <div className="canvas">
+          <img src={posterUrl} alt={L('Карта штата Леонида с координатной сеткой', 'Map of the state of Leonida with a grid')} style={{ width: `${zoom * 100}%` }} width={georef.image.width} height={georef.image.height} />
+          {custom ? (
+            <button className="lz-btn" style={{ margin: 16 }} onClick={() => void setCustomPoster(null)}>
+              {L('Убрать мой постер', 'Remove my poster')}
+            </button>
+          ) : null}
+        </div>
+      ) : (
+        <div className="canvas" style={{ padding: 20, display: 'grid', gap: 14, alignContent: 'start' }}>
+          <p>
+            {L(
+              'Постер нарисован Rockstar Games, поэтому в опубликованную сборку он не входит. Загрузите свой файл Leonida_Map_Poster_Printable: он останется только на этом устройстве и появится подложкой на карте.',
+              'The poster is Rockstar Games artwork, so the published build does not include it. Load your own Leonida_Map_Poster_Printable file: it stays on this device only and appears as a basemap.',
+            )}
+          </p>
+          <button className="lz-btn is-primary" onClick={() => input.current?.click()}>
+            <Icon name="photo" size={19} />
+            {L('Выбрать файл постера', 'Choose the poster file')}
+          </button>
+          {problem ? <Note>{problem}</Note> : null}
+        </div>
+      )}
     </div>
   );
 }

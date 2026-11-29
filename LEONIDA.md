@@ -80,3 +80,17 @@ variants, vehicles, and bugs and glitches.
 - To update after a patch: change `GAME_VERSION` and `PATCH` (`guide/sources.ts`,
   `guide/glitches.ts`), move fixed entries to `official-fix` only when Rockstar's notes say so,
   and set `GUIDE_CHECKED` to the date the sources were re-read.
+
+## Public build without the owner's data
+
+The public repository contains code and the hand-written guide only. Two things stay out:
+
+- the point base (`data/sources/owner/*.json`, `public/data/leonida/points.v1.json`): its origin
+  has no published licence, so it is not redistributed. On first launch the app asks for the
+  file and keeps it on the device (My game → Point base);
+- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork. The Pages build sets
+  `VITE_LEONIDA_POSTER=0`; the owner can load their own copy under My game → Leonida poster.
+
+With the files present locally, `pnpm test:unit` also runs the four suites that check the real
+6,512 records; without them those suites are skipped (`vitest.config.ts`). The companion
+browser tests (`tests/e2e/leonida-companion.spec.ts`) need the files as well.

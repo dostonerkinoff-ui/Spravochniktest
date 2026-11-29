@@ -78,6 +78,9 @@ interface CompanionState {
   /** True while the database shows the filtered list instead of the group overview. */
   dbList: boolean;
   tool: ToolId | null;
+  /** Poster image in use: the bundled one, the owner's own file, or none. */
+  posterUrl: string | null;
+  posterCustom: boolean;
   missionId: string | null;
   guide: GuideId | null;
   /** A record to scroll to and open on the current guide page, e.g. a glitch id. */
@@ -115,6 +118,8 @@ export const useCompanion = create<CompanionState>(() => ({
   dbGroup: null,
   dbList: false,
   tool: null,
+  posterUrl: null,
+  posterCustom: false,
   missionId: null,
   guide: null,
   guideFocus: null,

@@ -11,7 +11,7 @@ import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
 import { Icon, type IconName } from './Icon';
 import { useStoryProgress } from './Missions';
-import { Bar, Glyph, PlaceRow } from './primitives';
+import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
 const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string }[] = [
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики и где взять', subEn: 'Stats and where to get it' },
@@ -110,6 +110,17 @@ export function Home() {
         <Icon name="search" size={19} />
         <span>{L('Найти место, категорию или координаты', 'Find a place, category or coordinates')}</span>
       </button>
+
+      {stats.total === 0 ? (
+        <div style={{ marginTop: 14 }}>
+          <Note info icon="map-2">
+            <p>{L('Карта пока пустая: база объектов не загружена. Миссии и справочник работают и без неё.', 'The map is empty for now: the point base is not loaded. Missions and the reference work without it.')}</p>
+            <button className="lz-link" style={{ minHeight: 32 }} onClick={() => go('me', { page: 'base' })}>
+              {L('Загрузить базу из файла', 'Load the base from a file')}
+            </button>
+          </Note>
+        </div>
+      ) : null}
 
       <section className="lz-hero" style={{ marginTop: 14 }} aria-label={L('Прогресс', 'Progress')}>
         <SunDial share={share} />
