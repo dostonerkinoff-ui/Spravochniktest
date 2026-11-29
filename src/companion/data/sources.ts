@@ -31,9 +31,9 @@ export const SOURCES: SourceEntry[] = [
     useEn: 'All 6,512 map and database places, 115 categories',
     license: 'Не указана',
     termsRu:
-      'Файл передан владельцем приложения. По составу (6 512 объектов, 115 категорий) совпадает с каталогом сайта gta-vi.duckdns.org, где лицензия и условия использования не опубликованы. Подходит для личного использования; перед открытой публикацией нужно согласие автора каталога.',
+      'Файл передан владельцем приложения и встроен в опубликованную версию по его решению. По составу (6 512 объектов, 115 категорий) он совпадает с каталогом сайта gta-vi.duckdns.org, где лицензия и условия использования не опубликованы. Если автор каталога попросит, база будет убрана: приложение умеет работать и с файлом, загруженным на устройстве.',
     termsEn:
-      'Supplied by the app owner. Its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org, which publishes no licence or terms. Fine for personal use; public release needs the catalogue author\'s consent.',
+      'Supplied by the app owner and built into the published version by their decision. Its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org, which publishes no licence or terms. It will be removed if the catalogue author asks: the app also works with a file loaded on the device.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',
@@ -78,9 +78,9 @@ export const SOURCES: SourceEntry[] = [
     useEn: 'The "Poster" basemap, the poster grid tool, the full view',
     license: 'Права принадлежат Rockstar Games',
     termsRu:
-      'Файл передан владельцем приложения. Это художественная работа Rockstar Games; лицензии на распространение нет. Подходит для личного использования; для открытого сайта подложку стоит заменить на «Атлас» или получить разрешение.',
+      'Файл передан владельцем приложения и встроен в опубликованную версию по его решению. Это художественная работа Rockstar Games; лицензии на распространение нет. Проект некоммерческий и с Rockstar не связан. По требованию правообладателя постер будет убран, карта останется на подложке «Атлас».',
     termsEn:
-      'Supplied by the app owner. It is Rockstar Games artwork with no redistribution licence. Fine for personal use; a public site should switch to the "Atlas" basemap or obtain permission.',
+      'Supplied by the app owner and built into the published version by their decision. It is Rockstar Games artwork with no redistribution licence. The project is non-commercial and not affiliated with Rockstar. It will be removed if the rights holder asks; the map then stays on the "Atlas" basemap.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',

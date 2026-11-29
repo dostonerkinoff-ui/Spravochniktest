@@ -81,26 +81,30 @@ variants, vehicles, and bugs and glitches.
   `guide/glitches.ts`), move fixed entries to `official-fix` only when Rockstar's notes say so,
   and set `GUIDE_CHECKED` to the date the sources were re-read.
 
-## Public build without the owner's data
+## The owner's data in the published build
 
-The public repository contains code and the hand-written guide only. Two things stay out:
+By the owner's decision the published build includes two files that are not covered by the
+project's licences:
 
-- the point base (`data/sources/owner/*.json`, `public/data/leonida/points.v1.json`): its origin
-  has no published licence, so it is not redistributed. On first launch the app asks for the
-  file and keeps it on the device (My game → Point base);
-- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork. The Pages build sets
-  `VITE_LEONIDA_POSTER=0`; the owner can load their own copy under My game → Leonida poster.
+- the point base (`data/sources/owner/gta6_leonida_all_coordinates.json` and the generated
+  `public/data/leonida/points.v1.json`): its contents match the catalogue of gta-vi.duckdns.org,
+  which publishes no licence or terms;
+- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork.
 
-With the files present locally, `pnpm test:unit` also runs the four suites that check the real
-6,512 records; without them those suites are skipped (`vitest.config.ts`). The companion
-browser tests (`tests/e2e/leonida-companion.spec.ts`) need the files as well.
+They are not AGPL or CC BY material and are included without a redistribution licence. If a
+rights holder objects, delete the files and push: nothing else has to change. Without them the
+app asks for the point base on first launch (My game → Point base), offers to load the poster
+from a file (My game → Leonida poster), and the build drops the poster automatically
+(`vite.config.ts`). `pnpm test:unit` then skips the suites that check the real 6,512 records
+(`vitest.config.ts`), and the browser tests switch to `tests/e2e/leonida-public.spec.ts`.
 
 ## Automation in this fork
 
 - `.github/workflows/pages.yml` builds and publishes the app. GitHub Pages must be switched on
   once by the owner (Settings → Pages → Source: GitHub Actions); until then the deploy job
   only prints a notice.
-- `.github/workflows/ci.yml` is upstream's quality gate. Without the owner's point base it runs
-  `tests/e2e/leonida-public.spec.ts` instead of the full companion suite (`playwright.config.ts`).
+- `.github/workflows/ci.yml` is upstream's quality gate. It runs the full companion suite when the
+  point base is in the repository and `tests/e2e/leonida-public.spec.ts` when it is not
+  (`playwright.config.ts`).
 - Upstream's Dependabot configuration is removed: this is a personal fork, and weekly
   dependency pull requests would only add noise. Dependencies are updated by hand from upstream.
