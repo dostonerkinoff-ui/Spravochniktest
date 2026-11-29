@@ -131,6 +131,7 @@ export default function CompanionApp() {
   const scroll = useRef<HTMLDivElement>(null);
   const lang = useLangStore((state) => state.lang);
   const russian = useDescriptions((state) => state.ru);
+  const russianNames = useDescriptions((state) => state.names);
 
   // Russian descriptions are a separate file: fetched only when Russian is the chosen language.
   useEffect(() => {
@@ -155,12 +156,13 @@ export default function CompanionApp() {
         favorites: new Set(favorites.map((item) => item.placeId)),
         notes: new Set(notes.map((item) => item.placeId)),
         russian,
+        russianNames,
       },
       stats: computeStats(leonida, foundSet),
       kinds: sortKinds([...kinds]),
       towns: computeTowns(leonida),
     };
-  }, [places, markers, found, favorites, notes, russian]);
+  }, [places, markers, found, favorites, notes, russian, russianNames]);
 
   useEffect(() => {
     document.title = 'LEONIDA — GTA VI Companion';

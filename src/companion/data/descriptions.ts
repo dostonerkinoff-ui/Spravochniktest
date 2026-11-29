@@ -18,6 +18,8 @@ export interface DescriptionsFile {
   machineTranslated: boolean;
   translatedBy: string;
   entries: Record<string, string>;
+  /** Russian names, keyed like the descriptions. Only names with a generic part have one. */
+  names?: Record<string, string>;
 }
 
 /** cyrb53 in base 36: the same key scripts/build-leonida-descriptions.mjs writes. */
@@ -39,13 +41,19 @@ export type DescriptionStatus = 'idle' | 'loading' | 'ready' | 'missing';
 interface DescriptionState {
   /** Key of the English text → Russian text. Null until the file has loaded. */
   ru: ReadonlyMap<string, string> | null;
+  /** Key of the English name → Russian name. */
+  names: ReadonlyMap<string, string> | null;
   status: DescriptionStatus;
   generated: string;
 }
 
-export const useDescriptions = create<DescriptionState>(() => ({ ru: null, status: 'idle', generated: '' }));
+export const useDescriptions = create<DescriptionState>(() => ({ ru: null, names: null, status: 'idle', generated: '' }));
 
-export function parseDescriptions(input: unknown): { ru: Map<string, string>; generated: string } {
+export function parseDescriptions(input: unknown): {
+  ru: Map<string, string>;
+  names: Map<string, string>;
+  generated: string;
+} {
   const file = input as Partial<DescriptionsFile> | null;
   if (
     !file ||
@@ -60,7 +68,13 @@ export function parseDescriptions(input: unknown): { ru: Map<string, string>; ge
   for (const [key, text] of Object.entries(file.entries)) {
     if (typeof text === 'string' && text) ru.set(key, text);
   }
-  return { ru, generated: typeof file.generated === 'string' ? file.generated : '' };
+  const names = new Map<string, string>();
+  if (file.names && typeof file.names === 'object') {
+    for (const [key, text] of Object.entries(file.names)) {
+      if (typeof text === 'string' && text) names.set(key, text);
+    }
+  }
+  return { ru, names, generated: typeof file.generated === 'string' ? file.generated : '' };
 }
 
 let request: Promise<void> | undefined;
@@ -73,11 +87,11 @@ export function loadDescriptions(): Promise<void> {
       .then(async (response) => {
         if (!response.ok) throw new Error(String(response.status));
         const parsed = parseDescriptions(await response.json());
-        useDescriptions.setState({ ru: parsed.ru, generated: parsed.generated, status: 'ready' });
+        useDescriptions.setState({ ru: parsed.ru, names: parsed.names, generated: parsed.generated, status: 'ready' });
       })
       .catch(() => {
         // Missing file, an HTML fallback from a static host, or no network on a first visit.
-        useDescriptions.setState({ ru: null, status: 'missing' });
+        useDescriptions.setState({ ru: null, names: null, status: 'missing' });
         request = undefined;
       });
   }
@@ -142,6 +156,7 @@ export interface Described {
 }
 
 type DescribedPlace = Pick<Place, 'id' | 'description' | 'layerId'>;
+type NamedPlace = Pick<Place, 'title' | 'layerId'>;
 
 /** Russian text for a record when one exists, otherwise the description exactly as supplied. */
 export function describe(place: DescribedPlace, lang: Lang, ru: ReadonlyMap<string, string> | null): Described {
@@ -168,4 +183,29 @@ export function useDescribed(place: DescribedPlace): Described {
 export function russianText(place: DescribedPlace, ru: ReadonlyMap<string, string> | null): string {
   const described = describe(place, 'ru', ru);
   return described.translated ? described.text : '';
+}
+
+/**
+ * Russian name of a record when its name has a generic part ("Safe", a hint in brackets, an
+ * event name). Proper names are never translated, so many records keep their name as it is.
+ */
+export function nameOf(place: NamedPlace, lang: Lang, names: ReadonlyMap<string, string> | null): Described {
+  const original = place.title;
+  const same: Described = { text: original, translated: false, original };
+  if (lang !== 'ru' || !names || datasetOf(place) !== 'leonida') return same;
+  const text = names.get(textKey(original));
+  return text ? { text, translated: true, original } : same;
+}
+
+/** Returns a function, so a list can name hundreds of rows from one subscription. */
+export function usePlaceName(): (place: NamedPlace) => string {
+  const lang = useLangStore((state) => state.lang);
+  const names = useDescriptions((state) => state.names);
+  return (place) => nameOf(place, lang, names).text;
+}
+
+/** Russian name of a record for search and filters; empty when the name is not translated. */
+export function russianName(place: NamedPlace, names: ReadonlyMap<string, string> | null): string {
+  const named = nameOf(place, 'ru', names);
+  return named.translated ? named.text : '';
 }

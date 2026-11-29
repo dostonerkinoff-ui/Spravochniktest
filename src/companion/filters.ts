@@ -1,7 +1,7 @@
 import type { Place } from '../domain/types';
 import { categoryDef, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
-import { russianText } from './data/descriptions';
+import { russianName, russianText } from './data/descriptions';
 import { datasetOf, kindOf, type Dataset } from './data/points';
 import { queryTokens } from './search/engine';
 import { normalizeText, tokenize } from './search/text';
@@ -44,6 +44,8 @@ export interface FilterContext {
   notes: ReadonlySet<string>;
   /** Russian descriptions, once loaded: a text filter matches them as well as the originals. */
   russian?: ReadonlyMap<string, string> | null;
+  /** Russian names, loaded together with the descriptions. */
+  russianNames?: ReadonlyMap<string, string> | null;
 }
 
 export function activeFilterCount(filters: CompanionFilters): number {
@@ -63,14 +65,16 @@ export function activeFilterCount(filters: CompanionFilters): number {
 
 type Russian = ReadonlyMap<string, string> | null;
 const haystacks = new WeakMap<Place, { russian: Russian; value: string }>();
-function haystack(place: Place, russian: Russian): string {
+function haystack(place: Place, russian: Russian, names: Russian): string {
   const cached = haystacks.get(place);
+  // Names and descriptions arrive in one file, so one identity check covers both.
   if (cached && cached.russian === russian) return cached.value;
   const kind = kindOf(place);
   const category = kind ? categoryDef(kind) : null;
   const value = ` ${tokenize(
     [
       place.title,
+      russianName(place, names),
       place.description,
       russianText(place, russian),
       place.region,
@@ -116,7 +120,7 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
     if (filters.withNotes && !context.notes.has(place.id)) return false;
     if (filters.withDescription && !place.description) return false;
     if (terms.length) {
-      const text = haystack(place, context.russian ?? null);
+      const text = haystack(place, context.russian ?? null, context.russianNames ?? null);
       const matches = (list: string[]) => list.every((term) => text.includes(` ${term}`));
       if (!matches(terms) && !matches(rawTerms)) return false;
     }

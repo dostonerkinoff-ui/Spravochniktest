@@ -1,6 +1,7 @@
-// Builds the Russian description file the companion loads next to the point base.
+// Builds the Russian text file the companion loads next to the point base: descriptions and names.
 // Usage: node scripts/build-leonida-descriptions.mjs [--date=YYYY-MM-DD]
-// Source of truth: data/sources/translations/leonida-descriptions.ru.json (English → Russian pairs).
+// Source of truth: data/sources/translations/leonida-descriptions.ru.json and leonida-names.ru.json
+// (English → Russian pairs).
 // Nothing is rewritten here. The script only checks the pairs against the point base and
 // re-keys them, so a description with a wrong number or a missing translation stops the build.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -10,6 +11,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pointsPath = join(root, 'public/data/leonida/points.v1.json');
 const pairsPath = join(root, 'data/sources/translations/leonida-descriptions.ru.json');
+const namesPath = join(root, 'data/sources/translations/leonida-names.ru.json');
 const outPath = join(root, 'public/data/leonida/descriptions.ru.v1.json');
 const dateArg = process.argv.slice(2).find((value) => value.startsWith('--date='))?.slice(7);
 
@@ -70,6 +72,29 @@ for (const point of points.points) {
   keys.set(key, description);
   entries[key] = text;
 }
+// Names: only the generic part of a name is translated (kind of object, hint in brackets, event
+// name); proper names stay as they are, so most pairs differ from the source in a word or two.
+const nameSource = JSON.parse(await readFile(namesPath, 'utf8'));
+if (nameSource.schema !== 'leonida-name-translations' || !Array.isArray(nameSource.pairs))
+  throw new Error('The name translation source has an unexpected shape.');
+const titles = new Set(points.points.map((point) => point[1]));
+const names = {};
+let unusedNames = 0;
+for (const [english, text] of nameSource.pairs) {
+  if (typeof english !== 'string' || typeof text !== 'string' || !text.trim() || text === english) {
+    errors.push(`bad name pair: ${String(english).slice(0, 60)}`);
+    continue;
+  }
+  if (digitRuns(english) !== digitRuns(text)) errors.push(`numbers differ in a name: ${english} → ${text}`);
+  if (!/[А-Яа-яЁё]/.test(text)) errors.push(`name looks untranslated: ${english}`);
+  if (!titles.has(english)) {
+    unusedNames += 1;
+    continue;
+  }
+  const key = textKey(english);
+  if (Object.hasOwn(names, key)) errors.push(`name key collision: ${english}`);
+  names[key] = text;
+}
 for (const description of [...missing].slice(0, 10)) errors.push(`no translation: ${description.slice(0, 90)}`);
 if (missing.size > 10) errors.push(`…and ${missing.size - 10} more without a translation`);
 if (errors.length) {
@@ -88,10 +113,13 @@ const output = {
   translatedBy: source.translatedBy,
   source: { sha256: points.source?.sha256 ?? '', records: points.points.length, described },
   entries: Object.fromEntries(Object.entries(entries).sort(([a], [b]) => (a < b ? -1 : 1))),
+  names: Object.fromEntries(Object.entries(names).sort(([a], [b]) => (a < b ? -1 : 1))),
 };
 await writeFile(outPath, `${JSON.stringify(output)}\n`);
 console.log(
   `Wrote ${Object.keys(entries).length} Russian descriptions for ${described} described points` +
     (unused ? ` (${unused} pair(s) no longer used by the base)` : '') +
+    ` and ${Object.keys(names).length} Russian names` +
+    (unusedNames ? ` (${unusedNames} name pair(s) no longer used)` : '') +
     '.',
 );

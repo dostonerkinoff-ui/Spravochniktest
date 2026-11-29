@@ -5,7 +5,7 @@ import { explorerPath } from '../../features/explorer/public-path';
 import { saveLocal, useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
-import { describe, useDescriptions } from '../data/descriptions';
+import { describe, nameOf, useDescriptions } from '../data/descriptions';
 import { datasetOf, kindOf, leonidaMeta } from '../data/points';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { nearest } from '../geo/nearby';
@@ -76,6 +76,7 @@ export function PointSheet() {
   const favorite = useUserStore((state) => state.favorites.some((item) => item.placeId === selectedId));
   const [expanded, setExpanded] = useState(false);
   const russian = useDescriptions((state) => state.ru);
+  const russianNames = useDescriptions((state) => state.names);
   const kindName = usePlaceKindName();
   const place = selectedId ? data.byId.get(selectedId) : undefined;
   useEffect(() => setExpanded(false), [selectedId]);
@@ -102,11 +103,12 @@ export function PointSheet() {
   const hidden = Boolean(category?.spoiler && place.description && spoilerLevel === 0 && !revealed);
   const meta = leonidaMeta();
   const described = describe(place, lang, russian);
+  const named = nameOf(place, lang, russianNames);
 
   return (
     <>
       {peek ? null : <div className="lz-scrim" onClick={onMap ? () => setExpanded(false) : closePlace} />}
-      <section className={`lz-sheet${peek ? ' is-peek' : ''}`} role="dialog" aria-label={place.title} aria-modal={!peek}>
+      <section className={`lz-sheet${peek ? ' is-peek' : ''}`} role="dialog" aria-label={named.text} aria-modal={!peek}>
         <button
           className="grab"
           aria-label={peek ? L('Развернуть карточку', 'Expand details') : L('Свернуть карточку', 'Collapse details')}
@@ -115,7 +117,12 @@ export function PointSheet() {
         <div className="lz-place-head">
           <PlaceGlyph place={place} large />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <h2>{place.title}</h2>
+            <h2>{named.text}</h2>
+            {named.translated ? (
+              <p className="lz-origname">
+                <span>переведено, оригинал:</span> <span lang="en">{named.original}</span>
+              </p>
+            ) : null}
             <p className="where">
               {kindName(place)}
               {place.region && dataset === 'leonida' ? L(`, рядом с ${place.region}`, `, near ${place.region}`) : ''}

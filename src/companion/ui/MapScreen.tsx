@@ -4,6 +4,7 @@ import MapView, { type MapText } from '../../features/map/MapView';
 import { useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { GROUPS } from '../data/categories';
+import { nameOf, useDescriptions } from '../data/descriptions';
 import { LEONIDA_LAYER_PREFIX } from '../data/points';
 import georef from '../data/poster-georef.json';
 import { activeFilterCount, applyFilters, toggleValue } from '../filters';
@@ -68,7 +69,19 @@ export function MapScreen() {
         : filters,
     [filters, settings.communityLayer],
   );
-  const places = useMemo(() => applyFilters(data.all, mapFilters, data.context), [data.all, data.context, mapFilters]);
+  const filtered = useMemo(() => applyFilters(data.all, mapFilters, data.context), [data.all, data.context, mapFilters]);
+  const russianNames = useDescriptions((state) => state.names);
+  // The map engine labels markers with `title`, so it gets copies named in the chosen language.
+  const places = useMemo(
+    () =>
+      lang === 'ru' && russianNames
+        ? filtered.map((place) => {
+            const named = nameOf(place, lang, russianNames);
+            return named.translated ? { ...place, title: named.text } : place;
+          })
+        : filtered,
+    [filtered, lang, russianNames],
+  );
   const layers = useMemo<LayerDefinition[]>(() => {
     const hidden = new Set(hiddenKinds);
     return storeLayers.map((layer) => {

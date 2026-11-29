@@ -99,7 +99,7 @@ test('filters combine, show on the map, and Back returns to the same list', asyn
 
 test('spoiler protection hides risky descriptions until asked', async ({ page }) => {
   await open(page, '/?place=safehouse-001');
-  const sheet = placeSheet(page, "Jason's House");
+  const sheet = placeSheet(page, 'Дом Jason');
   await sheet.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
   await expect(sheet.getByText(/Chapter 1/)).toHaveCount(0);
   await sheet.getByRole('button', { name: 'Показать спойлер' }).click();
@@ -109,7 +109,10 @@ test('spoiler protection hides risky descriptions until asked', async ({ page })
 
 test('descriptions are in Russian, marked as translated, with the original underneath', async ({ page }) => {
   await open(page, '/?place=safe-087');
-  const sheet = placeSheet(page, 'Safe: Balsero');
+  const sheet = placeSheet(page, 'Сейф: Balsero');
+  // The name is translated too, and the game's own name stays right under it.
+  await expect(sheet.locator('.lz-origname')).toContainText('переведено, оригинал:');
+  await expect(sheet.locator('.lz-origname')).toContainText('Safe: Balsero');
   await sheet.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
   // Safe codes count as spoilers, so neither language is shown before the reader asks.
   await expect(sheet.getByText(/5721/)).toHaveCount(0);
@@ -134,6 +137,7 @@ test('descriptions are in Russian, marked as translated, with the original under
   await expect(english.getByText('In the upstairs office of the warehouse. Code: 5721.')).toBeVisible();
   await expect(english.getByText('Переведено с английского')).toHaveCount(0);
   await expect(english.locator('.lz-original')).toHaveCount(0);
+  await expect(english.locator('.lz-origname')).toHaveCount(0);
 });
 
 test('tools work on real data: nearby, route and money', async ({ page }) => {
@@ -142,7 +146,7 @@ test('tools work on real data: nearby, route and money', async ({ page }) => {
   await page.getByRole('button', { name: /^Что рядом/ }).click();
   await page.getByLabel('Центр поиска').fill('-2354 -5532');
   await expect(page.getByRole('heading', { name: /Найдено: \d+/ })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Jason's House/ }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: /Дом Jason/ }).first()).toBeVisible();
   await page.getByRole('button', { name: 'Назад' }).click();
   await page.getByRole('button', { name: /^План на сессию/ }).click();
   await page.getByRole('button', { name: 'Начать по этому плану' }).click();
@@ -157,7 +161,7 @@ test('tools work on real data: nearby, route and money', async ({ page }) => {
 
 test('the installed app reloads offline with its data and progress', async ({ page, context }) => {
   await open(page, '/?place=atm-001');
-  await placeSheet(page, 'ATM: Port Gellhorn').getByRole('button', { name: 'Отметить найденным' }).click();
+  await placeSheet(page, 'Банкомат: Port Gellhorn').getByRole('button', { name: 'Отметить найденным' }).click();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
@@ -171,7 +175,7 @@ test('the installed app reloads offline with its data and progress', async ({ pa
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByRole('navigation', { name: 'Разделы' })).toBeVisible();
-  await expect(placeSheet(page, 'ATM: Port Gellhorn').getByRole('button', { name: 'Найдено' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(placeSheet(page, 'Банкомат: Port Gellhorn').getByRole('button', { name: 'Найдено' })).toHaveAttribute('aria-pressed', 'true');
   await tab(page, 'База').click();
   await expect(page.getByRole('button', { name: /Коллекционное и секреты/ })).toBeVisible();
   await context.setOffline(false);

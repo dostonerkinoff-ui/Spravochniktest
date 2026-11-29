@@ -55,6 +55,7 @@ export function SearchOverlay() {
   const notes = useUserStore((state) => state.notes);
   const [query, setQuery] = useState(seed);
   const russian = useDescriptions((state) => state.ru);
+  const russianNames = useDescriptions((state) => state.names);
   const [scope, setScope] = useState<Scope>('all');
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -69,8 +70,8 @@ export function SearchOverlay() {
   }, []);
 
   const index = useMemo(
-    () => buildIndex(buildDocs(data.all, new Map(notes.map((note) => [note.placeId, note.text])), russian)),
-    [data.all, notes, russian],
+    () => buildIndex(buildDocs(data.all, new Map(notes.map((note) => [note.placeId, note.text])), russian, russianNames)),
+    [data.all, notes, russian, russianNames],
   );
   const trimmed = query.trim();
   const hits = useMemo<SearchHit[]>(

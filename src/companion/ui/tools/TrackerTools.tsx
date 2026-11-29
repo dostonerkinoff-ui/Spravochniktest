@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useData } from '../../context';
 import { GROUPS, categoryDef, kindsOfGroup, type GroupId } from '../../data/categories';
 import { kindOf } from '../../data/points';
+import { usePlaceName } from '../../data/descriptions';
 import { DEFAULT_COMPANION_FILTERS, toggleValue, type CompanionFilters } from '../../filters';
 import { formatNumber, useL } from '../../i18n';
 import { go } from '../../store';
@@ -276,6 +277,7 @@ export function CompareAreasTool() {
 
 export function RandomTool() {
   const L = useL();
+  const placeName = usePlaceName();
   const data = useData();
   const found = data.context.found;
   const [groups, setGroups] = useState<GroupId[]>([]);
@@ -318,7 +320,7 @@ export function RandomTool() {
           <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
             <PlaceGlyph place={place} large />
             <div style={{ minWidth: 0 }}>
-              <b style={{ fontWeight: 500, fontSize: 17 }}>{place.title}</b>
+              <b style={{ fontWeight: 500, fontSize: 17 }}>{placeName(place)}</b>
               <p className="lz-sub">
                 {L(categoryDef(kindOf(place)!).ru, categoryDef(kindOf(place)!).en)}
                 {L(`, рядом с ${place.region}`, `, near ${place.region}`)}

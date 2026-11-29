@@ -2,7 +2,9 @@ import { readFileSync } from 'node:fs';
 import { describe as suite, expect, it } from 'vitest';
 import {
   describe,
+  nameOf,
   parseDescriptions,
+  russianName,
   russianText,
   textKey,
   translateCommunity,
@@ -13,7 +15,7 @@ import { buildDocs } from '../../src/companion/search/docs';
 import { buildIndex, search } from '../../src/companion/search/engine';
 
 const places = pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')));
-const { ru, generated } = parseDescriptions(
+const { ru, names, generated } = parseDescriptions(
   JSON.parse(readFileSync('public/data/leonida/descriptions.ru.v1.json', 'utf8')),
 );
 const source = JSON.parse(
@@ -104,6 +106,59 @@ suite('Russian descriptions of the point base', () => {
     expect(textKey('')).toBe(textKey(''));
     expect(textKey('Code: 5721.')).not.toBe(textKey('Code: 5712.'));
     expect(textKey('In the garage.')).toMatch(/^[0-9a-z]{6,11}$/);
+  });
+});
+
+suite('Russian names of the points', () => {
+  const nameSource = JSON.parse(
+    readFileSync('data/sources/translations/leonida-names.ru.json', 'utf8'),
+  ) as { pairs: [string, string][] };
+
+  it('translates the generic part of a name and leaves proper names alone', () => {
+    expect(names.size).toBe(4182);
+    expect(nameOf(byTitle('Easter Egg: Giant Grab'), 'ru', names)).toEqual({
+      text: 'Пасхалка: Giant Grab',
+      translated: true,
+      original: 'Easter Egg: Giant Grab',
+    });
+    expect(nameOf(byTitle('Safe: Balsero'), 'ru', names).text).toBe('Сейф: Balsero');
+    expect(nameOf(byTitle('Van Stuck in the Mud'), 'ru', names).text).toBe('Фургон застрял в грязи');
+    expect(nameOf(byTitle('Ed Comics Universe card: Ratface (Gold)'), 'ru', names).text).toBe(
+      'Карточка Ed Comics Universe: Ratface (золотая)',
+    );
+    for (const title of ['Lombank - Downtown', 'Pfister Class Act Comet', 'Vice City', 'Kingfishers Akulus'])
+      expect(nameOf(byTitle(title), 'ru', names), title).toMatchObject({ translated: false, text: title });
+  });
+
+  it('keeps every number of the original name', () => {
+    for (const place of places) {
+      const named = nameOf(place, 'ru', names);
+      expect(digits(named.text), place.id).toBe(digits(place.title));
+      expect(named.original).toBe(place.title);
+    }
+    for (const [english, russian] of nameSource.pairs) {
+      expect(russian, english).toMatch(/[А-Яа-яЁё]/);
+      expect(russian).not.toBe(english);
+    }
+  });
+
+  it('shows the source name in English, before the file loads, and for other bases', () => {
+    const safe = byTitle('Safe: Balsero');
+    expect(nameOf(safe, 'en', names)).toMatchObject({ translated: false, text: 'Safe: Balsero' });
+    expect(nameOf(safe, 'ru', null)).toMatchObject({ translated: false, text: 'Safe: Balsero' });
+    expect(nameOf({ title: 'Safe: Balsero', layerId: 'personal' }, 'ru', names).translated).toBe(false);
+    expect(russianName({ title: 'Safe: Balsero', layerId: 'personal' }, names)).toBe('');
+    expect(russianName(safe, names)).toBe('Сейф: Balsero');
+  });
+
+  it('is searchable by its Russian wording', () => {
+    const index = buildIndex(buildDocs(places, new Map(), ru, names));
+    const hit = search(index, 'фургон застрял в грязи', 10).find((item) => item.doc.kind === 'point');
+    expect(hit && places.find((place) => place.id === hit.doc.ref)?.title).toMatch(/Stuck in the Mud/);
+    const context = { found: new Set<string>(), favorites: new Set<string>(), notes: new Set<string>() };
+    const filtered = applyFilters(places, { ...DEFAULT_COMPANION_FILTERS, query: 'дублон' }, { ...context, russian: ru, russianNames: names });
+    expect(filtered.length).toBeGreaterThan(3);
+    expect(filtered.some((place) => /Doubloon/.test(place.title))).toBe(true);
   });
 });
 

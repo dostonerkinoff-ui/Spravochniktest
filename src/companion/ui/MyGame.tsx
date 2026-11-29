@@ -63,8 +63,8 @@ function SettingsPage() {
         />
         <p className="lz-meta" style={{ marginTop: 6 }}>
           {L(
-            'Описания объектов переведены на русский автоматически: под переводом всегда показан оригинал. Названия остаются как в игре. Поиск понимает оба языка.',
-            'Place names and descriptions are shown as in the game and the source base. Russian mode adds a machine translation of the descriptions above the original. Search understands both languages.',
+            'Названия и описания объектов переведены на русский автоматически: под переводом всегда показан оригинал. Имена собственные (места, машины, оружие, персонажи) оставлены как в игре. Поиск понимает оба языка.',
+            'Place names and descriptions are shown as in the game and the source base. Russian mode adds a machine translation above the original and keeps proper names as in the game. Search understands both languages.',
           )}
         </p>
       </div>

@@ -1,7 +1,7 @@
 import type { Place } from '../../domain/types';
 import { CATEGORIES, GROUPS, categoryDef, groupDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
-import { russianText } from '../data/descriptions';
+import { russianName, russianText } from '../data/descriptions';
 import { buildGuideDocs } from '../guide';
 import { TOOLS } from '../tools/registry';
 import type { SearchDoc } from './engine';
@@ -34,6 +34,7 @@ export function buildDocs(
   all: readonly Place[],
   notes: ReadonlyMap<string, string>,
   russian: ReadonlyMap<string, string> | null = null,
+  russianNames: ReadonlyMap<string, string> | null = null,
 ): SearchDoc[] {
   const docs: SearchDoc[] = [...SECTION_DOCS, ...buildGuideDocs()];
   for (const tool of TOOLS)
@@ -67,6 +68,7 @@ export function buildDocs(
       title: place.title,
       fields: [
         [3, place.title],
+        [3, russianName(place, russianNames)],
         [1.5, category ? `${category.ru} ${category.en}` : place.tags.join(' ')],
         [1, place.description],
         // Machine-translated wording, so a Russian query finds the record too.

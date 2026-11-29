@@ -908,6 +908,16 @@
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+.lz-origname {
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 12.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.lz-origname span:last-child {
+  color: var(--mist);
+}
 .lz-translated {
   display: flex;
   align-items: center;

@@ -3,6 +3,7 @@ import type { Position } from '../../../domain/types';
 import { useData } from '../../context';
 import { GROUPS, categoryDef, type GroupId } from '../../data/categories';
 import { kindOf } from '../../data/points';
+import { usePlaceName } from '../../data/descriptions';
 import { toggleValue } from '../../filters';
 import { distance, formatDistance, formatPosition } from '../../geo/coordinates';
 import { planRoute } from '../../geo/route';
@@ -33,6 +34,7 @@ function build(ids: readonly string[], byId: ReadonlyMap<string, { position: Pos
 
 export function RouteTool() {
   const L = useL();
+  const placeName = usePlaceName();
   const lang = useLangStore((state) => state.lang);
   const data = useData();
   const route = useCompanion((state) => state.route);
@@ -109,7 +111,7 @@ export function RouteTool() {
                   className="lz-iconbtn is-plain"
                   role="checkbox"
                   aria-checked={isVisited}
-                  aria-label={L(`Пройдено: ${place.title}`, `Visited: ${place.title}`)}
+                  aria-label={L(`Пройдено: ${placeName(place)}`, `Visited: ${place.title}`)}
                   onClick={() => {
                     toggleVisited(id);
                     if (markFound && !isVisited && !found[id]) toggleFound(id);
@@ -119,7 +121,7 @@ export function RouteTool() {
                 </button>
                 <button className="body" style={{ minHeight: 44 }} onClick={() => openPlace(place)}>
                   <span className="title">
-                    <span className="num lz-meta">{index + 1}.</span> {place.title}
+                    <span className="num lz-meta">{index + 1}.</span> {placeName(place)}
                   </span>
                   <span className="sub">
                     {L(categoryDef(kindOf(place) ?? '').ru, categoryDef(kindOf(place) ?? '').en)}
@@ -389,6 +391,7 @@ const SECURITY: Record<string, [string, string, string]> = {
 
 export function MoneyTool() {
   const L = useL();
+  const placeName = usePlaceName();
   const data = useData();
   const [sort, setSort] = useState<MoneySort>('max');
   const [kinds, setKinds] = useState<string[]>([]);
@@ -438,7 +441,7 @@ export function MoneyTool() {
               <PlaceGlyph place={target.place} />
               <span className="body">
                 <span className="title">
-                  <span className="lz-meta num">{index + 1}.</span> {target.place.title}
+                  <span className="lz-meta num">{index + 1}.</span> {placeName(target.place)}
                 </span>
                 <span className="sub">
                   {L(categoryDef(target.kind).ru, categoryDef(target.kind).en)}

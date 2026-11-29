@@ -86,13 +86,17 @@ variants, vehicles, and bugs and glitches.
 
 ## Russian descriptions
 
-The 3,370 distinct English descriptions of the point base have a Russian rendering.
+The 3,370 distinct English descriptions and the 4,182 distinct names of the point base have a Russian rendering.
 
 - `data/sources/translations/leonida-descriptions.ru.json` holds the English → Russian pairs.
   They are a machine translation made by Claude; nobody has reviewed the meaning by hand.
 - `pnpm data:descriptions` checks the pairs against the base (every description covered, every
   run of digits identical, so safe codes and sums cannot drift) and writes
   `public/data/leonida/descriptions.ru.v1.json`, which the app loads when Russian is chosen.
+- `data/sources/translations/leonida-names.ru.json` holds the same for the 4,182 distinct point
+  names. Only the generic part of a name is translated ("Safe: Balsero" → «Сейф: Balsero»);
+  the stored title stays English, the Russian form is applied where a name is drawn, and the
+  original is printed under it on the card.
 - Names of places, brands, vehicles, weapons, cards, characters and missions stay as written in
   the source, so they match the game.
 - In the app the Russian text is always followed by a "translated from English" mark and the
