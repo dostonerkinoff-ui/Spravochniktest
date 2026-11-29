@@ -7,10 +7,12 @@ import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
 import { describe, nameOf, useDescriptions } from '../data/descriptions';
 import { datasetOf, kindOf, leonidaMeta } from '../data/points';
+import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { nearest } from '../geo/nearby';
 import { useL, useLangStore } from '../i18n';
 import { reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
+import { EventGuideBlock, RussianOnlyNote } from './guide/parts';
 import { Icon } from './Icon';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
 import { IS_PREVIEW, closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
@@ -104,6 +106,8 @@ export function PointSheet() {
   const meta = leonidaMeta();
   const described = describe(place, lang, russian);
   const named = nameOf(place, lang, russianNames);
+  const isEvent = dataset === 'leonida' && kind !== null && EVENT_CATEGORIES.includes(kind);
+  const eventGuide = isEvent ? eventGuideFor(place.id) : undefined;
 
   return (
     <>
@@ -246,6 +250,30 @@ export function PointSheet() {
                   </>
                 )}
               </div>
+
+              {isEvent ? (
+                <div className="lz-block">
+                  <h3>{L('Что делать', 'What to do')}</h3>
+                  {eventGuide ? (
+                    <>
+                      <RussianOnlyNote />
+                      <EventGuideBlock guide={eventGuide} level={spoilerLevel} />
+                    </>
+                  ) : (
+                    <p className="lz-sub">
+                      {place.description
+                        ? L(
+                            'Отдельного разбора для этой точки пока нет: всё, что известно, написано в описании выше.',
+                            'There is no separate guide for this point yet: everything known is in the description above.',
+                          )
+                        : L(
+                            'Пока нет подтверждённых данных о том, что здесь нужно делать.',
+                            'No confirmed information yet on what to do here.',
+                          )}
+                    </p>
+                  )}
+                </div>
+              ) : null}
 
               <NoteEditor key={place.id} place={place} />
 

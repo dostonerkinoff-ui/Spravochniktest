@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
 import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
 import { SIDE_LINES, SIDE_NOTES, type SideLine } from '../guide/side';
-import type { Chapter, Choice, Mission, Playable } from '../guide/types';
+import type { Chapter, Mission, Playable } from '../guide/types';
 import { useData } from '../context';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { useL } from '../i18n';
 import { go, openSearch, reveal, showMap, toggleFound, updateSettings, useCompanion } from '../store';
-import { Check, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
+import { Check, ChoiceCard, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
 import { Icon, type IconName } from './Icon';
 import { Bar, Note, PageHead, Segmented, Status } from './primitives';
 
@@ -267,37 +267,6 @@ function MissionList() {
   );
 }
 
-function ChoiceCard({ choice, id, auto }: { choice: Choice; id: string; auto: boolean }) {
-  const L = useL();
-  const opened = useCompanion((state) => Boolean(state.revealed[id])) || auto;
-  return (
-    <div className="lz-choice">
-      <h3>{choice.q}</h3>
-      {choice.opts.map((option) => (
-        <div key={option.a} className={`lz-opt${opened && choice.best === option.a ? ' is-best' : ''}`}>
-          <b>
-            {option.a}
-            {opened && choice.best === option.a ? <span className="best">{L('советуют руководства', 'guides recommend')}</span> : null}
-          </b>
-          {opened ? <p>{option.r}</p> : null}
-        </div>
-      ))}
-      {opened ? (
-        <>
-          {choice.note ? <p className="lz-sub">{choice.note}</p> : null}
-          <div className="lz-badges">
-            <Conf level={choice.conf} />
-          </div>
-        </>
-      ) : (
-        <button className="lz-btn" onClick={() => reveal(id)}>
-          <Icon name="git-fork" size={18} />
-          {L('Показать последствия', 'Show the outcomes')}
-        </button>
-      )}
-    </div>
-  );
-}
 
 function MissionPage({ mission }: { mission: Mission }) {
   const L = useL();

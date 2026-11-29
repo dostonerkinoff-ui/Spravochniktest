@@ -140,6 +140,42 @@ test('descriptions are in Russian, marked as translated, with the original under
   await expect(english.locator('.lz-origname')).toHaveCount(0);
 });
 
+test('random events and easter eggs say what to do, behind spoiler protection', async ({ page }) => {
+  // A secret mission that starts from a random event: steps and outcomes stay closed at level 0.
+  await open(page, '/?place=random-event-065');
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
+  await expect(sheet.getByRole('heading', { name: 'Что делать' })).toBeVisible();
+  await expect(sheet.getByText('Полиция окружила человека в костюме лиса.')).toBeVisible();
+  await expect(sheet.getByText(/Offer Ride/)).toHaveCount(0);
+  await expect(sheet.getByText(/Уникальное оружие/)).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Показать, что делать' }).click();
+  await expect(sheet.getByText(/выберите Offer Ride/)).toBeVisible();
+  await expect(sheet.getByText(/Furry DW-9 или деньги, на выбор/)).toBeVisible();
+  // Options are listed, where they lead is a second step.
+  await expect(sheet.getByRole('heading', { name: 'Что взять у Chase' })).toBeVisible();
+  await expect(sheet.getByText('$12 500 по одним руководствам, $15 000 по другим.')).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Показать последствия' }).last().click();
+  await expect(sheet.getByText('$12 500 по одним руководствам, $15 000 по другим.')).toBeVisible();
+  await expect(sheet.getByText('советуют руководства')).toBeVisible();
+  await expect(sheet.getByText('Несколько источников').first()).toBeVisible();
+  await expect(sheet.getByRole('link', { name: /GTABase: No Paws Clause/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // An event nobody has described gets an honest "no data", not invented steps.
+  await page.goto('/?place=random-event-091');
+  const empty = page.getByRole('dialog');
+  await empty.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
+  await expect(empty.getByText('Пока нет подтверждённых данных о том, что здесь нужно делать.')).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // Other categories keep their cards unchanged.
+  await page.goto('/?place=atm-001');
+  const atm = page.getByRole('dialog');
+  await atm.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
+  await expect(atm.getByRole('heading', { name: 'Что делать' })).toHaveCount(0);
+});
+
 test('tools work on real data: nearby, route and money', async ({ page }) => {
   await open(page);
   await tab(page, 'Инструменты').click();

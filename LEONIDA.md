@@ -104,6 +104,24 @@ The 3,370 distinct English descriptions and the 4,182 distinct names of the poin
 - Translations are looked up by the English text, not by record id: an edited description, or
   a base loaded from a file, falls back to the original instead of showing a stale text.
 
+## What to do at random events and easter eggs
+
+Cards of the `random-event` and `easter-egg` categories have a "What to do" block.
+
+- `src/companion/guide/events-secret.ts` (secret missions, multi-step easter eggs) and
+  `events-random.ts` (random encounters) hold the guides; `events.ts` attaches them to points
+  by id. One guide covers every place where the same encounter is reported.
+- 119 guides cover 393 of the 633 points. A point without a guide says so and shows only its
+  description; nothing is filled in by guesswork. Seven points have no information at all.
+- The opening line and the conditions are spoiler-free. Steps, reward and tips open at spoiler
+  level 1, where each option of a choice leads at level 2, the same as for story missions.
+- Every guide carries a confirmation level and its sources. Texts are written for this app
+  from the publications listed in `guide/sources.ts`; where publications disagree (reward
+  sums, the alien keypad code) both versions are kept. An outcome nobody has described is
+  shown as "not described in the sources".
+- Guides that rest only on player descriptions from the point base are marked "From
+  discussions".
+
 ## Data without a licence in the published build
 
 The published build includes two files that are not covered by the project's licences:

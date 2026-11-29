@@ -100,7 +100,7 @@ describe('missions', () => {
 describe('side missions', () => {
   it('lists the questlines without inventing locations', () => {
     expect(new Set(SIDE_LINES.map((line) => line.id)).size).toBe(SIDE_LINES.length);
-    expect(SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)).toBe(67);
+    expect(SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)).toBe(70);
     expect(SIDE_LINES.filter((line) => line.counts === 'yes').map((line) => line.who).sort()).toEqual(['Alvan', 'Dr. Merle', 'Freddie', 'Kirk', 'Kyle', 'Papa Audacity', 'Pilot Pete', 'Yago']);
     const trophies = new Set(TROPHIES.map((item) => item.name));
     for (const line of SIDE_LINES) if (line.trophy) expect(trophies.has(line.trophy), line.trophy).toBe(true);

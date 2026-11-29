@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url';
 // The point base may be absent from a copy of the repository. Tests that check the real
 // 6,512 records run wherever the files are present and are left out where they are not.
 const hasOwnerData = existsSync('public/data/leonida/points.v1.json') && existsSync('data/sources/public-base/gta6_leonida_all_coordinates.json');
-const needsOwnerData = ['tests/unit/leonida-points.test.ts', 'tests/unit/leonida-search.test.ts', 'tests/unit/leonida-tools.test.ts', 'tests/unit/leonida-user-base.test.ts', 'tests/unit/leonida-collections.test.ts', 'tests/unit/leonida-descriptions.test.ts'];
+const needsOwnerData = ['tests/unit/leonida-points.test.ts', 'tests/unit/leonida-search.test.ts', 'tests/unit/leonida-tools.test.ts', 'tests/unit/leonida-user-base.test.ts', 'tests/unit/leonida-collections.test.ts', 'tests/unit/leonida-descriptions.test.ts', 'tests/unit/leonida-events.test.ts'];
 
 export default defineConfig({
   resolve: {

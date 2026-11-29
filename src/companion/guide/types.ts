@@ -192,3 +192,30 @@ export interface Glitch {
   src: SourceId[];
   note?: string;
 }
+
+/**
+ * What to do at a random event, an easter egg or a secret mission found on the map.
+ * One guide can cover several points of the base: the same encounter is reported in
+ * many places and under several names.
+ */
+export interface EventGuide {
+  id: string;
+  /** Name used by guides, in English as in the game. */
+  name: string;
+  kind: 'event' | 'egg' | 'secret';
+  /** One spoiler-free line: what the player runs into. */
+  intro: string;
+  /** Place, time of day, chapter, character. Empty when nothing is reported. */
+  when: string;
+  /** What to do, in order. Hidden at spoiler level 0. */
+  how: string[];
+  choices?: Choice[];
+  reward?: string;
+  tips?: string[];
+  conf: Confidence;
+  src: SourceId[];
+  /** Part of the text comes from player descriptions in the point base. */
+  base?: boolean;
+  /** Ids of the points this guide applies to. */
+  points: string[];
+}

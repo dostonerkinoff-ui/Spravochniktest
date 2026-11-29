@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { CONFIDENCE, CONFIDENCE_ORDER } from '../../guide';
 import { GUIDE_CHECKED, guideSource } from '../../guide/sources';
-import type { Confidence } from '../../guide/types';
+import type { Choice, Confidence, EventGuide } from '../../guide/types';
 import { useL, useLangStore } from '../../i18n';
 import { reveal, toggleFound, useCompanion } from '../../store';
 import { Icon, type IconName } from '../Icon';
@@ -138,6 +138,99 @@ export function RussianOnlyNote() {
   const lang = useLangStore((state) => state.lang);
   if (lang !== 'en') return null;
   return <Note info>Guide texts are in Russian for now. Names of missions, weapons, vehicles and trophies are the original English ones.</Note>;
+}
+
+/** A decision with its options; where each option leads stays closed until asked. */
+export function ChoiceCard({ choice, id, auto }: { choice: Choice; id: string; auto: boolean }) {
+  const L = useL();
+  const opened = useCompanion((state) => Boolean(state.revealed[id])) || auto;
+  return (
+    <div className="lz-choice">
+      <h3>{choice.q}</h3>
+      {choice.opts.map((option) => (
+        <div key={option.a} className={`lz-opt${opened && choice.best === option.a ? ' is-best' : ''}`}>
+          <b>
+            {option.a}
+            {opened && choice.best === option.a ? <span className="best">{L('советуют руководства', 'guides recommend')}</span> : null}
+          </b>
+          {opened ? <p>{option.r}</p> : null}
+        </div>
+      ))}
+      {opened ? (
+        <>
+          {choice.note ? <p className="lz-sub">{choice.note}</p> : null}
+          <div className="lz-badges">
+            <Conf level={choice.conf} />
+          </div>
+        </>
+      ) : (
+        <button className="lz-btn" onClick={() => reveal(id)}>
+          <Icon name="git-fork" size={18} />
+          {L('Показать последствия', 'Show the outcomes')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * "What to do" for a random event, an easter egg or a secret mission. The opening line and
+ * the conditions are spoiler-free; steps open at spoiler level 1, outcomes at level 2.
+ */
+export function EventGuideBlock({ guide, level }: { guide: EventGuide; level: number }) {
+  const L = useL();
+  const forks = guide.choices ?? [];
+  return (
+    <div className="lz-event">
+      <p className="lz-desc">{guide.intro}</p>
+      {guide.when ? (
+        <p className="lz-sub" style={{ marginTop: 6 }}>
+          <b style={{ fontWeight: 500 }}>{L('Где и когда', 'Where and when')}:</b> {guide.when}
+        </p>
+      ) : null}
+      <Reveal
+        id={`how:event:${guide.id}`}
+        auto={level >= 1}
+        hint={L('Шаги раскрывают, чем обернётся встреча.', 'The steps give away how the encounter turns out.')}
+        label={L('Показать, что делать', 'Show what to do')}
+        icon="list-check"
+      >
+        <Steps items={guide.how} />
+        {guide.reward ? (
+          <p className="lz-reward">
+            <Icon name="gift" size={17} />
+            <span>
+              <b style={{ fontWeight: 500 }}>{L('Награда', 'Reward')}:</b> {guide.reward}
+            </span>
+          </p>
+        ) : null}
+        {guide.tips?.length ? <Tips items={guide.tips} /> : null}
+      </Reveal>
+      {forks.length ? (
+        <>
+          <h4 className="lz-h4">{forks.length > 1 ? L('Выбор', 'Decisions') : L('Выбор', 'Decision')}</h4>
+          {forks.map((item, index) => (
+            <ChoiceCard key={item.q} choice={item} id={`choice:event:${guide.id}:${index}`} auto={level >= 2} />
+          ))}
+        </>
+      ) : null}
+      <div className="lz-badges" style={{ marginTop: 12 }}>
+        <Conf level={guide.conf} />
+        <Status color="#9aa3b5" icon="map-pin">
+          {guide.name}
+        </Status>
+      </div>
+      {guide.base ? (
+        <p className="lz-meta" style={{ marginTop: 8 }}>
+          {L(
+            'Часть сведений взята из описаний игроков в общедоступной базе: они никем не проверены.',
+            'Part of this comes from player descriptions in the public point base; nobody has verified them.',
+          )}
+        </p>
+      ) : null}
+      <SourceLinks ids={[...guide.src, ...forks.flatMap((item) => item.src)]} />
+    </div>
+  );
 }
 
 export const statWidth = (value: number): CSSProperties => ({ '--w': `${Math.max(0, Math.min(10, value)) * 10}%` }) as CSSProperties;
