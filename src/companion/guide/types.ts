@@ -62,8 +62,14 @@ export interface Mission {
   goal: string;
   /** How to complete it, in order. */
   how: string[];
-  /** 'full' when two guides describe the steps, 'brief' when only objectives are known. */
-  detail: 'full' | 'brief';
+  /**
+   * How well the steps are checked: 'full' when two step-by-step guides describe them,
+   * 'single' when they come from one guide and could not be compared, 'brief' when only
+   * the objective is known.
+   */
+  detail: 'full' | 'single' | 'brief';
+  /** The one guide page the steps were taken from, for 'single' missions. */
+  link?: string;
   /** What happens in the story. Shown only on request. */
   spoiler: string;
   tips?: string[];

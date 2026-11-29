@@ -633,7 +633,7 @@ function GlitchesPage() {
 
 // ---------- entry points ----------
 
-const PAGES: { id: Exclude<GuideId, 'endings'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
+const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики, цены, уникальные варианты', subEn: 'Stats, prices, unique variants', count: GUIDE_COUNTS.weapons + GUIDE_COUNTS.unique },
   { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые, каталог по классам', subEn: 'The fastest, catalogue by class', count: GUIDE_COUNTS.vehicles },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
@@ -665,7 +665,7 @@ export function ReferenceIndex() {
   );
 }
 
-export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings'> }) {
+export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings' | 'side'> }) {
   if (id === 'weapons') return <WeaponsPage />;
   if (id === 'vehicles') return <VehiclesPage />;
   if (id === 'trophies') return <TrophiesPage />;

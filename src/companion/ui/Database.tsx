@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useData } from '../context';
 import { GROUPS, categoryDef, groupDef, kindsOfGroup } from '../data/categories';
+import { COLLECTIONS, collectionDef, inCollection } from '../data/collections';
 import { datasetOf } from '../data/points';
 import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, type CompanionFilters } from '../filters';
 import { formatNumber, useL } from '../i18n';
@@ -13,6 +14,8 @@ import { Bar, Empty, Glyph, PageHead, PlaceRow, Segmented } from './primitives';
 const PAGE = 60;
 
 function listTitle(filters: CompanionFilters, L: (ru: string, en: string) => string): string {
+  const collection = collectionDef(filters.collection);
+  if (collection && !filters.categories.length && !filters.groups.length) return L(collection.ru, collection.en);
   if (filters.categories.length === 1 && !filters.groups.length) {
     const category = categoryDef(filters.categories[0]!);
     return L(category.ru, category.en);
@@ -188,7 +191,7 @@ export function Database() {
   const dbGroup = useCompanion((state) => state.dbGroup);
   const dbList = useCompanion((state) => state.dbList);
   const guide = useCompanion((state) => state.guide);
-  if (guide && guide !== 'endings') return <ReferencePage id={guide} />;
+  if (guide && guide !== 'endings' && guide !== 'side') return <ReferencePage id={guide} />;
   if (dbList) return <PlaceList />;
   if (dbGroup) return <GroupView />;
   const communityCount = data.all.filter((place) => datasetOf(place) === 'gtadb').length;
@@ -206,6 +209,33 @@ export function Database() {
 
       <h2 className="lz-h2">{L('Справочник', 'Reference')}</h2>
       <ReferenceIndex />
+
+      {data.stats.total ? (
+        <>
+          <h2 className="lz-h2">{L('Подборки', 'Collections')}</h2>
+          <div className="lz-panel">
+            {COLLECTIONS.map((collection) => {
+              const count = data.leonida.reduce((sum, place) => sum + (inCollection(collection, place) ? 1 : 0), 0);
+              if (!count) return null;
+              return (
+                <button key={collection.id} className="lz-row" onClick={() => useCompanion.setState({ dbList: true, filters: { ...DEFAULT_COMPANION_FILTERS, collection: collection.id } })}>
+                  <Glyph icon={collection.icon} color={collection.color} />
+                  <span className="body">
+                    <span className="title">{L(collection.ru, collection.en)}</span>
+                    <span className="sub" style={{ whiteSpace: 'normal' }}>
+                      {L(collection.hintRu, collection.hintEn)}
+                    </span>
+                  </span>
+                  <span className="trail num">
+                    {formatNumber(count)}
+                    <Icon name="chevron-right" size={16} />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
 
       <h2 className="lz-h2">
         {L('Объекты на карте', 'Places on the map')}

@@ -1,4 +1,10 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+// The companion suite checks the real 6,512 records, which the public repository does not
+// carry. Without them a smaller suite covers what works before a base is loaded.
+const hasOwnerData = existsSync('public/data/leonida/points.v1.json');
+const companionSpec = hasOwnerData ? 'leonida-companion.spec.ts' : 'leonida-public.spec.ts';
 
 const baseURL = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4330';
 /** Set E2E_CHANNEL=chrome to use an installed Chrome instead of Playwright's bundled Chromium. */
@@ -33,12 +39,12 @@ export default defineConfig({
     },
     {
       name: 'leonida-phone',
-      testMatch: 'leonida-companion.spec.ts',
+      testMatch: companionSpec,
       use: { ...devices['Pixel 7'], channel, locale: 'ru-RU' },
     },
     {
       name: 'leonida-iphone',
-      testMatch: 'leonida-companion.spec.ts',
+      testMatch: companionSpec,
       use: { ...devices['iPhone 14'], locale: 'ru-RU' },
     },
   ],

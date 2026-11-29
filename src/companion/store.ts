@@ -3,12 +3,13 @@ import type { Position } from '../domain/types';
 import { atlasRepository, type SavedRouteRecord } from '../db/repository';
 import { useLangStore, type Lang } from './i18n';
 import { GROUPS, type GroupId } from './data/categories';
+import { collectionDef } from './data/collections';
 import { DEFAULT_COMPANION_FILTERS, type CompanionFilters } from './filters';
 
 export type Section = 'home' | 'missions' | 'map' | 'db' | 'tools' | 'me';
 export const SECTIONS: Section[] = ['home', 'missions', 'map', 'db', 'tools', 'me'];
 /** Reference pages that open inside Missions (endings) or the Database (everything else). */
-export type GuideId = 'endings' | 'weapons' | 'vehicles' | 'trophies' | 'cheats' | 'glitches';
+export type GuideId = 'endings' | 'side' | 'weapons' | 'vehicles' | 'trophies' | 'cheats' | 'glitches';
 export type ToolId =
   | 'nearby'
   | 'route'
@@ -202,6 +203,7 @@ export function sanitizeFilters(input: unknown): CompanionFilters {
     categories: Array.isArray(item.categories)
       ? item.categories.filter((value): value is string => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,63}$/.test(value)).slice(0, 400)
       : [],
+    collection: typeof item.collection === 'string' && collectionDef(item.collection) ? item.collection : null,
     regions: Array.isArray(item.regions)
       ? item.regions.filter((value): value is string => typeof value === 'string' && value.length <= 80).slice(0, 60)
       : [],

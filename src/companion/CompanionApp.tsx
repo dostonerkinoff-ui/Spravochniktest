@@ -83,6 +83,23 @@ function loadEverything() {
   return catalogue;
 }
 
+/** Remembers that the owner chose to use the guide without a point base, so the prompt does not return on every launch. */
+const SKIP_BASE_KEY = 'leonida:skip-base';
+function baseSkipped(): boolean {
+  try {
+    return localStorage.getItem(SKIP_BASE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function skipBase(): void {
+  try {
+    localStorage.setItem(SKIP_BASE_KEY, '1');
+  } catch {
+    /* Without storage the prompt simply comes back next time. */
+  }
+}
+
 function sectionFromHash(): Section | null {
   const value = location.hash.replace(/^#/, '');
   return (SECTIONS as string[]).includes(value) ? (value as Section) : null;
@@ -144,7 +161,7 @@ export default function CompanionApp() {
     void restorePoster();
     void loadEverything()
       .then((result) => {
-        useCompanion.setState({ needsBase: result.missingBase });
+        useCompanion.setState({ needsBase: result.missingBase && !baseSkipped() });
         useDomainStore.getState().setPlaces(result.places);
       })
       .catch(() => useDomainStore.getState().fail('load'));
@@ -271,7 +288,13 @@ export default function CompanionApp() {
                   )}
                 </p>
                 <BaseManager first />
-                <button className="lz-btn is-quiet" onClick={() => go('missions', { needsBase: false })}>
+                <button
+                  className="lz-btn is-quiet"
+                  onClick={() => {
+                    skipBase();
+                    go('missions', { needsBase: false });
+                  }}
+                >
                   {L('Пока без карты: открыть миссии и справочник', 'Skip the map for now: open missions and the reference')}
                 </button>
               </div>

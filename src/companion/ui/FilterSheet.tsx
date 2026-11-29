@@ -6,6 +6,7 @@ import { formatNumber, useL } from '../i18n';
 import { deletePreset, resetFilters, savePreset, setFilters, useCompanion } from '../store';
 import { IS_PREVIEW } from './actions';
 import { Icon } from './Icon';
+import { COLLECTIONS } from '../data/collections';
 import { Chip, Segmented, Sheet, Switch } from './primitives';
 
 export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?: () => void }) {
@@ -67,6 +68,17 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
           placeholder={L('Слово в названии или описании', 'A word in the name or description')}
           onChange={(event) => patch({ query: event.target.value })}
         />
+      </div>
+
+      <div className="lz-block">
+        <h3>{L('Подборки', 'Collections')}</h3>
+        <div className="lz-chips is-wrap">
+          {COLLECTIONS.map((collection) => (
+            <Chip key={collection.id} color={collection.color} active={filters.collection === collection.id} onClick={() => patch({ collection: filters.collection === collection.id ? null : collection.id })}>
+              {L(collection.ru, collection.en)}
+            </Chip>
+          ))}
+        </div>
       </div>
 
       <div className="lz-block">

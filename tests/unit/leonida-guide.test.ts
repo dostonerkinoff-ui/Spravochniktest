@@ -3,6 +3,7 @@ import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/
 import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
 import { GLITCHES, GLITCH_BY_ID } from '../../src/companion/guide/glitches';
 import { CHAPTERS, ENDINGS, MISSIONS, missionKey } from '../../src/companion/guide/missions';
+import { SIDE_LINES } from '../../src/companion/guide/side';
 import { GUIDE_SOURCES, guideSource } from '../../src/companion/guide/sources';
 import { TROPHIES, trophyKey } from '../../src/companion/guide/trophies';
 import { FASTEST, VEHICLE_CLASSES } from '../../src/companion/guide/vehicles';
@@ -45,9 +46,22 @@ describe('missions', () => {
       expect(item.spoiler.length).toBeGreaterThan(15);
       expect(item.src.length).toBeGreaterThanOrEqual(5);
       for (const id of item.src) expect(guideSource(id), `${item.name}: ${id}`).toBeDefined();
-      // "full" is only claimed when a step-by-step guide was actually read for it.
-      expect(item.detail === 'full').toBe(item.src.some((id) => /^(zero1|fex|click)/.test(id)));
     }
+  });
+
+  it('claims checked steps only where two step-by-step guides were read', () => {
+    const guidesOf = (item: (typeof MISSIONS)[number]) => new Set([...item.src.filter((id) => /^(zero1|fex|click)/.test(id)).map((id) => id.replace(/-\d$/, '')), ...(item.link ? ['powerpyx'] : [])]).size;
+    for (const item of MISSIONS) {
+      const guides = guidesOf(item);
+      expect(item.detail, item.name).toBe(guides >= 2 ? 'full' : guides === 1 ? 'single' : 'brief');
+      if (item.link) expect(item.link).toMatch(/^https:\/\/www\.powerpyx\.com\/gta-6-[a-z0-9-]+-walkthrough\/$/);
+    }
+    // Every mission now has steps; the ones from a single guide say so.
+    expect(MISSIONS.filter((item) => item.detail === 'brief')).toHaveLength(0);
+    expect(MISSIONS.filter((item) => item.detail === 'full')).toHaveLength(33);
+    expect(MISSIONS.filter((item) => item.detail === 'single')).toHaveLength(58);
+    expect(MISSIONS.filter((item) => item.link)).toHaveLength(43);
+    for (const item of MISSIONS.filter((mission) => mission.ch <= 2 && mission.detail === 'full')) expect(item.how.length, item.name).toBeGreaterThanOrEqual(2);
   });
 
   it('describes every choice with outcomes, a confirmation level and sources', () => {
@@ -80,6 +94,16 @@ describe('missions', () => {
     expect(ENDINGS).toHaveLength(8);
     expect(ENDINGS.filter((item) => item.tone === 'best')).toHaveLength(1);
     expect(new Set(ENDINGS.map((item) => item.route))).toEqual(new Set(['bridge', 'tower']));
+  });
+});
+
+describe('side missions', () => {
+  it('lists the questlines without inventing locations', () => {
+    expect(new Set(SIDE_LINES.map((line) => line.id)).size).toBe(SIDE_LINES.length);
+    expect(SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)).toBe(67);
+    expect(SIDE_LINES.filter((line) => line.counts === 'yes').map((line) => line.who).sort()).toEqual(['Alvan', 'Dr. Merle', 'Freddie', 'Kirk', 'Kyle', 'Papa Audacity', 'Pilot Pete', 'Yago']);
+    const trophies = new Set(TROPHIES.map((item) => item.name));
+    for (const line of SIDE_LINES) if (line.trophy) expect(trophies.has(line.trophy), line.trophy).toBe(true);
   });
 });
 

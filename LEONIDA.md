@@ -94,3 +94,13 @@ The public repository contains code and the hand-written guide only. Two things 
 With the files present locally, `pnpm test:unit` also runs the four suites that check the real
 6,512 records; without them those suites are skipped (`vitest.config.ts`). The companion
 browser tests (`tests/e2e/leonida-companion.spec.ts`) need the files as well.
+
+## Automation in this fork
+
+- `.github/workflows/pages.yml` builds and publishes the app. GitHub Pages must be switched on
+  once by the owner (Settings → Pages → Source: GitHub Actions); until then the deploy job
+  only prints a notice.
+- `.github/workflows/ci.yml` is upstream's quality gate. Without the owner's point base it runs
+  `tests/e2e/leonida-public.spec.ts` instead of the full companion suite (`playwright.config.ts`).
+- Upstream's Dependabot configuration is removed: this is a personal fork, and weekly
+  dependency pull requests would only add noise. Dependencies are updated by hand from upstream.

@@ -1,5 +1,6 @@
 import type { Place } from '../domain/types';
 import { categoryDef, type GroupId } from './data/categories';
+import { collectionDef } from './data/collections';
 import { datasetOf, kindOf, type Dataset } from './data/points';
 import { queryTokens } from './search/engine';
 import { normalizeText, tokenize } from './search/text';
@@ -10,6 +11,8 @@ export interface CompanionFilters {
   datasets: Dataset[];
   groups: GroupId[];
   categories: string[];
+  /** A ready-made selection from `data/collections.ts`, or null. */
+  collection: string | null;
   /** Nearest named town, as stored in `place.region`. */
   regions: string[];
   found: 'all' | 'found' | 'missing';
@@ -25,6 +28,7 @@ export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
   datasets: ['leonida', 'personal'],
   groups: [],
   categories: [],
+  collection: null,
   regions: [],
   found: 'all',
   favoritesOnly: false,
@@ -43,6 +47,7 @@ export function activeFilterCount(filters: CompanionFilters): number {
   return (
     filters.groups.length +
     filters.categories.length +
+    (collectionDef(filters.collection) ? 1 : 0) +
     filters.regions.length +
     (filters.found !== 'all' ? 1 : 0) +
     (filters.favoritesOnly ? 1 : 0) +
@@ -77,6 +82,7 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
   const categories = new Set(filters.categories);
   const regions = new Set(filters.regions);
   const taxonomy = groups.size > 0 || categories.size > 0;
+  const collection = collectionDef(filters.collection);
   const terms = filters.query.trim() ? queryTokens(filters.query) : [];
   const rawTerms = filters.query.trim() ? normalizeText(filters.query).split(' ') : [];
   return places.filter((place) => {
@@ -88,6 +94,7 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
       if (!category) return false;
       if (!categories.has(category.id) && !groups.has(category.group)) return false;
     }
+    if (collection && !collection.test(place, kind)) return false;
     if (filters.trackableOnly && !category?.track) return false;
     if (regions.size && !regions.has(place.region)) return false;
     if (filters.found === 'found' && !context.found.has(place.id)) return false;

@@ -32,6 +32,7 @@ const GUIDE_HITS: Record<string, { page: GuideId; icon: IconName; color: string;
   cheat: { page: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-код', en: 'Cheat code' },
   glitch: { page: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баг или глитч', en: 'Bug or glitch' },
   vehicle: { page: 'vehicles', icon: 'car', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicle' },
+  side: { page: 'side', icon: 'heart-handshake', color: '#ffc04d', ru: 'Побочные задания', en: 'Side missions' },
   fast: { page: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Самые быстрые машины', en: 'Fastest cars' },
 };
 const SECTION_ICON: Record<Section, IconName> = {
@@ -348,7 +349,7 @@ export function SearchOverlay() {
                         className="lz-row"
                         onClick={() => {
                           finish();
-                          go(page === 'endings' ? 'missions' : 'db', { guide: page, guideFocus: focus });
+                          go(page === 'endings' || page === 'side' ? 'missions' : 'db', { guide: page, guideFocus: focus });
                         }}
                       >
                         <Glyph icon={target.icon} color={target.color} />

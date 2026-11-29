@@ -3,6 +3,7 @@ import type { SearchDoc } from '../search/engine';
 import { CHEATS } from './cheats';
 import { GLITCHES } from './glitches';
 import { CHAPTERS, MISSIONS } from './missions';
+import { SIDE_LINES } from './side';
 import { TROPHIES } from './trophies';
 import type { Confidence } from './types';
 import { FASTEST, VEHICLE_CLASSES } from './vehicles';
@@ -37,6 +38,7 @@ const PAGE_DOCS: SearchDoc[] = [
   { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
   { ref: 'page:cheats', kind: 'guide', title: 'Чит-коды', fields: [[4, 'Чит-коды читы коды Cheats cheat codes PS5 Xbox']], boost: 34 },
   { ref: 'page:glitches', kind: 'guide', title: 'Баги и глитчи', fields: [[4, 'Баги глитчи эксплойты ошибки патч обновление исправления Bugs glitches exploits patch денежный глитч']], boost: 34 },
+  { ref: 'page:side', kind: 'guide', title: 'Побочные задания', fields: [[4, 'Побочные задания незнакомцы необязательные миссии Side missions Strangers and Freaks optional']], boost: 34 },
   { ref: 'page:endings', kind: 'guide', title: 'Концовки', fields: [[4, 'Концовки финал лучшая концовка Endings best ending отношения криминальный профиль сбережения']], boost: 34 },
 ];
 
@@ -48,6 +50,7 @@ export function buildGuideDocs(): SearchDoc[] {
   const docs: SearchDoc[] = [...PAGE_DOCS];
   for (const item of MISSIONS)
     docs.push({ ref: item.id, kind: 'mission', title: item.name, fields: [[4, `${item.name} ${item.aka ?? ''}`], [1.5, item.goal], [1, `миссия mission глава ${item.ch} chapter ${CHAPTERS[item.ch - 1]!.name}`]], boost: 22 });
+  for (const line of SIDE_LINES) docs.push({ ref: `side:${line.id}`, kind: 'guide', title: line.who, fields: [[3.5, `${line.who} ${line.missions.join(' ')}`], [1, 'побочное задание незнакомец side mission stranger']], boost: 12 });
   for (const item of WEAPONS) docs.push({ ref: `weapon:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `оружие weapon ${item.sub} ${item.where}`]], boost: 16 });
   for (const item of UNIQUE_WEAPONS) docs.push({ ref: `unique:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `уникальное оружие unique weapon ${item.how}`]], boost: 14 });
   for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });

@@ -1,11 +1,14 @@
 import { useMemo } from 'react';
 import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
 import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
+import { SIDE_LINES, SIDE_NOTES, type SideLine } from '../guide/side';
 import type { Chapter, Choice, Mission, Playable } from '../guide/types';
+import { useData } from '../context';
+import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { useL } from '../i18n';
-import { go, openSearch, reveal, toggleFound, updateSettings, useCompanion } from '../store';
+import { go, openSearch, reveal, showMap, toggleFound, updateSettings, useCompanion } from '../store';
 import { Check, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 import { Bar, Note, PageHead, Segmented, Status } from './primitives';
 
 export const SPOILER_LEVELS: [ru: string, en: string, ruHint: string, enHint: string][] = [
@@ -227,8 +230,19 @@ function MissionList() {
         <ChapterBlock key={item.n} chapter={item} open={level === 3 || item.n <= chapter || Boolean(revealed[`ch:${item.n}`])} done={done} />
       ))}
 
-      <h2 className="lz-h2">{L('Финал', 'The finale')}</h2>
+      <h2 className="lz-h2">{L('Кроме сюжета', 'Beyond the story')}</h2>
       <div className="lz-panel">
+        <button className="lz-row" onClick={() => go('missions', { guide: 'side' })}>
+          <Icon name="heart-handshake" size={22} />
+          <span className="body">
+            <span className="title">{L('Побочные задания и незнакомцы', 'Side missions and strangers')}</span>
+            <span className="sub">{L('Цепочки по персонажам и главам', 'Questlines by character and chapter')}</span>
+          </span>
+          <span className="trail num">
+            {SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)}
+            <Icon name="chevron-right" size={16} />
+          </span>
+        </button>
         <button className="lz-row" onClick={() => go('missions', { guide: 'endings' })}>
           <Icon name="flag" size={22} />
           <span className="body">
@@ -244,8 +258,8 @@ function MissionList() {
         <ConfLegend only={['multi', 'single', 'disputed', 'community']} />
         <p className="lz-sub" style={{ marginTop: 12 }}>
           {L(
-            'Rockstar не публикует прохождений, поэтому пометки «Официально» у миссий нет: названия и порядок сверены по трём спискам, шаги по двум руководствам. Значки в списке: дверь означает точку невозврата, развилка означает выбор с последствиями.',
-            'Rockstar publishes no walkthroughs, so missions carry no "Official" label: names and order were checked against three lists, steps against two guides. In the list, a door marks a point of no return and a fork marks a choice with consequences.',
+            'Rockstar не публикует прохождений, поэтому пометки «Официально» у миссий нет. Названия и порядок сверены по трём спискам. Шаги первых двух глав сверены по двум руководствам; у остальных миссий шаги взяты из одного руководства и помечены жёлтым «не проверено». Значки в списке: дверь означает точку невозврата, развилка означает выбор с последствиями.',
+            'Rockstar publishes no walkthroughs, so missions carry no "Official" label. Names and order were checked against three lists. Steps of the first two chapters were checked against two guides; for the other missions they come from one guide and carry a yellow "not verified" label. In the list, a door marks a point of no return and a fork marks a choice with consequences.',
           )}
         </p>
       </div>
@@ -308,8 +322,8 @@ function MissionPage({ mission }: { mission: Mission }) {
       ) : null}
       <div className="lz-badges" style={{ margin: '12px 0' }}>
         <Conf level="multi" />
-        <Status color={mission.detail === 'full' ? '#5fe0c2' : '#b1c6ce'} icon={mission.detail === 'full' ? 'list-check' : 'info-circle'}>
-          {mission.detail === 'full' ? L('Есть пошаговый разбор', 'Step-by-step available') : L('Известна только цель', 'Only the objective is known')}
+        <Status color={DETAIL[mission.detail].color} icon={DETAIL[mission.detail].icon}>
+          {L(DETAIL[mission.detail].ru, DETAIL[mission.detail].en)}
         </Status>
       </div>
 
@@ -333,6 +347,14 @@ function MissionPage({ mission }: { mission: Mission }) {
       <Reveal id={`how:${mission.id}`} auto={level >= 1} hint={L('Шаги называют места и противников миссии.', 'The steps name the places and enemies of the mission.')} label={L('Показать прохождение', 'Show the walkthrough')} icon="list-check">
         <div className="lz-panel is-pad" style={{ display: 'grid', gap: 16 }}>
           <Steps items={mission.how} />
+          {mission.detail === 'single' ? (
+            <Note>
+              {L(
+                'Не проверено: шаги взяты из одного руководства, сверить их пока не с чем. Если в игре что-то идёт иначе, верьте подсказкам на экране.',
+                'Not verified: these steps come from one guide and could not be compared with another. If the game differs, trust the on-screen prompts.',
+              )}
+            </Note>
+          ) : null}
           {mission.detail === 'brief' ? (
             <Note info>
               {L(
@@ -399,6 +421,14 @@ function MissionPage({ mission }: { mission: Mission }) {
 
       <div style={{ marginTop: 22 }}>
         <SourceLinks ids={[...mission.src, ...choiceSources]} />
+        {mission.link ? (
+          <div className="lz-srcs" style={{ marginTop: 6 }}>
+            <a href={mission.link} target="_blank" rel="noopener noreferrer">
+              <Icon name="external-link" size={13} />
+              {L('PowerPyx: разбор этой миссии', 'PowerPyx: this mission')}
+            </a>
+          </div>
+        ) : null}
       </div>
 
       <div className="lz-row-btns" style={{ marginTop: 22 }}>
@@ -410,6 +440,96 @@ function MissionPage({ mission }: { mission: Mission }) {
           {L('Следующая', 'Next')}
           <Icon name="chevron-right" size={18} />
         </button>
+      </div>
+    </div>
+  );
+}
+
+const DETAIL: Record<Mission['detail'], { color: string; icon: IconName; ru: string; en: string }> = {
+  full: { color: '#5fe0c2', icon: 'list-check', ru: 'Шаги сверены по двум руководствам', en: 'Steps checked against two guides' },
+  single: { color: '#ffc04d', icon: 'alert-triangle', ru: 'Шаги из одного руководства, не проверено', en: 'Steps from one guide, not verified' },
+  brief: { color: '#b1c6ce', icon: 'info-circle', ru: 'Известна только цель', en: 'Only the objective is known' },
+};
+
+const COUNTS: Record<SideLine['counts'], { color: string; ru: string; en: string }> = {
+  yes: { color: '#5fe0c2', ru: 'Идёт в трофей', en: 'Counts for the trophy' },
+  no: { color: '#b1c6ce', ru: 'В трофей не идёт', en: 'Does not count' },
+  unknown: { color: '#ffc04d', ru: 'Про трофей не сказано', en: 'Trophy status not stated' },
+};
+
+function SidePage() {
+  const L = useL();
+  const data = useData();
+  const hasBase = data.stats.total > 0;
+  const chapters: [SideLine['ch'], string, string][] = [
+    [0, 'В любой главе', 'Any chapter'],
+    [1, 'С главы 1', 'From chapter 1'],
+    [2, 'С главы 2', 'From chapter 2'],
+    [3, 'С главы 3', 'From chapter 3'],
+    [4, 'С главы 4', 'From chapter 4'],
+  ];
+  return (
+    <div className="lz-col">
+      <PageHead title={L('Побочные задания', 'Side missions')} onBack={() => go('missions')} />
+      <RussianOnlyNote />
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
+        <Tips items={SIDE_NOTES} icon="info-circle" />
+        <div className="lz-badges">
+          <Conf level="single" />
+        </div>
+      </div>
+      {chapters.map(([ch, ru, en]) => (
+        <section key={ch}>
+          <h2 className="lz-h2">{L(ru, en)}</h2>
+          <div className="lz-panel">
+            {SIDE_LINES.filter((line) => line.ch === ch).map((line) => (
+              <details key={line.id} className="lz-item">
+                <summary>
+                  <span className="body">
+                    <span className="title">{line.who}</span>
+                    <span className="lz-badges">
+                      <Status color={COUNTS[line.counts].color}>{L(COUNTS[line.counts].ru, COUNTS[line.counts].en)}</Status>
+                      {line.only ? <Status color="#7fc8ff">{L(`Только ${line.only === 'J' ? 'Джейсон' : 'Люсия'}`, `${line.only === 'J' ? 'Jason' : 'Lucia'} only`)}</Status> : null}
+                    </span>
+                  </span>
+                  <span className="lz-meta num">{line.missions.length}</span>
+                  <Icon name="chevron-right" size={18} className="chev" />
+                </summary>
+                <div className="inner">
+                  <ul className="lz-namelist">
+                    {line.missions.map((name) => (
+                      <li key={name}>{name}</li>
+                    ))}
+                  </ul>
+                  {line.note ? <p>{line.note}</p> : null}
+                  {line.trophy ? (
+                    <p style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Icon name="trophy" size={17} />
+                      <span>
+                        {L('Трофей за последнее задание', 'Trophy for the last mission')}: {line.trophy}
+                      </span>
+                    </p>
+                  ) : null}
+                  {line.map && hasBase ? (
+                    <button
+                      className="lz-btn"
+                      onClick={() => {
+                        useCompanion.setState({ filters: { ...DEFAULT_COMPANION_FILTERS, categories: line.map?.categories ?? [], query: line.map?.query ?? '' } });
+                        showMap('missions');
+                      }}
+                    >
+                      <Icon name="map-2" size={18} />
+                      {L('Связанные места на карте', 'Related places on the map')}
+                    </button>
+                  ) : null}
+                </div>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+      <div style={{ marginTop: 22 }}>
+        <SourceLinks ids={['ppx', 'scoop']} />
       </div>
     </div>
   );
@@ -490,6 +610,7 @@ export function Missions() {
   const missionId = useCompanion((state) => state.missionId);
   const guide = useCompanion((state) => state.guide);
   if (guide === 'endings') return <EndingsPage />;
+  if (guide === 'side') return <SidePage />;
   const mission = missionId ? MISSION_BY_ID.get(missionId) : undefined;
   if (mission) return <MissionPage mission={mission} />;
   return <MissionList />;

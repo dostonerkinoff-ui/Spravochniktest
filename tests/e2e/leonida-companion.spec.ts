@@ -210,3 +210,29 @@ test('reference pages label what is official and what is only reported', async (
   await expect(page.getByRole('heading', { name: 'Hey Arnold!' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('collections and side missions open the right places', async ({ page }) => {
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Легендарное оружие/ }).click();
+  await expect(page.getByRole('heading', { name: 'Легендарное оружие' })).toBeVisible();
+  await expect(page.getByText(/^117 в списке/)).toBeVisible();
+  // The same selection is one of the filters and combines with the others.
+  await page.getByRole('button', { name: 'Фильтры' }).click();
+  await page.getByRole('button', { name: 'Редкие карточки' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /^Показать 52/ }).click();
+  await expect(page.getByText(/^52 в списке/)).toBeVisible();
+
+  await tab(page, 'Миссии').click();
+  await page.getByRole('button', { name: /Побочные задания и незнакомцы/ }).click();
+  await expect(page.getByText('Papa Audacity', { exact: true })).toBeVisible();
+  await page.locator('details', { hasText: 'Tyrone' }).locator('summary').click();
+  await page.getByRole('button', { name: 'Связанные места на карте' }).click();
+  await expect(page.locator('.atlas-map-caption')).toContainText(/20 объект/);
+
+  // A single-guide mission says so.
+  await tab(page, 'Миссии').click();
+  await page.getByRole('button', { name: 'Показать главу 5' }).click();
+  await page.getByRole('button', { name: /Doggie Bag/ }).click();
+  await expect(page.getByText('Шаги из одного руководства, не проверено')).toBeVisible();
+});
