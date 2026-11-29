@@ -1,7 +1,7 @@
 {
   "importedAt": "2026-11-29",
   "source": {
-    "file": "data/sources/owner/gta6_leonida_all_coordinates.json",
+    "file": "data/sources/public-base/gta6_leonida_all_coordinates.json",
     "sha256": "faab8c06ff8c256b0a944042b4e630594b2cdba35c54d06ecf25d583b0728975"
   },
   "records": 6512,

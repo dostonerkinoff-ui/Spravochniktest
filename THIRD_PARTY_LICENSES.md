@@ -52,9 +52,8 @@ Acquired on 6 September 2026 through the public asset API. Exact download URLs, 
   icons, bundled as generated SVG paths in `src/companion/icons/icons.generated.ts`. Three glyphs
   (`leo:pistol`, `leo:pistol-star`, `leo:flamingo`) and the app icon are original to this fork.
 - **Golos Text** via Fontsource, SIL Open Font License 1.1.
-- **Owner-supplied point base** (`data/sources/owner/gta6_leonida_all_coordinates.json`): no licence
-  stated. Its contents match the catalogue of gta-vi.duckdns.org, which publishes no licence or
-  terms. Kept for the owner's personal use; not covered by this repository's licences.
-- **Owner-supplied poster** (`public/assets/leonida/poster.webp`): Rockstar Games artwork, not
-  licensed for redistribution. Kept for the owner's personal use; replace or remove it before
-  publishing a public copy.
+- **Publicly available point base** (`data/sources/public-base/gta6_leonida_all_coordinates.json`): no
+  licence stated. Its contents match the public catalogue of gta-vi.duckdns.org, which publishes no
+  licence or terms. Not covered by this repository's licences; removed on the catalogue author's request.
+- **Map poster** (`public/assets/leonida/poster.webp`): Rockstar Games artwork, not licensed for
+  redistribution. Not covered by this repository's licences; removed on the rights holder's request.

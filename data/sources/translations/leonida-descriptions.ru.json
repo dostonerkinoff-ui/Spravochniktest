@@ -5,7 +5,7 @@
 "to": "ru",
 "translatedBy": "Claude (machine translation)",
 "date": "2026-11-29",
-"note": "Russian renderings of the English descriptions in the owner point base. Proper names (places, brands, vehicles, weapons, cards, characters, missions) are kept as written in the source so they match the game. Numbers, codes and sums are checked against the source by scripts/build-leonida-descriptions.mjs.",
+"note": "Russian renderings of the English descriptions in the public point base. Proper names (places, brands, vehicles, weapons, cards, characters, missions) are kept as written in the source so they match the game. Numbers, codes and sums are checked against the source by scripts/build-leonida-descriptions.mjs.",
 "pairs": [
 [
 "\"Don't trust the birds\" written on the wall inside the room, linked to the Bird Cult Ritual in the building across.",

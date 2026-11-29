@@ -4,11 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { kindOf, pointsToPlaces } from '../../src/companion/data/points';
 import { diffBase, recordsToFile, validateSourceRecords } from '../../src/companion/data/user-base';
 
-const source = JSON.parse(readFileSync('data/sources/owner/gta6_leonida_all_coordinates.json', 'utf8')) as unknown[];
+const source = JSON.parse(readFileSync('data/sources/public-base/gta6_leonida_all_coordinates.json', 'utf8')) as unknown[];
 const bundled = pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')));
 
 describe('loading the point base from a file on the device', () => {
-  it("accepts the owner's file and produces the same base as the build-time import", () => {
+  it("accepts the source file and produces the same base as the build-time import", () => {
     const { records, errors } = validateSourceRecords(source);
     expect(errors).toEqual([]);
     expect(records).toHaveLength(6512);

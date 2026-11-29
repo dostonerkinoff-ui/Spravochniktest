@@ -1,7 +1,7 @@
 import type { IconName } from '../icons/icons.generated';
 
 /**
- * LEONIDA's editorial layer over the owner's source categories.
+ * LEONIDA's editorial layer over the base's source categories.
  * The source slug stays the identifier; names, grouping, icons and colours are ours.
  * A slug missing from this table still works through `categoryDef()`'s fallback.
  */

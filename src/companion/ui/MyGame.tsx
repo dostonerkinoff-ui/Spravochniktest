@@ -375,7 +375,7 @@ const STATUS: Record<SourceEntry['status'], [string, string, string]> = {
   'not-used': ['Не используется', 'Not used', '#7f9aa5'],
 };
 const AUTOMATED: Record<SourceEntry['automated'], [string, string]> = {
-  file: ['Файл передан владельцем', 'File supplied by the owner'],
+  file: ['Залито файлом из общедоступной базы', 'Loaded as a file from a publicly available base'],
   allowed: ['Разрешено лицензией', 'Permitted by the licence'],
   'not-checked': ['Не проверено, автоматический сбор не ведётся', 'Not checked; nothing is collected automatically'],
   'not-used': ['Не ведётся', 'None'],

@@ -27,7 +27,7 @@ function registerLayers(categories: readonly string[]): void {
 export let baseOrigin: 'bundled' | 'file' = 'bundled';
 
 /**
- * Plugs the owner's point base into the Atlas registries: one data source and one map layer
+ * Plugs the public point base into the Atlas registries: one data source and one map layer
  * per source category, through the same extension points the Atlas documents for modules.
  * A base loaded from a file on this device takes precedence over the bundled one.
  */

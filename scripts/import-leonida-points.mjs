@@ -1,4 +1,4 @@
-// Validates the owner's coordinate export and writes the normalized public point base.
+// Validates the public-catalogue coordinate export and writes the normalized point base.
 // Usage: node scripts/import-leonida-points.mjs [--allow-removal] [--date=YYYY-MM-DD]
 // Nothing is invented here: every stored field is copied from the source record as-is.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sourcePath = join(root, 'data/sources/owner/gta6_leonida_all_coordinates.json');
+const sourcePath = join(root, 'data/sources/public-base/gta6_leonida_all_coordinates.json');
 const outDir = join(root, 'public/data/leonida');
 const outPath = join(outDir, 'points.v1.json');
 const reportPath = join(outDir, 'import-report.json');
@@ -79,7 +79,7 @@ export function buildReport(records, sha256, importedAt) {
   const ys = records.map((record) => record.y);
   return {
     importedAt,
-    source: { file: 'data/sources/owner/gta6_leonida_all_coordinates.json', sha256 },
+    source: { file: 'data/sources/public-base/gta6_leonida_all_coordinates.json', sha256 },
     records: records.length,
     uniqueIds: new Set(records.map((record) => record.id)).size,
     categories: categories.size,
@@ -139,9 +139,9 @@ async function main() {
     version: 1,
     importedAt,
     source: {
-      id: 'owner-json',
+      id: 'public-base',
       title: 'gta6_leonida_all_coordinates.json',
-      note: 'Supplied by the app owner. Fields are stored exactly as received; the map uses the raw X/Y values.',
+      note: 'Publicly available point base. Fields are stored exactly as received; the map uses the raw X/Y values.',
       sha256,
       records: records.length,
     },

@@ -27,7 +27,7 @@ const files = [
   'docs',
   'LICENSE',
   'THIRD_PARTY_LICENSES.md',
-  // LEONIDA: the owner's source point base (read by the import script and its tests) and notes.
+  // LEONIDA: the source point base (read by the import script and its tests) and notes.
   'data',
   'LEONIDA.md',
 ];

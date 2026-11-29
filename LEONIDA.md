@@ -10,8 +10,10 @@ AGPL-3.0-only; anyone who can use a published copy must be able to get this sour
 
 ## What is added
 
-- The owner's point base: 6,512 places in 115 categories, imported without changing ids, names,
-  raw X/Y or descriptions (`data/sources/owner/` → `public/data/leonida/points.v1.json`).
+- A publicly available point base: 6,512 places in 115 categories, imported without changing ids,
+  names, raw X/Y or descriptions (`data/sources/public-base/` → `public/data/leonida/points.v1.json`).
+- Russian descriptions for all of them: a machine translation shown above the untouched original
+  and marked as translated (see "Russian descriptions" below).
 - A Russian/English phone interface with six sections: Home, Missions, Map, Database, Tools, My game.
 - Category icons (Tabler Icons, MIT) on the map and in lists; one map layer per category.
 - Global search: Russian and English, typos, transliteration, wrong keyboard layout, coordinates,
@@ -34,6 +36,7 @@ pnpm typecheck && pnpm lint && pnpm test:unit
 pnpm build && pnpm start # production build and local preview
 E2E_CHANNEL=chrome pnpm test:e2e   # or install Playwright browsers and omit E2E_CHANNEL
 pnpm data:import         # re-import the point base after replacing the source JSON
+pnpm data:descriptions   # rebuild the Russian description file from the translation pairs
 pnpm icons:build         # regenerate icon table and app icons
 pnpm build:preview       # sandbox-friendly build without service worker and 3D assets
 ```
@@ -45,7 +48,7 @@ a summary of what changes is shown, and nothing is replaced until confirmed.
 
 In the repository (changes the bundled base for everyone):
 
-1. Replace `data/sources/owner/gta6_leonida_all_coordinates.json` (same record shape:
+1. Replace `data/sources/public-base/gta6_leonida_all_coordinates.json` (same record shape:
    `id`, `name`, `category`, `x`, `y`, `description`).
 2. Run `pnpm data:import`. The import stops if a record is invalid or if an id that was published
    before has disappeared (`--allow-removal` overrides that on purpose).
@@ -59,8 +62,8 @@ In the repository (changes the bundled base for everyone):
 Enable it once under repository Settings → Pages → Source: GitHub Actions. The site appears at
 `https://<owner>.github.io/<repository>/`.
 
-Before making a copy public, read "Rights" in the audit: the point base and the poster were
-supplied by the owner for personal use and carry no redistribution licence.
+The point base and the poster carry no redistribution licence: see "Data without a licence in
+the published build" below.
 
 ## Guide data (missions, reference, bugs)
 
@@ -81,14 +84,30 @@ variants, vehicles, and bugs and glitches.
   `guide/glitches.ts`), move fixed entries to `official-fix` only when Rockstar's notes say so,
   and set `GUIDE_CHECKED` to the date the sources were re-read.
 
-## The owner's data in the published build
+## Russian descriptions
 
-By the owner's decision the published build includes two files that are not covered by the
-project's licences:
+The 3,370 distinct English descriptions of the point base have a Russian rendering.
 
-- the point base (`data/sources/owner/gta6_leonida_all_coordinates.json` and the generated
-  `public/data/leonida/points.v1.json`): its contents match the catalogue of gta-vi.duckdns.org,
-  which publishes no licence or terms;
+- `data/sources/translations/leonida-descriptions.ru.json` holds the English → Russian pairs.
+  They are a machine translation made by Claude; nobody has reviewed the meaning by hand.
+- `pnpm data:descriptions` checks the pairs against the base (every description covered, every
+  run of digits identical, so safe codes and sums cannot drift) and writes
+  `public/data/leonida/descriptions.ru.v1.json`, which the app loads when Russian is chosen.
+- Names of places, brands, vehicles, weapons, cards, characters and missions stay as written in
+  the source, so they match the game.
+- In the app the Russian text is always followed by a "translated from English" mark and the
+  original. A description without a translation is shown as supplied.
+- Translations are looked up by the English text, not by record id: an edited description, or
+  a base loaded from a file, falls back to the original instead of showing a stale text.
+
+## Data without a licence in the published build
+
+The published build includes two files that are not covered by the project's licences:
+
+- the point base (`data/sources/public-base/gta6_leonida_all_coordinates.json`, the generated
+  `public/data/leonida/points.v1.json` and the Russian descriptions derived from it): loaded from
+  a publicly available base whose contents match the catalogue of gta-vi.duckdns.org, which
+  publishes no licence or terms;
 - the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork.
 
 They are not AGPL or CC BY material and are included without a redistribution licence. If a
@@ -101,7 +120,7 @@ from a file (My game → Leonida poster), and the build drops the poster automat
 ## Automation in this fork
 
 - `.github/workflows/pages.yml` builds and publishes the app. GitHub Pages must be switched on
-  once by the owner (Settings → Pages → Source: GitHub Actions); until then the deploy job
+  once in the repository settings (Settings → Pages → Source: GitHub Actions); until then the deploy job
   only prints a notice.
 - `.github/workflows/ci.yml` is upstream's quality gate. It runs the full companion suite when the
   point base is in the repository and `tests/e2e/leonida-public.spec.ts` when it is not

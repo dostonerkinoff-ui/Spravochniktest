@@ -4,7 +4,7 @@ import { DATA_BOUNDS } from '../../features/map/coordinates';
 import { datasetOf, pointsToPlaces, type LeonidaPointsFile } from './points';
 
 /**
- * Updating the point base from a file, without rebuilding the app. The file has the owner's
+ * Updating the point base from a file, without rebuilding the app. The file has the same
  * source shape: an array of { id, name, category, x, y, description }. The same checks as the
  * build-time import apply; a file that fails them changes nothing.
  */

@@ -1,7 +1,7 @@
 import type { Category, LayerDefinition, Place } from '../../domain/types';
 import { categoryDef, groupDef, type GroupId } from './categories';
 
-/** Layer ids of the owner's point base: one independent layer per source category. */
+/** Layer ids of the public point base: one independent layer per source category. */
 export const LEONIDA_LAYER_PREFIX = 'leo:';
 export const LEONIDA_SOURCE_ID = 'leonida-points';
 
@@ -98,7 +98,7 @@ export function pointsToPlaces(input: unknown): Place[] {
       tags: [kind, category.group],
       // Nearest named town: an orientation aid, not an administrative border.
       region: nearestTown(x, y, towns),
-      source: { title: 'LEONIDA point base (owner-supplied)', url: '' },
+      source: { title: 'LEONIDA point base (publicly available)', url: '' },
       evidence: 'approximate',
     });
   }
@@ -167,7 +167,7 @@ export function leonidaLayers(categories: readonly string[]): LayerDefinition[] 
       category: category.group,
       visible: true,
       order: 25,
-      source: 'LEONIDA point base (owner-supplied)',
+      source: 'LEONIDA point base (publicly available)',
       style: { color: category.color, radius: 8 },
       icon: category.icon,
       interactive: true,

@@ -22,8 +22,8 @@ export interface SourceEntry {
 
 export const SOURCES: SourceEntry[] = [
   {
-    id: 'owner-json',
-    name: 'gta6_leonida_all_coordinates.json',
+    id: 'public-base',
+    name: 'Общедоступная база объектов GTA VI',
     url: null,
     kindRu: 'Координаты, названия и описания объектов',
     kindEn: 'Coordinates, names and descriptions of places',
@@ -31,9 +31,9 @@ export const SOURCES: SourceEntry[] = [
     useEn: 'All 6,512 map and database places, 115 categories',
     license: 'Не указана',
     termsRu:
-      'Файл передан владельцем приложения и встроен в опубликованную версию по его решению. По составу (6 512 объектов, 115 категорий) он совпадает с каталогом сайта gta-vi.duckdns.org, где лицензия и условия использования не опубликованы. Если автор каталога попросит, база будет убрана: приложение умеет работать и с файлом, загруженным на устройстве.',
+      'Залито с общедоступной базы: по составу (6 512 объектов, 115 категорий) она совпадает с каталогом сайта gta-vi.duckdns.org. Лицензия и условия использования на сайте каталога не опубликованы. Если автор каталога попросит, база будет убрана: приложение умеет работать и с файлом, загруженным на устройстве.',
     termsEn:
-      'Supplied by the app owner and built into the published version by their decision. Its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org, which publishes no licence or terms. It will be removed if the catalogue author asks: the app also works with a file loaded on the device.',
+      'Loaded from a publicly available base: its contents (6,512 places, 115 categories) match the catalogue of gta-vi.duckdns.org. The catalogue site publishes no licence or terms. It will be removed if the catalogue author asks: the app also works with a file loaded on the device.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',
@@ -48,9 +48,9 @@ export const SOURCES: SourceEntry[] = [
     useEn: '3,370 descriptions: shown when Russian is chosen, marked as translated, with the original one tap away',
     license: 'Как у исходного файла',
     termsRu:
-      'Перевод сделан Claude по описаниям из файла владельца; это производный текст с тем же статусом, что и у исходного файла, и он будет убран вместе с ним. Оригинал не изменён. Названия мест, машин, оружия и карточек оставлены как в игре. Цифры, коды и суммы сверены с оригиналом автоматически при сборке; смысл перевода человеком не проверялся.',
+      'Перевод сделан Claude по описаниям из общедоступной базы объектов; это производный текст с тем же статусом, что и у исходного файла, и он будет убран вместе с ним. Оригинал не изменён. Названия мест, машин, оружия и карточек оставлены как в игре. Цифры, коды и суммы сверены с оригиналом автоматически при сборке; смысл перевода человеком не проверялся.',
     termsEn:
-      'Made by Claude from the descriptions in the owner file; a derived text with the same standing as that file, to be removed together with it. The original is unchanged. Names of places, vehicles, weapons and cards are kept as in the game. Numbers, codes and sums are checked against the original at build time; the meaning has not been reviewed by a person.',
+      'Made by Claude from the descriptions in the public point base; a derived text with the same standing as that file, to be removed together with it. The original is unchanged. Names of places, vehicles, weapons and cards are kept as in the game. Numbers, codes and sums are checked against the original at build time; the meaning has not been reviewed by a person.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',
@@ -86,7 +86,7 @@ export const SOURCES: SourceEntry[] = [
     checked: '2026-11-29',
   },
   {
-    id: 'owner-poster',
+    id: 'map-poster',
     name: 'Leonida_Map_Poster_Printable.jpg',
     url: null,
     kindRu: 'Изображение карты с сеткой',
@@ -95,9 +95,9 @@ export const SOURCES: SourceEntry[] = [
     useEn: 'The "Poster" basemap, the poster grid tool, the full view',
     license: 'Права принадлежат Rockstar Games',
     termsRu:
-      'Файл передан владельцем приложения и встроен в опубликованную версию по его решению. Это художественная работа Rockstar Games; лицензии на распространение нет. Проект некоммерческий и с Rockstar не связан. По требованию правообладателя постер будет убран, карта останется на подложке «Атлас».',
+      'Изображение встроено в опубликованную версию. Это художественная работа Rockstar Games; лицензии на распространение нет. Проект некоммерческий и с Rockstar не связан. По требованию правообладателя постер будет убран, карта останется на подложке «Атлас».',
     termsEn:
-      'Supplied by the app owner and built into the published version by their decision. It is Rockstar Games artwork with no redistribution licence. The project is non-commercial and not affiliated with Rockstar. It will be removed if the rights holder asks; the map then stays on the "Atlas" basemap.',
+      'The image is built into the published version. It is Rockstar Games artwork with no redistribution licence. The project is non-commercial and not affiliated with Rockstar. It will be removed if the rights holder asks; the map then stays on the "Atlas" basemap.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',

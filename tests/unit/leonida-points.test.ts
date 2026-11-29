@@ -12,7 +12,7 @@ const { buildReport, validatePoints } = importer as unknown as {
   validatePoints: (records: unknown) => { errors: string[] };
 };
 
-const source = JSON.parse(readFileSync('data/sources/owner/gta6_leonida_all_coordinates.json', 'utf8')) as {
+const source = JSON.parse(readFileSync('data/sources/public-base/gta6_leonida_all_coordinates.json', 'utf8')) as {
   id: string;
   name: string;
   category: string;

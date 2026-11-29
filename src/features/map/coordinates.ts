@@ -11,7 +11,7 @@ export interface MapBounds {
 /** The SVG viewBox is world x*2, y*-2; imageOverlay uses these original GTADB bounds. */
 export const BASEMAP_BOUNDS: MapBounds = CANONICAL_BOUNDS;
 /**
- * Raw X/Y accepted for public data. The owner's point base reaches south of the Atlas raster
+ * Raw X/Y accepted for public data. The public point base reaches south of the Atlas raster
  * (lighthouses and sea spots near y = -8300), so data bounds extend there; the raster does not.
  */
 export const DATA_BOUNDS: MapBounds = { ...CANONICAL_BOUNDS, south: -10000 };
