@@ -170,7 +170,6 @@ export default function CompanionApp() {
 
   useEffect(() => {
     document.title = APP_TITLE;
-    document.documentElement.lang = 'ru';
     useMapStore.getState().setLayers([...atlasRegistry.layers.values()]);
     void hydrateUserData().then(() => hydrateCompanion());
     void restorePoster();

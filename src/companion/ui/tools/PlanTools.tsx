@@ -4,6 +4,7 @@ import { useData } from '../../context';
 import { GROUPS, categoryDef, type GroupId } from '../../data/categories';
 import { kindOf } from '../../data/points';
 import { usePlaceName } from '../../data/descriptions';
+import { placeRu } from '../../geo/map-names';
 import { toggleValue } from '../../filters';
 import { distance, formatDistance, formatPosition } from '../../geo/coordinates';
 import { planRoute } from '../../geo/route';
@@ -445,7 +446,7 @@ export function MoneyTool() {
                 </span>
                 <span className="sub">
                   {L(categoryDef(target.kind).ru, categoryDef(target.kind).en)}
-                  {L(`, рядом с ${target.place.region}`, `, near ${target.place.region}`)}
+                  {L(`, ближайший город: ${placeRu(target.place.region)}`, `, near ${target.place.region}`)}
                 </span>
                 {security ? (
                   <span style={{ display: 'block', marginTop: 4 }}>

@@ -348,6 +348,7 @@ export async function hydrateCompanion(): Promise<void> {
     const kv = new Map(kvRows.map((row) => [row.key, row.value]));
     const settings = sanitizeSettings(kv.get('settings'));
     useLangStore.setState({ lang: settings.lang });
+    if (typeof document !== 'undefined') document.documentElement.lang = settings.lang;
     set({
       ready: true,
       storageError: '',
@@ -480,6 +481,8 @@ export function updateSettings(patch: Partial<CompanionSettings>): void {
   const settings = sanitizeSettings({ ...get().settings, ...patch });
   set({ settings });
   useLangStore.setState({ lang: settings.lang });
+  // Browsers and translators read the page language from here.
+  if (typeof document !== 'undefined') document.documentElement.lang = settings.lang;
   putKv('settings', settings);
 }
 

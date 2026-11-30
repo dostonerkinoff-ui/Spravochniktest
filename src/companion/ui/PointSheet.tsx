@@ -10,12 +10,14 @@ import { categoryNote } from '../guide/category-notes';
 import { codeInfo } from '../guide/codes';
 import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
+import { placeRu } from '../geo/map-names';
 import { nearest } from '../geo/nearby';
 import { useL, useLangStore } from '../i18n';
 import { openSources, reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
 import { CodeBlock } from './guide/Codes';
 import { Conf, EventGuideBlock, RussianOnlyNote, SourceLinks } from './guide/parts';
 import { Icon } from './Icon';
+import { OwnPhoto } from './OwnPhoto';
 import { Keys } from './Pad';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
 import { closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
@@ -134,7 +136,7 @@ export function PointSheet() {
             ) : null}
             <p className="where">
               {kindName(place)}
-              {place.region && dataset === 'leonida' ? L(`, рядом с ${place.region}`, `, near ${place.region}`) : ''}
+              {place.region && dataset === 'leonida' ? L(`, ближайший город: ${placeRu(place.region)}`, `, near ${place.region}`) : ''}
             </p>
           </div>
           <button className="lz-iconbtn is-plain" aria-label={L('Закрыть', 'Close')} onClick={closePlace}>
@@ -173,11 +175,11 @@ export function PointSheet() {
               <dl>
                 <div>
                   <dt>X</dt>
-                  <dd>{formatCoordinate(place.position.x)}</dd>
+                  <dd translate="no">{formatCoordinate(place.position.x)}</dd>
                 </div>
                 <div>
                   <dt>Y</dt>
-                  <dd>{formatCoordinate(place.position.y)}</dd>
+                  <dd translate="no">{formatCoordinate(place.position.y)}</dd>
                 </div>
               </dl>
               <button className="lz-btn" onClick={() => copyCoordinates(place.position!)}>
@@ -205,11 +207,17 @@ export function PointSheet() {
                 </div>
               ) : null}
 
-              <div className="lz-block">
-                <div className="lz-cover" style={{ '--c': look.color } as CSSProperties}>
-                  <Icon name={look.icon} size={54} />
-                  <small>{L('Фото пока нет', 'No photo yet')}</small>
-                </div>
+              <div className="lz-block lz-placephoto">
+                <OwnPhoto
+                  photoKey={`place:${place.id}`}
+                  name={named.text}
+                  empty={
+                    <div className="lz-cover" style={{ '--c': look.color } as CSSProperties}>
+                      <Icon name={look.icon} size={54} />
+                      <small>{L('Фото пока нет', 'No photo yet')}</small>
+                    </div>
+                  }
+                />
               </div>
 
               <div className="lz-block">

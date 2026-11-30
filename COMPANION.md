@@ -102,7 +102,7 @@ variants, vehicles, and bugs and glitches.
 
 ## Russian descriptions
 
-The 3,370 distinct English descriptions and the 4,182 distinct names of the point base have a Russian rendering.
+The 3,370 distinct English descriptions and all 6,068 distinct names of the point base have a Russian rendering (4,182 names by hand, the rest by fixed rules: see the next section).
 
 - `data/sources/translations/leonida-descriptions.ru.json` holds the English → Russian pairs.
   They are a machine translation made by Claude; nobody has reviewed the meaning by hand.
@@ -119,6 +119,70 @@ The 3,370 distinct English descriptions and the 4,182 distinct names of the poin
   original. A description without a translation is shown as supplied.
 - Translations are looked up by the English text, not by record id: an edited description, or
   a base loaded from a file, falls back to the original instead of showing a stale text.
+
+## Russian names for every object (30 November 2026)
+
+Every one of the 6,068 distinct point names now has a Russian line.
+
+- The hand-made list (4,182 pairs) is unchanged.
+- `scripts/build-leonida-auto-names.mjs` writes `leonida-names.auto.ru.json` for the 1,886
+  proper names that list leaves alone. It works by fixed rules, never by guessing: a known
+  ending is translated and moved to the front ("Ambrosia Police Department" → «Полицейский
+  участок Амброзия»), otherwise the kind of object is put in front («Журнал: Dazzle»), and a
+  district after a dash is written in Russian («Магазин: 247, Бейсайд»). Brands, car models,
+  weapon names and streets stay in Latin letters, as the game shows them.
+- `pnpm data:descriptions` runs both scripts and stops if any name is left without a Russian
+  line. Hand-made pairs win over rule-made ones.
+- Lists and cards show the Russian line on top and the original under it, a little smaller.
+- Russian spellings of regions, towns and districts live in `src/companion/geo/names-ru.json`
+  and are shared by the map labels and the naming script. Six of them are the spellings the
+  Russian-language press uses for the announced regions; the rest are transliterations.
+
+## What objects of a category are for
+
+2,701 points have no description of their own. A card of such a point now carries a block
+"About such objects" (`src/companion/guide/category-notes.ts`): what the object is for, how to
+do it, a confirmation label and the sources. A note describes a category, never one place, and
+the card says so. Categories no read guide explains have no note, and the card says that too.
+Numbers for full completion come from PowerPyx's checklist.
+
+## Map tools
+
+- One column holds every map button, so zoom and tools cannot overlap: help, layers, "every
+  marker at once", "what is near", "add my marker", then zoom in, zoom out and "whole state".
+- "Every marker at once" paints each place as its own icon on a canvas at any zoom
+  (`src/features/map/all-markers.ts`); taps are answered by the nearest painted icon.
+- Names of the state, regions, counties, towns and districts are written on the map
+  (`src/companion/geo/map-names.ts`). A county or district is placed at the middle of the
+  GTADB places whose address names it: a label marks where its places cluster, not a border.
+- Each section has a short how-to sheet behind a question mark (`src/companion/ui/Help.tsx`).
+
+## Transport
+
+- `src/companion/guide/vehicle-stats.ts`: stat bars of 127 cars from PlayDay's table, a single
+  source; its typos are corrected against the game's spelling. Ratings by asphalt handling,
+  off-road handling, both (the app's own arithmetic, labelled), speed, acceleration, strength.
+- A car card shows where the model spawns, orders for it and the standout cars with its name,
+  matched against the point base by whole words (`vehicle-places.ts`).
+- No pictures of cars are bundled: in-game shots and other sites' images have owners. A card
+  takes the owner's own screenshot, scaled to 1280 px and stored on the device only
+  (`src/companion/data/photos.ts`, raw bytes in IndexedDB so Safari private windows work), and
+  links to an image search. Any place card can take a screenshot the same way.
+
+## Tips
+
+`src/companion/guide/tips.ts`: 59 tips in eight topics, retold from published guides. Each has
+a "how to do it" line with controller glyphs for both consoles, a confirmation label and its
+sources. A tip is "several sources" only when two different publishers say it. No tip comes
+from a discussion thread: Reddit and Threads threads were not reachable, and none was made up.
+
+## Other languages
+
+The app is written in Russian and English. Settings offer twelve more languages as what they
+are: Google Translate reading the live site (`src/companion/translate.ts`). The block is
+labelled "machine translation"; in-game names, codes, coordinates and controller buttons carry
+`translate="no"`; `<html lang>` follows the interface language; no service worker is
+registered inside the translating proxy. This path was not tried on a device.
 
 ## Characters
 

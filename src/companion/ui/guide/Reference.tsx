@@ -143,7 +143,7 @@ function WeaponsPage() {
           <details key={weapon.id} id={`g-${weapon.id}`} className="lz-item">
             <summary>
               <span className="body">
-                <span className="title">{weapon.name}</span>
+                <span className="title notranslate" translate="no">{weapon.name}</span>
                 <span className="lz-meta">
                   {weapon.sub}
                   {weapon.price ? `, ${money(weapon.price)}` : ''}
@@ -347,7 +347,7 @@ function CheatRow({ cheat }: { cheat: Cheat }) {
     <details id={`g-${cheat.id}`} className="lz-item">
       <summary>
         <span className="body">
-          <span className="title">{cheat.name}</span>
+          <span className="title notranslate" translate="no">{cheat.name}</span>
           <span className="lz-meta" style={{ whiteSpace: 'normal' }}>
             {cheat.effect}
           </span>

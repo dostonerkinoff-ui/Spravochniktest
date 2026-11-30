@@ -3,6 +3,7 @@ import type { Place } from '../../domain/types';
 import { categoryDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
 import { usePlaceNamed } from '../data/descriptions';
+import { placeRu } from '../geo/map-names';
 import { useL } from '../i18n';
 import { Icon, type IconName } from './Icon';
 
@@ -239,7 +240,7 @@ export function PlaceRow({
           ) : null}
           <span className="sub">
             {kindName(place)}
-            {place.region && datasetOf(place) === 'leonida' ? `, ${place.region}` : ''}
+            {place.region && datasetOf(place) === 'leonida' ? `, ${L(placeRu(place.region), place.region)}` : ''}
           </span>
         </span>
         <span className="trail">

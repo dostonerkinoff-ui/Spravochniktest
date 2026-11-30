@@ -11,6 +11,7 @@ import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
 import { Icon, type IconName } from './Icon';
 import { Wordmark } from './Wordmark';
+import { isMachineTranslated } from '../translate';
 import { useStoryProgress } from './Missions';
 import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
@@ -111,6 +112,14 @@ export function Home() {
           <Icon name="settings" size={21} />
         </button>
       </header>
+      {isMachineTranslated() ? (
+        <Note info icon="language">
+          {L(
+            'Это машинный перевод Google Переводчика. Он может ошибаться. Названия, коды и кнопки оставлены как в игре.',
+            'This is a machine translation by Google Translate. It may be wrong. Names, codes and buttons are kept as in the game.',
+          )}
+        </Note>
+      ) : null}
 
       <button className="lz-searchpill" onClick={() => openSearch()}>
         <Icon name="search" size={19} />

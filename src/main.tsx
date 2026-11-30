@@ -78,7 +78,8 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>,
 );
-if (import.meta.env.PROD && import.meta.env.VITE_LEONIDA_PREVIEW !== '1' && 'serviceWorker' in navigator) {
+// Inside Google's translating proxy the page belongs to another site: no offline copy is kept there.
+if (import.meta.env.PROD && import.meta.env.VITE_LEONIDA_PREVIEW !== '1' && 'serviceWorker' in navigator && !/(^|\.)translate\.goog$/.test(location.hostname)) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker
       .register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL })

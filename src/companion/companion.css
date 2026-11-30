@@ -2130,3 +2130,20 @@
   font: 600 12.5px/1.2 var(--text);
   color: var(--c, var(--mango));
 }
+
+/* ---------- other languages ---------- */
+.lz-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lz-langs .lz-chip {
+  text-decoration: none;
+  color: var(--sand);
+}
+
+/* A place card: the owner's screenshot takes the place of the empty cover. */
+.lz-placephoto .lz-carphoto {
+  padding-top: 0;
+  border-top: 0;
+}

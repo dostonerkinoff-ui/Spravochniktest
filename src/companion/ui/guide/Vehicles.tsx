@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Place } from '../../../domain/types';
 import { useData } from '../../context';
+import { placeRu } from '../../geo/map-names';
 import { useDescribed, usePlaceNamed } from '../../data/descriptions';
-import { loadPhoto, removePhoto, savePhoto } from '../../data/photos';
 import { GUIDE_COUNTS } from '../../guide';
 import { buildCarPlaces, placeOfFastCar, standoutSet, type CarPlaces } from '../../guide/vehicle-places';
 import { CAR_BY_ID, CAR_CLASSES, CAR_RANKS, CAR_STATS, eraRu, rankCars, shopRu, styleRu, type CarClass, type CarRankId, type CarStat } from '../../guide/vehicle-stats';
 import { FASTEST, VEHICLE_CLASSES, VEHICLE_NOTES, VEHICLE_RULES } from '../../guide/vehicles';
 import { useL } from '../../i18n';
 import { DEFAULT_COMPANION_FILTERS } from '../../filters';
-import { go, toast, useCompanion } from '../../store';
+import { go, useCompanion } from '../../store';
 import { openPlace } from '../actions';
 import { Icon } from '../Icon';
+import { OwnPhoto } from '../OwnPhoto';
 import { Chip, Glyph, Note } from '../primitives';
 import { Conf, GuideHead, SourceLinks, Tips, statWidth, useGuideFocus } from './parts';
 
@@ -58,86 +59,13 @@ function CarPlace({ place, label }: { place: Place; label?: string }) {
           </span>
         ) : null}
         <span className="lz-meta">
-          {[label, set ? `${L('набор', 'set')} ${set}` : '', place.region].filter(Boolean).join(' · ')}
+          {[label, set ? `${L('набор', 'set')} ${set}` : '', place.region ? L(placeRu(place.region), place.region) : ''].filter(Boolean).join(' · ')}
         </span>
         {text ? <span className="text">{text}</span> : null}
       </button>
       <button className="lz-rowmap" aria-label={L('Показать на карте', 'Show on map')} onClick={() => openPlace(place, { map: true })}>
         <Icon name="map-2" size={20} />
       </button>
-    </div>
-  );
-}
-
-/**
- * The owner's own screenshot of a car, and a way to look for pictures on the web.
- * Nothing is downloaded from other sites: the app has no rights to those pictures.
- */
-function CarPhoto({ id, name }: { id: string; name: string }) {
-  const L = useL();
-  const key = `car:${id}`;
-  const [url, setUrl] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    let current: string | null = null;
-    let cancelled = false;
-    void loadPhoto(key)
-      .then((blob) => {
-        if (!blob || cancelled) return;
-        current = URL.createObjectURL(blob);
-        setUrl(current);
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-      if (current) URL.revokeObjectURL(current);
-    };
-  }, [key]);
-  const add = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      const stored = await savePhoto(key, file);
-      setUrl((previous) => {
-        if (previous) URL.revokeObjectURL(previous);
-        return URL.createObjectURL(stored);
-      });
-    } catch {
-      toast(L('Не получилось сохранить снимок. Выберите обычное фото или скриншот', 'Could not save the picture. Choose an ordinary photo or screenshot'));
-    }
-  };
-  const remove = async () => {
-    await removePhoto(key).catch(() => undefined);
-    setUrl((previous) => {
-      if (previous) URL.revokeObjectURL(previous);
-      return null;
-    });
-  };
-  return (
-    <div className="lz-carphoto">
-      {url ? <img src={url} alt={L(`Ваш скриншот: ${name}`, `Your screenshot: ${name}`)} /> : null}
-      <div className="lz-carphoto-actions">
-        <input ref={input} type="file" accept="image/*" hidden onChange={(event) => void add(event.target.files?.[0]).then(() => (event.target.value = ''))} />
-        <button className="lz-btn is-small" onClick={() => input.current?.click()}>
-          <Icon name="photo-plus" size={17} />
-          {url ? L('Заменить скриншот', 'Replace screenshot') : L('Добавить свой скриншот', 'Add my screenshot')}
-        </button>
-        {url ? (
-          <button className="lz-btn is-small" onClick={() => void remove()}>
-            <Icon name="trash" size={17} />
-            {L('Убрать', 'Remove')}
-          </button>
-        ) : null}
-        <a className="lz-btn is-small" href={`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`GTA 6 ${name}`)}`} target="_blank" rel="noopener noreferrer">
-          <Icon name="external-link" size={17} />
-          {L('Фото в интернете', 'Pictures on the web')}
-        </a>
-      </div>
-      <p className="lz-sub">
-        {L(
-          'Чужие снимки в приложение не встроены: на них нет прав. Свой скриншот остаётся только на этом устройстве и в резервную копию не попадает.',
-          'Other people\'s pictures are not bundled: the app has no rights to them. Your screenshot stays on this device only and is not part of the backup.',
-        )}
-      </p>
     </div>
   );
 }
@@ -194,7 +122,7 @@ function CarDetails({ car, places }: { car: CarStat; places: CarPlaces | undefin
           )}
         </p>
       ) : null}
-      <CarPhoto id={car.id} name={car.name} />
+      <OwnPhoto photoKey={`car:${car.id}`} name={car.name} search={`GTA 6 ${car.name}`} />
     </div>
   );
 }
@@ -328,7 +256,7 @@ function FastRow({ index, places }: { index: number; places: readonly Place[] })
           ) : (
             <p className="lz-sub">{L('Отдельной точки этой машины в базе нет: ориентируйтесь по описанию выше.', 'The base has no separate point for this car: go by the description above.')}</p>
           )}
-          <CarPhoto id={`fast-${index + 1}`} name={`${car.make} ${car.name}`} />
+          <OwnPhoto photoKey={`car:fast-${index + 1}`} name={`${car.make} ${car.name}`} search={`GTA 6 ${car.make} ${car.name}`} />
         </div>
       ) : null}
     </details>

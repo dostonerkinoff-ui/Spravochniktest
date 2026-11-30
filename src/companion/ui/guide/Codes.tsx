@@ -84,7 +84,7 @@ export function CodeBlock({ info, onReveal }: { info: CodeInfo; onReveal?: () =>
         <>
           {ghost ? <p className="lz-meta">{L('У других игроков было так. В вашей игре код, скорее всего, другой:', 'Other players had these. Yours is most likely different:')}</p> : null}
           {info.status === 'pool' ? <p className="lz-meta">{L('Игра выбирает один из этих кодов. Пробуйте по очереди:', 'The game picks one of these. Try them in turn:')}</p> : null}
-          <div className="lz-codes">
+          <div className="lz-codes notranslate" translate="no">
             {info.values.map((item) => (
               <Plate key={`${item.kind}:${item.value}`} item={item} ghost={ghost || item.reported} />
             ))}

@@ -803,3 +803,33 @@ test('every object has a Russian name with the original under it, and a bare car
   await expect(row.locator('.orig').first()).toHaveText('Delamore Bridge');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('other languages are offered as a machine translation and the page says which language it is in', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await tab(page, 'Моя игра').click();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  const block = page.locator('.lz-block', { has: page.getByRole('heading', { name: 'Другие языки' }) });
+  await expect(block.getByText('Машинный перевод', { exact: true })).toBeVisible();
+  await expect(block).toContainText('Перевод машинный и может ошибаться');
+  await expect(block).toContainText('названия, коды и кнопки оставлены как в игре');
+  // Each language is a link to the same site read through Google Translate, from the current language.
+  const uzbek = block.getByRole('link', { name: 'Oʻzbekcha' });
+  const href = new URL((await uzbek.getAttribute('href'))!);
+  expect(href.origin).toBe('https://translate.google.com');
+  expect(href.searchParams.get('sl')).toBe('ru');
+  expect(href.searchParams.get('tl')).toBe('uz');
+  expect(href.searchParams.get('u')).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
+  await expect(uzbek).toHaveAttribute('target', '_blank');
+  expect(await block.getByRole('link').count()).toBeGreaterThanOrEqual(10);
+  // Language names are never translated themselves.
+  await expect(uzbek).toHaveAttribute('translate', 'no');
+
+  await page.getByRole('group', { name: 'Язык' }).getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { name: 'Other languages' })).toBeVisible();
+  expect(new URL((await page.getByRole('link', { name: 'Español' }).getAttribute('href'))!).searchParams.get('sl')).toBe('en');
+  // In-game names are marked so a translator leaves them alone.
+  await page.getByRole('navigation').getByRole('button', { name: 'Missions', exact: true }).click();
+  await expect(page.locator('.lz-row .title[translate="no"]').first()).toBeVisible();
+});

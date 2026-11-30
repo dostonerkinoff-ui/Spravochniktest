@@ -20,6 +20,7 @@ import {
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { formatNumber, useL, useLangStore } from '../i18n';
 import { closeSources, go, openSources, setFoundMany, toast, updateSettings, useCompanion } from '../store';
+import { OTHER_LANGUAGES, translatedUrl } from '../translate';
 import { IS_PREVIEW, copyText } from './actions';
 import { BaseManager } from './BaseManager';
 import { Icon, type IconName } from './Icon';
@@ -71,6 +72,29 @@ function SettingsPage() {
           )}
         </p>
       </div>
+      {IS_PREVIEW ? null : (
+        <div className="lz-block">
+          <h3>{L('Другие языки', 'Other languages')}</h3>
+          <div className="lz-badges" style={{ marginBottom: 8 }}>
+            <Status color="#8fb8ff" icon="language">
+              {L('Машинный перевод', 'Machine translation')}
+            </Status>
+          </div>
+          <div className="lz-langs">
+            {OTHER_LANGUAGES.map((item) => (
+              <a key={item.code} className="lz-chip notranslate" translate="no" lang={item.code} href={translatedUrl(location.href, settings.lang, item.code)} target="_blank" rel="noopener noreferrer">
+                {item.name}
+              </a>
+            ))}
+          </div>
+          <p className="lz-meta" style={{ marginTop: 8 }}>
+            {L(
+              'Сам справочник написан на русском и английском. Остальные языки делает Google Переводчик: сайт откроется в браузере уже переведённым. Перевод машинный и может ошибаться; названия, коды и кнопки оставлены как в игре. Нужен интернет, а отметки и заметки там хранятся отдельно от этого приложения.',
+              'The app itself is written in Russian and English. Other languages are made by Google Translate: the site opens in the browser already translated. It is a machine translation and may be wrong; names, codes and buttons stay as in the game. It needs a connection, and marks and notes there are kept apart from this app.',
+            )}
+          </p>
+        </div>
+      )}
       <div className="lz-block">
         <h3>{L('Спойлеры', 'Spoilers')}</h3>
         <div className="lz-panel is-pad">

@@ -3,6 +3,7 @@ import { useData } from '../../context';
 import { GROUPS, categoryDef, kindsOfGroup, type GroupId } from '../../data/categories';
 import { kindOf } from '../../data/points';
 import { usePlaceName } from '../../data/descriptions';
+import { placeRu } from '../../geo/map-names';
 import { DEFAULT_COMPANION_FILTERS, toggleValue, type CompanionFilters } from '../../filters';
 import { formatNumber, useL } from '../../i18n';
 import { go } from '../../store';
@@ -323,7 +324,7 @@ export function RandomTool() {
               <b style={{ fontWeight: 500, fontSize: 17 }}>{placeName(place)}</b>
               <p className="lz-sub">
                 {L(categoryDef(kindOf(place)!).ru, categoryDef(kindOf(place)!).en)}
-                {L(`, рядом с ${place.region}`, `, near ${place.region}`)}
+                {L(`, ближайший город: ${placeRu(place.region)}`, `, near ${place.region}`)}
               </p>
             </div>
           </div>

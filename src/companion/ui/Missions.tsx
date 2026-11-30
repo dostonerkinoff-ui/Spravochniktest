@@ -92,7 +92,7 @@ function MissionRow({ mission, done }: { mission: Mission; done: boolean }) {
       <button className="lz-row" style={{ border: 0, flex: 1, minWidth: 0 }} onClick={() => openMission(mission.id)}>
         <span className="lz-num num">{mission.n}</span>
         <span className="body">
-          <span className="title is-wrap">{mission.name}</span>
+          <span className="title is-wrap notranslate" translate="no">{mission.name}</span>
           <span className="sub">{L(...WHO[mission.who])}</span>
         </span>
         <span className="trail flags">

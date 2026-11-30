@@ -30,6 +30,8 @@ export const NAMES_RU: Record<string, string> = namesRu;
 
 /** The label of the whole map. */
 export const STATE = 'State of Leonida';
+/** A town or district in Russian where a spelling exists; otherwise as the game writes it. */
+export const placeRu = (name: string): string => NAMES_RU[name] ?? name;
 const COUNTY = / County$/;
 /** Address parts that are not a district: unknown, roads, structures, businesses. */
 const NOT_A_DISTRICT = /^\?|^turn\b|\b(st|dr|ave|rd|blvd|route|hwy|bridge|tunnel|tower|mast|station|building|prison|lake|pier|sign|motel|market|sawmill|wash|taxi|court|runway|substation|point|oceanarium)\b|\d/i;

@@ -130,7 +130,7 @@ function Card({ item, level }: { item: Character; level: number }) {
     <details id={`g-${item.id}`} className="lz-item" onToggle={(event) => setOpen(event.currentTarget.open)}>
       <summary>
         <span className="body">
-          <span className="title">{item.name}</span>
+          <span className="title notranslate" translate="no">{item.name}</span>
           <span className="lz-meta">{sub || L(group.ru, group.en)}</span>
         </span>
         <Icon name="chevron-right" size={18} className="chev" />
