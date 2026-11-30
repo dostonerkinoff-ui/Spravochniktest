@@ -57,18 +57,20 @@ export const SOURCES: SourceEntry[] = [
   },
   {
     id: 'leonida-atlas',
-    name: 'Leonida Atlas (navanem/gta6-leonida-atlas)',
-    url: 'https://github.com/navanem/gta6-leonida-atlas',
+    name: 'Leonida Atlas by Emanuel De Almeida',
+    url: 'https://github.com/lmdatech/gta6-leonida-atlas',
     kindRu: 'Исходный код: карта, координаты, хранение, офлайн',
     kindEn: 'Source code: map, coordinates, storage, offline',
     useRu: 'Основа приложения, версия 0.8.2',
     useEn: 'The foundation of this app, version 0.8.2',
     license: 'AGPL-3.0-only',
-    termsRu: 'Изменённый код должен оставаться открытым под той же лицензией и быть доступен пользователям опубликованного сайта.',
-    termsEn: 'Modified code must stay open under the same licence and be available to users of a published site.',
+    termsRu:
+      'Изменённый код должен оставаться открытым под той же лицензией и быть доступен пользователям опубликованного сайта. 30 ноября 2026 года автор письменно разрешил владельцу этого форка публиковать сборку в App Store. Условия: исходный код каждой сборки открыт, авторство указано со ссылкой, приложение названо неофициальным, в нём нет чужих данных и картинок без прав. Разрешение относится только к коду самого автора.',
+    termsEn:
+      'Modified code must stay open under the same licence and be available to users of a published site. On 30 November 2026 the author gave the owner of this fork written permission to publish a build on the App Store. Conditions: the source of every build is public, the credit and link are shown, the app says it is unofficial, and it holds no third-party data or images without rights. The permission covers the author\'s own code only.',
     automated: 'allowed',
     status: 'in-use',
-    checked: '2026-11-29',
+    checked: '2026-11-30',
   },
   {
     id: 'gtadb',

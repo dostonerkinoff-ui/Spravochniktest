@@ -8,8 +8,8 @@
 
 <p>
   <a href="https://gta6state.com/gta6-leonida-atlas/"><img src="https://img.shields.io/badge/EXPLORE_LEONIDA-LIVE-ff4f91?style=for-the-badge" alt="Explore Leonida live"></a>
-  <a href="https://github.com/navanem/gta6-leonida-atlas/releases/latest"><img src="https://img.shields.io/github/v/release/navanem/gta6-leonida-atlas?style=for-the-badge&color=f6a623&label=RELEASE" alt="Latest release"></a>
-  <a href="https://github.com/navanem/gta6-leonida-atlas/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/navanem/gta6-leonida-atlas/ci.yml?branch=main&style=for-the-badge&label=QUALITY" alt="Quality workflow status"></a>
+  <a href="https://github.com/lmdatech/gta6-leonida-atlas/releases/latest"><img src="https://img.shields.io/github/v/release/lmdatech/gta6-leonida-atlas?style=for-the-badge&color=f6a623&label=RELEASE" alt="Latest release"></a>
+  <a href="https://github.com/lmdatech/gta6-leonida-atlas/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/lmdatech/gta6-leonida-atlas/ci.yml?branch=main&style=for-the-badge&label=QUALITY" alt="Quality workflow status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-AGPL--3.0-24d6c7?style=for-the-badge" alt="AGPL-3.0 license"></a>
 </p>
 
@@ -56,7 +56,7 @@ The optional 3D explorer preserves the project's existing reconstructed world. T
 
 <a href="https://gta6state.com/gta6-leonida-atlas/"><img src="https://img.shields.io/badge/OPEN_THE_LIVE_ATLAS-FF4F91?style=for-the-badge&logo=googlemaps&logoColor=white" alt="Open the live Leonida Atlas"></a>
 
-Current release: **v0.8.2** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/navanem/gta6-leonida-atlas/releases)
+Current release: **v0.8.2** · [Release notes](RELEASES.md) · [All GitHub releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
 
 </div>
 
@@ -75,7 +75,7 @@ Sites running Leonida Atlas:
 You need Node.js 22.13+ within the 22.x line, 24.x, or 26+ and pnpm 10+.
 
 ```sh
-git clone https://github.com/navanem/gta6-leonida-atlas.git
+git clone https://github.com/lmdatech/gta6-leonida-atlas.git
 cd gta6-leonida-atlas
 pnpm install --frozen-lockfile
 pnpm dev
@@ -182,6 +182,6 @@ Source code is available under **AGPL-3.0-only** ([LICENSE](LICENSE)). GTADB-der
 
 **Made for explorers, mapmakers and the GTA community.**
 
-[Explore live](https://gta6state.com/gta6-leonida-atlas/) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/navanem/gta6-leonida-atlas/issues/new/choose) · [View releases](https://github.com/navanem/gta6-leonida-atlas/releases)
+[Explore live](https://gta6state.com/gta6-leonida-atlas/) · [Contribute](CONTRIBUTING.md) · [Report a bug](https://github.com/lmdatech/gta6-leonida-atlas/issues/new/choose) · [View releases](https://github.com/lmdatech/gta6-leonida-atlas/releases)
 
 </div>

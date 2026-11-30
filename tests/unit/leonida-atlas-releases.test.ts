@@ -49,7 +49,7 @@ describe('Leonida Atlas release history', () => {
     expect(markup).toContain('Release history');
     for (const release of LEONIDA_ATLAS_RELEASES) {
       expect(markup).toContain(
-        `https://github.com/navanem/gta6-leonida-atlas/releases/tag/${release.version}`,
+        `https://github.com/lmdatech/gta6-leonida-atlas/releases/tag/${release.version}`,
       );
       expect(markup).toContain(release.title);
       expect(markup).toContain(release.summary);

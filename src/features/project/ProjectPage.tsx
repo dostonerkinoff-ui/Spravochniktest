@@ -103,7 +103,7 @@ function About() {
             <li key={release.version} className="project-release-card">
               <div className="project-release-meta">
                 <a
-                  href={`https://github.com/navanem/gta6-leonida-atlas/releases/tag/${release.version}`}
+                  href={`https://github.com/lmdatech/gta6-leonida-atlas/releases/tag/${release.version}`}
                   target="_blank"
                   rel="noreferrer"
                 >

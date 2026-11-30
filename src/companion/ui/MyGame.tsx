@@ -458,8 +458,8 @@ function SourcesPage() {
         </a>
         <p className="lz-sub">
           {L(
-            'Приложение построено на открытом проекте Leonida Atlas (автор navanem). Код распространяется по лицензии AGPL-3.0-only, поэтому исходный код этой версии открыт; данные GTADB — по CC BY 4.0.',
-            'Built on the open Leonida Atlas project by navanem. Code is licensed AGPL-3.0-only, so the source of this version is public; GTADB data is CC BY 4.0.',
+            'Приложение построено на открытом проекте Leonida Atlas by Emanuel De Almeida. Код распространяется по лицензии AGPL-3.0-only, поэтому исходный код этой версии открыт; данные GTADB — по CC BY 4.0.',
+            'Built on the open project Leonida Atlas by Emanuel De Almeida. Code is licensed AGPL-3.0-only, so the source of this version is public; GTADB data is CC BY 4.0.',
           )}
         </p>
         <a href={SOURCE_URL} target="_blank" rel="noreferrer" style={{ overflowWrap: 'anywhere', fontSize: 13.5 }}>

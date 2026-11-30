@@ -7,10 +7,10 @@
   "description": "LEONIDA \u2014 GTA VI companion built on Leonida Atlas: local-first map, point base, tracker and tools.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/navanem/gta6-leonida-atlas.git"
+    "url": "git+https://github.com/lmdatech/gta6-leonida-atlas.git"
   },
   "bugs": {
-    "url": "https://github.com/navanem/gta6-leonida-atlas/issues"
+    "url": "https://github.com/lmdatech/gta6-leonida-atlas/issues"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

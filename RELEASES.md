@@ -53,7 +53,7 @@ The explorer restores mapped road visibility and building occupancy, including t
 
 Validation includes 503 unit/integration tests, TypeScript, ESLint, a production build, actual Chromium views of all six regions and additional landmark/actor captures. Geometry, contact, streaming and disposal checks are included. GPU measurements were obtained with software rendering; no hardware FPS guarantee is claimed.
 
-The supplied game screenshots guide the visual interpretation. Original game models, exact building heights, comprehensive surveyed relief and rigged game characters were not supplied. New local details remain **APPROXIMATE**, and the result is a browser reconstruction with visible simplifications. See [visual verification](https://github.com/navanem/gta6-leonida-atlas/blob/v0.7.0/docs/visual-overhaul/VERIFICATION.md).
+The supplied game screenshots guide the visual interpretation. Original game models, exact building heights, comprehensive surveyed relief and rigged game characters were not supplied. New local details remain **APPROXIMATE**, and the result is a browser reconstruction with visible simplifications. See [visual verification](https://github.com/lmdatech/gta6-leonida-atlas/blob/v0.7.0/docs/visual-overhaul/VERIFICATION.md).
 
 ## v0.6.2 — 2026-09-06
 

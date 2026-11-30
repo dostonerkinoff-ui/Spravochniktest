@@ -1,6 +1,6 @@
 # Companion: an unofficial fan guide app for GTA VI
 
-A personal GTA VI companion built on [Leonida Atlas](https://github.com/navanem/gta6-leonida-atlas) v0.8.2.
+A personal GTA VI companion built on [Leonida Atlas by Emanuel De Almeida](https://github.com/lmdatech/gta6-leonida-atlas) v0.8.2.
 This fork keeps the Atlas map engine, coordinate frame, local storage, backups and offline
 worker, and adds a mobile-first companion on top. The original's optional 3D explorer is not
 part of this fork: see "What is removed" below.
@@ -8,6 +8,12 @@ part of this fork: see "What is removed" below.
 **Modified work notice (AGPL-3.0-only).** Changes relative to upstream commit `4c40cb6`, made on
 2026-11-29, are listed in [docs/leonida/AUDIT.md](docs/leonida/AUDIT.md). The fork stays under
 AGPL-3.0-only; anyone who can use a published copy must be able to get this source.
+
+**Permission for the App Store (30 November 2026).** The author of Leonida Atlas allowed this
+fork to be distributed through the App Store on four conditions; see
+[PERMISSIONS.md](PERMISSIONS.md). The one change in the original that was written by another
+contributor (upstream commit `4c40cb6`, the sidebar's keyboard focus after "show next") is
+removed from this fork, because the permission covers the author's own code only.
 
 ## What is added
 
