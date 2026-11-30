@@ -1,0 +1,134 @@
+{
+  "source": {
+    "repository": "https://github.com/rolux/gtadb.org",
+    "preferredSource": "https://map.gtadb.org",
+    "revision": "b1dcf103283475a78c4eabff15eb7718c4d3e0bc",
+    "committed": "2026-11-29",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "path": "maps/tiles/6/day",
+    "attribution": "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org",
+    "artwork": "Map artwork © Rockstar Games",
+    "changes": "None: tiles are copied unchanged; level 6 is left out to keep the app small."
+  },
+  "tileSize": 256,
+  "naming": "{level}/{level},{y},{x}.jpg; x counts from the west edge, y from the north edge",
+  "registration": "pixel x = (X + 16384) / metresPerPixel; pixel y = (16384 - Y) / metresPerPixel; X, Y in game units (metres)",
+  "bytes": 26181484,
+  "levels": [
+    {
+      "level": 0,
+      "tiles": 12,
+      "x": [
+        0,
+        2
+      ],
+      "y": [
+        0,
+        3
+      ],
+      "metresPerPixel": 32,
+      "bounds": {
+        "west": -16384,
+        "east": 8192,
+        "north": 16384,
+        "south": -16384
+      }
+    },
+    {
+      "level": 1,
+      "tiles": 30,
+      "x": [
+        1,
+        5
+      ],
+      "y": [
+        1,
+        6
+      ],
+      "metresPerPixel": 16,
+      "bounds": {
+        "west": -12288,
+        "east": 8192,
+        "north": 12288,
+        "south": -12288
+      }
+    },
+    {
+      "level": 2,
+      "tiles": 99,
+      "x": [
+        2,
+        10
+      ],
+      "y": [
+        2,
+        12
+      ],
+      "metresPerPixel": 8,
+      "bounds": {
+        "west": -12288,
+        "east": 6144,
+        "north": 12288,
+        "south": -10240
+      }
+    },
+    {
+      "level": 3,
+      "tiles": 374,
+      "x": [
+        4,
+        20
+      ],
+      "y": [
+        4,
+        25
+      ],
+      "metresPerPixel": 4,
+      "bounds": {
+        "west": -12288,
+        "east": 5120,
+        "north": 12288,
+        "south": -10240
+      }
+    },
+    {
+      "level": 4,
+      "tiles": 1496,
+      "x": [
+        8,
+        41
+      ],
+      "y": [
+        8,
+        51
+      ],
+      "metresPerPixel": 2,
+      "bounds": {
+        "west": -12288,
+        "east": 5120,
+        "north": 12288,
+        "south": -10240
+      }
+    },
+    {
+      "level": 5,
+      "tiles": 5829,
+      "x": [
+        17,
+        83
+      ],
+      "y": [
+        17,
+        103
+      ],
+      "metresPerPixel": 1,
+      "bounds": {
+        "west": -12032,
+        "east": 5120,
+        "north": 12032,
+        "south": -10240
+      }
+    }
+  ]
+}

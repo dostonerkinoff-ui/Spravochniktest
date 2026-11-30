@@ -6,6 +6,7 @@ import { useData } from '../context';
 import { GROUPS } from '../data/categories';
 import { nameOf, useDescriptions } from '../data/descriptions';
 import { LEONIDA_LAYER_PREFIX } from '../data/points';
+import { GAME_MAP } from '../gamemap';
 import georef from '../data/poster-georef.json';
 import { activeFilterCount, applyFilters, toggleValue } from '../filters';
 import { distance, formatDistance, formatPosition } from '../geo/coordinates';
@@ -93,7 +94,13 @@ export function MapScreen() {
 
   const posterUrl = useCompanion((state) => state.posterUrl);
   const overlay = useMemo(
-    () => (!posterUrl || settings.basemap === 'atlas' ? null : settings.basemap === 'poster' ? { ...POSTER, url: posterUrl } : { ...POSTER, url: posterUrl, fadeFrom: -3.25, fadeTo: -2.25 }),
+    // In "auto" the poster is the overview only: it gives way before it would have to be enlarged.
+    () =>
+      !posterUrl || settings.basemap === 'atlas' || (settings.basemap === 'game' && GAME_MAP)
+        ? null
+        : settings.basemap === 'poster'
+          ? { ...POSTER, url: posterUrl }
+          : { ...POSTER, url: posterUrl, ...(GAME_MAP ? { fadeFrom: -4, fadeTo: -3.25 } : { fadeFrom: -3.25, fadeTo: -2.25 }) },
     [settings.basemap, posterUrl],
   );
   const routeLine = useMemo(() => {
@@ -189,6 +196,7 @@ export function MapScreen() {
         onPlacePosition={placePosition}
         onViewport={onViewport}
         overlay={overlay}
+        tiles={settings.basemap === 'auto' || settings.basemap === 'game' ? GAME_MAP : null}
         initialView={initialView}
         foundIds={found}
         route={routeLine}

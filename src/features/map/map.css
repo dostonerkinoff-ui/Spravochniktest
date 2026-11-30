@@ -366,3 +366,16 @@
 .atlas-poster-basemap {
   filter: saturate(0.82) brightness(0.9);
 }
+
+/* Game map tiles (GTADB): the sea colour of the tiles continues past their edge. */
+.leaflet-container.has-game-tiles {
+  background: #2d85a1;
+}
+.atlas-game-tiles {
+  filter: saturate(0.9) brightness(0.92);
+}
+/* Tiles overlap by a pixel to close hairline gaps; Leaflet's additive blending would turn the
+   overlap into bright lines, so these tiles are drawn normally. */
+.leaflet-container .atlas-game-tiles img.leaflet-tile {
+  mix-blend-mode: normal;
+}

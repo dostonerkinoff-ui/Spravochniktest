@@ -22,6 +22,20 @@ Adaptations made in this repository may include coordinate transforms, filtering
 
 Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attribution.
 
+### Added in this fork
+
+- Landmark data for the companion's community layer: `public/data/leonida/gtadb-landmarks.v1.json`,
+  from `map/data/6/landmarks.json` at revision `b1dcf103283475a78c4eabff15eb7718c4d3e0bc`
+  (29 November 2026). Preferred attribution: "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org".
+  Changes: the nine source fields are kept under field names; nothing is filtered.
+- Game map tiles: `public/assets/gtadb-map/day/`, tileset `day`, levels 0 to 5, from `maps/tiles/6/day`
+  at the same revision. Preferred attribution: "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org".
+  Changes: none, the tiles are copied byte for byte; level 6 is left out.
+  **The map artwork on these tiles is © Rockstar Games.** GTADB's licence covers its tile work,
+  not the artwork; see `public/assets/gtadb-map/ATTRIBUTION.md`.
+- Both are taken with `git` from the repository, as its readme asks, not from the live site:
+  `scripts/sync-leonida-gtadb.mjs`.
+
 ## GTADB code
 
 If code is copied directly from `gtadb.org`, it remains subject to that project's MIT license and copyright notices. This release is structured to keep direct third-party code notices here when applicable.

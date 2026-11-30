@@ -224,6 +224,7 @@ const precache = [
 for (const file of [
   "data/leonida/points.v1.json",
   "data/leonida/descriptions.ru.v1.json",
+  "data/leonida/gtadb-landmarks.v1.json",
   "assets/leonida/poster.webp",
   "manifest.webmanifest",
   "icons/leonida.svg",
@@ -239,6 +240,22 @@ for (const file of [
   )
     precache.push(`${base}${file}`);
 }
+// The overview levels of the game map are pinned so the map opens offline; deeper tiles are
+// kept in their own cache as they are viewed and survive app updates.
+const tileRoot = "assets/gtadb-map/day";
+let tileRevision = "none";
+try {
+  const tileMeta = JSON.parse(
+    await readFile(join(outDir, "assets/gtadb-map/metadata.json"), "utf8"),
+  );
+  tileRevision = String(tileMeta.source.revision).slice(0, 12);
+  for (const level of ["0", "1", "2"]) {
+    for (const name of await readdir(join(outDir, tileRoot, level)))
+      if (name.endsWith(".jpg")) precache.push(`${base}${tileRoot}/${level}/${name}`);
+  }
+} catch {
+  /* A build without the game map tiles simply has nothing to pin. */
+}
 const contentHash = createHash("sha256").update(
   html + JSON.stringify([precache, threeDimensionalAssets]),
 );
@@ -250,10 +267,11 @@ const revision = contentHash.digest("hex").slice(0, 12);
 const prefix = `atlas-${createHash("sha256").update(base).digest("hex").slice(0, 8)}-`;
 const worker = `// Generated per release; never cache external analytics, APIs, or private data.
 const CACHE=${JSON.stringify(prefix + revision)}, PREFIX=${JSON.stringify(prefix)}, BASE=${JSON.stringify(base)};
+const TILES=${JSON.stringify(`${prefix}tiles-${tileRevision}`)}, TILE_ROOT=${JSON.stringify(`${base}${tileRoot}/`)};
 const CORE=${JSON.stringify(precache)};
 const APP_FILES=CORE.concat(${JSON.stringify(threeDimensionalAssets)});
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE&&key!==TILES).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.origin!==self.location.origin||!url.pathname.startsWith(BASE))return;
@@ -262,6 +280,14 @@ self.addEventListener('fetch',event=>{
   const publicOptional=url.pathname.startsWith(BASE+'assets/street-leonida/')&&/\\.(?:webp|jpg|png|svg|json)$/.test(url.pathname);
   const asset=APP_FILES.includes(url.pathname)||publicOptional;
   if(request.headers.has('authorization')||(!navigation&&url.search))return;
+  if(!navigation&&url.pathname.startsWith(TILE_ROOT)&&url.pathname.endsWith('.jpg')){
+    // Map tiles never change within a source revision: serve from any cache, else fetch and keep.
+    event.respondWith(caches.match(request).then(hit=>hit||fetch(request).then(response=>{
+      if(response.ok&&response.type==='basic'){const copy=response.clone();caches.open(TILES).then(cache=>cache.put(request,copy)).catch(()=>{});}
+      return response;
+    })));
+    return;
+  }
   if(!navigation&&!asset)return;
   if(navigation){event.respondWith(fetch(request).catch(()=>caches.match(BASE+'index.html')));return;}
   event.respondWith(caches.open(CACHE).then(async cache=>{

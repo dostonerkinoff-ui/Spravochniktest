@@ -30,6 +30,33 @@ test('opens on a phone with all 6,512 places and six sections', async ({ page })
   expect(errors).toEqual([]);
 });
 
+test('the map draws the game map tiles, credits them, and lets the reader pick another basemap', async ({ page }) => {
+  const missing: string[] = [];
+  page.on('response', (response) => {
+    if (response.url().includes('/assets/gtadb-map/') && !response.ok()) missing.push(response.url());
+  });
+  // A place opens close up: the tiles of the in-game map are under the markers.
+  await open(page, '/?place=fence-005');
+  await expect(page.locator('img.leaflet-tile.leaflet-tile-loaded').first()).toBeVisible();
+  expect(await page.locator('img.leaflet-tile').first().getAttribute('src')).toMatch(/assets\/gtadb-map\/day\/\d\/\d,\d+,\d+\.jpg$/);
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
+
+  await page.getByRole('button', { name: 'Слои карты' }).click();
+  const layers = page.getByRole('dialog', { name: 'Слои карты' });
+  for (const name of ['Авто', 'Игра', 'Постер', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
+  // The licence of the tiles and the owner of the artwork are named where the choice is made.
+  await expect(layers).toContainText('GTA VI Map Tiles (CC BY 4.0)');
+  await expect(layers).toContainText('© Rockstar Games');
+
+  // The old sketch has no tiles; the game map has no poster on top.
+  await layers.getByRole('button', { name: 'Схема', exact: true }).click();
+  await expect(page.locator('img.leaflet-tile')).toHaveCount(0);
+  await layers.getByRole('button', { name: 'Игра', exact: true }).click();
+  await expect(page.locator('img.leaflet-tile.leaflet-tile-loaded').first()).toBeVisible();
+  await expect(page.locator('.atlas-poster-basemap')).toHaveCount(0);
+  expect(missing).toEqual([]);
+});
+
 test('search understands Russian, typos and coordinates, and opens a place on the map', async ({ page }) => {
   await open(page);
   await searchFor(page, 'банкоматы в вайс сити');

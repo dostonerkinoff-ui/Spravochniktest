@@ -159,14 +159,70 @@ Cards of the `random-event` and `easter-egg` categories have a "What to do" bloc
 - Guides that rest only on player descriptions from the point base are marked "From
   discussions".
 
+## Codes and safes
+
+`src/companion/guide/codes.ts` answers one question for a place: is there a lock, and what
+opens it. The page is Database → Codes and safes (also a tile on Home); the same block is on
+the place card.
+
+- `codes-read.ts` reads codes out of the wording of the point base: a stated code, a player's
+  report, "one of" lists, "no code needed". It only looks at sentences that talk about a code,
+  a PIN, a password or a member's report, so money, years and room numbers are left alone.
+- `FACTS` in `codes.ts` holds the records checked against published lists (GTA 6 Atlas, Beebom,
+  The Click), by point id: where the code is found in the game, what is behind the lock, how many
+  guides agree. Where guides or players differ, every value is shown with who gives it.
+- Statuses: known, disputed, pool (the game picks one of a list), random (new on every robbery:
+  any value shown is what other players had), find (needed, found on site), none, unknown.
+- Shop, pawn, jewelry, loan and bank safes are `random` with the steps to get the code from the
+  staff. The three shops of Yasmani's Jewelry Jobs have a fixed code inside the job only.
+- `EXTRA_CODES` lists codes for places the base has no point for; they carry a text location.
+- On a place card at spoiler level 0 the values and hints open on request, like the
+  descriptions of safes. The codes page shows them outright: that is what it is for.
+- To add a checked code: add an entry to `FACTS` under the point id, with sources from
+  `guide/sources.ts`. `pnpm test:unit` fails if the id is not in the base or a source is unknown.
+
+## Missions: tasks between the missions
+
+The mission list keeps the 91 missions most guides count. Longer lists add short story tasks
+(calls, payments, errands) and optional entries; `CHAPTERS[].between` in `guide/missions.ts`
+lists those by chapter with the mission they follow, and `disputed` marks the ones only some
+guides count. `counts` states the number per guide, `order` the known order disputes, `notes`
+the choice or time limit of single optional tasks. `ADDENDA` adds later tips to missions by
+name without replacing earlier ones. "Blood Sweat and Gear" is one of the in-between rows of
+chapter 4: GTABase and PowerPyx count it as a story mission, KeenGamer's 91 do not.
+
+## Game map tiles and the community layer (GTADB)
+
+`node scripts/sync-leonida-gtadb.mjs path/to/gtadb.org` copies two things from a local
+checkout of [rolux/gtadb.org](https://github.com/rolux/gtadb.org) (its readme asks to use git,
+not the live site; the header of the script has the sparse-checkout commands):
+
+- `public/assets/gtadb-map/day/`: the in-game map as 256 px tiles, levels 0 to 5 (level 5 is one
+  game unit per pixel). The grid is centred on the game's origin, so the tiles are registered to
+  game coordinates by construction; `tests/unit/leonida-gamemap.test.ts` checks that land places
+  of the base fall on land and sea places in the sea. `MapView` takes them through the `tiles`
+  prop; the basemap choice is Auto (poster in the overview, game map from zoom −3.25), Game,
+  Poster, Sketch. The service worker pins levels 0 to 2 and keeps deeper tiles in their own
+  cache as they are viewed; that cache survives app updates.
+- `public/data/leonida/gtadb-landmarks.v1.json`: the current landmark data. The companion's
+  community layer reads it through the original project's strict parser
+  (`src/companion/data/community.ts`) and falls back to the snapshot the original project pins.
+  The pinned snapshot is left as it is for the 3D explorer and the original tests.
+
+Tiles and data are CC BY 4.0 (attribution: gtadb.org and all contributors). The map artwork on
+the tiles is Rockstar Games': see the next section.
+
 ## Data without a licence in the published build
 
-The published build includes two files that are not covered by the project's licences:
+The published build includes material that is not fully covered by the project's licences:
 
 - the point base (`data/sources/public-base/gta6_leonida_all_coordinates.json`, the generated
   `public/data/leonida/points.v1.json` and the Russian descriptions derived from it): loaded from
   a publicly available base whose contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; a permission request to GTABase is being prepared);
-- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork.
+- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork;
+- the game map tiles (`public/assets/gtadb-map/day/`): GTADB publishes the tiles under CC BY 4.0,
+  but the artwork they show is the in-game map, which is Rockstar Games'. Deleting the folder
+  leaves the map on the poster and the sketch.
 
 They are not AGPL or CC BY material and are included without a redistribution licence. If a
 rights holder objects, delete the files and push: nothing else has to change. Without them the

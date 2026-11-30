@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { loadCatalogue, markerToPlace } from '../data/catalogue';
+import { markerToPlace } from '../data/catalogue';
+import { loadCommunity } from './data/community';
 import { resolveRoute } from '../app/routes';
 import { DEFAULT_LAYERS } from '../features/map/layers';
 import { atlasRegistry } from '../plugins/registry';
@@ -49,7 +50,7 @@ export function registerCompanionSources(): void {
   }
   // The sandbox preview ships without the Atlas community catalogue.
   if (!IS_PREVIEW && !atlasRegistry.sources.has('public'))
-    atlasRegistry.registerDataSource({ id: 'public', load: loadCatalogue });
+    atlasRegistry.registerDataSource({ id: 'public', load: loadCommunity });
   registerLeonida();
 }
 

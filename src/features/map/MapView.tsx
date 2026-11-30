@@ -39,6 +39,16 @@ export interface MapViewProps {
     /** …and fully transparent from this zoom on. */
     fadeTo?: number;
   } | null;
+  /**
+   * A tile pyramid drawn instead of the Atlas basemap. Level L has 4·2^L tiles of 256 px per
+   * side, centred on the game's origin, so level 5 is one pixel per game unit.
+   */
+  tiles?: {
+    url: (level: number, x: number, y: number) => string;
+    bounds: MapBounds;
+    minLevel: number;
+    maxLevel: number;
+  } | null;
   /** Restores a remembered camera instead of fitting the whole state. */
   initialView?: { x: number; y: number; zoom: number } | null;
   /** Places the user has marked as found are drawn subdued with a check. */
@@ -149,6 +159,7 @@ export default function MapView(props: MapViewProps) {
   const [zoom, setZoom] = useState(-5);
   const [counts, setCounts] = useState({ places: 0, groups: 0, groupedForPerformance: false });
   const descriptionId = useId();
+  const baseRef = useRef<L.ImageOverlay | null>(null);
   const index = useMemo(() => buildSpatialIndex(props.places), [props.places]);
   const text: MapText = { ...DEFAULT_TEXT, ...props.text };
   const textRef = useRef(text);
@@ -208,6 +219,7 @@ export default function MapView(props: MapViewProps) {
         ),
       );
       overlay.on('load', () => setMapError(null));
+      baseRef.current = overlay;
       const reportViewport = () => {
         setZoom(activeMap.getZoom());
         callbacks.current.onViewport?.({
@@ -264,6 +276,48 @@ export default function MapView(props: MapViewProps) {
       );
     }
   }, [attempt]);
+
+  // Game map tiles take the place of the Atlas drawing: the drawing sits in a higher pane, so it
+  // is made transparent while tiles are shown and comes back when they go.
+  const tilesKey = props.tiles ? `${props.tiles.minLevel}:${props.tiles.maxLevel}:${props.tiles.url(0, 0, 0)}` : '';
+  useEffect(() => {
+    const spec = callbacks.current.tiles;
+    const host = hostRef.current;
+    if (!map || !spec) return;
+    const layer = L.tileLayer('', {
+      tileSize: 256,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
+      minNativeZoom: spec.minLevel - 5,
+      maxNativeZoom: spec.maxLevel - 5,
+      bounds: L.latLngBounds(leafletBounds(spec.bounds) as L.LatLngBoundsLiteral),
+      keepBuffer: 1,
+      className: 'atlas-game-tiles',
+    });
+    // CRS.Simple counts tiles from the origin; the pyramid counts them from its north-west corner.
+    layer.getTileUrl = (coords: L.Coords) => {
+      const level = coords.z + 5;
+      const shift = 2 ** (level + 1);
+      return spec.url(level, coords.x + shift, coords.y + shift);
+    };
+    // At fractional zooms neighbouring tiles leave hairline gaps; one pixel of overlap closes them.
+    const grid = layer as unknown as { _initTile(tile: HTMLElement): void; getTileSize(): L.Point };
+    const initTile = grid._initTile;
+    grid._initTile = function (this: typeof grid, tile: HTMLElement) {
+      initTile.call(this, tile);
+      const size = this.getTileSize();
+      tile.style.width = `${size.x + 1}px`;
+      tile.style.height = `${size.y + 1}px`;
+    };
+    layer.addTo(map);
+    baseRef.current?.setOpacity(0);
+    host?.classList.add('has-game-tiles');
+    return () => {
+      layer.remove();
+      baseRef.current?.setOpacity(1);
+      host?.classList.remove('has-game-tiles');
+    };
+  }, [map, tilesKey]);
 
   // An optional second raster above the Atlas basemap. With fade zooms it shows in the overview
   // and gives way to the sharper Atlas drawing as the user zooms in.

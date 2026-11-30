@@ -1,3 +1,4 @@
+import { GAME_MAP, GAME_MAP_SOURCE } from '../gamemap';
 import { useMemo, useState } from 'react';
 import { atlasRepository } from '../../db/repository';
 import { saveLocal, useUserStore } from '../../stores/atlas';
@@ -35,27 +36,41 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
         value={settings.basemap}
         onChange={(basemap) => updateSettings({ basemap })}
         options={[
-          { value: 'auto', label: L('Авто', 'Auto') },
-          { value: 'poster', label: L('Постер', 'Poster') },
-          { value: 'atlas', label: L('Атлас', 'Atlas') },
+          { value: 'auto' as const, label: L('Авто', 'Auto') },
+          ...(GAME_MAP ? [{ value: 'game' as const, label: L('Игра', 'Game') }] : []),
+          { value: 'poster' as const, label: L('Постер', 'Poster') },
+          { value: 'atlas' as const, label: L('Схема', 'Sketch') },
         ]}
       />
       <p className="lz-meta" style={{ marginTop: 6 }}>
         {settings.basemap === 'auto'
-          ? L(
-              'Издалека — ваш постер с названиями районов, вблизи — более чёткий рисунок улиц.',
-              'From afar, your poster with district names; up close, the sharper street drawing.',
-            )
-          : settings.basemap === 'poster'
+          ? GAME_MAP
             ? L(
-                'Ваш постер, привязанный к игровым координатам. Значок обычно в 20–30 игровых единицах от рисунка; вблизи изображение размыто.',
-                'Your poster, registered to game coordinates. A marker usually sits within 20–30 game units of the drawing; it blurs up close.',
+                'Издалека постер с названиями районов, вблизи карта из самой игры: улицы чёткие, значки стоят точно на своих местах.',
+                'From afar, the poster with district names; up close, the map from the game itself: sharp streets, markers exactly in place.',
               )
-            : L(
-                'Схематичная карта, собранная сообществом. Не доходит до самых южных точек.',
-                'A schematic map reconstructed by the community. It stops short of the southernmost points.',
-              )}
+            : L('Издалека постер с названиями районов, вблизи схема улиц.', 'From afar, the poster with district names; up close, the street sketch.')
+          : settings.basemap === 'game'
+            ? L(
+                'Карта из самой игры на любом масштабе. Значки стоят точно: карта привязана к игровым координатам без подгонки.',
+                'The map from the game itself at every zoom. Markers are exact: the map is tied to game coordinates with no fitting.',
+              )
+            : settings.basemap === 'poster'
+              ? L(
+                  'Ваш постер, привязанный к игровым координатам. Значок обычно в 20–30 игровых единицах от рисунка; вблизи изображение размыто.',
+                  'Your poster, registered to game coordinates. A marker usually sits within 20–30 game units of the drawing; it blurs up close.',
+                )
+              : L(
+                  'Старая схема, собранная сообществом до выхода игры. Неточная и не доходит до самых южных точек.',
+                  'The old sketch the community reconstructed before release. Approximate, and it stops short of the southernmost points.',
+                )}
       </p>
+
+      {GAME_MAP_SOURCE && (settings.basemap === 'auto' || settings.basemap === 'game') ? (
+        <p className="lz-meta" style={{ marginTop: 6 }}>
+          {GAME_MAP_SOURCE.attribution}. {L('Рисунок карты', 'Map artwork')} © Rockstar Games.
+        </p>
+      ) : null}
 
       <div className="lz-block">
         <div className="lz-panel" style={{ padding: '0 14px' }}>
