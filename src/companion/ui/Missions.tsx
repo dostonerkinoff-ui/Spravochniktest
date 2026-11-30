@@ -158,10 +158,52 @@ function ChapterBlock({ chapter, open, done }: { chapter: Chapter; open: boolean
                     <li key={name}>
                       {name}
                       {chapter.missable.includes(name) ? <small style={{ color: 'var(--coral)' }}>{L('Можно пропустить навсегда', 'Can be missed for good')}</small> : null}
+                      {chapter.notes?.[name] ? <small>{chapter.notes[name]}</small> : null}
                     </li>
                   ))}
                 </ul>
-                <Conf level="multi" />
+                <div className="lz-badges">
+                  <Conf level="multi" />
+                </div>
+                <SourceLinks ids={['ppx', 'atlas-missions', 'atlas-choices']} />
+              </div>
+            </details>
+            <details className="lz-item">
+              <summary>
+                <Icon name="route" size={20} />
+                <span className="body">
+                  <span className="title">{L('Задачи между миссиями', 'Tasks between the missions')}</span>
+                </span>
+                <span className="lz-meta num">{chapter.between.length}</span>
+                <Icon name="chevron-right" size={18} className="chev" />
+              </summary>
+              <div className="inner">
+                <p className="lz-sub">
+                  {L(
+                    'В длинных списках гайдов между миссиями стоят ещё и короткие сюжетные задачи: звонки, платежи, поручения. В счёт главы выше они не входят.',
+                    'Longer guide lists put short story tasks between the missions: calls, payments, errands. They are not part of the chapter count above.',
+                  )}
+                </p>
+                <ul className="lz-namelist">
+                  {chapter.between.map((item) => (
+                    <li key={item.name}>
+                      {item.name}
+                      <small>
+                        {L('после', 'after')} {item.after}
+                        {item.disputed ? L(' · часть гайдов не считает миссией', ' · some guides do not count it') : ''}
+                      </small>
+                      {item.note ? <small>{item.note}</small> : null}
+                    </li>
+                  ))}
+                </ul>
+                <p className="lz-sub">
+                  {L('Сколько миссий в главе по разным гайдам', 'Missions in the chapter by guide')}: {chapter.counts}
+                </p>
+                {chapter.order ? <p className="lz-sub">{chapter.order}</p> : null}
+                <div className="lz-badges">
+                  <Conf level="single" />
+                </div>
+                <SourceLinks ids={['atlas-missions']} />
               </div>
             </details>
           </div>
@@ -481,6 +523,22 @@ function SidePage() {
                     ))}
                   </ul>
                   {line.note ? <p>{line.note}</p> : null}
+                  {line.where ? (
+                    <p>
+                      <b>{L('Где', 'Where')}:</b> {line.where}
+                    </p>
+                  ) : null}
+                  {line.choice ? (
+                    <p>
+                      <b>{L('Выбор', 'Choice')}:</b> {line.choice}
+                    </p>
+                  ) : null}
+                  {line.reward ? (
+                    <p>
+                      <b>{L('Награда', 'Reward')}:</b> {line.reward}
+                    </p>
+                  ) : null}
+                  {line.where || line.choice || line.reward ? <SourceLinks ids={['atlas-strangers', 'atlas-choices']} /> : null}
                   {line.trophy ? (
                     <p style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <Icon name="trophy" size={17} />

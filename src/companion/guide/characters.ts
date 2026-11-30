@@ -134,7 +134,7 @@ const PEOPLE: Character[] = [
   who('Raul Bautista', 'crews', 'Manny Perez', 'Опытный грабитель банков: ищет людей, готовых рисковать ради большого куша, и собирает команду для дела в Sinfrontera National Bank.', { in: ['Sinfrontera National Bank'], ru: 'Рауль Баутиста', find: ['Raul'] }),
   who('Karim', 'crews', 'Rafi Silver', 'Из команды Raul: отвечает за снаряжение и технику.', { ru: 'Карим', conf: 'single', src: ['gtabase-chars'], find: ['Karim'] }),
   who('Andrea', 'crews', 'Christine Spang', 'Из команды Raul: помогает готовить ограбление Sinfrontera.', { ru: 'Андреа', conf: 'single', src: ['gtabase-chars'], find: ['Andrea'] }),
-  who('Felipe', 'crews', 'Alfredo Diaz', 'Из команды Raul: занят подготовкой перед банком.', { ru: 'Фелипе', conf: 'single', src: ['gtabase-chars'], find: ['Felipe'] }),
+  who('Felipe', 'crews', 'Alfredo Diaz', 'Из команды Raul: занят подготовкой перед банком.', { side: 'felipe', ru: 'Фелипе', conf: 'single', src: ['gtabase-chars'], find: ['Felipe'] }),
   who('Nicole Park', 'crews', 'Sierra Katow', 'Специалист по безопасности, знает системы банка Sinfrontera. Raul хочет заполучить её в команду.', { ru: 'Николь Пак', conf: 'single', src: ['gtabase-chars'], not: ['Delights card: Nicole', 'Nicole card'], find: ['Nicole'] }),
   who('Kordell Grant', 'crews', 'Michael Jai White', 'Бодибилдер, руководит собственной командой: она собирается в зале Ajax Gym на Washington Beach.', { ru: 'Корделл Грант', find: ['Kordell'] }),
   who('Nathan "Nate" Bozer', 'crews', 'Brendan Sagalow', 'Бодибилдер из зала Ajax Gym, человек Kordell Grant.', { in: ['Making Gainz'], ru: 'Нейт Нейтан Бозер', secret: 'В миссии Making Gainz в четвёртой главе Lucia втирается к нему в доверие, чтобы попасть в команду Kordell.', find: ['Nate'] }),

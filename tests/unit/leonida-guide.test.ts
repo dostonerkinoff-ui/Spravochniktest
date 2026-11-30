@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/companion/guide';
 import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
 import { GLITCHES, GLITCH_BY_ID } from '../../src/companion/guide/glitches';
-import { CHAPTERS, ENDINGS, MISSIONS, missionKey } from '../../src/companion/guide/missions';
+import { ADDENDA, CHAPTERS, ENDINGS, MISSIONS, missionKey } from '../../src/companion/guide/missions';
 import { SIDE_LINES } from '../../src/companion/guide/side';
 import { GUIDE_SOURCES, guideSource } from '../../src/companion/guide/sources';
 import { TROPHIES, trophyKey } from '../../src/companion/guide/trophies';
@@ -81,8 +81,39 @@ describe('missions', () => {
     for (const item of MISSIONS) for (const id of item.bugs ?? []) expect(GLITCH_BY_ID.get(id), `${item.name}: ${id}`).toBeDefined();
   });
 
-  it('marks the three points of no return', () => {
-    expect(MISSIONS.filter((item) => item.noReturn).map((item) => item.name)).toEqual(['Tourist Trap', 'Checking Out', 'VCIA Takedown']);
+  it('marks the points of no return', () => {
+    // Three close a chapter; the last one is the commitment before the finale, added from a later cross-check.
+    expect(MISSIONS.filter((item) => item.noReturn).map((item) => item.name)).toEqual(['Tourist Trap', 'Checking Out', 'VCIA Takedown', 'Protective Custody']);
+  });
+
+  it('adds later notes without dropping what a mission already said', () => {
+    const heist = MISSIONS.find((item) => item.name === 'The Cartel Heist')!;
+    expect(heist.reward).toContain('$150 000');
+    expect(heist.tips!.length).toBeGreaterThanOrEqual(6);
+    expect(heist.src).toContain('atlas-heists');
+    for (const name of Object.keys(ADDENDA)) expect(MISSIONS.some((item) => item.name === name), name).toBe(true);
+    for (const item of MISSIONS) for (const id of item.src) expect(guideSource(id), `${item.name}: ${id}`).toBeDefined();
+  });
+
+  it('lists the story tasks that longer guides put between the missions', () => {
+    const names = new Set(MISSIONS.map((item) => item.name.replace(/[’']/g, '')));
+    for (const chapter of CHAPTERS) {
+      expect(chapter.between.length, `chapter ${chapter.n}`).toBeGreaterThan(0);
+      expect(chapter.counts).toMatch(/KeenGamer/);
+      const own = new Set(chapter.between.map((item) => item.name));
+      for (const item of chapter.between) {
+        // Every entry hangs on a mission of the short list or on the entry before it.
+        expect(names.has(item.after.replace(/[’']/g, '')) || own.has(item.after), `${item.name} after ${item.after}`).toBe(true);
+        // An in-between task is not listed among the optional ones as well.
+        expect(chapter.optional.includes(item.name), item.name).toBe(false);
+        expect(names.has(item.name.replace(/[’']/g, '')), item.name).toBe(false);
+      }
+      for (const name of Object.keys(chapter.notes ?? {})) expect(chapter.optional.includes(name), `${chapter.n}: ${name}`).toBe(true);
+      for (const name of chapter.missable) expect(chapter.optional.includes(name), `${chapter.n}: ${name}`).toBe(true);
+    }
+    const four = CHAPTERS[3]!;
+    expect(four.between.map((item) => item.name)).toContain('Blood Sweat and Gear');
+    expect(four.missable).toContain('Bad Driver!');
   });
 
   it('names trophies that are in the trophy list', () => {
@@ -100,7 +131,7 @@ describe('missions', () => {
 describe('side missions', () => {
   it('lists the questlines without inventing locations', () => {
     expect(new Set(SIDE_LINES.map((line) => line.id)).size).toBe(SIDE_LINES.length);
-    expect(SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)).toBe(70);
+    expect(SIDE_LINES.reduce((sum, line) => sum + line.missions.length, 0)).toBe(71);
     expect(SIDE_LINES.filter((line) => line.counts === 'yes').map((line) => line.who).sort()).toEqual(['Alvan', 'Dr. Merle', 'Freddie', 'Kirk', 'Kyle', 'Papa Audacity', 'Pilot Pete', 'Yago']);
     const trophies = new Set(TROPHIES.map((item) => item.name));
     for (const line of SIDE_LINES) if (line.trophy) expect(trophies.has(line.trophy), line.trophy).toBe(true);

@@ -95,6 +95,26 @@ export interface Chapter {
   missable: string[];
   /** Advice before the chapter's point of no return. */
   before: string[];
+  /**
+   * Entries of the longer mission lists that sit between the missions of the short list:
+   * small story rows, and calls or payments that only some guides count as missions.
+   */
+  between: ChapterExtra[];
+  /** How many missions each guide counts in the chapter. */
+  counts: string;
+  /** Where guides put the missions in a different order. */
+  order?: string;
+  /** Notes on single optional tasks: a choice, a time limit. Keyed by the task name. */
+  notes?: Record<string, string>;
+}
+
+export interface ChapterExtra {
+  name: string;
+  /** The mission or entry it follows in the longer lists. */
+  after: string;
+  /** Counted as a mission by some guides only. */
+  disputed?: boolean;
+  note?: string;
 }
 
 export interface Ending {

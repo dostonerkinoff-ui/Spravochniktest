@@ -49,8 +49,25 @@ export const CHAPTERS: Chapter[] = [
     name: 'Just Like Paradise',
     place: 'Leonida Keys, Hamlet',
     count: 22,
-    optional: ["Get Shirley's Rum", 'Steal the Scooter', 'Pick Up Groceries', 'Buy Flowers', 'Buy Lucia a Necklace', 'Get The Chop', "Get Lucia's Clothes", 'Deposit Cash Into BuckMe', 'Save for the Future', 'Find the Lost Drugs', 'Clock Out', 'Catch a Bigger Fish', 'Building a Life', "Donnie's Lost Drugs", 'Search for the Skunk Ape', 'Search for Tree Effigies'],
-    missable: ["Get Shirley's Rum", 'Steal the Scooter'],
+    optional: ["Get Shirley's Rum", 'Steal the Scooter', 'Pick Up Groceries', 'Buy Flowers', 'Buy Lucia a Necklace', 'Get The Chop', "Get Lucia's Clothes", 'Meditate with Lucia', 'Ring the Bell!', 'Find the Lost Drugs', 'Clock Out', 'Catch a Bigger Fish', "Donnie's Lost Drugs", 'Search for the Skunk Ape', 'Search for Tree Effigies'],
+    missable: ["Get Shirley's Rum", 'Steal the Scooter', 'Meditate with Lucia'],
+    between: [
+      { name: 'Deposit Cash Into BuckMe', after: 'Down to Earth', disputed: true },
+      { name: 'Save for the Future', after: 'Deposit Cash Into BuckMe', disputed: true },
+      { name: 'Building a Life', after: 'Clear Skies' },
+    ],
+    counts: '22 у KeenGamer и GameOverDrive, 24 у GTABase, 24–25 у Beebom, 34 вместе с необязательными у PowerPyx.',
+    notes: {
+      "Get Shirley's Rum": 'Пропадает, когда начинается Tourist Trap.',
+      'Steal the Scooter': 'Пропадает, когда начинается Tourist Trap.',
+      'Meditate with Lucia': 'Только в первой главе.',
+      'Pick Up Groceries': 'Поручение до освобождения Люсии: такие поручения задают начальный уровень отношений.',
+      'Buy Flowers': 'Поручение до освобождения Люсии.',
+      'Buy Lucia a Necklace': 'Поручение до освобождения Люсии.',
+      'Get The Chop': 'Поручение до освобождения Люсии.',
+      "Get Lucia's Clothes": 'Поручение до освобождения Люсии. По одному источнику, пропуск стоит одного очка отношений.',
+      "Donnie's Lost Drugs": 'GTABase считает задание необязательным, PowerPyx ставит его в сюжет.',
+    },
     before: [
       'Сделайте отдельное ручное сохранение до миссии Tourist Trap: после неё дом Джейсона недоступен.',
       'Переведите деньги в «Семейные сбережения» BuckMe: наличные в карманах пропадают. Руководства советуют не меньше $5 000.',
@@ -63,8 +80,23 @@ export const CHAPTERS: Chapter[] = [
     name: 'Paradise Lost',
     place: 'Port Gellhorn, округ Келли',
     count: 11,
-    optional: ['Take Care of Jason', 'Overnight Charges', 'Pick Up A Gun', 'New Look', 'How Do I Look?', 'Painkiller Supplier', 'Behind on Payments', 'Prepare for Vice City', 'Hit Avery Pawn', 'Hit Kingpin Bowling', 'Impounded Vehicle', 'Steal Vehicles for Moses', "Collect Moses' Gift", 'Help Kirk Find Mr. Mangrove', 'Check Out McKittrick Farm', 'Collect Chemicals for Kyle', 'Thrillbillies', 'Twist Wrist, Smash, Grab', 'Veteran Hunted', "Bret's Hunting Decks"],
+    optional: ['Take Care of Jason', 'Pick Up A Gun', 'Painkiller Supplier', 'Hit Avery Pawn', 'Hit Kingpin Bowling', 'Impounded Vehicle', 'Steal Vehicles for Moses', "Collect Moses' Gift", 'Help Kirk Find Mr. Mangrove', 'Check Out McKittrick Farm', 'Collect Chemicals for Kyle', 'Thrillbillies', 'Twist Wrist, Smash, Grab', 'Veteran Hunted', "Bret's Hunting Decks"],
     missable: [],
+    between: [
+      { name: 'Play Nurse', after: 'What’s in the Bag?' },
+      { name: 'Overnight Charges', after: 'Play Nurse' },
+      { name: 'New Look', after: 'Moses', note: 'Парикмахерская Pearl House Hair Salon.' },
+      { name: 'How Do I Look?', after: 'New Look', note: 'Магазин Bargain World.' },
+      { name: 'Got Pills?', after: 'How Do I Look?' },
+      { name: 'Behind on Payments', after: 'Ambulance Chaser' },
+      { name: 'Prepare for Vice City', after: 'Coffee Break' },
+    ],
+    counts: '11 у KeenGamer и GameOverDrive, 18 у GTABase и Beebom, 27 вместе с необязательными у PowerPyx.',
+    order: 'Ambulance Chaser стоит второй у GTABase и одиннадцатой у PowerPyx: порядок может меняться.',
+    notes: {
+      'Take Care of Jason': 'Возможно, другое название задания Play Nurse: гайды называют задания по-разному.',
+      'Painkiller Supplier': 'Возможно, другое название задания Got Pills?: гайды называют задания по-разному.',
+    },
     before: [
       'К миссии Checking Out нужно накопить $15 000: это закрывает главу, мотель Starlet перестаёт быть домом.',
       'Заплатите Линде $900 на ресепшене (задание Behind on Payments): Люсии вернут кулон.',
@@ -77,8 +109,22 @@ export const CHAPTERS: Chapter[] = [
     name: 'Tits Ass Drug Money',
     place: 'Vice City',
     count: 26,
-    optional: ['Get Your Wheels', 'Join a Street Race', 'Bumper to Bumper', 'Race Against Yago', 'Brother to Brother', "Yasmani's Jewelry Jobs", 'Steal the Gold Blammer', "Randy's Wish List", 'Climbing the Cellerichain', 'Pay the Cellerica Fee', 'Peach!', 'Read the Label', 'Puff Puff Pass', 'Take Out Kitty Litter', 'Spin On This', 'Buddy?', 'Mall Rats', 'The Impaler', 'Hometown Heroes', 'The Unknown Stuntman', 'Trial by Tire', 'Quit Your Job, Sell Your House', 'AudaCity Stunts', 'Catching a Whale', 'The Audacity', 'Sisters of the Sea', 'Bring Out the Chimp', 'Twin Flames', 'Dodo, Rise!'],
+    optional: ['Get Your Wheels', 'Join a Street Race', 'Bumper to Bumper', 'Race Against Yago', 'Brother to Brother', 'Steal the Gold Blammer', "Randy's Wish List", 'Climbing the Cellerichain', 'Pay the Cellerica Fee', 'Peach!', 'Read the Label', 'Puff Puff Pass', 'Take Out Kitty Litter', 'Spin On This', 'Buddy?', 'Mall Rats', 'The Impaler', 'Hometown Heroes', 'The Unknown Stuntman', 'Trial by Tire', 'Quit Your Job, Sell Your House', 'AudaCity Stunts', 'Catching a Whale', 'The Audacity', 'Sisters of the Sea', 'Bring Out the Chimp', 'Twin Flames', 'Dodo, Rise!'],
     missable: ['Race Against Yago'],
+    between: [
+      { name: 'Send Money to Lorena', after: 'Here, Kitty Kitty', disputed: true },
+      { name: 'Encrypted Hard Drive', after: 'Send Money to Lorena' },
+      { name: 'Yasmani’s Jewelry Jobs', after: 'Meet the Heders', note: 'В этом задании у трёх магазинов постоянные коды сейфов: смотрите раздел «Коды и сейфы».' },
+      { name: 'Send More Money to Lorena', after: 'Car Service', disputed: true },
+      { name: 'Raul’s Next Job', after: 'Ride or Die' },
+      { name: 'Heist Planning', after: 'Caught Slipping', note: 'Сохранитесь вручную до неё: подготовку и само ограбление переиграть нельзя.' },
+    ],
+    counts: '26 у KeenGamer и GameOverDrive, 28 у GTABase, 31 у Beebom, 38 вместе с необязательными у PowerPyx.',
+    notes: {
+      'Race Against Yago': 'Ограничена по времени: проходите сразу, как появится.',
+      'Buddy?': 'Выбор в конце: помочь полиции и получить $5 000 или дать Kyle победить.',
+      'Mall Rats': 'Проходится в одиночку.',
+    },
     before: ['Гонку Race Against Yago проходите сразу, как появится маркер с песочными часами: она пропускаемая.', 'Перед The Cartel Heist сохранитесь вручную: итог ограбления зависит от того, сработает ли тревога и сколько вы вынесете.'],
   },
   {
@@ -86,8 +132,25 @@ export const CHAPTERS: Chapter[] = [
     name: 'Vice City, Baby!',
     place: 'Vice City, Ocean Beach',
     count: 25,
-    optional: ['Pool Day', "It's A Date!", 'This Is a Free Call From...', 'Bad Driver!', 'Blood, Sweat and Gear', 'The Last Mile: Passing the Torch', 'The Last Mile: Backseat Pilot', "Pete's Deliveries", "Attend Eddie Acosta's Party", "That's Where The Money Is..."],
-    missable: ['This Is a Free Call From...'],
+    optional: ["It's A Date!", 'This Is a Free Call From...', 'Bad Driver!', 'The Last Mile: Passing the Torch', 'The Last Mile: Backseat Pilot', "Pete's Deliveries", "Attend Eddie Acosta's Party", "That's Where The Money Is..."],
+    missable: ['This Is a Free Call From...', 'Bad Driver!'],
+    between: [
+      { name: 'Pool Day', after: 'Another Life' },
+      { name: 'Pay Abe’s Fee', after: 'Party Hard', disputed: true },
+      { name: 'Blood Sweat and Gear', after: 'Making Gainz', note: 'За Люсию: тренировка в спортзале. GTABase и PowerPyx считают её сюжетной миссией.' },
+      { name: 'Call Nate', after: 'Amateur Hour', disputed: true },
+      { name: 'Nate Will Be in Touch', after: 'Dirty Work', disputed: true },
+      { name: 'Rafa’s Kidnapping', after: 'Adventures in Babysitting' },
+      { name: 'Heist Plans in Place', after: 'Fully Catered', disputed: true },
+      { name: 'Tie Up Loose Ends', after: 'VCIA Takedown' },
+      { name: 'Call Valentina Back', after: 'Tie Up Loose Ends', disputed: true },
+    ],
+    counts: '25 у KeenGamer и GameOverDrive, 27 у GTABase, 34 у Beebom, 39 вместе с необязательными у PowerPyx.',
+    notes: {
+      'This Is a Free Call From...': 'Звонок Shayna не ждёт: ответьте сразу. Для 100% задание не нужно.',
+      'Bad Driver!': 'Выбор: убить Felipe и получить $20 000 или пощадить и забрать его машину. Пропадает, когда начинается Power Play.',
+      "Attend Eddie Acosta's Party": 'Выбор: заплатить $50 000 за крипто-NFT или отказаться. По одному источнику, вложенные деньги пропадают.',
+    },
     before: ['VCIA Takedown — ограбление аэропорта и точка невозврата: сначала закончите подготовительные миссии.', 'That’s Where The Money Is… открывает ограбления крупных банковских хранилищ.'],
   },
   {
@@ -95,8 +158,15 @@ export const CHAPTERS: Chapter[] = [
     name: 'Top of the World, Ma',
     place: 'Vice City',
     count: 7,
-    optional: ["Pay Abe's Fee"],
+    optional: [],
     missable: [],
+    between: [
+      { name: 'Honest Abe', after: 'Operation Savage Glory', note: 'Гайды отмечают: вклады в «Семейные сбережения» снять нельзя, и только эти деньги защищены.' },
+      { name: 'Unfinished Business', after: 'Honest Abe', disputed: true },
+      { name: 'Pay Abe’s Fee', after: 'Unfinished Business', disputed: true },
+    ],
+    counts: '7 у KeenGamer и Dork, 8 у OutputLag, 9 у GTABase, 10 у PowerPyx, FinalBoss и Beebom.',
+    order: 'Doggie Bag стоит раньше VC Baby у PowerPyx, Beebom, OutputLag и FinalBoss; наоборот у PC Gamer, KeenGamer и GTABase.',
     before: [
       'До финала проверьте три вещи: уровень отношений, криминальный профиль обоих героев и сумму в «Семейных сбережениях».',
       'Сделайте ручное сохранение перед Protective Custody: автосохранение перезаписывается после каждой миссии.',
@@ -274,6 +344,41 @@ const SINGLE: Record<string, Single> = {
   'the-end-of-the-road': { page: 'the-end-of-the-road', how: ['Выберите оружие в ангаре Брайана.', 'Держите оборону в пентхаусе и отвлеките вертолёт.', 'Дойдите до кабинета Джорджио и заберите жёсткий диск.', 'Выручите Люсию в гараже.', 'Уйдите от вертолёта на машине и доедьте до лифта.', 'Езжайте к дому Кэла, затем на Fleming Key.'], reward: 'Открывается список 100%' },
 };
 
+/**
+ * Notes from a later cross-check of launch guides (GTA 6 Atlas), by mission name. They are
+ * added to what the mission already says; where the summary disagrees with an earlier guide,
+ * the note names both versions.
+ */
+export const ADDENDA: Record<string, { tips?: string[]; noReturn?: boolean; reward?: string; src: SourceId[] }> = {
+  'Daily Driver': {
+    tips: ['После миссии открывается приложение Vice City Real Estate, где покупают гаражи, и достаётся бесплатный гараж Port Gellhorn Station Garage.'],
+    src: ['atlas-garages'],
+  },
+  'Credit Check': { tips: ['Открывает ограбления контор Payday Loans и даёт глушилку краски Dye Pack Jammer: с ней меченые купюры не портятся.'], src: ['atlas-missions', 'atlas-banks'] },
+  'The Cartel Heist': {
+    reward: '$150 000 при чистом уходе; при шумном от $100 000 до $120 000, издания расходятся',
+    tips: [
+      'По сводке GTA 6 Atlas каждая из трёх вышек, заминированных в Hidden Charges, добавляет чуть меньше 11 минут ко времени в хранилище. Это расходится с подсказкой выше: сверьтесь с таймером в игре.',
+      'Сначала дайте охраннику Lex открыть доступ к грузовику и только потом вырубайте его.',
+      'Сохранитесь вручную перед Heist Planning и перед самим ограблением: переиграть его нельзя.',
+    ],
+    src: ['atlas-heists'],
+  },
+  'Company Cars': { tips: ['После миссии достаётся бесплатный гараж Thompson Court Garage на две машины.'], src: ['atlas-garages'] },
+  'Making Gainz': { tips: ['По одному источнику, с этой миссии и до VCIA Takedown героям нельзя появляться вместе на людях.'], src: ['atlas-choices'] },
+  'Power Play': { tips: ['С началом этой миссии задание Bad Driver! от Felipe пропадает навсегда: сначала закончите его.'], src: ['atlas-choices', 'atlas-heists'] },
+  'Fully Catered': { tips: ['Сохранитесь вручную до начала: подготовку к ограблению аэропорта переиграть нельзя.'], src: ['atlas-heists'] },
+  'VCIA Takedown': {
+    tips: [
+      'Если снайперы NOOSE на крыше заметят Джейсона, миссия провалена.',
+      'Сумму $250 000 называют GTABase и один игрок по балансу BuckMe. Raul говорит про «десять процентов», так что доплата возможна.',
+    ],
+    src: ['atlas-heists'],
+  },
+  'Operation Savage Glory': { tips: ['Миссия длинная: около 50 минут. После неё достаётся бесплатный гараж NE 15th Street Garage на две машины.'], src: ['atlas-missions', 'atlas-garages'] },
+  'Protective Custody': { noReturn: true, tips: ['Точка невозврата: сохранитесь в отдельный слот до начала.'], src: ['atlas-choices'] },
+};
+
 function withSteps(item: Mission): Mission {
   const extra = SINGLE[item.id];
   const next: Mission = { ...item };
@@ -286,6 +391,13 @@ function withSteps(item: Mission): Mission {
   }
   const guides = stepGuides(next);
   next.detail = guides >= 2 ? 'full' : guides === 1 ? 'single' : 'brief';
+  const added = ADDENDA[item.name];
+  if (added) {
+    if (added.tips) next.tips = [...(next.tips ?? []), ...added.tips];
+    if (added.reward) next.reward = added.reward;
+    if (added.noReturn) next.noReturn = true;
+    next.src = [...new Set([...next.src, ...added.src])];
+  }
   return next;
 }
 
