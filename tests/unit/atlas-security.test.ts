@@ -32,7 +32,7 @@ async function fixture() {
     'favicon.svg': '<svg/>',
     'assets/app-test.js': 'console.log("public app")',
     'assets/app-test.css': 'body{color:black}',
-    'assets/walk-world-test.js': 'console.log("optional 3D")',
+    'assets/walk-geography-test.js': 'console.log("map helpers")',
     'assets/gta6-leonida-atlas/basemap.svg': '<svg><title>Original</title></svg>',
     'assets/street-leonida/maps/gtadb-landmarks-5c1d69f.json': '{"landmarks":[]}',
   };
@@ -189,13 +189,11 @@ describe('generated service worker privacy and availability', () => {
     expect(harness.cachedUrls).toEqual([]);
   });
 
-  it('caches the optional 3D script only after the first request', async () => {
-    const harness = workerHarness(worker);
-    expect(worker.split('\n').find((line) => line.startsWith('const CORE='))).not.toContain(
-      '/atlas/assets/walk-world-test.js',
+  it('pins every script of the build: no chunk is left to be cached later', () => {
+    // The 3D view is gone, and with it the class of scripts that stayed out of the offline core.
+    expect(worker.split('\n').find((line) => line.startsWith('const CORE='))).toContain(
+      '/atlas/assets/walk-geography-test.js',
     );
-    await harness.dispatch('/atlas/assets/walk-world-test.js');
-    expect(harness.cachedUrls).toEqual([origin + '/atlas/assets/walk-world-test.js']);
   });
 
   it('caches public assets and changes the cache when only basemap bytes change', async () => {

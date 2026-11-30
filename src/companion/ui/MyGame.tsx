@@ -629,7 +629,7 @@ export function MyGame() {
           <LinkRow
             icon="world"
             title={L('Классический интерфейс', 'Classic interface')}
-            hint={L('Исходный интерфейс: коллекции, 3D-прогулка', 'The original interface: collections, the 3D walk')}
+            hint={L('Исходный интерфейс: коллекции и свои метки', 'The original interface: collections and your own markers')}
             onClick={() => {
               location.href = `${import.meta.env.BASE_URL}?classic=1`;
             }}

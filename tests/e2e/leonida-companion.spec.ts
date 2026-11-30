@@ -75,10 +75,20 @@ test('search understands Russian, typos and coordinates, and opens a place on th
   await expect(sheet.getByText('3462')).toBeVisible();
   await expect(tab(page, 'Карта')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.atlas-map-marker.is-selected')).toBeVisible();
+  // The 3D view was removed: the card has no such button.
+  await expect(page.getByRole('button', { name: /3D/ })).toHaveCount(0);
   // The map remembers where the user came from.
   await sheet.getByRole('button', { name: 'Закрыть' }).click();
   await page.getByRole('button', { name: 'Главная' }).first().click();
   await expect(tab(page, 'Главная')).toHaveAttribute('aria-current', 'page');
+});
+
+test('an old link to the removed 3D view opens the same place on the map', async ({ page }) => {
+  await open(page, '/?view=3d&place=safe-006');
+  await expect(tab(page, 'Карта')).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.atlas-map-marker.is-selected')).toBeVisible();
+  await expect(page.locator('[data-walk-world]')).toHaveCount(0);
+  await expect(page.getByText(/Открываю 3D|Opening 3D/)).toHaveCount(0);
 });
 
 test('found marks, favorites and notes survive a reload and feed the tracker', async ({ page }) => {

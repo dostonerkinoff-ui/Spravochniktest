@@ -9,7 +9,7 @@ const projectPages = new Set([
 export function resolveRoute(
   pathname: string,
   search: string,
-): { view: 'map' | 'explorer' | 'project'; page: string; placeId: string | null } {
+): { view: 'map' | 'project'; page: string; placeId: string | null } {
   const segments = pathname.split('/').filter(Boolean);
   const params = new URLSearchParams(search);
   const tail = params.get('page') ?? segments.at(-1) ?? '';
@@ -22,7 +22,8 @@ export function resolveRoute(
         ? segments[viewpointIndex + 1]?.replace(/-regional-entry$/, '')
         : null;
   return {
-    view: params.get('view') === '3d' ? 'explorer' : projectPages.has(tail) ? 'project' : 'map',
+    // The 3D view was removed from this fork: an old ?view=3d link opens the map on the same place.
+    view: projectPages.has(tail) ? 'project' : 'map',
     page: tail,
     placeId: params.get('place') ?? (oldSlug ? `region:${oldSlug}` : null),
   };

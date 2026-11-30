@@ -1,8 +1,9 @@
 # Companion: an unofficial fan guide app for GTA VI
 
 A personal GTA VI companion built on [Leonida Atlas](https://github.com/navanem/gta6-leonida-atlas) v0.8.2.
-This fork keeps the Atlas map engine, coordinate frame, local storage, backups, offline worker
-and optional 3D explorer, and adds a mobile-first companion on top.
+This fork keeps the Atlas map engine, coordinate frame, local storage, backups and offline
+worker, and adds a mobile-first companion on top. The original's optional 3D explorer is not
+part of this fork: see "What is removed" below.
 
 **Modified work notice (AGPL-3.0-only).** Changes relative to upstream commit `4c40cb6`, made on
 2026-11-29, are listed in [docs/leonida/AUDIT.md](docs/leonida/AUDIT.md). The fork stays under
@@ -28,6 +29,20 @@ AGPL-3.0-only; anyone who can use a published copy must be able to get this sour
 
 The original interface is still there: open `?classic=1` (and `?classic=0` to return).
 
+## What is removed
+
+- **The 3D explorer** (30 November 2026, at the owner's request). Removed: `src/features/explorer/`,
+  the 35 `walk-*` modules under `src/features/street-leonida/` that only the 3D view used, their
+  39 unit test files, the textures under `public/assets/street-leonida/` (facades, sprites,
+  surfaces, textures, vegetation), the Three.js dependency, the "Open in 3D" button on place
+  cards and the "3D explorer" button of the original shell. `walk-engine.ts` and
+  `walk-geography.ts` stay because the map uses them. An old `?view=3d&place=…` link opens the
+  map on the same place. The Yanis v16 tiles, which only the 3D travel map drew at run time, moved
+  from `public/` to `data/sources/gtadb-yanis-16-z5/`: `pnpm build:basemap` still reads them to
+  rebuild the sketch map, and the site no longer serves them. Everything is in the Git history
+  and comes back with a revert of that one commit.
+- **The poster image** (30 November 2026): see "Data without a licence in the published build".
+
 ## Commands
 
 ```sh
@@ -39,7 +54,7 @@ E2E_CHANNEL=chrome pnpm test:e2e   # or install Playwright browsers and omit E2E
 pnpm data:import         # re-import the point base after replacing the source JSON
 pnpm data:descriptions   # rebuild the Russian description file from the translation pairs
 pnpm icons:build         # regenerate icon table and app icons
-pnpm build:preview       # sandbox-friendly build without service worker and 3D assets
+pnpm build:preview       # sandbox-friendly build without service worker
 ```
 
 ## Updating the point base
@@ -208,7 +223,7 @@ not the live site; the header of the script has the sparse-checkout commands):
 - `public/data/leonida/gtadb-landmarks.v1.json`: the current landmark data. The companion's
   community layer reads it through the original project's strict parser
   (`src/companion/data/community.ts`) and falls back to the snapshot the original project pins.
-  The pinned snapshot is left as it is for the 3D explorer and the original tests.
+  The pinned snapshot is left as it is for the original shell and the original tests.
 
 Tiles and data are CC BY 4.0 (attribution: gtadb.org and all contributors). The map artwork on
 the tiles is Rockstar Games': see the next section.

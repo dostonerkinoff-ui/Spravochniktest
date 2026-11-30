@@ -1,10 +1,9 @@
 import { lazy, Suspense, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Info, MapPinPlus, Menu, X } from 'lucide-react';
+import { Info, MapPinPlus, Menu, X } from 'lucide-react';
 import { loadCatalogue, markerToPlace } from '../data/catalogue';
 import { filterPlaces } from '../domain/filter';
 import { DEFAULT_LAYERS } from '../features/map/layers';
 import MapView from '../features/map/MapView';
-import { explorerPath } from '../features/explorer/public-path';
 import { atlasRegistry } from '../plugins/registry';
 import {
   hydrateUserData,
@@ -24,7 +23,6 @@ const PlaceDetails = lazy(() => import('../features/library/PlaceDetails'));
 const MarkerEditor = lazy(() => import('../features/editor/MarkerEditor'));
 const BackupDialog = lazy(() => import('../features/library/BackupDialog'));
 const SettingsDialog = lazy(() => import('../features/library/SettingsDialog'));
-const ExplorerView = lazy(() => import('../features/explorer/ExplorerView'));
 const ProjectPage = lazy(() => import('../features/project/ProjectPage'));
 
 let cataloguePromise: ReturnType<typeof loadCatalogue> | undefined;
@@ -56,8 +54,6 @@ export default function App() {
   const editorMode = useMapStore((s) => s.editorMode);
   const draftPosition = useMapStore((s) => s.draftPosition);
   const ready = usePersistenceStore((s) => s.ready);
-  const persistenceLoading = usePersistenceStore((s) => s.status === 'loading');
-  const workspaceRevision = useWorkspaceStore((s) => s.revision);
   const allPlaces = useMemo(() => [...places, ...markers.map(markerToPlace)], [places, markers]);
   const deferredQuery = useDeferredValue(filters.query);
   const filtered = useMemo(
@@ -100,9 +96,8 @@ export default function App() {
     history.pushState({}, '', import.meta.env.BASE_URL);
     setRoute(resolveRoute(location.pathname, location.search));
   }, []);
-  function navigate(view: '3d' | 'about') {
-    const url = view === '3d' ? explorerPath(selected?.id) : `${import.meta.env.BASE_URL}about`;
-    history.pushState({}, '', url);
+  function navigate() {
+    history.pushState({}, '', `${import.meta.env.BASE_URL}about`);
     setRoute(resolveRoute(location.pathname, location.search));
   }
   function beginMarker() {
@@ -180,22 +175,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.dataset.reducedMotion = String(preferences.reducedMotion);
   }, [preferences.reducedMotion]);
-  if (route.view === 'explorer') {
-    const initialPlace = allPlaces.find((place) => place.id === route.placeId);
-    // Deep links must wait for the catalogue/local hydration before choosing a spawn.
-    if (route.placeId && !initialPlace && (status === 'loading' || persistenceLoading))
-      return <div className="full-loading">Opening selected place in 3D…</div>;
-    return (
-      <Suspense fallback={<div className="full-loading">Opening 3D explorer…</div>}>
-        <ExplorerView
-          key={`${route.placeId ?? 'default'}:${workspaceRevision}`}
-          initialPlace={initialPlace}
-          requestedPlaceId={route.placeId}
-          onClose={goMap}
-        />
-      </Suspense>
-    );
-  }
   if (route.view === 'project')
     return (
       <Suspense fallback={<div className="full-loading">Loading project information…</div>}>
@@ -233,14 +212,10 @@ export default function App() {
               <MapPinPlus size={18} />
               <span>Add marker</span>
             </button>
-            <button className="button" onClick={() => navigate('3d')}>
-              <Box size={18} />
-              <span>3D explorer</span>
-            </button>
             <button
               className="icon-button map-about"
               aria-label="About this atlas"
-              onClick={() => navigate('about')}
+              onClick={() => navigate()}
             >
               <Info size={19} />
             </button>

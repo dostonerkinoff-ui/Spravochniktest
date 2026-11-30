@@ -5,7 +5,7 @@ import {
   setAnalyticsConsent,
   subscribeAnalyticsConsent,
 } from './analytics';
-import { projectPath } from '../features/explorer/public-path';
+import { projectPath } from './public-path';
 import './analytics-consent.css';
 
 function useConsent() {
@@ -21,7 +21,7 @@ function Choices({ consent, beforeChoose }: { consent: string; beforeChoose?: ()
     <div
       className="analytics-choices"
       onKeyDown={(event) => {
-        // Global 3D shortcuts must leave native button activation to the browser.
+        // Global keyboard shortcuts must leave native button activation to the browser.
         if (event.key !== 'Escape') event.stopPropagation();
       }}
     >
@@ -48,7 +48,7 @@ export function AnalyticsConsent() {
     const destination =
       preference ??
       document.querySelector<HTMLElement>(
-        'main button:not(:disabled), main a[href], main input:not(:disabled), .explorer-view button:not(:disabled)',
+        'main button:not(:disabled), main a[href], main input:not(:disabled)',
       );
     destination?.focus();
   }, [consent]);

@@ -13,7 +13,8 @@ Some data and cartographic source material used by GTA6 Leonida Atlas originates
 - Source: https://github.com/rolux/gtadb.org
 - Map: https://map.gtadb.org
 - Pinned landmark catalogue revision: `5c1d69ff864623d181da5457afaacd00b623e1a4`
-- Pinned Yanis v16 basemap revision: `7c3f8c295d64254e6b6d269b77c6f84fc4339f9c`
+- Pinned Yanis v16 basemap revision: `7c3f8c295d64254e6b6d269b77c6f84fc4339f9c` (in this fork the
+  tiles are kept as source material in `data/sources/gtadb-yanis-16-z5/` and are not served by the site)
 - Data license: Creative Commons Attribution 4.0 International (`CC BY 4.0`)
 - License URL: https://creativecommons.org/licenses/by/4.0/
 - Attribution: `gtadb.org` and contributors
@@ -48,7 +49,10 @@ Rockstar media is used only as cited visual/reference evidence and outbound sour
 
 GTA6 Leonida Atlas is an independent fan/community project and is not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive.
 
-## Photographic surface maps — v0.8.0
+## Photographic surface maps — v0.8.0 (not included in this fork)
+
+This fork removed the 3D explorer on 30 November 2026, and with it these surface maps, the other
+3D textures and the Three.js library. The original project's notice is kept for the record.
 
 The following Poly Haven assets are licensed under **CC0-1.0** ([asset license](https://polyhaven.com/license)). Clean Asphalt uses its documented 2.1 m physical coverage in the road shader. Their 1K diffuse, OpenGL normal and roughness maps are served locally as WebP. The diffuse/roughness maps use quality 88; normals use lossless encoding. No cropping or resampling was applied.
 

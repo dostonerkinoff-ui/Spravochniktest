@@ -40,7 +40,6 @@ import { Tools } from './ui/Tools';
 import './companion.css';
 
 const MarkerEditor = lazy(() => import('../features/editor/MarkerEditor'));
-const ExplorerView = lazy(() => import('../features/explorer/ExplorerView'));
 const ProjectPage = lazy(() => import('../features/project/ProjectPage'));
 
 /** Called once by the entry point when LEONIDA (not the classic Atlas shell) is shown. */
@@ -268,16 +267,6 @@ export default function CompanionApp() {
     setRoute(resolveRoute(location.pathname, location.search));
   }, []);
 
-  if (route.view === 'explorer' && !IS_PREVIEW) {
-    const initialPlace = data.byId.get(route.placeId ?? '');
-    if (route.placeId && !initialPlace && status === 'loading')
-      return <div className="full-loading">{L('Открываю место в 3D…', 'Opening the place in 3D…')}</div>;
-    return (
-      <Suspense fallback={<div className="full-loading">{L('Открываю 3D…', 'Opening 3D…')}</div>}>
-        <ExplorerView key={`${route.placeId ?? 'default'}:${workspaceRevision}`} initialPlace={initialPlace} requestedPlaceId={route.placeId} onClose={goShell} />
-      </Suspense>
-    );
-  }
   if (route.view === 'project' && !IS_PREVIEW)
     return (
       <Suspense fallback={<div className="full-loading">Loading project information…</div>}>

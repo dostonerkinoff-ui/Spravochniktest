@@ -1,5 +1,5 @@
-// Builds a self-contained preview for sandboxed hosts (no service worker, relative URLs,
-// no 3D explorer assets). The full PWA build is `pnpm build`.
+// Builds a self-contained preview for sandboxed hosts (no service worker, relative URLs).
+// The full PWA build is `pnpm build`.
 import { execFileSync } from 'node:child_process';
 import { readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -12,14 +12,8 @@ execFileSync(
   [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--base=./', '--outDir', 'dist-preview', '--emptyOutDir'],
   { cwd: root, stdio: 'inherit', env: { ...process.env, VITE_LEONIDA_PREVIEW: '1', ATLAS_BASE_PATH: './' } },
 );
-// The 3D explorer is not reachable in the preview, so its code and textures are left out.
+// Files the preview does not use are left out.
 for (const path of [
-  'assets/street-leonida/maps/gtadb-yanis-16-z5',
-  'assets/street-leonida/facades',
-  'assets/street-leonida/surfaces',
-  'assets/street-leonida/vegetation',
-  'assets/street-leonida/textures',
-  'assets/street-leonida/sprites',
   'assets/gta6-leonida-atlas/basemap.webp',
   'assets/gta6-leonida-atlas/preview.webp',
   'assets/gta6-leonida-atlas/project-preview.webp',
@@ -31,8 +25,7 @@ for (const path of [
   'assets/street-leonida',
 ])
   await rm(join(out, path), { recursive: true, force: true });
-// Drop the 3D and project-page chunks, but never a file the entry script imports statically
-// (the map shares some geography helpers with the explorer).
+// Drop the project-page chunk, but never a file the entry script imports statically.
 const entryHtml = await readFile(join(out, 'index.html'), 'utf8');
 const needed = new Set();
 const queue = [...entryHtml.matchAll(/(?:src|href)="\.\/assets\/([^"]+\.js)"/g)].map((match) => match[1]);
@@ -44,7 +37,7 @@ while (queue.length) {
   for (const match of code.matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)) queue.push(match[1]);
 }
 for (const name of await readdir(join(out, 'assets'))) {
-  if (/^(?:ExplorerView|walk-[a-z-]+|ProjectPage)-[^/]+\.(?:js|css)$/.test(name) && !needed.has(name))
+  if (/^ProjectPage-[^/]+\.(?:js|css)$/.test(name) && !needed.has(name))
     await rm(join(out, 'assets', name));
 }
 // The preview carries no font files: the same families come from Google Fonts, which sandboxed

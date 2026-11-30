@@ -3,7 +3,7 @@ import { catalogueFromSnapshot, loadCatalogue } from '../../data/catalogue';
 
 /**
  * The community layer from a newer GTADB snapshot than the one the original project pins.
- * The original snapshot stays in place for the 3D explorer; the companion reads this file and
+ * The original snapshot stays in place for the original shell and its tests; the companion reads this file and
  * falls back to the pinned one if it is missing (an old cached build, a custom deployment).
  */
 const base = import.meta.env.BASE_URL ?? '/';

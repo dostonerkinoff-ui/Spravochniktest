@@ -19,7 +19,7 @@ import {
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 sharp.concurrency(2);
 sharp.cache({ memory: 64, files: 0, items: 20 });
-const sourceDirectory = resolve(root, 'public/assets/street-leonida/maps/gtadb-yanis-16-z5');
+const sourceDirectory = resolve(root, 'data/sources/gtadb-yanis-16-z5');
 const outputDirectory = resolve(root, 'public/assets/gta6-leonida-atlas');
 await mkdir(outputDirectory, { recursive: true });
 

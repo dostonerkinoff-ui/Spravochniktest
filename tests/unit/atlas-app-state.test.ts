@@ -12,7 +12,9 @@ describe('standalone routes and optional analytics', () => {
       resolveRoute('/gta6-leonida-atlas/app/viewpoint/grassrivers-regional-entry', '').placeId,
     ).toBe('region:grassrivers');
     expect(resolveRoute('/atlas/', '?page=credits').view).toBe('project');
-    expect(resolveRoute('/atlas/', '?view=3d').view).toBe('explorer');
+    // The 3D view was removed: its old links open the map, keeping the place.
+    expect(resolveRoute('/atlas/', '?view=3d').view).toBe('map');
+    expect(resolveRoute('/atlas/', '?view=3d&place=region%3Aambrosia').placeId).toBe('region:ambrosia');
     expect(resolveRoute('/', '?place=custom%3Aone').placeId).toBe('custom:one');
   });
   it('rejects unset, malformed or executable measurement IDs', () => {

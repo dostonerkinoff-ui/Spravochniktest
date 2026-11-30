@@ -209,14 +209,11 @@ try {
 const assets = (await readdir(join(outDir, "assets")))
   .filter((name) => /\.(?:js|css|woff2)$/.test(name))
   .map((name) => `${base}assets/${name}`);
-const threeDimensionalAssets = assets.filter((url) =>
-  /\/(?:ExplorerView|walk-[a-z-]+)-[^/]+\.(?:js|css)$/.test(url),
-);
 const precache = [
   base,
   `${base}index.html`,
   `${base}favicon.svg`,
-  ...assets.filter((url) => !threeDimensionalAssets.includes(url)),
+  ...assets,
   `${base}assets/gta6-leonida-atlas/basemap.svg`,
   `${base}assets/street-leonida/maps/gtadb-landmarks-5c1d69f.json`,
 ];
@@ -257,9 +254,9 @@ try {
   /* A build without the game map tiles simply has nothing to pin. */
 }
 const contentHash = createHash("sha256").update(
-  html + JSON.stringify([precache, threeDimensionalAssets]),
+  html + JSON.stringify(precache),
 );
-for (const url of [...precache, ...threeDimensionalAssets]) {
+for (const url of precache) {
   if (url !== base)
     contentHash.update(await readFile(join(outDir, url.slice(base.length))));
 }
@@ -269,7 +266,7 @@ const worker = `// Generated per release; never cache external analytics, APIs, 
 const CACHE=${JSON.stringify(prefix + revision)}, PREFIX=${JSON.stringify(prefix)}, BASE=${JSON.stringify(base)};
 const TILES=${JSON.stringify(`${prefix}tiles-${tileRevision}`)}, TILE_ROOT=${JSON.stringify(`${base}${tileRoot}/`)};
 const CORE=${JSON.stringify(precache)};
-const APP_FILES=CORE.concat(${JSON.stringify(threeDimensionalAssets)});
+const APP_FILES=CORE;
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(PREFIX)&&key!==CACHE&&key!==TILES).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',event=>{
@@ -294,7 +291,7 @@ self.addEventListener('fetch',event=>{
     const cached=await cache.match(request);if(cached)return cached;
     const response=await fetch(request);
     if(response.ok&&response.type==='basic'&&!/private|no-store/i.test(response.headers.get('cache-control')||'')){
-      // Bound optional 3D asset caching; the app shell and public data remain pinned.
+      // Bound the caching of optional public files; the app shell and public data remain pinned.
       try {
         if(publicOptional&&!APP_FILES.includes(url.pathname)){
           const keys=await cache.keys();const extras=keys.filter(key=>!APP_FILES.includes(new URL(key.url).pathname));

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import type { Place } from '../../domain/types';
 import { atlasRepository } from '../../db/repository';
-import { explorerPath } from '../../features/explorer/public-path';
 import { saveLocal, useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
@@ -17,7 +16,7 @@ import { CodeBlock } from './guide/Codes';
 import { EventGuideBlock, RussianOnlyNote } from './guide/parts';
 import { Icon } from './Icon';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
-import { IS_PREVIEW, closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
+import { closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
 
 function NoteEditor({ place }: { place: Place }) {
   const L = useL();
@@ -374,22 +373,6 @@ export function PointSheet() {
                   <button className="lz-btn" onClick={() => useUiStore.getState().setEditorOpen(true)}>
                     <Icon name="pencil" size={18} />
                     {L('Изменить метку', 'Edit marker')}
-                  </button>
-                ) : null}
-                {!IS_PREVIEW && place.position ? (
-                  <button
-                    className="lz-btn"
-                    onClick={() => {
-                      try {
-                        history.pushState({}, '', explorerPath(place.id));
-                        window.dispatchEvent(new PopStateEvent('popstate'));
-                      } catch {
-                        toast(L('3D недоступно в этом окне', '3D is unavailable in this window'));
-                      }
-                    }}
-                  >
-                    <Icon name="cube" size={18} />
-                    {L('Открыть в 3D', 'Open in 3D')}
                   </button>
                 ) : null}
               </div>

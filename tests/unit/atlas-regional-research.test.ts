@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { catalogueFromSnapshot } from "../../src/data/catalogue";
 import { filterPlaces } from "../../src/domain/filter";
-import ExplorerView from "../../src/features/explorer/ExplorerView";
 import RegionalResearch from "../../src/features/library/RegionalResearch";
 import {
   getResearchForPlace,
@@ -83,26 +82,11 @@ describe("regional source discoveries", () => {
     }
   });
 
-  it("offers only established region travel actions in the mounted explorer evidence dialog", () => {
-    const html = renderToStaticMarkup(
-      createElement(ExplorerView, { onClose() {} }),
-    );
-    const evidence =
-      html.split('data-walk-evidence-dialog=""')[1]?.split("</dialog>")[0] ??
-      "";
-    const destinations = [
-      ...evidence.matchAll(/data-walk-region="([^"]+)"/g),
-    ].map((match) => match[1]);
-    expect(destinations.sort()).toEqual([
-      "ambrosia",
-      "grassrivers",
-      "leonida-keys",
-      "mount-kalaga-national-park",
-      "port-gellhorn",
-      "vice-city",
-    ]);
-    expect(evidence).toContain("Explore the region");
-    expect(evidence).not.toContain("data-walk-map-marker");
+  it("offers no travel into a 3D view, which this app no longer has", () => {
+    const html = renderToStaticMarkup(createElement(RegionalResearch, {}));
+    expect(html).not.toContain("view=3d");
+    expect(html).not.toContain("in 3D");
+    expect(html).not.toContain("data-walk-region");
   });
 
   it("adds source context without changing any source coordinate or introducing discovery pins", () => {
