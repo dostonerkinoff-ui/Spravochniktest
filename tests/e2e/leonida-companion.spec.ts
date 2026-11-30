@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import sharp from 'sharp';
 
 const tab = (page: Page, name: string) => page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name, exact: true });
 const placeSheet = (page: Page, name: string) => page.getByRole('dialog', { name, exact: true });
@@ -668,11 +669,14 @@ test('transport: ratings by road and off-road, a car card says where to get it, 
   await expect(card.locator('.lz-carplace')).toHaveCount(6);
 
   // The screenshot is the owner's own file: stored on the device, kept after a reload, removable.
-  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'base64');
+  // A real picture, larger than the stored size, so scaling is exercised too.
+  const png = await sharp({ create: { width: 1600, height: 900, channels: 3, background: '#ff6a00' } }).png().toBuffer();
   await card.locator('input[type="file"]').setInputFiles({ name: 'emerus.png', mimeType: 'image/png', buffer: png });
   const photo = card.getByRole('img', { name: 'Ваш скриншот: Progen Emerus' });
   await expect(photo).toBeVisible();
   expect(await photo.getAttribute('src')).toMatch(/^blob:/);
+  // Stored at no more than 1280 px on the longer side.
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1280);
   await expect(card.getByRole('link', { name: 'Фото в интернете' })).toHaveAttribute('href', /google\.com\/search\?tbm=isch&q=GTA%206%20Progen%20Emerus/);
   await expect(card).toContainText('Чужие снимки в приложение не встроены');
 

@@ -39,9 +39,23 @@ function run<T>(mode: IDBTransactionMode, work: (store: IDBObjectStore) => IDBRe
 
 export const isPhotoKey = (key: string) => SAFE_KEY.test(key);
 
+/**
+ * A picture is kept as raw bytes with its type. Safari cannot store a Blob in IndexedDB in a
+ * private window, so the Blob is rebuilt when the picture is read.
+ */
+interface StoredPhoto {
+  type: string;
+  data: ArrayBuffer;
+}
+
+const isStored = (value: unknown): value is StoredPhoto =>
+  typeof value === 'object' && value !== null && typeof (value as StoredPhoto).type === 'string' && (value as StoredPhoto).data instanceof ArrayBuffer;
+
 export function loadPhoto(key: string): Promise<Blob | null> {
   if (!isPhotoKey(key)) return Promise.resolve(null);
-  return run<unknown>('readonly', (store) => store.get(key)).then((value) => (value instanceof Blob ? value : null));
+  return run<unknown>('readonly', (store) => store.get(key)).then((value) =>
+    isStored(value) && value.type.startsWith('image/') ? new Blob([value.data], { type: value.type }) : null,
+  );
 }
 
 export function removePhoto(key: string): Promise<void> {
@@ -55,20 +69,47 @@ export function fitSize(width: number, height: number, max = MAX_SIDE): { width:
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
 }
 
+/** Reads the picture into something a canvas can draw; older Safari has no createImageBitmap for files. */
+async function decode(file: Blob): Promise<{ source: CanvasImageSource; width: number; height: number; done: () => void }> {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bitmap = await createImageBitmap(file);
+      return { source: bitmap, width: bitmap.width, height: bitmap.height, done: () => bitmap.close() };
+    } catch {
+      /* Fall through to the image element. */
+    }
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.decoding = 'async';
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('Could not read the picture'));
+      image.src = url;
+    });
+    return { source: image, width: image.naturalWidth, height: image.naturalHeight, done: () => URL.revokeObjectURL(url) };
+  } catch (error) {
+    URL.revokeObjectURL(url);
+    throw error;
+  }
+}
+
 /** Scales the picture down, stores it as JPEG and returns what was stored. */
 export async function savePhoto(key: string, file: Blob): Promise<Blob> {
   if (!isPhotoKey(key)) throw new Error('Bad photo key');
   if (!file.type.startsWith('image/')) throw new Error('Not an image');
-  const bitmap = await createImageBitmap(file);
-  const size = fitSize(bitmap.width, bitmap.height);
+  const picture = await decode(file);
+  const size = fitSize(picture.width, picture.height);
   const canvas = document.createElement('canvas');
   canvas.width = size.width;
   canvas.height = size.height;
-  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, size.width, size.height);
-  bitmap.close();
+  canvas.getContext('2d')!.drawImage(picture.source, 0, 0, size.width, size.height);
+  picture.done();
   const stored = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Could not encode the picture'))), 'image/jpeg', 0.85),
   );
-  await run('readwrite', (store) => store.put(stored, key));
+  const record: StoredPhoto = { type: stored.type || 'image/jpeg', data: await stored.arrayBuffer() };
+  await run('readwrite', (store) => store.put(record, key));
   return stored;
 }
