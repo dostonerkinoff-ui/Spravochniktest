@@ -1852,3 +1852,27 @@
     transform: none;
   }
 }
+
+/* Mission card: where two walkthroughs describe a step differently. Both versions are kept. */
+.lz-differs {
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, #ffc04d 45%, var(--line));
+  background: color-mix(in srgb, #ffc04d 8%, transparent);
+  padding: 12px 14px;
+}
+.lz-differs h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffd27a;
+}
+.lz-differs ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.45;
+}

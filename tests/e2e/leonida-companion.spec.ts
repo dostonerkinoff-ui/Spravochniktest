@@ -503,9 +503,40 @@ test('collections and side missions open the right places', async ({ page }) => 
   await page.getByRole('button', { name: 'Связанные места на карте' }).click();
   await expect(page.locator('.atlas-map-caption')).toContainText(/20 объект/);
 
-  // A single-guide mission says so.
+  // A mission compared only with a compilation says so, and does not claim to be checked.
   await tab(page, 'Миссии').click();
   await page.getByRole('button', { name: 'Показать главу 5' }).click();
   await page.getByRole('button', { name: /Doggie Bag/ }).click();
+  await expect(page.getByText('Одно руководство, сравнено со сводным')).toBeVisible();
+  await expect(page.getByText('Шаги сверены по двум руководствам')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Сравнено с The Click' })).toHaveAttribute('href', 'https://www.theclick.gg/gta-6-doggie-bag-walkthrough/');
+  await page.getByRole('button', { name: 'Показать прохождение' }).click();
+  await expect(page.getByText(/независимой проверкой это не считается/)).toBeVisible();
+});
+
+test('mission cards show what the second guide confirmed and where guides disagree', async ({ page }) => {
+  await open(page, '/#missions');
+  await page.getByRole('button', { name: 'Показать главу 3' }).click();
+  // Checked against an independent second guide: both versions are kept where they differ.
+  await page.getByRole('button', { name: /Caught Slipping/ }).click();
+  await expect(page.getByText('Шаги сверены по двум руководствам')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Сверено с VGC' })).toHaveAttribute('href', /videogameschronicle\.com\/guide\/gta-6-caught-slipping-walkthrough\/$/);
+  await expect(page.getByText('Где руководства расходятся')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать прохождение' }).click();
+  await expect(page.getByRole('heading', { name: 'Где руководства расходятся' })).toBeVisible();
+  await expect(page.getByText(/у PowerPyx первого вора догоняет Джейсон.*у VGC первую погоню ведёт Люсия/)).toBeVisible();
+
+  // A mission whose second guide could not be opened stays "not verified" and says why.
+  await page.getByRole('button', { name: 'Назад' }).first().click();
+  await page.getByRole('button', { name: 'Показать главу 4' }).click();
+  await page.getByRole('button', { name: /Watch It/ }).click();
   await expect(page.getByText('Шаги из одного руководства, не проверено')).toBeVisible();
+  await page.getByRole('button', { name: 'Показать прохождение' }).click();
+  await expect(page.getByText(/Второе \(The Click\) существует, но его страница не открылась/)).toBeVisible();
+
+  // Sunset carries the point-of-no-return warning that two guides give.
+  await page.getByRole('button', { name: 'Назад' }).first().click();
+  await page.getByRole('button', { name: /Sunset/ }).click();
+  await page.getByRole('button', { name: 'Показать прохождение' }).click();
+  await expect(page.getByText(/Точка невозврата четвёртой главы по VGC и The Click/)).toBeVisible();
 });

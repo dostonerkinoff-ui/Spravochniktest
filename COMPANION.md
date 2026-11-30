@@ -207,6 +207,36 @@ the choice or time limit of single optional tasks. `ADDENDA` adds later tips to 
 name without replacing earlier ones. "Blood Sweat and Gear" is one of the in-between rows of
 chapter 4: GTABase and PowerPyx count it as a story mission, KeenGamer's 91 do not.
 
+## Cross-check of mission steps (30 November 2026)
+
+Before this check, 58 of the 91 missions had steps from one guide. Each was compared with a
+second walkthrough; `src/companion/guide/crosscheck.ts` holds the result per mission, and
+`withSteps` in `missions.ts` applies it last.
+
+- **Second guides.** VGC (Video Games Chronicle) writes each page from its own playthrough and
+  covers chapters 1 to 3 and the first two missions of chapter 4: agreement with it counts as an
+  independent check. The Click covers chapters 3 to 5, but it is a compilation (its pages lean
+  on PowerPyx's mission index and use stock images), so agreement with it is recorded as
+  "compared" and never as a check. GTABase mission pages say their walkthroughs are "coming
+  soon"; giga.de and Beebom have steps for the first chapters only.
+- **Levels** (`Mission.detail`, computed by `detailOf`): `full` = two independent guides (58
+  missions), `compared` = one independent guide plus the compilation (23), `single` = one guide
+  (10), `brief` = objective only (0). Nine of the ten single missions have a page at The Click
+  that returned an error on the day of the check (`UNREAD`); Taking Liberties has no second page.
+- **What changed.** Steps were rewritten in this app's own words where the second guide added
+  or corrected something. Two steps that this app had wrong, not the guides, were fixed:
+  in Starting From Zero the hard drive comes from Andrea and the statue from Big House Storage,
+  and in Protective Custody Lucia is in the police transport, not in a cell. Dubious Provenance
+  had only its first part and now has all three.
+- **Disagreements** are kept with both versions in `Mission.differs` and shown on the card:
+  who chases which thief in Caught Slipping, which train carriage in Crosstown Traffic, how to
+  get the sneakers in Ride or Die, when Bricked Up and Power Play unlock, the name of Monty's
+  pistol, the watch in Dubious Provenance, and others.
+- **Point of no return in chapter 4.** Earlier sources named VCIA Takedown; VGC's chapter page
+  and The Click name Sunset. Both missions carry the mark, and both say which guides say what.
+- Fetching followed the usual rule: pages were read one at a time through search results, and
+  pages that refused to load were left unread and reported as such.
+
 ## Game map tiles and the community layer (GTADB)
 
 `node scripts/sync-leonida-gtadb.mjs path/to/gtadb.org` copies two things from a local

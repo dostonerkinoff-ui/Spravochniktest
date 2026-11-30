@@ -48,6 +48,15 @@ export interface Choice {
   note?: string;
 }
 
+/** A second walkthrough the steps of a mission were compared with. */
+export interface MissionCheck {
+  by: 'vgc' | 'click';
+  name: string;
+  url: string;
+  /** False for a compilation that leans on the same guides: its agreement is not a check. */
+  independent: boolean;
+}
+
 export interface Mission {
   /** Stable id, also used to store completion. */
   id: string;
@@ -63,11 +72,18 @@ export interface Mission {
   /** How to complete it, in order. */
   how: string[];
   /**
-   * How well the steps are checked: 'full' when two step-by-step guides describe them,
-   * 'single' when they come from one guide and could not be compared, 'brief' when only
-   * the objective is known.
+   * How well the steps are checked: 'full' when two independent step-by-step guides describe
+   * them, 'compared' when one independent guide was compared with a compilation that leans
+   * on the same sources, 'single' when they come from one guide and could not be compared,
+   * 'brief' when only the objective is known.
    */
-  detail: 'full' | 'single' | 'brief';
+  detail: 'full' | 'compared' | 'single' | 'brief';
+  /** Second guides the steps were compared with, and when a guide exists but could not be read. */
+  checks?: MissionCheck[];
+  /** Where the guides disagree: both versions, with their names. */
+  differs?: string[];
+  /** A second guide that exists but could not be opened on the day of the check. */
+  unread?: string;
   /** The one guide page the steps were taken from, for 'single' missions. */
   link?: string;
   /** What happens in the story. Shown only on request. */

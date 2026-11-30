@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/companion/guide';
 import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
 import { GLITCHES, GLITCH_BY_ID } from '../../src/companion/guide/glitches';
-import { ADDENDA, CHAPTERS, ENDINGS, MISSIONS, missionKey } from '../../src/companion/guide/missions';
+import { CROSSCHECK, UNREAD } from '../../src/companion/guide/crosscheck';
+import { ADDENDA, CHAPTERS, ENDINGS, MISSIONS, MISSION_BY_ID, detailOf, missionKey } from '../../src/companion/guide/missions';
 import { SIDE_LINES } from '../../src/companion/guide/side';
 import { GUIDE_SOURCES, guideSource } from '../../src/companion/guide/sources';
 import { TROPHIES, trophyKey } from '../../src/companion/guide/trophies';
@@ -49,19 +50,57 @@ describe('missions', () => {
     }
   });
 
-  it('claims checked steps only where two step-by-step guides were read', () => {
-    const guidesOf = (item: (typeof MISSIONS)[number]) => new Set([...item.src.filter((id) => /^(zero1|fex|click)/.test(id)).map((id) => id.replace(/-\d$/, '')), ...(item.link ? ['powerpyx'] : [])]).size;
+  it('claims checked steps only where two independent step-by-step guides were read', () => {
+    // Independent: written from the guide's own playthrough. The Click is a compilation and never counts as a check.
+    const independent = (item: (typeof MISSIONS)[number]) => new Set([...item.src.filter((id) => /^(?:zero1-\d|fex-\d|vgc)$/.test(id)).map((id) => id.replace(/-\d$/, '')), ...(item.link ? ['powerpyx'] : [])]).size;
     for (const item of MISSIONS) {
-      const guides = guidesOf(item);
-      expect(item.detail, item.name).toBe(guides >= 2 ? 'full' : guides === 1 ? 'single' : 'brief');
+      const guides = independent(item);
+      const compiled = item.src.includes('click');
+      expect(item.detail, item.name).toBe(guides >= 2 ? 'full' : guides === 1 && compiled ? 'compared' : guides + (compiled ? 1 : 0) >= 1 ? 'single' : 'brief');
+      expect(detailOf(item), item.name).toBe(item.detail);
       if (item.link) expect(item.link).toMatch(/^https:\/\/www\.powerpyx\.com\/gta-6-[a-z0-9-]+-walkthrough\/$/);
     }
-    // Every mission now has steps; the ones from a single guide say so.
+    // Every mission has steps. After the cross-check of 30 November 2026: 58 checked by two independent guides,
+    // 23 compared with a compilation only, 10 still from one guide.
     expect(MISSIONS.filter((item) => item.detail === 'brief')).toHaveLength(0);
-    expect(MISSIONS.filter((item) => item.detail === 'full')).toHaveLength(33);
-    expect(MISSIONS.filter((item) => item.detail === 'single')).toHaveLength(58);
+    expect(MISSIONS.filter((item) => item.detail === 'full')).toHaveLength(58);
+    expect(MISSIONS.filter((item) => item.detail === 'compared')).toHaveLength(23);
+    expect(MISSIONS.filter((item) => item.detail === 'single')).toHaveLength(10);
     expect(MISSIONS.filter((item) => item.link)).toHaveLength(43);
     for (const item of MISSIONS.filter((mission) => mission.ch <= 2 && mission.detail === 'full')) expect(item.how.length, item.name).toBeGreaterThanOrEqual(2);
+  });
+
+  it('records what the comparison with second guides found', () => {
+    const ids = new Set(MISSIONS.map((item) => item.id));
+    for (const [id, checks] of Object.entries(CROSSCHECK)) {
+      expect(ids.has(id), id).toBe(true);
+      for (const check of checks) {
+        // VGC plays the game itself; The Click compiles, so its agreement is not a check.
+        expect(check.independent, id).toBe(check.by === 'vgc');
+        expect(check.url, id).toMatch(check.by === 'vgc' ? /^https:\/\/www\.videogameschronicle\.com\/guide\/gta-6-[a-z0-9-]+\/$/ : /^https:\/\/www\.theclick\.gg\/gta-6-[a-z0-9-]+-walkthrough\/$/);
+        for (const line of [...(check.how ?? []), ...(check.tips ?? []), ...(check.differs ?? [])]) expect(line.length, `${id}: ${line}`).toBeGreaterThan(15);
+      }
+    }
+    for (const id of Object.keys(UNREAD)) {
+      expect(ids.has(id), id).toBe(true);
+      expect(CROSSCHECK[id], id).toBeUndefined();
+      expect(MISSION_BY_ID.get(id)!.detail, id).toBe('single');
+    }
+    // A compared mission always names the compilation it was compared with.
+    for (const item of MISSIONS.filter((mission) => mission.detail === 'compared')) expect(item.checks?.some((check) => !check.independent), item.name).toBe(true);
+    // Disagreements keep both versions and name the guides.
+    const differing = MISSIONS.filter((item) => item.differs?.length);
+    expect(differing.length).toBeGreaterThanOrEqual(8);
+    for (const item of differing) for (const line of item.differs!) expect(line, item.name).toMatch(/PowerPyx|VGC|The Click|руководств/);
+
+    // Two steps that this app had wrong, which the comparison caught: both guides agree on them.
+    const zero = MISSION_BY_ID.get('starting-from-zero')!;
+    expect(zero.how.join(' ')).toMatch(/Андреа.*жёсткий диск/);
+    expect(zero.how.join(' ')).toMatch(/статуэтку в Big House Storage/);
+    expect(MISSION_BY_ID.get('protective-custody')!.how.join(' ')).toContain('в полицейском фургоне');
+    expect(MISSION_BY_ID.get('another-life')!.how.join(' ')).toContain('Томаса');
+    // A mission that had only its first part described now has all three.
+    expect(MISSION_BY_ID.get('dubious-provenance')!.how.filter((line) => line.startsWith('Часть'))).toHaveLength(3);
   });
 
   it('describes every choice with outcomes, a confirmation level and sources', () => {
@@ -82,8 +121,11 @@ describe('missions', () => {
   });
 
   it('marks the points of no return', () => {
-    // Three close a chapter; the last one is the commitment before the finale, added from a later cross-check.
-    expect(MISSIONS.filter((item) => item.noReturn).map((item) => item.name)).toEqual(['Tourist Trap', 'Checking Out', 'VCIA Takedown', 'Protective Custody']);
+    // Three close a chapter; Protective Custody is the commitment before the finale. For chapter 4 the guides
+    // disagree: some name VCIA Takedown, VGC and The Click name Sunset, so both carry the mark and say so.
+    expect(MISSIONS.filter((item) => item.noReturn).map((item) => item.name)).toEqual(['Tourist Trap', 'Checking Out', 'VCIA Takedown', 'Sunset', 'Protective Custody']);
+    expect(MISSION_BY_ID.get('vcia-takedown')!.tips!.join(' ')).toContain('Sunset');
+    expect(MISSION_BY_ID.get('sunset')!.tips!.join(' ')).toContain('Точка невозврата');
   });
 
   it('adds later notes without dropping what a mission already said', () => {

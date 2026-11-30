@@ -300,8 +300,8 @@ function MissionList() {
         <ConfLegend only={['multi', 'single', 'disputed', 'community']} />
         <p className="lz-sub" style={{ marginTop: 12 }}>
           {L(
-            'Rockstar не публикует прохождений, поэтому пометки «Официально» у миссий нет. Названия и порядок сверены по трём спискам. Шаги первых двух глав сверены по двум руководствам; у остальных миссий шаги взяты из одного руководства и помечены жёлтым «не проверено». Значки в списке: дверь означает точку невозврата, развилка означает выбор с последствиями.',
-            'Rockstar publishes no walkthroughs, so missions carry no "Official" label. Names and order were checked against three lists. Steps of the first two chapters were checked against two guides; for the other missions they come from one guide and carry a yellow "not verified" label. In the list, a door marks a point of no return and a fork marks a choice with consequences.',
+            'Rockstar не публикует прохождений, поэтому пометки «Официально» у миссий нет. Названия и порядок сверены по трём спискам. Шаги сверены 30 ноября 2026 года. Зелёная пометка: шаги совпали в двух независимых руководствах. Голубая: руководство одно, со вторым, сводным, оно сходится, но независимой проверкой это не считается. Жёлтая «не проверено»: руководство одно. Где руководства расходятся, в карточке приведены обе версии. Значки в списке: дверь означает точку невозврата, развилка означает выбор с последствиями.',
+            'Rockstar publishes no walkthroughs, so missions carry no "Official" label. Names and order were checked against three lists. Steps were compared on 30 November 2026. Green: the steps match in two independent guides. Blue: one guide, and a second, compiled one agrees, which does not count as an independent check. Yellow "not verified": one guide only. Where the guides disagree, the card gives both versions. In the list, a door marks a point of no return and a fork marks a choice with consequences.',
           )}
         </p>
       </div>
@@ -314,6 +314,7 @@ function MissionPage({ mission }: { mission: Mission }) {
   const L = useL();
   const level = useCompanion((state) => state.settings.spoilerLevel);
   const done = useCompanion((state) => Boolean(state.found[missionKey(mission.id)]));
+  const compiledName = mission.checks?.find((check) => !check.independent)?.name ?? 'The Click';
   const chapter = CHAPTERS[mission.ch - 1]!;
   const previous = MISSIONS[mission.n - 2];
   const following = MISSIONS[mission.n];
@@ -358,12 +359,38 @@ function MissionPage({ mission }: { mission: Mission }) {
       <Reveal id={`how:${mission.id}`} auto={level >= 1} hint={L('Шаги называют места и противников миссии.', 'The steps name the places and enemies of the mission.')} label={L('Показать прохождение', 'Show the walkthrough')} icon="list-check">
         <div className="lz-panel is-pad" style={{ display: 'grid', gap: 16 }}>
           <Steps items={mission.how} />
+          {mission.differs?.length ? (
+            <div className="lz-differs">
+              <h3>
+                <Icon name="arrows-diff" size={17} />
+                {L('Где руководства расходятся', 'Where the guides disagree')}
+              </h3>
+              <ul>
+                {mission.differs.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {mission.detail === 'compared' ? (
+            <Note info>
+              {L(
+                `Шаги взяты из одного руководства и сравнены со вторым, ${compiledName}: расхождений в ходе миссии нет. Но ${compiledName} — сводное руководство, оно опирается на те же списки миссий, поэтому независимой проверкой это не считается.`,
+                `The steps come from one guide and were compared with a second one, ${compiledName}: the flow of the mission matches. But ${compiledName} is a compilation that leans on the same mission lists, so this does not count as an independent check.`,
+              )}
+            </Note>
+          ) : null}
           {mission.detail === 'single' ? (
             <Note>
-              {L(
-                'Не проверено: шаги взяты из одного руководства, сверить их пока не с чем. Если в игре что-то идёт иначе, верьте подсказкам на экране.',
-                'Not verified: these steps come from one guide and could not be compared with another. If the game differs, trust the on-screen prompts.',
-              )}
+              {mission.unread
+                ? L(
+                    `Не проверено: шаги взяты из одного руководства. Второе (${mission.unread}) существует, но его страница не открылась в день сверки, ${CHECKED_RU}. Если в игре что-то идёт иначе, верьте подсказкам на экране.`,
+                    `Not verified: these steps come from one guide. A second one (${mission.unread}) exists, but its page could not be opened on the day of the check, ${CHECKED_EN}. If the game differs, trust the on-screen prompts.`,
+                  )
+                : L(
+                    'Не проверено: шаги взяты из одного руководства, сверить их пока не с чем. Если в игре что-то идёт иначе, верьте подсказкам на экране.',
+                    'Not verified: these steps come from one guide and could not be compared with another. If the game differs, trust the on-screen prompts.',
+                  )}
             </Note>
           ) : null}
           {mission.detail === 'brief' ? (
@@ -432,12 +459,20 @@ function MissionPage({ mission }: { mission: Mission }) {
 
       <div style={{ marginTop: 22 }}>
         <SourceLinks ids={[...mission.src, ...choiceSources]} />
-        {mission.link ? (
+        {mission.link || mission.checks?.length ? (
           <div className="lz-srcs" style={{ marginTop: 6 }}>
-            <a href={mission.link} target="_blank" rel="noopener noreferrer">
-              <Icon name="external-link" size={13} />
-              {L('Разбор этой миссии в источнике', 'This mission in the source')}
-            </a>
+            {mission.link ? (
+              <a href={mission.link} target="_blank" rel="noopener noreferrer">
+                <Icon name="external-link" size={13} />
+                {L('Разбор этой миссии в источнике', 'This mission in the source')}
+              </a>
+            ) : null}
+            {mission.checks?.map((check) => (
+              <a key={check.url} href={check.url} target="_blank" rel="noopener noreferrer">
+                <Icon name="external-link" size={13} />
+                {check.independent ? L(`Сверено с ${check.name}`, `Checked against ${check.name}`) : L(`Сравнено с ${check.name}`, `Compared with ${check.name}`)}
+              </a>
+            ))}
           </div>
         ) : null}
       </div>
@@ -456,8 +491,13 @@ function MissionPage({ mission }: { mission: Mission }) {
   );
 }
 
+/** The day the steps were compared with second guides, as shown to the reader. */
+const CHECKED_RU = '30 ноября 2026 года';
+const CHECKED_EN = '30 November 2026';
+
 const DETAIL: Record<Mission['detail'], { color: string; icon: IconName; ru: string; en: string }> = {
   full: { color: '#5fe0c2', icon: 'list-check', ru: 'Шаги сверены по двум руководствам', en: 'Steps checked against two guides' },
+  compared: { color: '#8fc7ff', icon: 'scale', ru: 'Одно руководство, сравнено со сводным', en: 'One guide, compared with a compilation' },
   single: { color: '#ffc04d', icon: 'alert-triangle', ru: 'Шаги из одного руководства, не проверено', en: 'Steps from one guide, not verified' },
   brief: { color: '#b1c6ce', icon: 'info-circle', ru: 'Известна только цель', en: 'Only the objective is known' },
 };

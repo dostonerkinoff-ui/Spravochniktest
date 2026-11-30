@@ -1,3 +1,4 @@
+import { CROSSCHECK, UNREAD } from './crosscheck';
 import type { Chapter, Choice, Ending, Mission, Playable, SourceId } from './types';
 
 const slug = (name: string) =>
@@ -27,11 +28,23 @@ function mission(
   return { id: slug(name), n: order, ch, name, who, goal, how, detail: 'brief', spoiler, src: [...LIST, ...src, ...STORY], ...extra };
 }
 
-/** Step-by-step guides behind a mission. Two or more means the steps could be compared. */
-function stepGuides(item: Mission): number {
-  const guides = new Set(item.src.filter((id) => /^(zero1|fex|click)/.test(id)).map((id) => id.replace(/-\d$/, '')));
+/**
+ * Step-by-step guides behind a mission. `independent` counts guides written from their own
+ * playthrough (Zero1, Fextralife, PowerPyx, VGC); `compiled` says whether The Click, a
+ * compilation that leans on the same mission lists, also describes the mission.
+ */
+function stepGuides(item: Mission): { independent: number; compiled: boolean } {
+  const guides = new Set(item.src.filter((id) => /^(?:zero1-\d|fex-\d|vgc)$/.test(id)).map((id) => id.replace(/-\d$/, '')));
   if (item.link) guides.add('powerpyx');
-  return guides.size;
+  return { independent: guides.size, compiled: item.src.includes('click') };
+}
+
+/** How well the steps are checked, from the guides that describe them. */
+export function detailOf(item: Mission): Mission['detail'] {
+  const { independent, compiled } = stepGuides(item);
+  if (independent >= 2) return 'full';
+  if (independent === 1 && compiled) return 'compared';
+  return independent + (compiled ? 1 : 0) >= 1 ? 'single' : 'brief';
 }
 
 const choice = (q: string, opts: [string, string][], conf: Choice['conf'], src: SourceId[], best?: string, note?: string): Choice => ({
@@ -125,7 +138,7 @@ export const CHAPTERS: Chapter[] = [
       'Buddy?': 'Выбор в конце: помочь полиции и получить $5 000 или дать Kyle победить.',
       'Mall Rats': 'Проходится в одиночку.',
     },
-    before: ['Гонку Race Against Yago проходите сразу, как появится маркер с песочными часами: она пропускаемая.', 'Перед The Cartel Heist сохранитесь вручную: итог ограбления зависит от того, сработает ли тревога и сколько вы вынесете.'],
+    before: ['Гонку Race Against Yago проходите сразу, как появится маркер с песочными часами: она пропускаемая.', 'The Cartel Heist закрывает главу: по VGC, после неё часть заданий надолго недоступна, так что необязательное лучше закончить заранее.', 'Перед The Cartel Heist сохранитесь вручную: итог ограбления зависит от того, сработает ли тревога и сколько вы вынесете.'],
   },
   {
     n: 4,
@@ -151,7 +164,7 @@ export const CHAPTERS: Chapter[] = [
       'Bad Driver!': 'Выбор: убить Felipe и получить $20 000 или пощадить и забрать его машину. Пропадает, когда начинается Power Play.',
       "Attend Eddie Acosta's Party": 'Выбор: заплатить $50 000 за крипто-NFT или отказаться. По одному источнику, вложенные деньги пропадают.',
     },
-    before: ['VCIA Takedown — ограбление аэропорта и точка невозврата: сначала закончите подготовительные миссии.', 'That’s Where The Money Is… открывает ограбления крупных банковских хранилищ.'],
+    before: ['VCIA Takedown — ограбление аэропорта: сначала закончите подготовительные миссии. Часть руководств называет точкой невозврата его, VGC и The Click — следующую за ним миссию Sunset. Надёжнее закончить побочное и сохраниться вручную до VCIA Takedown.', 'До Sunset пройдите пропускаемое This Is a Free Call From…: после неё начинается пятая глава.', 'That’s Where The Money Is… открывает ограбления крупных банковских хранилищ.'],
   },
   {
     n: 5,
@@ -263,7 +276,7 @@ const BASE: Mission[] = [
   mission(4, 'Delivery Method', 'J', 'Работа под прикрытием.', ['Проникните под прикрытием и выполните задание по подготовке ограбления.'], 'Джейсон взламывает сеть транспортной безопасности, чтобы пропуск Люсии сработал в аэропорту.', []),
   mission(4, 'Team Building', 'L', 'Проявить себя перед Корделлом.', ['Отправляйтесь с командой Корделла и выполните их задание.'], 'Подпольный бойцовский клуб и напряжённая встреча с Раулем: легенда Люсии уцелела.', []),
   mission(4, 'Fully Catered', 'JL', 'Угнать машину для ограбления.', ['Угоните кейтеринговый грузовик аэропорта.'], 'По дороге Рауль говорит Джейсону, что Томасу, возможно, лучше без него.', []),
-  mission(4, 'VCIA Takedown', 'JL', 'Ограбление аэропорта.', ['Начните операцию, когда подготовка закончена и снаряжение собрано.', 'Выполняйте цели по ходу; в миссии два решения, влияющих на профиль и ход событий.'], 'Команда Рауля обманывает людей Корделла. Карим погибает, а Рауль с Люсией сажают самолёт в залив.', ['keen-weap'], { noReturn: true, trophy: 'Hi-Jacked', tips: ['Точка невозврата.', 'В миссии можно получить уникальный пулемёт Francisco’s LMG 6.'], choices: [choice('Как объяснить менеджеру тёплое вино', [['«Перезрелый виноград»', 'Менеджер ничего не подозревает.'], ['«Старый термин»', 'Менеджер настораживается, выручает Нейт.']], 'single', ['gr-choices'], '«Перезрелый виноград»'), choice('Омар', [['Пощадить', 'Профиль улучшается.'], ['Казнить', 'Профиль ухудшается.']], 'multi', ['gr-choices', 'ppx'], 'Пощадить')] }),
+  mission(4, 'VCIA Takedown', 'JL', 'Ограбление аэропорта.', ['Начните операцию, когда подготовка закончена и снаряжение собрано.', 'Выполняйте цели по ходу; в миссии два решения, влияющих на профиль и ход событий.'], 'Команда Рауля обманывает людей Корделла. Карим погибает, а Рауль с Люсией сажают самолёт в залив.', ['keen-weap'], { noReturn: true, trophy: 'Hi-Jacked', tips: ['Точка невозврата по части руководств; VGC и The Click называют ею следующую миссию, Sunset. Сохранитесь вручную до начала.', 'В миссии можно получить уникальный пулемёт Francisco’s LMG 6.'], choices: [choice('Как объяснить менеджеру тёплое вино', [['«Перезрелый виноград»', 'Менеджер ничего не подозревает.'], ['«Старый термин»', 'Менеджер настораживается, выручает Нейт.']], 'single', ['gr-choices'], '«Перезрелый виноград»'), choice('Омар', [['Пощадить', 'Профиль улучшается.'], ['Казнить', 'Профиль ухудшается.']], 'multi', ['gr-choices', 'ppx'], 'Пощадить')] }),
   mission(4, 'Sunset', 'JL', 'Искать ответы после ограбления.', ['Отправляйтесь к Раулю и разберитесь, что произошло.', 'Уйдите от полиции.'], 'Рауля находят замученным на его плавучем доме: его предала Валентина.', [], { choices: [choice('Рауль просит прекратить его мучения', [['Отказаться', 'Стреляет напарник.'], ['Выстрелить', 'Вы сами избавляете его от мучений.']], 'single', ['gr-choices'])] }),
   mission(4, 'Starting From Zero', 'JL', 'Вернуть диск, оставшись без денег.', ['Заберите диск и статуэтку.', 'Пройдите встречу, к которой приводит Маттиа.'], 'Счета заморожены, их ищет полиция. Маттиа приводит их к судовому магнату Джорджио Галло.', [], { trophy: 'Top Of The World, Ma', choices: [choice('Пистолет на встрече', [['Не стрелять ни в кого', 'Очки сдержанности, профиль улучшается.'], ['Выстрелить в Маттиа или Джорджио', 'Пистолет не заряжен, никто не гибнет; Джорджио называет Джейсона сумасшедшим.']], 'multi', ['gr-choices', 'ppx'], 'Не стрелять ни в кого')] }),
 
@@ -333,14 +346,14 @@ const SINGLE: Record<string, Single> = {
   'fully-catered': { page: 'fully-catered-steal-a-catering-truck', how: ['В аэропорту VCIA проберитесь на крышу, спрыгните рядом со средним грузовиком Plane & Simple и откройте его отмычкой Slim Jim.', 'Отгоните грузовик на точку в Rockridge.', 'В комнате планирования разложите с Раулем фальшивые деньги по сумкам.'] },
   'vcia-takedown': { page: 'vcia-takedown', how: ['Идите за Нейтом, затем за Дженис в туалет аэропорта и вырубите её.', 'За пять минут доберитесь до сетевого терминала на крыше, в огороженной зоне.', 'В хранилище откройте ящик с вином, вырубите менеджера и откройте решётки.', 'Вырубите Омара и спрячьте его в отмеченном контейнере.', 'Загрузите сумки в самолёт, догоните грузовик и осмотрите место аварии.', 'Найдите Рауля в самолёте, прикройте Андреа и садитесь в фургон.'], reward: '$250 000', tips: ['Пулемёт Francisco’s LMG 6 лежит на земле во время обороны в аэропорту.', 'Омара достаточно ранить в ногу или вырубить: за это дают бонус к профилю Professional.'] },
   sunset: { page: 'sunset-stop-by-the-front-desk', how: ['Езжайте к пристани на южной стороне Vice Beach.', 'Войдите в плавучий дом Рауля и найдите его.', 'Пробейтесь через полицию к дальнему концу причала и садитесь в лодку.', 'Отстреливайтесь, пока напарник ведёт лодку, до выхода из зоны.'] },
-  'starting-from-zero': { page: 'starting-from-zero', how: ['Доберитесь до Aqua Stadium и найдите Андреа на юго-западной трибуне.', 'Угоните машину и заберите жёсткий диск в Big House Storage.', 'Идите за хостес и поднимитесь на лифте на террасу.', 'Пройдите за Джорджио, затем за Дарданом в спальню.'] },
+  'starting-from-zero': { page: 'starting-from-zero', how: ['Доберитесь до Aqua Stadium и найдите Андреа на юго-западной трибуне.', 'Заберите жёсткий диск у Андреа, затем угоните машину и возьмите статуэтку в Big House Storage.', 'Идите за хостес и поднимитесь на лифте на террасу.', 'Пройдите за Джорджио, затем за Дарданом в спальню.'] },
 
   'bird-in-the-hand': { page: 'bird-in-the-hand', how: ['Переоденьтесь у гардероба в пентхаусе и встретьтесь с Джорджио в спортзале.', 'Долетите до базы береговой охраны и осмотрите её за Люсию.', 'Летите к мосту, встретьтесь с Кевином и прыгните с парашютом на лодку.', 'Проберитесь через военную базу: перережьте решётку и дойдите до люка на крыше ангара.', 'Откройте ворота ангара, сдержите солдат, садитесь в вертолёт и уничтожьте ракетами оба истребителя.'], tips: ['Если дойти до люка незамеченным, дают бонус к профилю Professional.'] },
   'taking-liberties': { page: 'taking-liberties', how: ['Вернитесь в пентхаус Джорджио после Bird in the Hand.', 'Пройдите в отмеченную комнату у спортзала и встретьтесь с Джорджио в спа.', 'Идите за ним в кабинет и досмотрите сцену.'] },
   'vc-baby': { page: 'vc-baby-talk-to-mattia', how: ['Идите за Маттиа к лифту и согласитесь помочь.', 'Подождите, пока Люсия отвлечёт Дардана и бросит его телефон в бассейн.', 'Заберите брелок Дардана с дивана.', 'Вернитесь к Маттиа, спуститесь на автомобильном лифте в гараж и выберите машину.', 'Довезите Маттиа до больницы на северо-востоке быстрее чем за четыре минуты.'], tips: ['Если отказаться, миссия сразу заканчивается.'] },
   'doggie-bag': { page: 'doggie-bag-meet-vinny', how: ['За Люсию проберитесь на судно через открытый гараж.', 'Поднимитесь на лифте на верхнюю палубу.', 'Найдите Рокко у бассейна и дайте ему печенье со снотворным.', 'Когда он уснёт, возьмите его и идите к площадке на юго-востоке.', 'Садитесь в вертолёт.'] },
   'operation-savage-glory': { page: 'operation-savage-glory', how: ['Встретьтесь с Винни в пентхаусе, доплывите до моста и заложите взрывчатку на опорах.', 'За Джейсона прикройте судно из снайперской винтовки, идите за Рокко, заминируйте контейнеры и подорвите их с вертолёта.', 'Поднимите мост, сломайте пульт, нырните, заминируйте лодки и просверлите решётку тоннеля.', 'Войдите в офисы береговой охраны и откройте рольставни.', 'Долетите до базы, защитите груз, прицепите трос и уходите.'], reward: '$50 000' },
-  'protective-custody': { page: 'protective-custody', how: ['В пентхаусе трижды отбейте шар-восьмёрку от бортов, затем сядьте на скамейку на точке в Panos Plaza.', 'В камере Люсия освобождается и снимает наручники: уберите охрану.', 'В участке забаррикадируйте дверь шкафчиком, поднимитесь наверх и перелезьте через перила.', 'У оружейной держите оборону участка, затем пробейтесь к складу.', 'Переживите штурм спецназа и доберитесь до Джейсона через дворы.', 'Зачистите отмеченных врагов у склада и одолейте Мендеса.'], tips: ['У Эйба игра спросит подтверждение: «Отложить» оставляет вас в свободной игре.'] },
+  'protective-custody': { page: 'protective-custody', how: ['В пентхаусе трижды отбейте шар-восьмёрку от бортов, затем сядьте на скамейку на точке в Panos Plaza.', 'Люсия заперта в полицейском фургоне: освободитесь и уберите охрану.', 'В участке забаррикадируйте дверь шкафчиком, поднимитесь наверх и перелезьте через перила.', 'У оружейной держите оборону участка, затем пробейтесь к складу.', 'Переживите штурм спецназа и доберитесь до Джейсона через дворы.', 'Зачистите отмеченных врагов у склада и одолейте Мендеса.'], tips: ['У Эйба игра спросит подтверждение: «Отложить» оставляет вас в свободной игре.'] },
   'the-end-of-the-road': { page: 'the-end-of-the-road', how: ['Выберите оружие в ангаре Брайана.', 'Держите оборону в пентхаусе и отвлеките вертолёт.', 'Дойдите до кабинета Джорджио и заберите жёсткий диск.', 'Выручите Люсию в гараже.', 'Уйдите от вертолёта на машине и доедьте до лифта.', 'Езжайте к дому Кэла, затем на Fleming Key.'], reward: 'Открывается список 100%' },
 };
 
@@ -350,6 +363,8 @@ const SINGLE: Record<string, Single> = {
  * the note names both versions.
  */
 export const ADDENDA: Record<string, { tips?: string[]; noReturn?: boolean; reward?: string; src: SourceId[] }> = {
+  // VGC's chapter list names Sunset, not the airport heist before it, as the point of no return.
+  Sunset: { noReturn: true, src: ['vgc-ch4'] },
   'Daily Driver': {
     tips: ['После миссии открывается приложение Vice City Real Estate, где покупают гаражи, и достаётся бесплатный гараж Port Gellhorn Station Garage.'],
     src: ['atlas-garages'],
@@ -389,8 +404,6 @@ function withSteps(item: Mission): Mission {
     if (extra.tips) next.tips = [...(item.tips ?? []), ...extra.tips];
     if (extra.choices) next.choices = extra.replaceChoices ? extra.choices : [...(item.choices ?? []), ...extra.choices];
   }
-  const guides = stepGuides(next);
-  next.detail = guides >= 2 ? 'full' : guides === 1 ? 'single' : 'brief';
   const added = ADDENDA[item.name];
   if (added) {
     if (added.tips) next.tips = [...(next.tips ?? []), ...added.tips];
@@ -398,6 +411,20 @@ function withSteps(item: Mission): Mission {
     if (added.noReturn) next.noReturn = true;
     next.src = [...new Set([...next.src, ...added.src])];
   }
+  // The comparison with a second guide comes last: it may rewrite the steps.
+  const checks = CROSSCHECK[item.id];
+  if (checks) {
+    next.checks = checks.map(({ by, name, url, independent }) => ({ by, name, url, independent }));
+    for (const check of checks) {
+      if (check.how && check === checks.find((entry) => entry.how)) next.how = check.how;
+      if (check.reward) next.reward = check.reward;
+      if (check.tips) next.tips = [...new Set([...(next.tips ?? []), ...check.tips])];
+      if (check.differs) next.differs = [...(next.differs ?? []), ...check.differs];
+    }
+    next.src = [...new Set([...next.src, ...checks.map((check) => check.by)])];
+  }
+  if (UNREAD[item.id]) next.unread = UNREAD[item.id];
+  next.detail = detailOf(next);
   return next;
 }
 
