@@ -12,6 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pointsPath = join(root, 'public/data/leonida/points.v1.json');
 const pairsPath = join(root, 'data/sources/translations/leonida-descriptions.ru.json');
 const namesPath = join(root, 'data/sources/translations/leonida-names.ru.json');
+// Rule-made lines for proper names (scripts/build-leonida-auto-names.mjs); hand-made pairs win.
+const autoNamesPath = join(root, 'data/sources/translations/leonida-names.auto.ru.json');
 const outPath = join(root, 'public/data/leonida/descriptions.ru.v1.json');
 const dateArg = process.argv.slice(2).find((value) => value.startsWith('--date='))?.slice(7);
 
@@ -95,6 +97,27 @@ for (const [english, text] of nameSource.pairs) {
   if (Object.hasOwn(names, key)) errors.push(`name key collision: ${english}`);
   names[key] = text;
 }
+// Proper names the hand-made list leaves alone get a rule-made Russian line.
+const autoSource = JSON.parse(await readFile(autoNamesPath, 'utf8'));
+if (autoSource.schema !== 'leonida-name-translations' || !Array.isArray(autoSource.pairs))
+  throw new Error('The rule-made name source has an unexpected shape.');
+let autoNames = 0;
+for (const [english, text] of autoSource.pairs) {
+  if (typeof english !== 'string' || typeof text !== 'string' || !text.trim() || text === english) {
+    errors.push(`bad rule-made name pair: ${String(english).slice(0, 60)}`);
+    continue;
+  }
+  if (!titles.has(english)) continue;
+  const key = textKey(english);
+  if (Object.hasOwn(names, key)) continue;
+  if (digitRuns(english) !== digitRuns(text)) errors.push(`numbers differ in a rule-made name: ${english} → ${text}`);
+  if (!/[А-Яа-яЁё]/.test(text)) errors.push(`rule-made name has no Russian word: ${english}`);
+  // The original must stay readable inside the line: nothing of a proper name is lost.
+  names[key] = text;
+  autoNames += 1;
+}
+const unnamed = [...titles].filter((title) => !Object.hasOwn(names, textKey(title)));
+if (unnamed.length) errors.push(`${unnamed.length} point name(s) have no Russian line, e.g. ${unnamed.slice(0, 3).join(' | ')}`);
 for (const description of [...missing].slice(0, 10)) errors.push(`no translation: ${description.slice(0, 90)}`);
 if (missing.size > 10) errors.push(`…and ${missing.size - 10} more without a translation`);
 if (errors.length) {
@@ -119,7 +142,7 @@ await writeFile(outPath, `${JSON.stringify(output)}\n`);
 console.log(
   `Wrote ${Object.keys(entries).length} Russian descriptions for ${described} described points` +
     (unused ? ` (${unused} pair(s) no longer used by the base)` : '') +
-    ` and ${Object.keys(names).length} Russian names` +
+    ` and ${Object.keys(names).length} Russian names (${autoNames} of them rule-made)` +
     (unusedNames ? ` (${unusedNames} name pair(s) no longer used)` : '') +
     '.',
 );

@@ -6,6 +6,7 @@ import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
 import { describe, nameOf, useDescriptions } from '../data/descriptions';
 import { datasetOf, kindOf, leonidaMeta } from '../data/points';
+import { categoryNote } from '../guide/category-notes';
 import { codeInfo } from '../guide/codes';
 import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
@@ -13,8 +14,9 @@ import { nearest } from '../geo/nearby';
 import { useL, useLangStore } from '../i18n';
 import { openSources, reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
 import { CodeBlock } from './guide/Codes';
-import { EventGuideBlock, RussianOnlyNote } from './guide/parts';
+import { Conf, EventGuideBlock, RussianOnlyNote, SourceLinks } from './guide/parts';
 import { Icon } from './Icon';
+import { Keys } from './Pad';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
 import { closePlace, copyCoordinates, openPlace, sharePlace, toggleFavorite } from './actions';
 
@@ -107,6 +109,7 @@ export function PointSheet() {
   const meta = leonidaMeta();
   const described = describe(place, lang, russian);
   const named = nameOf(place, lang, russianNames);
+  const note = dataset === 'leonida' ? categoryNote(kind) : null;
   const isEvent = dataset === 'leonida' && kind !== null && EVENT_CATEGORIES.includes(kind);
   const eventGuide = isEvent ? eventGuideFor(place.id) : undefined;
   const code = dataset === 'leonida' ? codeInfo({ id: place.id, title: place.title, description: place.description, kind }) : null;
@@ -125,8 +128,8 @@ export function PointSheet() {
           <div style={{ flex: 1, minWidth: 0 }}>
             <h2>{named.text}</h2>
             {named.translated ? (
-              <p className="lz-origname">
-                <span>переведено, оригинал:</span> <span lang="en">{named.original}</span>
+              <p className="lz-origname notranslate" lang="en" translate="no">
+                {named.original}
               </p>
             ) : null}
             <p className="where">
@@ -212,7 +215,14 @@ export function PointSheet() {
               <div className="lz-block">
                 <h3>{L('Описание', 'Description')}</h3>
                 {!place.description ? (
-                  <p className="lz-sub">{L('Пока нет подтверждённого описания.', 'No confirmed description yet.')}</p>
+                  <p className="lz-sub">
+                    {note
+                      ? L('У этой точки нет своего описания в базе. Ниже то, что известно о таких объектах в целом.', 'The base has no description for this point. Below is what is known about such objects in general.')
+                      : L(
+                          'У этой точки нет описания в базе, и в прочитанных руководствах о таких объектах ничего не сказано.',
+                          'The base has no description for this point, and the guides read so far say nothing about such objects.',
+                        )}
+                  </p>
                 ) : hidden ? (
                   <div className="lz-spoiler">
                     <span>
@@ -259,6 +269,33 @@ export function PointSheet() {
                   </>
                 )}
               </div>
+
+              {note ? (
+                <div className="lz-block lz-kindnote">
+                  <h3>{L('О таких объектах', 'About such objects')}</h3>
+                  <p className="lz-desc">
+                    <Keys text={note.text} />
+                  </p>
+                  {note.how ? (
+                    <div className="lz-how">
+                      <b>{L('Как сделать', 'How to do it')}</b>
+                      <span>
+                        <Keys text={note.how} />
+                      </span>
+                    </div>
+                  ) : null}
+                  <div className="lz-badges" style={{ marginTop: 10 }}>
+                    <Conf level={note.conf} />
+                  </div>
+                  <p className="lz-meta" style={{ margin: '8px 0' }}>
+                    {L(
+                      'Это сведения о категории, а не об этом месте. Справочник их в игре не проверял.',
+                      'This is about the category, not this place. The app has not checked it in the game.',
+                    )}
+                  </p>
+                  <SourceLinks ids={note.src} />
+                </div>
+              ) : null}
 
               {isEvent ? (
                 <div className="lz-block">

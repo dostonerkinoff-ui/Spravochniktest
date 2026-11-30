@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Place } from '../../../domain/types';
 import { useData } from '../../context';
-import { useDescribed, usePlaceName } from '../../data/descriptions';
+import { useDescribed, usePlaceNamed } from '../../data/descriptions';
 import { loadPhoto, removePhoto, savePhoto } from '../../data/photos';
 import { GUIDE_COUNTS } from '../../guide';
 import { buildCarPlaces, placeOfFastCar, standoutSet, type CarPlaces } from '../../guide/vehicle-places';
@@ -43,7 +43,7 @@ function CarBars({ car }: { car: CarStat }) {
 /** One map point of a car: its name, what the base says about it, and a way to the map. */
 function CarPlace({ place, label }: { place: Place; label?: string }) {
   const L = useL();
-  const placeName = usePlaceName();
+  const named = usePlaceNamed()(place);
   const described = useDescribed(place);
   const set = standoutSet(place);
   // The set is shown as its own line, so it is cut from the text under it.
@@ -51,9 +51,12 @@ function CarPlace({ place, label }: { place: Place; label?: string }) {
   return (
     <div className="lz-carplace">
       <button className="body" onClick={() => openPlace(place)}>
-        <span className="title notranslate" translate="no">
-          {placeName(place)}
-        </span>
+        <span className="title">{named.text}</span>
+        {named.translated ? (
+          <span className="orig notranslate" lang="en" translate="no">
+            {named.original}
+          </span>
+        ) : null}
         <span className="lz-meta">
           {[label, set ? `${L('набор', 'set')} ${set}` : '', place.region].filter(Boolean).join(' · ')}
         </span>

@@ -2,7 +2,7 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import type { Place } from '../../domain/types';
 import { categoryDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
-import { usePlaceName } from '../data/descriptions';
+import { usePlaceNamed } from '../data/descriptions';
 import { useL } from '../i18n';
 import { Icon, type IconName } from './Icon';
 
@@ -225,13 +225,18 @@ export function PlaceRow({
 }) {
   const L = useL();
   const kindName = usePlaceKindName();
-  const placeName = usePlaceName();
+  const named = usePlaceNamed()(place);
   return (
     <div className={`lz-row${found ? ' is-found' : ''}`} style={{ padding: 0 }}>
       <button className="lz-row" style={{ border: 0, flex: 1, minWidth: 0 }} onClick={onOpen}>
         <PlaceGlyph place={place} />
         <span className="body">
-          <span className="title">{placeName(place)}</span>
+          <span className="title">{named.text}</span>
+          {named.translated ? (
+            <span className="orig notranslate" lang="en" translate="no">
+              {named.original}
+            </span>
+          ) : null}
           <span className="sub">
             {kindName(place)}
             {place.region && datasetOf(place) === 'leonida' ? `, ${place.region}` : ''}

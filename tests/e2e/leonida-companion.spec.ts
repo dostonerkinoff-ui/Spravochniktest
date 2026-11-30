@@ -70,7 +70,9 @@ test('search understands Russian, typos and coordinates, and opens a place on th
   await expect(page.getByRole('button', { name: /Что рядом с -2354, -5532/ })).toBeVisible();
   await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill('starlte motel');
   await page.getByRole('button', { name: 'Показать на карте' }).first().click();
-  const sheet = placeSheet(page, 'Starlet Motel');
+  // A proper name keeps its spelling and gets the kind of object in front.
+  const sheet = placeSheet(page, 'Убежище: Starlet Motel');
+  await expect(sheet.locator('.lz-origname')).toHaveText('Starlet Motel');
   await expect(sheet).toBeVisible();
   await expect(sheet.getByText('-5355')).toBeVisible();
   await expect(sheet.getByText('3462')).toBeVisible();
@@ -94,7 +96,7 @@ test('an old link to the removed 3D view opens the same place on the map', async
 
 test('found marks, favorites and notes survive a reload and feed the tracker', async ({ page }) => {
   await open(page, '/?place=bank-001');
-  const sheet = placeSheet(page, 'Fleeca - Washington Beach');
+  const sheet = placeSheet(page, 'Банк: Fleeca, Вашингтон-Бич');
   await expect(sheet).toBeVisible();
   await sheet.getByRole('button', { name: 'Отметить найденным' }).click();
   await sheet.getByRole('button', { name: 'В избранное' }).click();
@@ -103,10 +105,10 @@ test('found marks, favorites and notes survive a reload and feed the tracker', a
   await sheet.getByRole('button', { name: 'Сохранить заметку' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Заметка сохранена' })).toBeVisible();
   await page.reload();
-  await expect(placeSheet(page, 'Fleeca - Washington Beach').getByRole('button', { name: 'Найдено' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(placeSheet(page, 'Fleeca - Washington Beach').getByRole('button', { name: 'В избранном' })).toHaveAttribute('aria-pressed', 'true');
-  await placeSheet(page, 'Fleeca - Washington Beach').getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
-  await expect(placeSheet(page, 'Fleeca - Washington Beach').getByPlaceholder(/Например: код от сейфа/)).toHaveValue('Заходить со двора');
+  await expect(placeSheet(page, 'Банк: Fleeca, Вашингтон-Бич').getByRole('button', { name: 'Найдено' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(placeSheet(page, 'Банк: Fleeca, Вашингтон-Бич').getByRole('button', { name: 'В избранном' })).toHaveAttribute('aria-pressed', 'true');
+  await placeSheet(page, 'Банк: Fleeca, Вашингтон-Бич').getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
+  await expect(placeSheet(page, 'Банк: Fleeca, Вашингтон-Бич').getByPlaceholder(/Например: код от сейфа/)).toHaveValue('Заходить со двора');
   await page.keyboard.press('Escape');
   await tab(page, 'Моя игра').click();
   await expect(page.getByRole('button', { name: /^Найдено/ })).toContainText('1');
@@ -153,8 +155,7 @@ test('descriptions are in Russian, marked as translated, with the original under
   await open(page, '/?place=safe-087');
   const sheet = placeSheet(page, 'Сейф: Balsero');
   // The name is translated too, and the game's own name stays right under it.
-  await expect(sheet.locator('.lz-origname')).toContainText('переведено, оригинал:');
-  await expect(sheet.locator('.lz-origname')).toContainText('Safe: Balsero');
+  await expect(sheet.locator('.lz-origname')).toHaveText('Safe: Balsero');
   await sheet.getByRole('button', { name: 'Описание, заметка и что рядом' }).click();
   // Safe codes count as spoilers, so neither language is shown before the reader asks.
   await expect(sheet.getByText(/5721/)).toHaveCount(0);
@@ -762,5 +763,43 @@ test('tips say what to do, how to do it and what to press, with a label and sour
   await page.getByRole('button', { name: /Наличные пропадают при смерти и аресте.*Совет/ }).click();
   await expect(page.locator('#g-tip-cash-is-lost')).toHaveAttribute('open', '');
   await expect(page.locator('#g-tip-cash-is-lost')).toContainText('треугольник (Y)');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('every object has a Russian name with the original under it, and a bare card says what such objects are for', async ({ page }) => {
+  // The example from the request: a bridge point with no description of its own.
+  await open(page, '/?place=under-the-bridge-002');
+  const card = placeSheet(page, 'Под мостом: Interstate 297 Overpass');
+  await expect(card).toBeVisible();
+  // Russian on top, the original under it, a little smaller.
+  await expect(card.locator('.lz-origname')).toHaveText('Under the Bridge: Interstate 297 Overpass');
+  const sizes = await card.evaluate((element) => [
+    parseFloat(getComputedStyle(element.querySelector('h2')!).fontSize),
+    parseFloat(getComputedStyle(element.querySelector('.lz-origname')!).fontSize),
+  ]);
+  expect(sizes[1]!).toBeLessThan(sizes[0]!);
+  await card.getByRole('button', { name: 'Развернуть карточку' }).click();
+  await expect(card).toContainText('У этой точки нет своего описания в базе');
+  const note = card.locator('.lz-kindnote');
+  await expect(note.getByRole('heading', { name: 'О таких объектах' })).toBeVisible();
+  await expect(note).toContainText('Трюк: пролететь под этим мостом');
+  await expect(note).toContainText('300 из 397');
+  await expect(note).toContainText('Как сделать');
+  await expect(note.getByText('Один источник')).toBeVisible();
+  await expect(note).toContainText('Это сведения о категории, а не об этом месте');
+  await note.getByRole('button', { name: /Источники: 1/ }).click();
+  await expect(page.getByText('PowerPyx: список для 100%').first()).toBeVisible();
+
+  // A proper name gets its Russian line by rule; a kind no guide explains says so plainly.
+  await open(page, '/?place=under-the-bridge-071');
+  const bridge = placeSheet(page, 'Мост Delamore');
+  await expect(bridge.locator('.lz-origname')).toHaveText('Delamore Bridge');
+
+  // Lists show both lines too.
+  await bridge.getByRole('button', { name: 'Закрыть' }).click();
+  await searchFor(page, 'Delamore');
+  const row = page.locator('.lz-row', { hasText: 'Мост Delamore' }).first();
+  await expect(row.locator('.title').first()).toHaveText('Мост Delamore');
+  await expect(row.locator('.orig').first()).toHaveText('Delamore Bridge');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

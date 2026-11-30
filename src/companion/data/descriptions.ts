@@ -186,8 +186,9 @@ export function russianText(place: DescribedPlace, ru: ReadonlyMap<string, strin
 }
 
 /**
- * Russian name of a record when its name has a generic part ("Safe", a hint in brackets, an
- * event name). Proper names are never translated, so many records keep their name as it is.
+ * Russian name of a record. The generic part of a name is translated by hand ("Safe", a hint
+ * in brackets, an event name); a proper name gets a line made by fixed rules, with the brand,
+ * model or street left as the game writes it. The original is always returned alongside.
  */
 export function nameOf(place: NamedPlace, lang: Lang, names: ReadonlyMap<string, string> | null): Described {
   const original = place.title;
@@ -202,6 +203,13 @@ export function usePlaceName(): (place: NamedPlace) => string {
   const lang = useLangStore((state) => state.lang);
   const names = useDescriptions((state) => state.names);
   return (place) => nameOf(place, lang, names).text;
+}
+
+/** The same, with the original kept, for rows that show it under the Russian line. */
+export function usePlaceNamed(): (place: NamedPlace) => Described {
+  const lang = useLangStore((state) => state.lang);
+  const names = useDescriptions((state) => state.names);
+  return (place) => nameOf(place, lang, names);
 }
 
 /** Russian name of a record for search and filters; empty when the name is not translated. */

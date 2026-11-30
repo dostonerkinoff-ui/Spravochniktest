@@ -114,8 +114,8 @@ suite('Russian names of the points', () => {
     readFileSync('data/sources/translations/leonida-names.ru.json', 'utf8'),
   ) as { pairs: [string, string][] };
 
-  it('translates the generic part of a name and leaves proper names alone', () => {
-    expect(names.size).toBe(4182);
+  it('translates the generic part of a name by hand', () => {
+    expect(nameSource.pairs).toHaveLength(4182);
     expect(nameOf(byTitle('Easter Egg: Giant Grab'), 'ru', names)).toEqual({
       text: 'Пасхалка: Giant Grab',
       translated: true,
@@ -126,8 +126,29 @@ suite('Russian names of the points', () => {
     expect(nameOf(byTitle('Ed Comics Universe card: Ratface (Gold)'), 'ru', names).text).toBe(
       'Карточка Ed Comics Universe: Ratface (золотая)',
     );
-    for (const title of ['Lombank - Downtown', 'Pfister Class Act Comet', 'Vice City', 'Kingfishers Akulus'])
-      expect(nameOf(byTitle(title), 'ru', names), title).toMatchObject({ translated: false, text: title });
+  });
+
+  it('gives every point a Russian line: proper names get one by fixed rules', () => {
+    const auto = JSON.parse(readFileSync('data/sources/translations/leonida-names.auto.ru.json', 'utf8')) as { pairs: [string, string][] };
+    const byHand = new Set(nameSource.pairs.map(([english]) => english));
+    expect(auto.pairs).toHaveLength(1886);
+    for (const [english] of auto.pairs) expect(byHand.has(english), english).toBe(false);
+    // Every unique title of the base is covered by one list or the other.
+    expect(names.size).toBe(new Set(places.map((place) => place.title)).size);
+    for (const place of places) expect(nameOf(place, 'ru', names).translated, place.title).toBe(true);
+    // A known ending is translated and moved to the front; a district is written in Russian.
+    expect(nameOf(byTitle('Ambrosia Police Department'), 'ru', names).text).toBe('Полицейский участок Амброзия');
+    expect(nameOf(byTitle('Delamore Bridge'), 'ru', names).text).toBe('Мост Delamore');
+    expect(nameOf(byTitle('Lombank - Downtown'), 'ru', names).text).toBe('Банк: Lombank, Даунтаун');
+    expect(nameOf(byTitle('Vice City'), 'ru', names).text).toBe('Вайс-Сити');
+    // Otherwise the kind of object goes in front and the proper name stays as the game writes it.
+    expect(nameOf(byTitle('Pfister Class Act Comet'), 'ru', names).text).toBe('Особый транспорт: Pfister Class Act Comet');
+    expect(nameOf(byTitle('Kingfishers Akulus'), 'ru', names).text).toBe('Уникальное оружие: Kingfishers Akulus');
+    for (const [english, russian] of auto.pairs) {
+      expect(russian, english).toMatch(/[А-Яа-яЁё]/);
+      // Car and weapon names are never rewritten: the whole original is inside the line.
+      if (/^(Особый транспорт|Транспорт|Уникальное оружие|Оружие): /.test(russian)) expect(russian.endsWith(english), english).toBe(true);
+    }
   });
 
   it('keeps every number of the original name', () => {

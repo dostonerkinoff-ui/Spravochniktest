@@ -1,6 +1,7 @@
 import type { Place, Position } from '../../domain/types';
 import type { MapLabel } from '../../features/map/map-labels';
 import { datasetOf } from '../data/points';
+import namesRu from './names-ru.json';
 
 /**
  * Names written on the map: the state and its regions in the state-wide view, counties and
@@ -20,74 +21,12 @@ export interface MapName {
 }
 
 /**
- * Russian spellings. The first six are the ones Russian-language press uses for the regions
+ * Russian spellings, kept in `names-ru.json` so the script that names map objects reads the
+ * same list. The first six are the ones Russian-language press uses for the regions
  * Rockstar announced; the rest are plain transliterations made for this app, and the interface
  * says so. The original name always stays visible under the Russian one.
  */
-export const NAMES_RU: Record<string, string> = {
-  'Vice City': 'Вайс-Сити',
-  'Leonida Keys': 'Леонида-Кис',
-  Grassrivers: 'Грассриверс',
-  'Port Gellhorn': 'Порт-Геллхорн',
-  Ambrosia: 'Амброзия',
-  'Mount Kalaga': 'Маунт-Калага',
-  'Mount Kalaga National Park': 'Национальный парк Маунт-Калага',
-  Leonida: 'Леонида',
-  'State of Leonida': 'Штат Леонида',
-
-  'Vice Beach': 'Вайс-Бич',
-  'Gloriana Key': 'Глориана-Ки',
-  Hamlet: 'Хэмлет',
-  Capri: 'Капри',
-  'Key Lento': 'Ки-Ленто',
-  'Watson Bay': 'Уотсон-Бей',
-  'Waning Sands': 'Уэйнинг-Сэндс',
-  'Emerald Springs': 'Эмеральд-Спрингс',
-  Belville: 'Белвилл',
-  'Rialto Islands': 'Острова Риальто',
-  'Dalton Island': 'Остров Далтон',
-  'Catalan Key': 'Каталан-Ки',
-  'Starfish Island': 'Остров Старфиш',
-  'Port Vice City': 'Порт Вайс-Сити',
-  'Vice City International Airport': 'Аэропорт Вайс-Сити',
-  'Gellhorn International Raceway': 'Автодром Геллхорн',
-  Southwind: 'Саутуинд',
-  Millport: 'Миллпорт',
-  Bluegrass: 'Блюграсс',
-  'Peregrine Bay': 'Перегрин-Бей',
-  'Abismo Key': 'Абисмо-Ки',
-  Buckskin: 'Бакскин',
-  Sundown: 'Сандаун',
-  Grayson: 'Грейсон',
-  Moreau: 'Моро',
-
-  'Mariana County': 'Округ Мариана',
-  'Kelly County': 'Округ Келли',
-  'Lummox County': 'Округ Ламмокс',
-  'Vice-Dale County': 'Округ Вайс-Дейл',
-  'Leonard County': 'Округ Леонард',
-
-  'Ocean Beach': 'Оушен-Бич',
-  'Washington Beach': 'Вашингтон-Бич',
-  Salton: 'Солтон',
-  'La Perle': 'Ла-Перль',
-  Downtown: 'Даунтаун',
-  'Little Cuba': 'Маленькая Куба',
-  Balsero: 'Бальсеро',
-  Southside: 'Саутсайд',
-  Tequesta: 'Текеста',
-  Rockridge: 'Рокридж',
-  Crosstown: 'Кросстаун',
-  'Peacock Bay': 'Пикок-Бей',
-  Stockyard: 'Стокъярд',
-  Bayside: 'Бейсайд',
-  'Vice Decor District': 'Район Вайс-Декор',
-  'Decor District': 'Район Декор',
-  'Allied Crystal': 'Эллайд-Кристал',
-  Shoreline: 'Шорлайн',
-  'Tequesta Retreat': 'Текеста-Ритрит',
-  'Leaf Links': 'Лиф-Линкс',
-};
+export const NAMES_RU: Record<string, string> = namesRu;
 
 /** The label of the whole map. */
 export const STATE = 'State of Leonida';
