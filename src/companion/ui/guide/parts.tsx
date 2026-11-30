@@ -1,13 +1,14 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { Keys, PadSequence } from '../Pad';
 import { CONFIDENCE, CONFIDENCE_ORDER } from '../../guide';
 import { guideSource } from '../../guide/sources';
 import type { Choice, Confidence, EventGuide } from '../../guide/types';
 import { useL, useLangStore } from '../../i18n';
 import { useMapStore } from '../../../stores/atlas';
-import { openSources, reveal, toggleFound, useCompanion } from '../../store';
+import { go, openSearch, openSources, reveal, toggleFound, useCompanion } from '../../store';
 import { Icon, type IconName } from '../Icon';
-import { Note, Status } from '../primitives';
+import { HelpButton, type HelpTopic } from '../Help';
+import { Note, PageHead, Status } from '../primitives';
 
 /** The confirmation label shown next to every guide record. */
 export function Conf({ level }: { level: Confidence }) {
@@ -230,3 +231,33 @@ export function EventGuideBlock({ guide, level }: { guide: EventGuide; level: nu
 }
 
 export const statWidth = (value: number): CSSProperties => ({ '--w': `${Math.max(0, Math.min(10, value)) * 10}%` }) as CSSProperties;
+
+/** The header of a reference page: back to the database, how-to, search, and the language note. */
+export function GuideHead({ title, help }: { title: string; help?: HelpTopic }) {
+  const L = useL();
+  return (
+    <>
+      <PageHead title={title} onBack={() => go('db')}>
+        {help && <HelpButton topic={help} />}
+        <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
+          <Icon name="search" size={21} />
+        </button>
+      </PageHead>
+      <RussianOnlyNote />
+    </>
+  );
+}
+
+/** Scrolls to and opens the record a search hit or a mission page pointed at. */
+export function useGuideFocus(): string | null {
+  const focus = useCompanion((state) => state.guideFocus);
+  useEffect(() => {
+    if (!focus) return;
+    const element = document.getElementById(`g-${focus}`);
+    if (element) {
+      if (element instanceof HTMLDetailsElement) element.open = true;
+      element.scrollIntoView({ block: 'center' });
+    }
+  }, [focus]);
+  return focus;
+}

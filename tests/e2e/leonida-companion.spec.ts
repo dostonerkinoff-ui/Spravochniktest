@@ -637,3 +637,81 @@ test('cheats show controller buttons, and each section explains itself', async (
     await page.getByRole('dialog').getByRole('button', { name: 'Понятно' }).click();
   }
 });
+
+test('transport: ratings by road and off-road, a car card says where to get it, own screenshot stays on the device', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const outside: string[] = [];
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (!['127.0.0.1', 'localhost'].includes(url.hostname) && url.protocol.startsWith('http')) outside.push(request.url());
+  });
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Транспорт/ }).first().click();
+  await expect(page.getByRole('heading', { name: /Рейтинги машин/ })).toBeVisible();
+
+  // On the road: the list is sorted by asphalt handling, the best first.
+  const rows = page.locator('details[id^="g-car-"]');
+  await expect(rows).toHaveCount(10);
+  await expect(rows.first()).toContainText('Progen Emerus');
+  await expect(rows.first()).toContainText('8,4');
+
+  // A tap shows the bars, where the car is and how to get there.
+  await rows.first().locator('summary').click();
+  const card = page.locator('#g-car-progen-emerus');
+  await expect(card.getByRole('heading', { name: 'Где и как достать' })).toBeVisible();
+  for (const label of ['Скорость', 'Разгон', 'Асфальт', 'Грунт', 'Прочность']) await expect(card.locator('.lz-stats4')).toContainText(label);
+  await expect(card).toContainText('появляется здесь');
+  await expect(card).toContainText('Progen Honeycomb Emerus');
+  await expect(card).toContainText('набор Ultra-Luxe');
+  await expect(card.locator('.lz-carplace')).toHaveCount(6);
+
+  // The screenshot is the owner's own file: stored on the device, kept after a reload, removable.
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8BQz0AEYBxVSF+FABJADveWkH6oAAAAAElFTkSuQmCC', 'base64');
+  await card.locator('input[type="file"]').setInputFiles({ name: 'emerus.png', mimeType: 'image/png', buffer: png });
+  const photo = card.getByRole('img', { name: 'Ваш скриншот: Progen Emerus' });
+  await expect(photo).toBeVisible();
+  expect(await photo.getAttribute('src')).toMatch(/^blob:/);
+  await expect(card.getByRole('link', { name: 'Фото в интернете' })).toHaveAttribute('href', /google\.com\/search\?tbm=isch&q=GTA%206%20Progen%20Emerus/);
+  await expect(card).toContainText('Чужие снимки в приложение не встроены');
+
+  // Off-road is a different order; a class narrows the list.
+  await page.getByRole('button', { name: 'Бездорожье', exact: true }).click();
+  await expect(rows.first()).toContainText('Mer-Can Outlaw');
+  await expect(rows.first()).toContainText('8,4');
+  await page.getByRole('button', { name: 'Пикапы', exact: true }).click();
+  await expect(rows).toHaveCount(16);
+  await page.getByRole('button', { name: 'Все классы', exact: true }).click();
+  await page.getByRole('button', { name: 'И там, и там', exact: true }).click();
+  await expect(page.getByText(/Расчёт приложения: меньшая из двух шкал/)).toBeVisible();
+  await expect(page.getByText(/Цифры взяты из одной опубликованной таблицы/)).toBeVisible();
+
+  // The fastest list: how to get the car, where it stands, and a way to the map.
+  const fast = page.locator('details[id="g-fast-Honeycomb Emerus"]');
+  await fast.locator('summary').click();
+  await expect(fast).toContainText('У автосалона в Vice City');
+  await expect(fast).toContainText('Dolos Exotic Car Rental');
+  await fast.getByRole('button', { name: 'Показать на карте' }).click();
+  await expect(page.getByRole('region', { name: 'Leonida interactive map', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog').first()).toContainText('Honeycomb Emerus');
+
+  // After a reload the screenshot is still there; then it is removed.
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Транспорт/ }).first().click();
+  await page.locator('#g-car-progen-emerus summary').click();
+  await expect(page.locator('#g-car-progen-emerus').getByRole('img', { name: 'Ваш скриншот: Progen Emerus' })).toBeVisible();
+  await page.locator('#g-car-progen-emerus').getByRole('button', { name: 'Убрать' }).click();
+  await expect(page.locator('#g-car-progen-emerus').getByRole('img', { name: 'Ваш скриншот: Progen Emerus' })).toHaveCount(0);
+
+  // Search opens a rated car on its own card.
+  await page.getByRole('button', { name: 'Поиск' }).click();
+  await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill('contender');
+  await page.getByRole('button', { name: /Karin Contender.*характеристики/ }).click();
+  await expect(page.locator('#g-car-karin-contender')).toHaveAttribute('open', '');
+  await expect(page.locator('#g-car-karin-contender')).toContainText('Karin Contender (полностью чёрный)');
+  // Nothing on this page loads a picture or data from another site.
+  expect(outside).toEqual([]);
+  expect(errors).toEqual([]);
+});

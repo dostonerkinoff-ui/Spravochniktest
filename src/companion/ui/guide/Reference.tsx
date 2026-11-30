@@ -4,48 +4,21 @@ import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../gui
 import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH } from '../../guide/glitches';
 import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
 import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
-import { FASTEST, VEHICLE_CLASSES, VEHICLE_NOTES, VEHICLE_RULES } from '../../guide/vehicles';
 import { GUN_STORES, OTHER_WEAPONS, UNIQUE_KINDS, UNIQUE_WEAPONS, WEAPONS, WEAPON_CLASSES, WEAPON_NOTES } from '../../guide/weapons';
 import { formatNumber, useL } from '../../i18n';
-import { go, openSearch, useCompanion, type GuideId } from '../../store';
+import { go, useCompanion, type GuideId } from '../../store';
 import { Icon, type IconName } from '../Icon';
-import { Bar, Chip, Glyph, Note, PageHead, Status } from '../primitives';
+import { Bar, Chip, Glyph, Note, Status } from '../primitives';
 import { CharactersPage } from './Characters';
 import { CodesPage, useCodeEntries } from './Codes';
-import { Check, Conf, ConfLegend, DPad, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips, statWidth } from './parts';
-import { HelpButton, type HelpTopic } from '../Help';
+import { Check, Conf, ConfLegend, DPad, GuideHead, Reveal, SourceLinks, Steps, Tips, statWidth, useGuideFocus } from './parts';
+import { VehiclesPage } from './Vehicles';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
 const money = (value: number) => `$${formatNumber(value)}`;
 
-function Head({ title, help }: { title: string; help?: HelpTopic }) {
-  const L = useL();
-  return (
-    <>
-      <PageHead title={title} onBack={() => go('db')}>
-        {help && <HelpButton topic={help} />}
-        <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
-          <Icon name="search" size={21} />
-        </button>
-      </PageHead>
-      <RussianOnlyNote />
-    </>
-  );
-}
-
-/** Scrolls to and opens the record a search hit or a mission page pointed at. */
-function useFocus(): string | null {
-  const focus = useCompanion((state) => state.guideFocus);
-  useEffect(() => {
-    if (!focus) return;
-    const element = document.getElementById(`g-${focus}`);
-    if (element) {
-      if (element instanceof HTMLDetailsElement) element.open = true;
-      element.scrollIntoView({ block: 'center' });
-    }
-  }, [focus]);
-  return focus;
-}
+const Head = GuideHead;
+const useFocus = useGuideFocus;
 
 // ---------- weapons ----------
 
@@ -263,100 +236,6 @@ function WeaponsPage() {
       ) : null}
       <div style={{ marginTop: 22 }}>
         <SourceLinks ids={['ever-weap', 'mob-weap', 'keen-weap', 's4g-weap']} />
-      </div>
-    </div>
-  );
-}
-
-// ---------- vehicles ----------
-
-function VehiclesPage() {
-  const L = useL();
-  useFocus();
-  return (
-    <div className="lz-col">
-      <Head title={L('Транспорт', 'Vehicles')} help="vehicles" />
-      <h2 className="lz-h2" style={{ marginTop: 0 }}>
-        {L('20 самых быстрых машин', 'The 20 fastest cars')}
-      </h2>
-      <div className="lz-panel">
-        {FASTEST.map((car, index) => (
-          <details key={car.name} id={`g-fast-${car.name}`} className="lz-item">
-            <summary>
-              <span className="lz-num num">{index + 1}</span>
-              <span className="body">
-                <span className="title">{car.name}</span>
-                <span className="lz-meta">
-                  {car.make}
-                  {car.set ? `, ${L('набор', 'set')} ${car.set}` : ''}
-                </span>
-              </span>
-              <span className="lz-fast">
-                <span className="spd num">{car.speed.toLocaleString('ru-RU', { minimumFractionDigits: 1 })}</span>
-              </span>
-              <Icon name="chevron-right" size={18} className="chev" />
-            </summary>
-            <div className="inner">
-              <p>{car.how}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-      <p className="lz-sub" style={{ margin: '10px 0' }}>
-        {L('Скорость по игровой шкале от 0 до 10.', 'Speed on the in-game 0 to 10 bar.')}
-      </p>
-      <div className="lz-badges">
-        <Conf level="multi" />
-      </div>
-
-      <h2 className="lz-h2">
-        {L('Каталог по классам', 'Catalogue by class')}
-        <span className="lz-meta num">{GUIDE_COUNTS.vehicles}</span>
-      </h2>
-      <div className="lz-panel">
-        {VEHICLE_CLASSES.map((group) => (
-          <details key={group.id} id={`g-class-${group.id}`} className="lz-item">
-            <summary>
-              <Glyph icon={group.icon} color="#7fc8ff" />
-              <span className="body">
-                <span className="title">{group.name}</span>
-              </span>
-              <span className="lz-meta num">{group.list.length}</span>
-              <Icon name="chevron-right" size={18} className="chev" />
-            </summary>
-            <div className="inner">
-              <ul className="lz-namelist">
-                {group.list.map((line) => {
-                  const [name, note] = line.split(' — ');
-                  return (
-                    <li key={line}>
-                      {name}
-                      {note ? <small>{note}</small> : null}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </details>
-        ))}
-      </div>
-      <div className="lz-badges" style={{ marginTop: 10 }}>
-        <Conf level="single" />
-      </div>
-
-      <h2 className="lz-h2">{L('Как сделать машину своей', 'How to make a car yours')}</h2>
-      <div className="lz-panel is-pad">
-        <Tips items={VEHICLE_RULES} icon="key" />
-      </div>
-      <h2 className="lz-h2">{L('Где источники расходятся', 'Where sources disagree')}</h2>
-      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 12 }}>
-        <Tips items={VEHICLE_NOTES} icon="arrows-split-2" />
-        <div className="lz-badges">
-          <Conf level="disputed" />
-        </div>
-      </div>
-      <div style={{ marginTop: 22 }}>
-        <SourceLinks ids={['ig-cars', 'tracker-cars', 'lc-cars']} />
       </div>
     </div>
   );

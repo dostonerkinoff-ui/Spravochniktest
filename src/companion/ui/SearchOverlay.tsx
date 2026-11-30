@@ -33,6 +33,7 @@ const GUIDE_HITS: Record<string, { page: GuideId; icon: IconName; color: string;
   cheat: { page: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-код', en: 'Cheat code' },
   glitch: { page: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баг или глитч', en: 'Bug or glitch' },
   vehicle: { page: 'vehicles', icon: 'car', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicle' },
+  car: { page: 'vehicles', icon: 'gauge', color: '#7fc8ff', ru: 'Машина: характеристики и где достать', en: 'Car: stats and where to get it' },
   side: { page: 'side', icon: 'heart-handshake', color: '#ffc04d', ru: 'Побочные задания', en: 'Side missions' },
   char: { page: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонаж', en: 'Character' },
   code: { page: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Код', en: 'Code' },
@@ -347,7 +348,7 @@ export function SearchOverlay() {
                     if (!target) return null;
                     const id = rest.join(':');
                     const page = type === 'page' ? (id as GuideId) : target.page;
-                    const focus = type === 'page' ? null : type === 'unique' ? `u-${id}` : type === 'fast' ? `fast-${id}` : type === 'vehicle' ? `class-${rest[0]}` : id;
+                    const focus = type === 'page' ? null : type === 'unique' ? `u-${id}` : type === 'fast' ? `fast-${id}` : type === 'car' ? `car-${id}` : type === 'vehicle' ? `class-${rest[0]}` : id;
                     return (
                       <button
                         key={`r:${doc.ref}`}

@@ -49,6 +49,7 @@ export const GUIDE_SOURCES: GuideSource[] = [
   { id: 's4g-weap', name: 'Space4Games: уникальное оружие', url: 'https://space4games.com/en/games-en/gta-6-unique-weapons-locations-stats/', what: 'Сверка мест нескольких уникальных стволов' },
   { id: 'ig-cars', name: 'Insider Gaming: 20 самых быстрых машин', url: 'https://insider-gaming.com/top-20-fastest-cars-in-gta-6-all-locations-how-to-get-them/', what: 'Скорость по игровой характеристике и способ получения' },
   { id: 'tracker-cars', name: 'Tracker.gg: самые быстрые машины', url: 'https://tracker.gg/gta6/articles/gta-6-fastest-cars', what: 'Сверка первой десятки по скорости' },
+  { id: 'playday-cars', name: 'PlayDay: все машины', url: 'https://playday.one/2026/11/18/every-car-in-gta-6/', what: 'Шкалы 127 машин: скорость, разгон, управляемость на асфальте и бездорожье, прочность. Единственный источник цифр; способ замера не указан' },
   { id: 'lc-cars', name: 'LibertyCity: транспорт', url: 'https://libertycity.net/guides/gta-6/9981-gta-6-cars-list-all-confirmed-vehicles.html', what: 'Список транспорта по классам, регистрация, сканирование' },
   { id: 'meow', name: 'MeowDB: глитчи и баги', url: 'https://meowdb.com/gta6/glitches', what: 'Сообщения игроков о багах, эксплойтах и обходах' },
   { id: 'ibt', name: 'IBTimes UK: что не исправил первый патч', url: 'https://www.ibtimes.co.uk/gta-6-patch-chapter-3-softlock-red-barn-exploit-1834362', what: 'Денежный эксплойт и блокировка Джейсона после патча' },

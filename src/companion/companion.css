@@ -2014,3 +2014,87 @@
   font-weight: 600;
   font-size: 15px;
 }
+
+/* ---------- transport: ratings, car cards, own screenshots ---------- */
+.lz-h3 {
+  font: 600 13px/1.2 var(--text);
+  color: var(--foam);
+  margin: 6px 0 -4px;
+}
+.lz-btn.is-small {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  gap: 6px;
+}
+.lz-stats4.is-five {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.lz-stats4.is-five > span {
+  font-size: 10.5px;
+  min-width: 0;
+}
+/* The bar under a car's name in a rating: the one number the list is sorted by. */
+.lz-carbar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--mango) 16%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.lz-carbar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 0%);
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--mango), var(--flamingo));
+}
+.lz-carplace {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tide) 60%, transparent);
+  border: 1px solid var(--line);
+}
+.lz-carplace .body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  text-align: left;
+}
+.lz-carplace .title {
+  font-weight: 500;
+}
+.lz-carplace .text {
+  color: var(--mist);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.lz-carphoto {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+.lz-carphoto img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.lz-carphoto-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lz-carphoto .lz-sub {
+  font-size: 12.5px;
+}
