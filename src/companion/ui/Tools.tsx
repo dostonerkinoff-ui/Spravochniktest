@@ -4,6 +4,7 @@ import { go, useCompanion, type ToolId } from '../store';
 import { TOOLS } from '../tools/registry';
 import { Glyph, PageHead } from './primitives';
 import { CoordsTool, GridTool, MeasureTool, NearbyTool } from './tools/GeoTools';
+import { CompareTool } from './tools/CompareTool';
 import { MoneyTool, RouteTool, SessionTool } from './tools/PlanTools';
 import { CardsTool, CompareAreasTool, ProgressTool, RandomTool, SecretsTool } from './tools/TrackerTools';
 import { HelpButton, useFirstHelp } from './Help';
@@ -19,6 +20,7 @@ const SCREENS: Record<ToolId, () => ReactNode> = {
   coords: () => <CoordsTool />,
   measure: () => <MeasureTool />,
   grid: () => <GridTool />,
+  compare: () => <CompareTool />,
   'compare-areas': () => <CompareAreasTool />,
   random: () => <RandomTool />,
 };
@@ -53,8 +55,8 @@ export function Tools() {
       <div className="lz-panel is-pad">
         <p className="lz-sub">
           {L(
-            'Симулятор сюжетных решений, «Не пропусти» перед миссией, проверка глитчей по версии игры, сравнение оружия и транспорта появятся вместе с данными о миссиях и характеристиках. Кнопок-пустышек здесь нет: каждый инструмент выше работает на реальных данных базы.',
-            'The story decision simulator, the pre-mission "Don\'t miss it" check, the glitch version checker and weapon and vehicle comparison arrive with mission and stat data. Nothing above is a placeholder: every tool works on the real base.',
+            'Симулятор сюжетных решений, «Не пропусти» перед миссией и проверка глитчей по версии игры появятся, когда для них хватит данных. Кнопок-пустышек здесь нет: каждый инструмент выше работает на реальных данных базы.',
+            'The story decision simulator, the pre-mission "Don\'t miss it" check and the glitch version checker arrive when there is enough data for them. Nothing above is a placeholder: every tool works on the real base.',
           )}
         </p>
       </div>

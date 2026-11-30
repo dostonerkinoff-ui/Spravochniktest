@@ -278,7 +278,9 @@
   "maximize",
   "click",
   "label",
-  "focus-2"
+  "focus-2",
+  "building-store",
+  "switch-horizontal"
  ],
  "filled": [
   "heart",

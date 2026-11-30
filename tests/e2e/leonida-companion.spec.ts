@@ -833,3 +833,129 @@ test('other languages are offered as a machine translation and the page says whi
   await page.getByRole('navigation').getByRole('button', { name: 'Missions', exact: true }).click();
   await expect(page.locator('.lz-row .title[translate="no"]').first()).toBeVisible();
 });
+
+test('comparison tool: two or three cars bar by bar, guns too, and a car card opens it with the car picked', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page);
+  await tab(page, 'Инструменты').click();
+  await page.getByRole('button', { name: /^Сравнение Машина с машиной/ }).click();
+  await expect(page.getByText(/Выберите две машины/)).toBeVisible();
+  // The third picker is offered only once there is a pair.
+  await expect(page.getByLabel('Третья машина, если нужна')).toHaveCount(0);
+  await page.getByLabel('Первая машина').selectOption('progen-emerus');
+  await page.getByLabel('Вторая машина').selectOption('karin-contender');
+  await expect(page.getByRole('heading', { name: 'Сравнение', level: 2 })).toBeVisible();
+
+  // The numbers are the ones the car cards show; the single best value on a bar is marked.
+  const speed = page.getByRole('group', { name: 'Скорость' });
+  await expect(speed.locator('.lz-vs-line')).toHaveCount(2);
+  await expect(speed.locator('.lz-vs-line.is-best')).toHaveText('8,3');
+  await expect(speed.getByLabel('Karin Contender: 4,5')).toBeVisible();
+  // A car already picked cannot be picked twice.
+  await expect(page.getByLabel('Вторая машина').locator('option[value="progen-emerus"]')).toBeDisabled();
+
+  await page.getByLabel('Третья машина, если нужна').selectOption('mer-can-outlaw');
+  await expect(speed.locator('.lz-vs-line')).toHaveCount(3);
+  await expect(page.getByRole('group', { name: 'Управляемость на бездорожье' }).locator('.lz-vs-line.is-best')).toHaveText('8,4');
+  const verdict = page.locator('.lz-vs-verdict');
+  await expect(verdict).toHaveCount(3);
+  await expect(verdict.nth(0)).toHaveText('Progen Emerus: скорость, разгон, управляемость на асфальте, сводный балл: асфальт');
+  await expect(verdict.nth(1)).toHaveText('Karin Contender: ни в чём не впереди');
+  await expect(verdict.nth(2)).toContainText('управляемость на бездорожье, прочность');
+  await expect(page.getByText(/Общего победителя инструмент не называет/)).toBeVisible();
+  await expect(page.getByText(/Шкалы машин взяты из одной опубликованной таблицы/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  // From the result to the card that says where the car is, and from that card back with the car picked.
+  await page.getByRole('button', { name: 'Где достать: Mer-Can Outlaw' }).click();
+  const card = page.locator('#g-car-mer-can-outlaw');
+  await expect(card).toHaveAttribute('open', '');
+  await card.getByRole('button', { name: 'Сравнить с другой машиной' }).click();
+  await expect(page.getByLabel('Первая машина')).toHaveValue('mer-can-outlaw');
+  await expect(page.getByLabel('Вторая машина')).toHaveValue('');
+  await expect(page.getByRole('heading', { name: 'Сравнение', level: 2 })).toHaveCount(0);
+
+  // Guns: the cheaper one is the better one on the price bar.
+  await page.getByRole('group', { name: 'Что сравнивать' }).getByRole('button', { name: 'Оружие' }).click();
+  await page.getByLabel('Первый ствол').selectOption('scorpio-nipper-38');
+  await page.getByLabel('Второй ствол').selectOption('fortune-son-laird-350');
+  const price = page.getByRole('group', { name: 'Цена' });
+  await expect(price.locator('.lz-vs-line')).toHaveCount(2);
+  await expect(price.locator('.lz-vs-line.is-best').getByLabel(/^Scorpio Nipper \.38: \$/)).toBeVisible();
+  await expect(page.getByText(/Шкалы оружия совпали в двух независимых изданиях/)).toBeVisible();
+  // The cars picked before are kept while guns are compared.
+  await page.getByRole('group', { name: 'Что сравнивать' }).getByRole('button', { name: 'Машины' }).click();
+  await expect(page.getByLabel('Первая машина')).toHaveValue('mer-can-outlaw');
+  await page.getByRole('group', { name: 'Что сравнивать' }).getByRole('button', { name: 'Оружие' }).click();
+  await page.getByRole('button', { name: 'Где взять: Fortune & Son Laird 350' }).click();
+  await expect(page.locator('#g-fortune-son-laird-350')).toHaveAttribute('open', '');
+  await expect(page.locator('#g-fortune-son-laird-350').getByRole('heading', { name: 'На карте' })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('weapons: a gun card leads to its points and shops on the map, and one switch leaves only legendary guns', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const map = page.getByRole('region', { name: 'Leonida interactive map', exact: true });
+  const weapons = async () => {
+    await tab(page, 'База').click();
+    if (!(await page.getByRole('heading', { name: 'Оружие', level: 1 }).count())) await page.getByRole('button', { name: /^Оружие Характеристики/ }).click();
+    await expect(page.getByRole('switch', { name: /Только легендарное оружие/ })).toBeVisible();
+  };
+  await open(page);
+  await weapons();
+
+  // A gun on sale: the points where it lies in the world, then the shops, each with a way to the map.
+  const laird = page.locator('#g-fortune-son-laird-350');
+  await laird.locator('summary').first().click();
+  await expect(laird.getByRole('heading', { name: 'На карте' })).toBeVisible();
+  await expect(laird).toContainText('Можно подобрать в мире, точек: 6');
+  await expect(laird.locator(':scope > .inner > .lz-carplace')).toHaveCount(6);
+  const shops = laird.locator('details.lz-stores');
+  await expect(shops.locator('summary')).toContainText('Магазины с этим стволом: 17');
+  await expect(shops.locator('summary')).toContainText('ассортимент: обычный, охотничий');
+  await expect(shops.locator('.lz-carplace').first()).toBeHidden();
+  await shops.locator('summary').click();
+  await expect(shops.locator('.lz-carplace')).toHaveCount(17);
+  await expect(shops.locator('.lz-carplace').first()).toBeVisible();
+  await expect(shops).toContainText('Сам справочник полки не проверял');
+  await shops.locator('.lz-carplace').first().getByRole('button', { name: 'Показать на карте' }).click();
+  await expect(map).toBeVisible();
+  await expect(page.getByRole('dialog').first()).toContainText('Pawn & Gun - Port Gellhorn');
+  await page.getByRole('dialog').first().getByRole('button', { name: 'Закрыть' }).click();
+
+  // A gun the base has no point for says so instead of guessing.
+  await weapons();
+  const morgan = page.locator('#g-hawk-little-morgan');
+  await morgan.locator('summary').first().click();
+  await expect(morgan).toContainText('Точки этого ствола на карте в базе нет.');
+
+  // The switch leaves only the unique guns, all of them at once.
+  const only = page.getByRole('switch', { name: /Только легендарное оружие/ });
+  await expect(only).toContainText('Уникальных вариантов: 119, из них с точкой на карте: 109');
+  await only.click();
+  await expect(only).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('heading', { name: /^Легендарное оружие/ })).toBeVisible();
+  await expect(page.locator('details[id^="g-"]')).toHaveCount(0);
+  await expect(page.locator('[id^="g-u-"]')).toHaveCount(119);
+  await expect(page.getByText(/^В продаже:/)).toHaveCount(0);
+  // The class chips still narrow the list.
+  await page.getByRole('button', { name: 'Револьверы', exact: true }).click();
+  expect(await page.locator('[id^="g-u-"]').count()).toBeLessThan(119);
+  await page.getByRole('button', { name: 'Все', exact: true }).click();
+
+  // One gun to the map.
+  await page.getByRole('button', { name: 'Показать на карте: Quarter Mile ES9' }).click();
+  await expect(map).toBeVisible();
+  await expect(page.getByRole('dialog').first()).toContainText('Quarter Mile ES9');
+  await page.getByRole('dialog').first().getByRole('button', { name: 'Закрыть' }).click();
+
+  // All of them on the map: only the unique-weapon category is left switched on.
+  await weapons();
+  await page.getByRole('switch', { name: /Только легендарное оружие/ }).click();
+  await page.getByRole('button', { name: 'Показать легендарное оружие на карте' }).click();
+  await expect(map).toBeVisible();
+  await expect(page.locator('.atlas-map-caption')).toContainText(/117 объектов/);
+  expect(errors).toEqual([]);
+});

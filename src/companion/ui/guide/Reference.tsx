@@ -1,17 +1,22 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useData } from '../../context';
 import { GUIDE_COUNTS } from '../../guide';
 import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../guide/cheats';
 import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH } from '../../guide/glitches';
 import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
 import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
+import { STOCK_RU, buildUniquePlaces, buildWeaponPlaces, stocksOf, type WeaponPlaces } from '../../guide/weapon-places';
 import { GUN_STORES, OTHER_WEAPONS, UNIQUE_KINDS, UNIQUE_WEAPONS, WEAPONS, WEAPON_CLASSES, WEAPON_NOTES } from '../../guide/weapons';
 import { formatNumber, useL } from '../../i18n';
-import { go, useCompanion, type GuideId } from '../../store';
+import { DEFAULT_COMPANION_FILTERS } from '../../filters';
+import { go, openCompare, showAllOnMap, useCompanion, type GuideId } from '../../store';
 import { Icon, type IconName } from '../Icon';
-import { Bar, Chip, Glyph, Note, Status } from '../primitives';
+import { closePlace, openPlace } from '../actions';
+import { Bar, Chip, Glyph, Note, Status, Switch } from '../primitives';
 import { CharactersPage } from './Characters';
 import { CodesPage, useCodeEntries } from './Codes';
 import { Check, Conf, ConfLegend, DPad, GuideHead, Reveal, SourceLinks, Steps, Tips, statWidth, useGuideFocus } from './parts';
+import { PlaceLink } from './PlaceLink';
 import { TipsPage } from './TipsPage';
 import { VehiclesPage } from './Vehicles';
 
@@ -88,6 +93,56 @@ function Compare({ pair, onClear }: { pair: Weapon[]; onClear: () => void }) {
 
 const UNIQUE_ICON: Record<UniqueWeapon['kind'], IconName> = { find: 'map-pin', buy: 'cash-banknote', mission: 'list-check', operation: 'skull', edition: 'gift' };
 
+/** Where a gun on sale is on the map: the shops that stock it and the points where it lies. */
+function WeaponWhere({ weapon, places }: { weapon: Weapon; places: WeaponPlaces | undefined }) {
+  const L = useL();
+  const stocks = stocksOf(weapon.where);
+  if (!places || (!places.stores.length && !places.spawns.length)) {
+    return <p className="lz-sub">{L('Точки этого ствола на карте в базе нет.', 'The base has no map point for this gun.')}</p>;
+  }
+  return (
+    <>
+      {places.spawns.length ? (
+        <>
+          <p className="lz-sub">
+            {L('Можно подобрать в мире, точек', 'Can be picked up in the world, points')}: <b className="num">{places.spawns.length}</b>
+          </p>
+          {places.spawns.map((place) => (
+            <PlaceLink key={place.id} place={place} />
+          ))}
+        </>
+      ) : null}
+      {places.stores.length ? (
+        <details className="lz-item lz-stores">
+          <summary>
+            <Glyph icon="building-store" color="#ffc04d" />
+            <span className="body">
+              <span className="title">
+                {L('Магазины с этим стволом', 'Shops that stock it')}: <span className="num">{places.stores.length}</span>
+              </span>
+              <span className="lz-meta">
+                {L('ассортимент', 'stock')}: {stocks.map((stock) => L(STOCK_RU[stock], stock.toLowerCase())).join(', ')}
+              </span>
+            </span>
+            <Icon name="chevron-right" size={18} className="chev" />
+          </summary>
+          <div className="inner">
+            {places.stores.map((place) => (
+              <PlaceLink key={place.id} place={place} />
+            ))}
+            <p className="lz-sub">
+              {L(
+                'Список собран по тому, какой ассортимент база указывает у каждого магазина. Сам справочник полки не проверял.',
+                'The list follows the stock the base records for each shop. The app has not checked the shelves itself.',
+              )}
+            </p>
+          </div>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
 function WeaponsPage() {
   const L = useL();
   const focus = useFocus();
@@ -95,6 +150,10 @@ function WeaponsPage() {
   const [sort, setSort] = useState<'list' | 'dmg' | 'price'>('list');
   const [picked, setPicked] = useState<string[]>([]);
   const [uniqueLimit, setUniqueLimit] = useState(20);
+  const [legendary, setLegendary] = useState(false);
+  const data = useData();
+  const gunPlaces = useMemo(() => buildWeaponPlaces(data.all), [data.all]);
+  const uniquePlaces = useMemo(() => buildUniquePlaces(data.all), [data.all]);
   const list = useMemo(() => {
     const rows = WEAPONS.filter((item) => cls === 'all' || item.cls === cls);
     if (sort === 'dmg') return [...rows].sort((a, b) => b.dmg - a.dmg);
@@ -102,6 +161,7 @@ function WeaponsPage() {
     return rows;
   }, [cls, sort]);
   const unique = UNIQUE_WEAPONS.filter((item) => cls === 'all' || item.cls === cls);
+  const onMap = unique.filter((item) => (uniquePlaces.get(item.name)?.length ?? 0) > 0).length;
   const pair = picked.map((id) => WEAPONS.find((item) => item.id === id)).filter((item) => item !== undefined);
   const toggle = (id: string) => setPicked((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current.slice(-1), id]));
   const sortNames = { list: L('Как в магазине', 'Store order'), dmg: L('По урону', 'By damage'), price: L('По цене', 'By price') };
@@ -122,14 +182,44 @@ function WeaponsPage() {
         ))}
       </div>
 
-      {pair.length === 2 ? (
-        <Compare pair={pair} onClear={() => setPicked([])} />
+      <div className="lz-panel" style={{ marginBottom: 12, padding: '0 14px' }}>
+        <Switch
+          checked={legendary}
+          onChange={setLegendary}
+          label={L('Только легендарное оружие', 'Legendary guns only')}
+          hint={L(`Уникальных вариантов: ${unique.length}, из них с точкой на карте: ${onMap}`, `Unique variants: ${unique.length}, with a map point: ${onMap}`)}
+        />
+      </div>
+      {legendary ? (
+        <button
+          className="lz-btn is-wide"
+          style={{ marginBottom: 12 }}
+          onClick={() => {
+            // A gun opened before would keep its card over the map and its close-up view.
+            closePlace();
+            showAllOnMap({ ...DEFAULT_COMPANION_FILTERS, categories: ['unique-weapon'] });
+          }}
+        >
+          <Icon name="map-2" size={18} />
+          {L('Показать легендарное оружие на карте', 'Show legendary guns on the map')}
+        </button>
+      ) : null}
+
+      {legendary ? null : pair.length === 2 ? (
+        <>
+          <Compare pair={pair} onClear={() => setPicked([])} />
+          <button className="lz-link" style={{ marginBottom: 12, minHeight: 32 }} onClick={() => openCompare('weapon', pair.map((item) => item.id))}>
+            {L('Открыть в инструменте сравнения: там можно добавить третий ствол', 'Open in the comparison tool: a third gun can be added there')}
+          </button>
+        </>
       ) : (
         <p className="lz-sub" style={{ marginBottom: 10 }}>
           {pair.length === 1 ? L(`Выбрано: ${pair[0]!.name}. Отметьте второй ствол для сравнения.`, `Picked: ${pair[0]!.name}. Pick a second gun to compare.`) : L('Значок весов сравнивает два ствола.', 'The scale icon compares two guns.')}
         </p>
       )}
 
+      {legendary ? null : (
+        <>
       <p className="lz-sub" style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
         <span className="num">
           {L('В продаже', 'On sale')}: {list.length}
@@ -172,6 +262,8 @@ function WeaponsPage() {
                 <dd>{weapon.where}</dd>
               </dl>
               {weapon.note ? <p>{weapon.note}</p> : null}
+              <h3 className="lz-h3">{L('На карте', 'On the map')}</h3>
+              <WeaponWhere weapon={weapon} places={gunPlaces.get(weapon.id)} />
             </div>
           </details>
         ))}
@@ -179,38 +271,55 @@ function WeaponsPage() {
       <div className="lz-badges" style={{ marginTop: 10 }}>
         <Conf level="multi" />
       </div>
+        </>
+      )}
 
-      <h2 className="lz-h2">
-        {L('Уникальные варианты', 'Unique variants')}
+      <h2 className="lz-h2" style={legendary ? { marginTop: 0 } : undefined}>
+        {legendary ? L('Легендарное оружие', 'Legendary guns') : L('Уникальные варианты', 'Unique variants')}
         <span className="lz-meta num">{unique.length}</span>
       </h2>
       {unique.length ? (
         <div className="lz-panel">
-          {unique.slice(0, uniqueLimit).map((item) => (
-            <div key={item.name} id={`g-u-${item.name}`} className="lz-row" style={{ alignItems: 'flex-start' }}>
-              <Glyph icon={UNIQUE_ICON[item.kind]} color={item.kind === 'buy' ? '#ffc04d' : item.kind === 'operation' ? '#ff8f70' : '#5fe0c2'} round />
-              <span className="body">
-                <span className="title is-wrap">{item.name}</span>
-                <span className="sub" style={{ whiteSpace: 'normal' }}>
-                  {UNIQUE_KINDS[item.kind]}. {item.how}
+          {unique.slice(0, legendary ? unique.length : uniqueLimit).map((item) => {
+            const points = uniquePlaces.get(item.name) ?? [];
+            return (
+              <div key={item.name} id={`g-u-${item.name}`} className="lz-row" style={{ alignItems: 'flex-start' }}>
+                <Glyph icon={UNIQUE_ICON[item.kind]} color={item.kind === 'buy' ? '#ffc04d' : item.kind === 'operation' ? '#ff8f70' : '#5fe0c2'} round />
+                <span className="body">
+                  <span className="title is-wrap notranslate" translate="no">
+                    {item.name}
+                  </span>
+                  <span className="sub" style={{ whiteSpace: 'normal' }}>
+                    {UNIQUE_KINDS[item.kind]}. {item.how}
+                  </span>
+                  <span className="lz-badges" style={{ marginTop: 6 }}>
+                    <Conf level={item.conf} />
+                  </span>
                 </span>
-                <span className="lz-badges" style={{ marginTop: 6 }}>
-                  <Conf level={item.conf} />
-                </span>
-              </span>
-            </div>
-          ))}
+                {points.map((place, index) => (
+                  <button
+                    key={place.id}
+                    className="lz-rowmap"
+                    aria-label={L(`Показать на карте: ${item.name}${points.length > 1 ? `, точка ${index + 1}` : ''}`, `Show on map: ${item.name}${points.length > 1 ? `, point ${index + 1}` : ''}`)}
+                    onClick={() => openPlace(place, { map: true })}
+                  >
+                    <Icon name="map-2" size={20} />
+                  </button>
+                ))}
+              </div>
+            );
+          })}
         </div>
       ) : (
         <p className="lz-sub">{L('Для этого класса уникальных вариантов с известным местом нет.', 'No unique variants with a known location for this class.')}</p>
       )}
-      {unique.length > uniqueLimit ? (
+      {!legendary && unique.length > uniqueLimit ? (
         <button className="lz-btn is-wide" style={{ marginTop: 12 }} onClick={() => setUniqueLimit(uniqueLimit + 40)}>
           {L('Показать ещё', 'Show more')}
         </button>
       ) : null}
 
-      {cls === 'all' ? (
+      {cls === 'all' && !legendary ? (
         <>
           <h2 className="lz-h2">{L('Ближний бой и метательное', 'Melee and throwables')}</h2>
           <div className="lz-panel">

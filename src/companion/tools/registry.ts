@@ -104,6 +104,15 @@ export const TOOLS: ToolDef[] = [
     keywords: 'постер сетка квадрат карта печатная poster grid square cell',
   },
   {
+    id: 'compare',
+    ru: 'Сравнение',
+    en: 'Comparison',
+    ruHint: 'Машина с машиной, ствол со стволом: шкалы бок о бок',
+    enHint: 'Car against car, gun against gun: bars side by side',
+    icon: 'scale',
+    keywords: 'сравнить сравнение машины оружие характеристики шкалы compare cars guns weapons stats versus',
+  },
+  {
     id: 'compare-areas',
     ru: 'Сравнение городов',
     en: 'Town comparison',

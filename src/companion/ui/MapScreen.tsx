@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { LayerDefinition, Position } from '../../domain/types';
 import MapView, { type MapRailApi, type MapText } from '../../features/map/MapView';
 import { useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
@@ -42,6 +42,36 @@ const POSTER = {
   alt: 'Leonida poster registered to game coordinates',
   className: 'atlas-poster-basemap',
 };
+
+/**
+ * Shows the whole state when another screen asks for it ("show all of these on the map").
+ * It waits until the map is on screen and has taken its real size: a moment ago it was hidden.
+ */
+function FitOnRequest({ api }: { api: MapRailApi }) {
+  const request = useCompanion((state) => state.mapFit);
+  const onMap = useCompanion((state) => state.section === 'map');
+  const done = useRef(request);
+  const fit = useRef(api.fit);
+  useEffect(() => {
+    fit.current = api.fit;
+  });
+  const ready = api.ready;
+  useEffect(() => {
+    if (request === done.current || !ready || !onMap) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => {
+        done.current = request;
+        fit.current();
+      });
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [request, ready, onMap]);
+  return null;
+}
 
 export function MapScreen() {
   const L = useL();
@@ -195,6 +225,7 @@ export function MapScreen() {
   const rail = useCallback(
     (api: MapRailApi) => (
       <div className="lz-maprail">
+        <FitOnRequest api={api} />
         <div className="lz-railgroup" role="group" aria-label={L('Инструменты карты', 'Map tools')}>
           <button aria-label={L('Как пользоваться картой', 'How to use the map')} onClick={() => openHelp('map')}>
             <Icon name="help" size={21} />

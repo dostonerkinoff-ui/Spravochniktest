@@ -175,6 +175,24 @@ Numbers for full completion come from PowerPyx's checklist.
   (`src/companion/data/photos.ts`, raw bytes in IndexedDB so Safari private windows work), and
   links to an image search. Any place card can take a screenshot the same way.
 
+## Comparison tool and guns on the map (30 November 2026)
+
+- `src/companion/tools/compare.ts` and `ui/tools/CompareTool.tsx`: two or three cars, or two
+  or three guns, bar by bar. It arranges the numbers the reference already shows and marks the
+  single best value on each bar; equal values are a tie. It names no overall winner and adds
+  no score of its own. A missing value takes no part. A car card and the weapons page open
+  the tool with the item already picked (`openCompare` in `store.ts`).
+- `src/companion/guide/weapon-places.ts` matches the weapons list against the point base. A
+  gun on sale gets the shops whose description names its stock ("Inventory: Standard") and
+  the points where the same model can be picked up. A unique gun gets the point that carries
+  its name. Matching is by whole words and refuses anything doubtful: variants, and points the
+  base itself calls unique or special, never count as the stock gun. A gun without a match has
+  no map link. 109 of the 119 unique guns have a point; the shop list repeats what the base
+  records and was not checked in the game.
+- The weapons page has a "Legendary guns only" switch. The game's sources call these guns
+  unique variants; the switch uses the word players use. Its button opens the map on the
+  whole state with only the unique-weapon category on (`showAllOnMap`).
+
 ## Tips
 
 `src/companion/guide/tips.ts`: 59 tips in eight topics, retold from published guides. Each has

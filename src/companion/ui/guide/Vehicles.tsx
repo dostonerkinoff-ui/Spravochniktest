@@ -1,20 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Place } from '../../../domain/types';
 import { useData } from '../../context';
-import { placeRu } from '../../geo/map-names';
-import { useDescribed, usePlaceNamed } from '../../data/descriptions';
 import { GUIDE_COUNTS } from '../../guide';
 import { buildCarPlaces, placeOfFastCar, standoutSet, type CarPlaces } from '../../guide/vehicle-places';
 import { CAR_BY_ID, CAR_CLASSES, CAR_RANKS, CAR_STATS, eraRu, rankCars, shopRu, styleRu, type CarClass, type CarRankId, type CarStat } from '../../guide/vehicle-stats';
 import { FASTEST, VEHICLE_CLASSES, VEHICLE_NOTES, VEHICLE_RULES } from '../../guide/vehicles';
 import { useL } from '../../i18n';
 import { DEFAULT_COMPANION_FILTERS } from '../../filters';
-import { go, useCompanion } from '../../store';
-import { openPlace } from '../actions';
+import { go, openCompare, useCompanion } from '../../store';
 import { Icon } from '../Icon';
 import { OwnPhoto } from '../OwnPhoto';
 import { Chip, Glyph, Note } from '../primitives';
 import { Conf, GuideHead, SourceLinks, Tips, statWidth, useGuideFocus } from './parts';
+import { PlaceLink } from './PlaceLink';
 
 const one = (value: number) => value.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -38,35 +36,6 @@ function CarBars({ car }: { car: CarStat }) {
         </span>
       ))}
     </span>
-  );
-}
-
-/** One map point of a car: its name, what the base says about it, and a way to the map. */
-function CarPlace({ place, label }: { place: Place; label?: string }) {
-  const L = useL();
-  const named = usePlaceNamed()(place);
-  const described = useDescribed(place);
-  const set = standoutSet(place);
-  // The set is shown as its own line, so it is cut from the text under it.
-  const text = described.text.replace(/^(?:Set|Набор):\s*[^;]+;\s*/i, '');
-  return (
-    <div className="lz-carplace">
-      <button className="body" onClick={() => openPlace(place)}>
-        <span className="title">{named.text}</span>
-        {named.translated ? (
-          <span className="orig notranslate" lang="en" translate="no">
-            {named.original}
-          </span>
-        ) : null}
-        <span className="lz-meta">
-          {[label, set ? `${L('набор', 'set')} ${set}` : '', place.region ? L(placeRu(place.region), place.region) : ''].filter(Boolean).join(' · ')}
-        </span>
-        {text ? <span className="text">{text}</span> : null}
-      </button>
-      <button className="lz-rowmap" aria-label={L('Показать на карте', 'Show on map')} onClick={() => openPlace(place, { map: true })}>
-        <Icon name="map-2" size={20} />
-      </button>
-    </div>
   );
 }
 
@@ -102,15 +71,15 @@ function CarDetails({ car, places }: { car: CarStat; places: CarPlaces | undefin
       ) : null}
       <h3 className="lz-h3">{L('Где и как достать', 'Where and how to get it')}</h3>
       {note ? <p>{note}</p> : null}
-      {places?.spawns.map((place) => <CarPlace key={place.id} place={place} label={L('появляется здесь', 'spawns here')} />)}
-      {places?.requests.map((place) => <CarPlace key={place.id} place={place} label={L('заказ на эту модель', 'an order for this model')} />)}
+      {places?.spawns.map((place) => <PlaceLink key={place.id} place={place} label={L('появляется здесь', 'spawns here')} />)}
+      {places?.requests.map((place) => <PlaceLink key={place.id} place={place} label={L('заказ на эту модель', 'an order for this model')} />)}
       {places && places.standouts.length > 0 ? (
         <>
           <p className="lz-sub">
             {L('Особые экземпляры с этой моделью в названии', 'Standout cars with this model in their name')}: <b className="num">{places.standouts.length}</b>
           </p>
           {places.standouts.map((place) => (
-            <CarPlace key={place.id} place={place} />
+            <PlaceLink key={place.id} place={place} />
           ))}
         </>
       ) : null}
@@ -122,6 +91,10 @@ function CarDetails({ car, places }: { car: CarStat; places: CarPlaces | undefin
           )}
         </p>
       ) : null}
+      <button className="lz-btn is-small" style={{ justifySelf: 'start' }} onClick={() => openCompare('car', [car.id])}>
+        <Icon name="scale" size={17} />
+        {L('Сравнить с другой машиной', 'Compare with another car')}
+      </button>
       <OwnPhoto photoKey={`car:${car.id}`} name={car.name} search={`GTA 6 ${car.name}`} />
     </div>
   );
@@ -252,7 +225,7 @@ function FastRow({ index, places }: { index: number; places: readonly Place[] })
           <p>{car.how}</p>
           <h3 className="lz-h3">{L('Где стоит', 'Where it is')}</h3>
           {place ? (
-            <CarPlace place={place} />
+            <PlaceLink place={place} />
           ) : (
             <p className="lz-sub">{L('Отдельной точки этой машины в базе нет: ориентируйтесь по описанию выше.', 'The base has no separate point for this car: go by the description above.')}</p>
           )}
@@ -333,7 +306,7 @@ function SetList({ list }: { list: Place[] }) {
   }, []);
   return (
     <div className="inner" ref={ref}>
-      {open ? list.map((place) => <CarPlace key={place.id} place={place} />) : null}
+      {open ? list.map((place) => <PlaceLink key={place.id} place={place} />) : null}
     </div>
   );
 }

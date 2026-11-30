@@ -56,6 +56,7 @@ export const HELP: Record<HelpTopic, HelpPage> = {
       { icon: 'layout-grid', ru: ['Разделы', 'Плитки сверху ведут в справочники: коды, оружие, транспорт, читы, советы. Ниже — объекты карты по группам.'], en: ['Sections', 'The tiles at the top open the references: codes, weapons, vehicles, cheats, tips. Below are map objects by group.'] },
       { icon: 'filter', ru: ['Список и фильтры', 'Откройте группу, чтобы увидеть список. Фильтры сужают его по категории, району и отметке «найдено».'], en: ['List and filters', 'Open a group to see its list. Filters narrow it by category, area and the "found" mark.'] },
       { icon: 'map-2', ru: ['На карту', 'Из любой карточки можно перейти к месту на карте и вернуться назад той же кнопкой.'], en: ['To the map', 'Any card can take you to the place on the map and back with the same button.'] },
+      { icon: 'target-arrow', ru: ['Оружие на карте', 'В карточке ствола есть блок «На карте»: точки, где он лежит, и магазины с ним. Переключатель «Только легендарное оружие» оставляет уникальные варианты, у каждого своя кнопка карты.'], en: ['Guns on the map', 'A gun card has an "On the map" block: the points where it lies and the shops that stock it. The "Legendary guns only" switch leaves the unique variants, each with its own map button.'] },
     ],
   },
   tools: {
@@ -64,6 +65,7 @@ export const HELP: Record<HelpTopic, HelpPage> = {
     items: [
       { icon: 'route', ru: ['Маршрут', 'Выберите категорию и начальную точку: инструмент выстроит порядок обхода и будет отмечать пройденные остановки.'], en: ['Route', 'Pick a category and a start point: the tool orders the stops and ticks them off as you go.'] },
       { icon: 'ruler-measure', ru: ['Линейка и «что рядом»', 'Оба инструмента работают на карте: нажмите нужные точки, результат появится в полоске сверху.'], en: ['Ruler and "nearby"', 'Both work on the map: tap the points you need and the result appears in the strip at the top.'] },
+      { icon: 'scale', ru: ['Сравнение', 'Две или три машины либо два или три ствола: шкалы стоят бок о бок, лучшее значение выделено. Общего победителя инструмент не называет. В карточке машины есть кнопка «Сравнить с другой машиной».'], en: ['Comparison', 'Two or three cars, or two or three guns: the bars stand side by side and the best value is marked. The tool names no overall winner. A car card has a "Compare with another car" button.'] },
       { icon: 'calculator', ru: ['Деньги', 'Калькулятор считает, сколько осталось до цели и сколько заходов это займёт. Числа вводите сами: приложение не знает ваш баланс.'], en: ['Money', 'The calculator works out how much is left to a goal and how many runs it takes. You enter the numbers: the app does not know your balance.'] },
       { icon: 'dice-5', ru: ['Случайное место', 'Подскажет, куда поехать, если не знаете, чем заняться.'], en: ['Random place', 'Suggests where to go when you do not know what to do next.'] },
     ],

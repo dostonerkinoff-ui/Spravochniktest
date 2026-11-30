@@ -22,7 +22,13 @@ export type ToolId =
   | 'grid'
   | 'random'
   | 'measure'
-  | 'compare-areas';
+  | 'compare-areas'
+  | 'compare';
+
+export interface ComparePreset {
+  kind: 'car' | 'weapon';
+  ids: string[];
+}
 
 export interface CompanionSettings {
   lang: Lang;
@@ -88,6 +94,8 @@ interface CompanionState {
   /** True while the database shows the filtered list instead of the group overview. */
   dbList: boolean;
   tool: ToolId | null;
+  /** What the comparison tool opens with: cars or guns, and the ones already picked. */
+  compare: ComparePreset | null;
   /** Poster image in use: the bundled one, the owner's own file, or none. */
   posterUrl: string | null;
   posterCustom: boolean;
@@ -116,6 +124,8 @@ interface CompanionState {
   presets: FilterPreset[];
   routes: SavedRouteRecord[];
   mapView: MapViewState | null;
+  /** Raised each time a screen asks the map to show the whole state; the map fits once per raise. */
+  mapFit: number;
   nearby: { center: Position | null; radius: number };
   measure: { a: Position | null; b: Position | null };
   route: ActiveRoute | null;
@@ -134,6 +144,7 @@ export const useCompanion = create<CompanionState>(() => ({
   dbGroup: null,
   dbList: false,
   tool: null,
+  compare: null,
   posterUrl: null,
   posterCustom: false,
   missionId: null,
@@ -156,6 +167,7 @@ export const useCompanion = create<CompanionState>(() => ({
   presets: [],
   routes: [],
   mapView: null,
+  mapFit: 0,
   nearby: { center: null, radius: 300 },
   measure: { a: null, b: null },
   route: null,
@@ -385,6 +397,16 @@ export function backFromMission(): void {
   const origin = get().origin;
   if (origin) go(origin.section, { guide: origin.guide, guideFocus: origin.guideFocus });
   else go('missions');
+}
+
+/** Opens the map on the whole state with only these filters on: for "show them all" buttons. */
+export function showAllOnMap(filters: CompanionFilters): void {
+  go('map', { filters, mapFit: get().mapFit + 1 });
+}
+
+/** Opens the comparison tool with these cars or guns already picked. */
+export function openCompare(kind: ComparePreset['kind'], ids: string[]): void {
+  go('tools', { tool: 'compare', compare: { kind, ids: ids.slice(0, 3) } });
 }
 
 export function openSearch(seed = ''): void {

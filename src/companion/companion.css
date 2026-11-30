@@ -2147,3 +2147,109 @@
   padding-top: 0;
   border-top: 0;
 }
+
+/* ---------- comparison tool ---------- */
+.lz-vs-legend {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.lz-vs-legend li,
+.lz-vs-verdict {
+  display: grid;
+  grid-template-columns: 12px 1fr;
+  gap: 10px;
+  align-items: start;
+  margin: 0;
+  line-height: 1.45;
+}
+.lz-vs-legend i,
+.lz-vs-verdict i {
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 4px;
+  background: var(--c);
+}
+.lz-vs-legend b {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.lz-vs-legend small {
+  display: block;
+  color: var(--mist);
+  font-size: 12.5px;
+}
+.lz-vs {
+  display: grid;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.lz-vs-stat {
+  display: grid;
+  gap: 5px;
+}
+.lz-vs-stat > b {
+  font: 500 13px/1.3 var(--text);
+  color: var(--mist);
+}
+.lz-vs-line {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 10px;
+  align-items: center;
+  color: var(--mist);
+}
+.lz-vs-line i {
+  position: relative;
+  height: 9px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+  overflow: hidden;
+}
+.lz-vs-line i::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w, 0%);
+  border-radius: 5px;
+  background: var(--c);
+  opacity: 0.55;
+}
+.lz-vs-line .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+/* The best value of a row: a full-strength bar and a bold number. */
+.lz-vs-line.is-best {
+  color: var(--sand);
+}
+.lz-vs-line.is-best i::after {
+  opacity: 1;
+}
+.lz-vs-line.is-best .num {
+  font-weight: 600;
+}
+.lz-vs-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.lz-vs-links .lz-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  padding-block: 9px;
+}
+/* The shop list inside a gun card. */
+.lz-stores {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
