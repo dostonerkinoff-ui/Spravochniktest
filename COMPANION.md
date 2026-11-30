@@ -21,7 +21,8 @@ AGPL-3.0-only; anyone who can use a published copy must be able to get this sour
 - Filters that intersect (group, category, nearest town, found, favorites, notes, text) with saved sets.
 - Found tracking, 100% tracker, twelve working tools (nearby, route, session plan, money targets,
   secret finder, card sets, coordinates, distance, poster grid, town comparison, random pick).
-- The printable poster registered to game coordinates as a second basemap.
+- The printable poster registered to game coordinates as an extra basemap, shown only when the
+  reader loads their own file (the image itself is not part of the app).
 - Spoiler levels, a source registry, companion backups that wrap unchanged Atlas backups.
 - Installable PWA assets (manifest, icons) and offline pinning of the point base.
 
@@ -62,7 +63,7 @@ In the repository (changes the bundled base for everyone):
 Enable it once under repository Settings → Pages → Source: GitHub Actions. The site appears at
 `https://<owner>.github.io/<repository>/`.
 
-The point base and the poster carry no redistribution licence: see "Data without a licence in
+The point base and the game map tiles are not fully covered by a licence: see "Data without a licence in
 the published build" below.
 
 ## Guide data (missions, reference, bugs)
@@ -201,8 +202,8 @@ not the live site; the header of the script has the sparse-checkout commands):
   game unit per pixel). The grid is centred on the game's origin, so the tiles are registered to
   game coordinates by construction; `tests/unit/leonida-gamemap.test.ts` checks that land places
   of the base fall on land and sea places in the sea. `MapView` takes them through the `tiles`
-  prop; the basemap choice is Auto (poster in the overview, game map from zoom −3.25), Game,
-  Poster, Sketch. The service worker pins levels 0 to 2 and keeps deeper tiles in their own
+  prop; the basemap choice is Game or Sketch; a reader who has loaded their own poster file also gets
+  Auto (poster in the overview, game map from zoom −3.25) and Poster. The service worker pins levels 0 to 2 and keeps deeper tiles in their own
   cache as they are viewed; that cache survives app updates.
 - `public/data/leonida/gtadb-landmarks.v1.json`: the current landmark data. The companion's
   community layer reads it through the original project's strict parser
@@ -218,17 +219,14 @@ The published build includes material that is not fully covered by the project's
 
 - the point base (`data/sources/public-base/gta6_leonida_all_coordinates.json`, the generated
   `public/data/leonida/points.v1.json` and the Russian descriptions derived from it): loaded from
-  a publicly available base whose contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; a permission request to GTABase is being prepared);
-- the poster (`public/assets/leonida/poster.webp`): Rockstar Games artwork;
+  a publicly available base whose contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; permission was requested from GTABase in November 2026, no answer yet);
 - the game map tiles (`public/assets/gtadb-map/day/`): GTADB publishes the tiles under CC BY 4.0,
   but the artwork they show is the in-game map, which is Rockstar Games'. Deleting the folder
-  leaves the map on the poster and the sketch.
+  leaves the map on the sketch.
 
 They are not AGPL or CC BY material and are included without a redistribution licence. If a
 rights holder objects, delete the files and push: nothing else has to change. Without them the
-app asks for the point base on first launch (My game → Point base), offers to load the poster
-from a file (My game → Poster), and the build drops the poster automatically
-(`vite.config.ts`). `pnpm test:unit` then skips the suites that check the real 6,512 records
+app asks for the point base on first launch (My game → Point base). `pnpm test:unit` then skips the suites that check the real 6,512 records
 (`vitest.config.ts`), and the browser tests switch to `tests/e2e/leonida-public.spec.ts`.
 
 ## Automation in this fork

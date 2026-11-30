@@ -43,7 +43,11 @@ test('the map draws the game map tiles, credits them, and lets the reader pick a
 
   await page.getByRole('button', { name: 'Слои карты' }).click();
   const layers = page.getByRole('dialog', { name: 'Слои карты' });
-  for (const name of ['Авто', 'Игра', 'Постер', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
+  // The poster is not part of the app, so only the game map and the sketch are offered.
+  for (const name of ['Игра', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
+  for (const name of ['Авто', 'Постер']) await expect(layers.getByRole('button', { name, exact: true })).toHaveCount(0);
+  await expect(layers.getByRole('button', { name: 'Игра', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(layers).toContainText('Постер в приложение не входит');
   // The licence of the tiles and the owner of the artwork are named where the choice is made.
   await expect(layers).toContainText('GTA VI Map Tiles (CC BY 4.0)');
   await expect(layers).toContainText('© Rockstar Games');

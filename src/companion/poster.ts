@@ -3,9 +3,10 @@ import georef from './data/poster-georef.json';
 import { useCompanion } from './store';
 
 /**
- * The Leonida poster is Rockstar's artwork, so a public build ships without it
- * (VITE_LEONIDA_POSTER=0). The owner can then load their own copy of the file; it is kept
- * on the device only and drawn with the same georeference.
+ * The Leonida poster is Rockstar's artwork, so the app ships without it: there is no file at
+ * public/assets/leonida/poster.webp and vite.config.ts sets VITE_LEONIDA_POSTER=0. A reader can
+ * load their own copy of the file; it is kept on the device only and drawn with the same
+ * georeference.
  */
 const POSTER_KEY = 'customPoster';
 const base = import.meta.env.BASE_URL ?? '/';

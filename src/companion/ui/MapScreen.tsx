@@ -196,7 +196,7 @@ export function MapScreen() {
         onPlacePosition={placePosition}
         onViewport={onViewport}
         overlay={overlay}
-        tiles={settings.basemap === 'auto' || settings.basemap === 'game' ? GAME_MAP : null}
+        tiles={settings.basemap === 'atlas' || (settings.basemap === 'poster' && posterUrl) ? null : GAME_MAP}
         initialView={initialView}
         foundIds={found}
         route={routeLine}

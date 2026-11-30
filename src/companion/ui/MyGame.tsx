@@ -562,6 +562,7 @@ export function MyGame() {
   const found = useCompanion((state) => state.found);
   const routes = useCompanion((state) => state.routes);
   const storageError = useCompanion((state) => state.storageError);
+  const posterUrl = useCompanion((state) => state.posterUrl);
   const favorites = useUserStore((state) => state.favorites);
   const notes = useUserStore((state) => state.notes);
   const markers = useUserStore((state) => state.markers);
@@ -620,7 +621,7 @@ export function MyGame() {
       <div className="lz-panel">
         <LinkRow icon="device-floppy" title={L('Резервная копия', 'Backup')} hint={L('Сохранить и восстановить прогресс', 'Save and restore progress')} onClick={() => useCompanion.setState({ page: 'backup' })} />
         <LinkRow icon="database" title={L('База объектов', 'Point base')} hint={L('Обновить из файла без переустановки', 'Update from a file without reinstalling')} onClick={() => useCompanion.setState({ page: 'base' })} />
-        <LinkRow icon="photo" title={L('Постер Леониды', 'Leonida poster')} hint={L('Открыть карту-постер целиком', 'Open the full poster map')} onClick={() => useCompanion.setState({ page: 'poster' })} />
+        <LinkRow icon="photo" title={L('Постер Леониды', 'Leonida poster')} hint={posterUrl ? L('Открыть карту-постер целиком', 'Open the full poster map') : L('Загрузить свой файл постера', 'Load your own poster file')} onClick={() => useCompanion.setState({ page: 'poster' })} />
         <LinkRow icon="certificate" title={L('Источники и авторы', 'Sources and credits')} onClick={() => useCompanion.setState({ page: 'sources', sourceFocus: null })} />
         <LinkRow icon="settings" title={L('Настройки', 'Settings')} hint={L('Язык, спойлеры, платформа', 'Language, spoilers, platform')} onClick={() => useCompanion.setState({ page: 'settings' })} />
         <LinkRow icon="info-circle" title={L('О приложении', 'About')} onClick={() => useCompanion.setState({ page: 'about' })} />
@@ -693,8 +694,8 @@ export function PosterPage() {
         <div className="canvas" style={{ padding: 20, display: 'grid', gap: 14, alignContent: 'start' }}>
           <p>
             {L(
-              'Постер нарисован Rockstar Games, поэтому в опубликованную сборку он не входит. Загрузите свой файл Leonida_Map_Poster_Printable: он останется только на этом устройстве и появится подложкой на карте.',
-              'The poster is Rockstar Games artwork, so the published build does not include it. Load your own Leonida_Map_Poster_Printable file: it stays on this device only and appears as a basemap.',
+              'Постер нарисован Rockstar Games, поэтому в приложение он не входит. Загрузите свой файл Leonida_Map_Poster_Printable: он останется только на этом устройстве и появится подложкой на карте.',
+              'The poster is Rockstar Games artwork, so the app does not include it. Load your own Leonida_Map_Poster_Printable file: it stays on this device only and appears as a basemap.',
             )}
           </p>
           <button className="lz-btn is-primary" onClick={() => input.current?.click()}>

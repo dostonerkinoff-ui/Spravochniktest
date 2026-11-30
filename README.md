@@ -24,7 +24,7 @@
 | Карта из игры (плитки, уровни 0–5) | [GTA VI Map Tiles — map.gtadb.org](https://github.com/rolux/gtadb.org/tree/main/maps/tiles), скопированы без изменений | Плитки: CC BY 4.0, авторство gtadb.org и участники. Рисунок карты © Rockstar Games: лицензия GTADB на него не распространяется; слой будет убран по первой просьбе правообладателя |
 | База из 6 512 объектов и их описания | Файл из общедоступного каталога; по категориям и числу объектов совпадает с [интерактивной картой GTABase](https://www.gtabase.com/gta-6/map/) | Лицензии нет. Готовится запрос разрешения у GTABase; будет убрана по первой просьбе |
 | Русские названия и описания объектов | Машинный перевод той же базы | Производный текст с тем же статусом, что и у базы |
-| Постер-карта | Изображение Rockstar Games | Лицензии нет. Необязательный слой карты; будет убран по первой просьбе |
+| Постер-карта | Изображение Rockstar Games | В приложение не входит: файл убран 30 ноября 2026 года, потому что лицензии на распространение нет. Свой файл можно загрузить в разделе «Моя игра → Постер», он остаётся только на устройстве |
 | Разборы миссий, событий, оружия, трофеев | Написаны для этого приложения по открытым публикациям; список изданий есть в приложении | Тексты собственные, дословно ничего не скопировано |
 | Значки | [Tabler Icons](https://github.com/tabler/tabler-icons) | MIT |
 
@@ -43,4 +43,4 @@
 
 **Rights holders and authors:** if anything should be removed or credited differently, open an issue in this repository. It will be done without argument.
 
-**Sources and credits** are listed in the table above and in the app under "My game → Sources and credits": code from [Leonida Atlas](https://github.com/navanem/gta6-leonida-atlas) by navanem (AGPL-3.0-only, this modified source is public here), map and community places from GTADB / Map GTA (CC BY 4.0), a point base that matches the GTABase interactive map (no licence; a permission request is being prepared), an optional poster layer that is Rockstar Games artwork (no licence), and Tabler Icons (MIT).
+**Sources and credits** are listed in the table above and in the app under "My game → Sources and credits": code from [Leonida Atlas](https://github.com/navanem/gta6-leonida-atlas) by navanem (AGPL-3.0-only, this modified source is public here), map and community places from GTADB / Map GTA (CC BY 4.0), a point base that matches the GTABase interactive map (no licence; permission was requested in November 2026, no answer yet), no poster (the Rockstar Games poster image was removed on 30 November 2026; a reader can load their own file, which stays on the device), and Tabler Icons (MIT).

@@ -29,11 +29,11 @@ export const SOURCES: SourceEntry[] = [
     kindEn: 'Coordinates, names and descriptions of places',
     useRu: 'Все 6 512 объектов карты и базы, 115 категорий',
     useEn: 'All 6,512 map and database places, 115 categories',
-    license: 'Не указана; готовится запрос разрешения',
+    license: 'Не указана; разрешение запрошено, ответа пока нет',
     termsRu:
-      'Файл получен из общедоступного каталога gta-vi.duckdns.org. По названиям категорий и числу объектов в них он совпадает с интерактивной картой сайта GTABase, а описания написаны её участниками, поэтому источником считается GTABase. Лицензии на повторное использование нет: владелец готовит письмо GTABase с просьбой о разрешении, до ответа база используется только в этом бесплатном любительском проекте. Будет убрана по первой просьбе: приложение работает и с файлом, который владелец загружает сам.',
+      'Файл получен из общедоступного каталога gta-vi.duckdns.org. По названиям категорий и числу объектов в них он совпадает с интерактивной картой сайта GTABase, а описания написаны её участниками, поэтому источником считается GTABase. Лицензии на повторное использование нет: владелец отправил GTABase письмо с просьбой о разрешении (ноябрь 2026 года), ответа пока нет; до ответа база используется только в этом бесплатном любительском проекте. Будет убрана по первой просьбе: приложение работает и с файлом, который владелец загружает сам.',
     termsEn:
-      'The file was obtained from the publicly available catalogue at gta-vi.duckdns.org. Its category names and the number of places in each match the interactive map of GTABase, and the descriptions were written by its members, so GTABase is treated as the source. There is no licence for reuse: the owner is preparing a request to GTABase for permission, and until an answer the base is used only in this free amateur project. It will be removed on the first request; the app also works with a file the owner loads.',
+      'The file was obtained from the publicly available catalogue at gta-vi.duckdns.org. Its category names and the number of places in each match the interactive map of GTABase, and the descriptions were written by its members, so GTABase is treated as the source. There is no licence for reuse: the owner has sent GTABase a request for permission (November 2026) and has no answer yet, and until an answer the base is used only in this free amateur project. It will be removed on the first request; the app also works with a file the owner loads.',
     automated: 'file',
     status: 'in-use',
     checked: '2026-11-29',
@@ -108,16 +108,16 @@ export const SOURCES: SourceEntry[] = [
     url: null,
     kindRu: 'Изображение карты с сеткой',
     kindEn: 'Map image with a grid',
-    useRu: 'Подложка «Постер», инструмент «Квадрат постера», просмотр целиком',
-    useEn: 'The "Poster" basemap, the poster grid tool, the full view',
+    useRu: 'В приложение не входит. Свой файл можно загрузить в разделе «Моя игра → Постер»: тогда появятся подложка «Постер» и просмотр целиком. Инструмент «Квадрат постера» работает и без картинки',
+    useEn: 'Not part of the app. Your own file can be loaded under "My game → Poster": that adds the "Poster" basemap and the full view. The poster grid tool works without the picture',
     license: 'Права принадлежат Rockstar Games',
     termsRu:
-      'Изображение встроено в опубликованную версию. Это художественная работа Rockstar Games; лицензии на распространение нет. Проект некоммерческий и с Rockstar не связан. По требованию правообладателя постер будет убран, карта останется на подложке «Атлас».',
+      'Это художественная работа Rockstar Games без лицензии на распространение, поэтому 30 ноября 2026 года файл убран из опубликованной версии. Загруженный владельцем устройства файл хранится только на этом устройстве и никуда не отправляется.',
     termsEn:
-      'The image is built into the published version. It is Rockstar Games artwork with no redistribution licence. The project is non-commercial and not affiliated with Rockstar. It will be removed if the rights holder asks; the map then stays on the "Atlas" basemap.',
+      'This is Rockstar Games artwork with no redistribution licence, so the file was removed from the published version on 30 November 2026. A file loaded by the owner of the device stays on that device only and is not sent anywhere.',
     automated: 'file',
-    status: 'in-use',
-    checked: '2026-11-29',
+    status: 'not-used',
+    checked: '2026-11-30',
   },
   {
     id: 'tabler-icons',

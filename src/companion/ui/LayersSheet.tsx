@@ -26,6 +26,9 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
     }
     setHiddenKinds([...next]);
   };
+  const hasPoster = useCompanion((state) => Boolean(state.posterUrl));
+  // Without a poster the stored "auto" or "poster" choice shows the game map, so that is what is marked.
+  const basemap = hasPoster || settings.basemap === 'atlas' ? settings.basemap : GAME_MAP ? 'game' : 'atlas';
   const savePreference = (patch: Partial<typeof preferences>) =>
     void saveLocal(() => atlasRepository.savePreferences({ ...preferences, ...patch }));
 
@@ -33,29 +36,30 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
     <Sheet title={L('Слои карты', 'Map layers')} onClose={onClose}>
       <Segmented
         label={L('Подложка', 'Basemap')}
-        value={settings.basemap}
-        onChange={(basemap) => updateSettings({ basemap })}
+        value={basemap}
+        onChange={(next) => updateSettings({ basemap: next })}
         options={[
-          { value: 'auto' as const, label: L('Авто', 'Auto') },
+          // "Auto" and "Poster" only mean something when there is a poster: the bundled one or the owner's own file.
+          ...(hasPoster ? [{ value: 'auto' as const, label: L('Авто', 'Auto') }] : []),
           ...(GAME_MAP ? [{ value: 'game' as const, label: L('Игра', 'Game') }] : []),
-          { value: 'poster' as const, label: L('Постер', 'Poster') },
+          ...(hasPoster ? [{ value: 'poster' as const, label: L('Постер', 'Poster') }] : []),
           { value: 'atlas' as const, label: L('Схема', 'Sketch') },
         ]}
       />
       <p className="lz-meta" style={{ marginTop: 6 }}>
-        {settings.basemap === 'auto'
+        {basemap === 'auto'
           ? GAME_MAP
             ? L(
                 'Издалека постер с названиями районов, вблизи карта из самой игры: улицы чёткие, значки стоят точно на своих местах.',
                 'From afar, the poster with district names; up close, the map from the game itself: sharp streets, markers exactly in place.',
               )
             : L('Издалека постер с названиями районов, вблизи схема улиц.', 'From afar, the poster with district names; up close, the street sketch.')
-          : settings.basemap === 'game'
+          : basemap === 'game'
             ? L(
                 'Карта из самой игры на любом масштабе. Значки стоят точно: карта привязана к игровым координатам без подгонки.',
                 'The map from the game itself at every zoom. Markers are exact: the map is tied to game coordinates with no fitting.',
               )
-            : settings.basemap === 'poster'
+            : basemap === 'poster'
               ? L(
                   'Ваш постер, привязанный к игровым координатам. Значок обычно в 20–30 игровых единицах от рисунка; вблизи изображение размыто.',
                   'Your poster, registered to game coordinates. A marker usually sits within 20–30 game units of the drawing; it blurs up close.',
@@ -66,7 +70,15 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
                 )}
       </p>
 
-      {GAME_MAP_SOURCE && (settings.basemap === 'auto' || settings.basemap === 'game') ? (
+      {hasPoster ? null : (
+        <p className="lz-meta" style={{ marginTop: 6 }}>
+          {L(
+            'Постер в приложение не входит. Свой файл постера можно загрузить в разделе «Моя игра → Постер»: он останется только на этом устройстве.',
+            'The poster is not part of the app. You can load your own poster file under My game → Poster: it stays on this device only.',
+          )}
+        </p>
+      )}
+      {GAME_MAP_SOURCE && (basemap === 'auto' || basemap === 'game') ? (
         <p className="lz-meta" style={{ marginTop: 6 }}>
           {GAME_MAP_SOURCE.attribution}. {L('Рисунок карты', 'Map artwork')} © Rockstar Games.
         </p>

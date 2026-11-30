@@ -289,6 +289,7 @@ export function GridTool() {
   const L = useL();
   const data = useData();
   const found = useCompanion((state) => state.found);
+  const hasPoster = useCompanion((state) => Boolean(state.posterUrl));
   const [cell, setCell] = useState<{ row: number; column: number } | null>(null);
   const [limit, setLimit] = useState(40);
   const counts = useMemo(() => {
@@ -395,7 +396,7 @@ export function GridTool() {
       ) : null}
       <button className="lz-btn is-wide is-quiet" style={{ marginTop: 14 }} onClick={() => useCompanion.setState({ page: 'poster' })}>
         <Icon name="photo" size={19} />
-        {L('Открыть постер целиком', 'Open the full poster')}
+        {hasPoster ? L('Открыть постер целиком', 'Open the full poster') : L('Загрузить свой файл постера', 'Load your own poster file')}
       </button>
     </>
   );
