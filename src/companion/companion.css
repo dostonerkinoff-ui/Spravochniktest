@@ -2098,3 +2098,27 @@
 .lz-carphoto .lz-sub {
   font-size: 12.5px;
 }
+
+/* ---------- tips ---------- */
+.lz-tipdot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 5px;
+  background: var(--c, var(--mango));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--mango)) 18%, transparent);
+}
+.lz-how {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--c, var(--mango)) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c, var(--mango)) 28%, transparent);
+  line-height: 1.55;
+}
+.lz-how b {
+  font: 600 12.5px/1.2 var(--text);
+  color: var(--c, var(--mango));
+}

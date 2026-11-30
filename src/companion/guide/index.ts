@@ -9,6 +9,7 @@ import { SIDE_LINES } from './side';
 import { TROPHIES } from './trophies';
 import type { Confidence } from './types';
 import { CAR_CLASSES, CAR_STATS } from './vehicle-stats';
+import { TIPS, TIP_CATS } from './tips';
 import { FASTEST, VEHICLE_CLASSES } from './vehicles';
 import { UNIQUE_WEAPONS, WEAPONS } from './weapons';
 
@@ -34,6 +35,7 @@ export const GUIDE_COUNTS = {
   vehicles: VEHICLE_CLASSES.reduce((sum, item) => sum + item.list.length, 0),
   glitches: GLITCHES.length,
   characters: CHARACTERS.length,
+  tips: TIPS.length,
 };
 
 const PAGE_DOCS: SearchDoc[] = [
@@ -41,6 +43,7 @@ const PAGE_DOCS: SearchDoc[] = [
   { ref: 'page:codes', kind: 'guide', title: 'Коды и сейфы', fields: [[4, 'Коды и сейфы код сейфа код двери код гаража пароль комбинация ограбление ломбард ювелирный банк safe codes door codes garage code password keypad']], boost: 36 },
   { ref: 'page:weapons', kind: 'guide', title: 'Оружие', fields: [[4, 'Оружие Weapons пушки стволы характеристики урон цена guns stats уникальное оружие']], boost: 34 },
   { ref: 'page:vehicles', kind: 'guide', title: 'Транспорт', fields: [[4, 'Транспорт Vehicles машины автомобили мотоциклы лодки самолёты самые быстрые рейтинг управляемость бездорожье характеристики cars fastest ratings handling off-road']], boost: 34 },
+  { ref: 'page:tips', kind: 'guide', title: 'Советы и лайфхаки', fields: [[4, 'Советы лайфхаки подсказки хитрости новичку как сделать что нажимать Tips tricks beginner how to']], boost: 34 },
   { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
   { ref: 'page:cheats', kind: 'guide', title: 'Чит-коды', fields: [[4, 'Чит-коды читы коды Cheats cheat codes PS5 Xbox']], boost: 34 },
   { ref: 'page:glitches', kind: 'guide', title: 'Баги и глитчи', fields: [[4, 'Баги глитчи эксплойты ошибки патч обновление исправления Bugs glitches exploits patch денежный глитч']], boost: 34 },
@@ -78,6 +81,14 @@ export function buildGuideDocs(): SearchDoc[] {
   for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });
   for (const item of CHEATS) docs.push({ ref: `cheat:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `чит код cheat ${item.effect}`], [1, item.unlock]], boost: 14 });
   for (const item of GLITCHES) docs.push({ ref: `glitch:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `баг глитч bug glitch ${item.what}`]], boost: 14 });
+  for (const tip of TIPS)
+    docs.push({
+      ref: `tip:${tip.id}`,
+      kind: 'guide',
+      title: tip.title,
+      fields: [[3.5, tip.title], [1.5, `совет лайфхак подсказка как сделать tip trick ${TIP_CATS.find((item) => item.id === tip.cat)!.ru} ${tip.text}`], [1, tip.how]],
+      boost: 13,
+    });
   // A car with stat bars opens its own card; the class catalogue covers the rest.
   const rated = new Set(CAR_STATS.map((car) => car.name));
   for (const car of CAR_STATS)

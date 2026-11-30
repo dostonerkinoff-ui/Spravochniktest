@@ -15,11 +15,12 @@ import { useStoryProgress } from './Missions';
 import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
 const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string }[] = [
+  { id: 'tips', icon: 'bulb', color: '#ffd76a', ru: 'Советы', en: 'Tips', subRu: 'Что делать и что нажимать', subEn: 'What to do and what to press' },
   { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто и кто играет', subEn: 'Who is who and who plays them' },
   { id: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Коды и сейфы', en: 'Codes and safes', subRu: 'Сейфы, двери, гаражи', subEn: 'Safes, doors, garages' },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Условия и отметки', subEn: 'Conditions and a tracker' },
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики и где взять', subEn: 'Stats and where to get it' },
-  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые и каталог', subEn: 'The fastest and the catalogue' },
+  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Рейтинги и где достать', subEn: 'Ratings and where to get one' },
   { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'Комбинации и как открыть', subEn: 'Inputs and how to unlock' },
   { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено и что работает', subEn: 'What is fixed and what works' },
 ];

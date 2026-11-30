@@ -715,3 +715,48 @@ test('transport: ratings by road and off-road, a car card says where to get it, 
   expect(outside).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test('tips say what to do, how to do it and what to press, with a label and sources', async ({ page }) => {
+  await open(page);
+  // The section is one tap from the home screen and from the database.
+  await expect(page.getByRole('button', { name: /^Советы/ }).first()).toBeVisible();
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Советы и лайфхаки/ }).click();
+  await expect(page.getByRole('heading', { name: 'Советы', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Все \d+$/ })).toBeVisible();
+  await expect(page.getByText(/Сам справочник в игре их не проверял/)).toBeVisible();
+
+  // The example from the request: knocking an enemy out from behind, unarmed.
+  await page.getByRole('button', { name: 'Скрытность и бой', exact: true }).click();
+  const tip = page.locator('#g-tip-stealth-takedown');
+  await tip.locator('summary').click();
+  await expect(tip).toContainText('Работает только со спины');
+  const how = tip.locator('.lz-how');
+  await expect(how).toContainText('Как сделать');
+  await expect(how).toContainText('зажмите');
+  await expect(how).toContainText('R2 (');
+  await expect(how).toContainText('квадрат (X)');
+  // The buttons are drawn, not only named: crouch, grab on both consoles, the finishing button.
+  await expect(how.locator('.lz-pad svg')).toHaveCount(4);
+  await expect(tip.getByText('Несколько источников')).toBeVisible();
+  await tip.getByRole('button', { name: /Источники: 2/ }).click();
+  await expect(page.getByText('NoobFeed: тихий захват').first()).toBeVisible();
+  await expect(page.getByText('GTABase: управление на PS5 и Xbox').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Назад' }).click();
+
+  // Where guides disagree the tip says so; nothing is labelled as coming from discussions.
+  await page.getByRole('button', { name: 'Машины и поездки', exact: true }).click();
+  const taxi = page.locator('#g-tip-taxi-skip');
+  await taxi.locator('summary').click();
+  await expect(taxi.getByText('Источники расходятся')).toBeVisible();
+  await expect(taxi).toContainText('RydeMe');
+  await expect(page.getByText(/Советов «из обсуждений» здесь пока нет/)).toBeVisible();
+
+  // Search by what the player wants to do opens the tip.
+  await page.getByRole('button', { name: 'Поиск' }).click();
+  await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill('половицы');
+  await page.getByRole('button', { name: /Наличные пропадают при смерти и аресте.*Совет/ }).click();
+  await expect(page.locator('#g-tip-cash-is-lost')).toHaveAttribute('open', '');
+  await expect(page.locator('#g-tip-cash-is-lost')).toContainText('треугольник (Y)');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

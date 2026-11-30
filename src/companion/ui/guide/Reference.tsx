@@ -12,6 +12,7 @@ import { Bar, Chip, Glyph, Note, Status } from '../primitives';
 import { CharactersPage } from './Characters';
 import { CodesPage, useCodeEntries } from './Codes';
 import { Check, Conf, ConfLegend, DPad, GuideHead, Reveal, SourceLinks, Steps, Tips, statWidth, useGuideFocus } from './parts';
+import { TipsPage } from './TipsPage';
 import { VehiclesPage } from './Vehicles';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
@@ -517,10 +518,11 @@ function GlitchesPage() {
 // ---------- entry points ----------
 
 const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
+  { id: 'tips', icon: 'bulb', color: '#ffd76a', ru: 'Советы и лайфхаки', en: 'Tips and tricks', subRu: 'Что делать, как и что нажимать', subEn: 'What to do, how, and what to press', count: GUIDE_COUNTS.tips },
   { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто, актёры, поиск по имени и слову', subEn: 'Who is who, performers, search by name or word', count: GUIDE_COUNTS.characters },
   { id: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Коды и сейфы', en: 'Codes and safes', subRu: 'Сейфы, двери, гаражи: какой код и где его узнать', subEn: 'Safes, doors, garages: the code and where to find it', count: 0 },
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики, цены, уникальные варианты', subEn: 'Stats, prices, unique variants', count: GUIDE_COUNTS.weapons + GUIDE_COUNTS.unique },
-  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые, каталог по классам', subEn: 'The fastest, catalogue by class', count: GUIDE_COUNTS.vehicles },
+  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Рейтинги, где достать машину, каталог по классам', subEn: 'Ratings, where to get a car, catalogue by class', count: GUIDE_COUNTS.vehicles },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
   { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'PS5 и Xbox, как открыть каждый', subEn: 'PS5 and Xbox, how to unlock each', count: GUIDE_COUNTS.cheats },
   { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено, что работает, как обойти', subEn: 'What is fixed, what works, workarounds', count: GUIDE_COUNTS.glitches },
@@ -553,6 +555,7 @@ export function ReferenceIndex() {
 }
 
 export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings' | 'side'> }) {
+  if (id === 'tips') return <TipsPage />;
   if (id === 'characters') return <CharactersPage />;
   if (id === 'codes') return <CodesPage />;
   if (id === 'weapons') return <WeaponsPage />;
