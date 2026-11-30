@@ -50,6 +50,8 @@ export interface MapViewProps {
     bounds: MapBounds;
     minLevel: number;
     maxLevel: number;
+    /** "own" tiles are drawn as they are; game tiles are toned down a little. */
+    variant?: 'game' | 'own';
   } | null;
   /** Restores a remembered camera instead of fitting the whole state. */
   initialView?: { x: number; y: number; zoom: number } | null;
@@ -319,7 +321,7 @@ export default function MapView(props: MapViewProps) {
       maxNativeZoom: spec.maxLevel - 5,
       bounds: L.latLngBounds(leafletBounds(spec.bounds) as L.LatLngBoundsLiteral),
       keepBuffer: 1,
-      className: 'atlas-game-tiles',
+      className: spec.variant === 'own' ? 'atlas-own-tiles' : 'atlas-game-tiles',
     });
     // CRS.Simple counts tiles from the origin; the pyramid counts them from its north-west corner.
     layer.getTileUrl = (coords: L.Coords) => {
@@ -337,12 +339,13 @@ export default function MapView(props: MapViewProps) {
       tile.style.height = `${size.y + 1}px`;
     };
     layer.addTo(map);
+    const hostClass = spec.variant === 'own' ? 'has-own-tiles' : 'has-game-tiles';
     baseRef.current?.setOpacity(0);
-    host?.classList.add('has-game-tiles');
+    host?.classList.add(hostClass);
     return () => {
       layer.remove();
       baseRef.current?.setOpacity(1);
-      host?.classList.remove('has-game-tiles');
+      host?.classList.remove(hostClass);
     };
   }, [map, tilesKey]);
 

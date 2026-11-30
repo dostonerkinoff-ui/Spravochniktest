@@ -46,6 +46,29 @@ distribution.
 | Other contributors' code | The original contained one change by another contributor (commit `4c40cb6`, pull request 39: keyboard focus after "show next" in the sidebar of the original interface). This fork removed that change on 30 November 2026; the file is back to the author's own previous version. The commit stays in the Git history under the AGPL-3.0. |
 | Third-party data and images | **Not met yet for an App Store build.** See below. |
 
+### The author's follow-up (30 November 2026)
+
+In the same issue the author wrote that he had checked the fork and that the links and
+credit, the unofficial notice, the revert of pull request 39 and this file look good, and
+that the permission text in the issue stays the reference. He added one clarification about
+the map:
+
+- the tiles this fork uses for the "Game" basemap (GTADB tile set `day`) are the in-game map;
+  that artwork is Rockstar Games', GTADB's CC BY 4.0 does not cover it, and it should not go
+  into an App Store build;
+- Leonida Atlas itself draws its basemap from the Yanis v16 community reconstruction (GTADB
+  tile set `yanis,16`, CC BY 4.0), drawn by the community and not taken from the game; for an
+  App Store build the fork could use those tiles with the GTADB attribution, the Leonida
+  Atlas basemap, or its own sketch;
+- GTADB's own notes on the Yanis map should be checked before relying on it.
+
+What this fork did: on 1 December 2026 it added a third basemap, "Own", drawn from the Yanis
+v16 tiles (`public/assets/own-map`, see its `ATTRIBUTION.md`). GTADB's FAQ was read: it says
+that GTADB uses materials owned by Rockstar Games, that the mapping project drew on leaks
+among other things, and that GTADB has no commercial interest. So this basemap holds no
+Rockstar Games artwork, but it depicts their game's world, and GTADB's own reasoning does not
+carry over to a paid app.
+
 ### What still stands between this fork and the App Store
 
 The free website is distributed under the AGPL-3.0 and does not rely on this permission. An
@@ -54,7 +77,8 @@ App Store build does, and condition 4 is not met while the build contains:
 - the base of 6,512 points and its Russian translation: no licence; permission was asked from
   GTABase in November 2026 and no answer has come;
 - the in-game map tiles: the tiles are CC BY 4.0 from GTADB, but the map artwork is Rockstar
-  Games', and the GTADB licence does not cover it;
+  Games', and the GTADB licence does not cover it. An App Store build has to leave them out
+  and use the "Own" basemap or the sketch;
 - the names of the game, its places and characters, which belong to their owners.
 
 Until each of these is licensed or removed, no App Store build is to be made from this

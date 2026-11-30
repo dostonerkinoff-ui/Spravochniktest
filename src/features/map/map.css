@@ -374,6 +374,13 @@
 .atlas-game-tiles {
   filter: saturate(0.9) brightness(0.92);
 }
+/* The companion's own drawing: its sea colour continues past the tiles, and nothing is filtered. */
+.leaflet-container.has-own-tiles {
+  background: #265e70;
+}
+.leaflet-container .atlas-own-tiles img.leaflet-tile {
+  mix-blend-mode: normal;
+}
 /* Tiles overlap by a pixel to close hairline gaps; Leaflet's additive blending would turn the
    overlap into bright lines, so these tiles are drawn normally. */
 .leaflet-container .atlas-game-tiles img.leaflet-tile {

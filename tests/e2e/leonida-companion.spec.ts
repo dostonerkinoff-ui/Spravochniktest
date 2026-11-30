@@ -44,8 +44,8 @@ test('the map draws the game map tiles, credits them, and lets the reader pick a
 
   await page.getByRole('button', { name: 'Слои карты' }).click();
   const layers = page.getByRole('dialog', { name: 'Слои карты' });
-  // The poster is not part of the app, so only the game map and the sketch are offered.
-  for (const name of ['Игра', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
+  // The poster is not part of the app, so the game map, the own map and the sketch are offered.
+  for (const name of ['Игра', 'Своя', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
   for (const name of ['Авто', 'Постер']) await expect(layers.getByRole('button', { name, exact: true })).toHaveCount(0);
   await expect(layers.getByRole('button', { name: 'Игра', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(layers).toContainText('Постер в приложение не входит');
@@ -957,5 +957,69 @@ test('weapons: a gun card leads to its points and shops on the map, and one swit
   await page.getByRole('button', { name: 'Показать легендарное оружие на карте' }).click();
   await expect(map).toBeVisible();
   await expect(page.locator('.atlas-map-caption')).toContainText(/117 объектов/);
+  expect(errors).toEqual([]);
+});
+
+test('own map: a third basemap drawn from the community map, sharp up close, kept across a reload', async ({ page }) => {
+  const errors: string[] = [];
+  const missing: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('response', (response) => {
+    if (response.url().includes('/assets/own-map/') && !response.ok()) missing.push(response.url());
+  });
+  await open(page, '/?place=fence-005');
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
+  await page.getByRole('button', { name: 'Слои карты' }).click();
+  const layers = page.getByRole('dialog', { name: 'Слои карты' });
+  await layers.getByRole('button', { name: 'Своя', exact: true }).click();
+  await expect(layers.getByRole('button', { name: 'Своя', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  // The choice says what the map is, where it comes from and what it is not.
+  await expect(layers).toContainText('Своя карта: рисунок сообщества, перекрашенный в цвета справочника');
+  await expect(layers).toContainText('реконструкция, сделанная до выхода игры');
+  await expect(layers).toContainText('Yanis v16 GTA VI Community Map via GTADB');
+  await expect(layers).toContainText('GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org');
+  await expect(layers).toContainText('Рисунков Rockstar Games в этой карте нет.');
+  // The credit of the game tiles belongs to the game map only.
+  await expect(layers).not.toContainText('© Rockstar Games');
+  await layers.getByRole('button', { name: 'Закрыть' }).last().click();
+
+  // Only own tiles are drawn, at the deepest level up close, and none of the game's.
+  const tiles = page.locator('.atlas-own-tiles img.leaflet-tile.leaflet-tile-loaded');
+  await expect(tiles.first()).toBeVisible();
+  await expect(page.locator('.atlas-game-tiles')).toHaveCount(0);
+  const sources = await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src));
+  expect(sources.length).toBeGreaterThan(0);
+  for (const source of sources) expect(source).toMatch(/assets\/own-map\/(tiles\/\d\/\d,\d+,\d+|sea)\.webp$/);
+  // Zoomed in, the deepest level is drawn: one pixel per game unit, as on the game map.
+  for (let step = 0; step < 3; step += 1) {
+    await page.getByRole('button', { name: 'Приблизить' }).click();
+    await page.waitForTimeout(700); // a tap during the zoom animation is swallowed
+  }
+  await expect
+    .poll(async () => (await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src))).some((source) => /tiles\/5\/5,/.test(source)))
+    .toBe(true);
+  // A drawn tile really holds a picture of that size.
+  const size = await page.locator('.atlas-own-tiles img.leaflet-tile.leaflet-tile-loaded').first().evaluate((item) => [(item as HTMLImageElement).naturalWidth, (item as HTMLImageElement).naturalHeight]);
+  expect(size).toEqual([256, 256]);
+  // The sea colour of the drawing continues past the tiles.
+  await expect(page.locator('.leaflet-container')).toHaveClass(/has-own-tiles/);
+
+  // Far out at sea the pyramid has no files: the shared sea tile stands in, with no failed request.
+  await page.getByRole('button', { name: 'Показать весь штат' }).click();
+  await expect(page.locator('.atlas-map-caption')).toContainText(/6\s512 объектов/);
+  await expect.poll(async () => (await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src))).some((source) => source.endsWith('/sea.webp'))).toBe(true);
+
+  // The choice is remembered, and the other two maps are still there.
+  await open(page);
+  await tab(page, 'Карта').click();
+  await expect(page.locator('.atlas-own-tiles img.leaflet-tile.leaflet-tile-loaded').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Слои карты' }).click();
+  await expect(layers.getByRole('button', { name: 'Своя', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await layers.getByRole('button', { name: 'Игра', exact: true }).click();
+  await expect(page.locator('.atlas-game-tiles img.leaflet-tile.leaflet-tile-loaded').first()).toBeVisible();
+  await expect(page.locator('.atlas-own-tiles')).toHaveCount(0);
+  await layers.getByRole('button', { name: 'Схема', exact: true }).click();
+  await expect(page.locator('img.leaflet-tile')).toHaveCount(0);
+  expect(missing).toEqual([]);
   expect(errors).toEqual([]);
 });

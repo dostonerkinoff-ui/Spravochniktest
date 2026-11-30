@@ -105,6 +105,23 @@ export const SOURCES: SourceEntry[] = [
     checked: '2026-11-30',
   },
   {
+    id: 'own-map',
+    name: 'Yanis v16 GTA VI Community Map — через GTADB (CC BY 4.0)',
+    url: 'https://github.com/rolux/gtadb.org/tree/7c3f8c295d64254e6b6d269b77c6f84fc4339f9c/maps',
+    kindRu: 'Карта, нарисованная сообществом до выхода игры',
+    kindEn: 'A map drawn by the community before the game came out',
+    useRu: 'Подложка «Своя»: рисунок перекрашен в цвета справочника в полном разрешении, уровни 0–5',
+    useEn: 'The "Own" basemap: the drawing recoloured in the companion palette at full resolution, levels 0–5',
+    license: 'CC BY 4.0',
+    termsRu:
+      'GTADB разрешает использовать плитки с указанием авторства: «GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org». Изменения: рисунок перекрашен, убраны служебные пометки проекта, надписи, легенда и боковая панель с кадрами из трейлеров, пустоты закрашены соседней поверхностью, тени рельефа убраны, у берега добавлено декоративное свечение. Берега, дороги и здания не дорисовывались. Рисунков Rockstar Games в подложке нет, но это изображение мира их игры. Сам GTADB пишет, что проект карты опирался в том числе на утечки и что он не преследует коммерческих целей; для платного приложения этот довод не подходит. Карта приблизительная: местами улицы и берег не совпадают с игрой.',
+    termsEn:
+      'GTADB allows reuse of the tiles with attribution: "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org". Changes: the drawing is recoloured; the project’s reference marks, lettering, legend and the side panel with trailer frames are removed and the gaps filled from the neighbouring surface; relief shading is dropped; a decorative glow is added along the shore. No coast, road or building was added. The basemap holds no Rockstar Games artwork, but it depicts the world of their game. GTADB itself says the mapping project drew on leaks among other things and that it has no commercial interest; that argument does not carry over to a paid app. The map is approximate: streets and the shore differ from the game in places.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-12-01',
+  },
+  {
     id: 'map-poster',
     name: 'Leonida_Map_Poster_Printable.jpg',
     url: null,

@@ -38,7 +38,8 @@ export interface CompanionSettings {
   platform: 'ps5' | 'xbox' | null;
   gameVersion: string;
   /** auto: poster with place names in the overview, the sharper Atlas drawing up close. */
-  basemap: 'auto' | 'game' | 'atlas' | 'poster';
+  /** own: the companion's own drawing of the community map, as tiles. */
+  basemap: 'auto' | 'game' | 'own' | 'atlas' | 'poster';
   communityLayer: boolean;
   /** Draw every marker as its own icon at any zoom instead of grouping them. */
   showAllMarkers: boolean;
@@ -254,7 +255,7 @@ export function sanitizeSettings(input: unknown): CompanionSettings {
     chapter: chapter !== null && Number.isInteger(chapter) && chapter >= 1 && chapter <= 99 ? chapter : null,
     platform: item.platform === 'ps5' || item.platform === 'xbox' ? item.platform : null,
     gameVersion: safeText(item.gameVersion, 40),
-    basemap: item.basemap === 'atlas' || item.basemap === 'poster' || item.basemap === 'game' ? item.basemap : 'auto',
+    basemap: item.basemap === 'atlas' || item.basemap === 'poster' || item.basemap === 'game' || item.basemap === 'own' ? item.basemap : 'auto',
     communityLayer: item.communityLayer === true,
     showAllMarkers: item.showAllMarkers === true,
     mapNames: item.mapNames !== false,

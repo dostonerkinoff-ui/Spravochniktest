@@ -253,6 +253,21 @@ try {
 } catch {
   /* A build without the game map tiles simply has nothing to pin. */
 }
+// The companion's own map is pinned and cached the same way.
+const ownRoot = "assets/own-map";
+try {
+  const ownMeta = JSON.parse(
+    await readFile(join(outDir, ownRoot, "metadata.json"), "utf8"),
+  );
+  tileRevision += `-${String(ownMeta.builder.sha256).slice(0, 8)}${String(ownMeta.source.inputSha256).slice(0, 4)}`;
+  precache.push(`${base}${ownRoot}/sea.webp`);
+  for (const level of ["0", "1", "2"]) {
+    for (const name of await readdir(join(outDir, ownRoot, "tiles", level)))
+      if (name.endsWith(".webp")) precache.push(`${base}${ownRoot}/tiles/${level}/${name}`);
+  }
+} catch {
+  /* A build without the own map has nothing to pin. */
+}
 const contentHash = createHash("sha256").update(
   html + JSON.stringify(precache),
 );
@@ -264,7 +279,7 @@ const revision = contentHash.digest("hex").slice(0, 12);
 const prefix = `atlas-${createHash("sha256").update(base).digest("hex").slice(0, 8)}-`;
 const worker = `// Generated per release; never cache external analytics, APIs, or private data.
 const CACHE=${JSON.stringify(prefix + revision)}, PREFIX=${JSON.stringify(prefix)}, BASE=${JSON.stringify(base)};
-const TILES=${JSON.stringify(`${prefix}tiles-${tileRevision}`)}, TILE_ROOT=${JSON.stringify(`${base}${tileRoot}/`)};
+const TILES=${JSON.stringify(`${prefix}tiles-${tileRevision}`)}, TILE_ROOT=${JSON.stringify(`${base}${tileRoot}/`)}, OWN_ROOT=${JSON.stringify(`${base}${ownRoot}/tiles/`)};
 const CORE=${JSON.stringify(precache)};
 const APP_FILES=CORE;
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)));});
@@ -277,7 +292,7 @@ self.addEventListener('fetch',event=>{
   const publicOptional=url.pathname.startsWith(BASE+'assets/street-leonida/')&&/\\.(?:webp|jpg|png|svg|json)$/.test(url.pathname);
   const asset=APP_FILES.includes(url.pathname)||publicOptional;
   if(request.headers.has('authorization')||(!navigation&&url.search))return;
-  if(!navigation&&url.pathname.startsWith(TILE_ROOT)&&url.pathname.endsWith('.jpg')){
+  if(!navigation&&((url.pathname.startsWith(TILE_ROOT)&&url.pathname.endsWith('.jpg'))||(url.pathname.startsWith(OWN_ROOT)&&url.pathname.endsWith('.webp')))){
     // Map tiles never change within a source revision: serve from any cache, else fetch and keep.
     event.respondWith(caches.match(request).then(hit=>hit||fetch(request).then(response=>{
       if(response.ok&&response.type==='basic'){const copy=response.clone();caches.open(TILES).then(cache=>cache.put(request,copy)).catch(()=>{});}

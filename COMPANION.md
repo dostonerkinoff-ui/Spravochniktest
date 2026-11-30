@@ -175,6 +175,32 @@ Numbers for full completion come from PowerPyx's checklist.
   (`src/companion/data/photos.ts`, raw bytes in IndexedDB so Safari private windows work), and
   links to an image search. Any place card can take a screenshot the same way.
 
+## Own basemap (1 December 2026)
+
+- A third basemap, "Own" (`settings.basemap === 'own'`), next to the game map and the old
+  sketch. Nothing was removed: the owner compares the three.
+- `scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow; no network) reads
+  the pinned Yanis v16 level-5 tiles in `data/sources/gtadb-yanis-16-z5` and writes
+  `public/assets/own-map`: 2,908 WebP tiles for levels 0–5 (10.2 MB), `sea.webp`,
+  `metadata.json`. Open sea has no tile files; `rows` in the metadata says where a file exists
+  and `src/companion/ownmap.ts` hands out the shared sea tile elsewhere.
+- The pyramid shares the grid of GTADB's game tiles (one pixel per game unit at level 5), so
+  `MapView` draws it through the same `tiles` prop (`variant: 'own'`: no filter, own sea colour).
+- What the script changes is listed in `public/assets/own-map/ATTRIBUTION.md`: recolour at full
+  resolution, the source's panel left out, reference marks, shields and lettering removed and
+  filled from the nearest drawn surface, relief shading dropped, a decorative shore glow.
+  Nothing is added to the geography.
+- Measured against the game map: the two land masks overlap by 0.895 (intersection over union
+  at 8 m per pixel) with no shift; 429 of the 6,512 points of the base fall on water here
+  against 482 on the game map by the same kind of colour test, and 120 fall on water here
+  where the game map has land. The drawing is a pre-release reconstruction: streets differ
+  in places.
+- Rights: the source is CC BY 4.0 and credited. The basemap holds no Rockstar Games artwork
+  but depicts their game's world, and GTADB's own FAQ says the mapping project drew on leaks
+  and has no commercial interest. Lower risk than the game tiles, not none.
+- The offline cache pins levels 0–2 and keeps deeper tiles as they are viewed
+  (`scripts/finalize-build.mjs`).
+
 ## Comparison tool and guns on the map (30 November 2026)
 
 - `src/companion/tools/compare.ts` and `ui/tools/CompareTool.tsx`: two or three cars, or two

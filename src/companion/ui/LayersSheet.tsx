@@ -1,4 +1,5 @@
 import { GAME_MAP, GAME_MAP_SOURCE } from '../gamemap';
+import { OWN_MAP, OWN_MAP_SOURCE } from '../ownmap';
 import { useMemo, useState } from 'react';
 import { atlasRepository } from '../../db/repository';
 import { saveLocal, useUserStore } from '../../stores/atlas';
@@ -27,8 +28,10 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
     setHiddenKinds([...next]);
   };
   const hasPoster = useCompanion((state) => Boolean(state.posterUrl));
-  // Without a poster the stored "auto" or "poster" choice shows the game map, so that is what is marked.
-  const basemap = hasPoster || settings.basemap === 'atlas' ? settings.basemap : GAME_MAP ? 'game' : 'atlas';
+  // Without a poster the stored "auto" or "poster" choice shows the game map, so that is what is marked;
+  // a stored "own" in a build without its tiles shows the sketch.
+  const stored = settings.basemap === 'own' && !OWN_MAP ? 'atlas' : settings.basemap;
+  const basemap = stored === 'own' || stored === 'atlas' || hasPoster ? stored : GAME_MAP ? 'game' : 'atlas';
   const savePreference = (patch: Partial<typeof preferences>) =>
     void saveLocal(() => atlasRepository.savePreferences({ ...preferences, ...patch }));
 
@@ -42,6 +45,7 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
           // "Auto" and "Poster" only mean something when there is a poster: the bundled one or the owner's own file.
           ...(hasPoster ? [{ value: 'auto' as const, label: L('Авто', 'Auto') }] : []),
           ...(GAME_MAP ? [{ value: 'game' as const, label: L('Игра', 'Game') }] : []),
+          ...(OWN_MAP ? [{ value: 'own' as const, label: L('Своя', 'Own') }] : []),
           ...(hasPoster ? [{ value: 'poster' as const, label: L('Постер', 'Poster') }] : []),
           { value: 'atlas' as const, label: L('Схема', 'Sketch') },
         ]}
@@ -54,6 +58,11 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
                 'From afar, the poster with district names; up close, the map from the game itself: sharp streets, markers exactly in place.',
               )
             : L('Издалека постер с названиями районов, вблизи схема улиц.', 'From afar, the poster with district names; up close, the street sketch.')
+          : basemap === 'own'
+            ? L(
+                'Своя карта: рисунок сообщества, перекрашенный в цвета справочника, чёткий на любом масштабе. Жёлтым показаны главные дороги, серо-синим улицы. Это реконструкция, сделанная до выхода игры: местами улицы и берег не совпадают с игрой. Около 120 значков из 6 512 стоят на воде там, где в игре суша.',
+                'The companion’s own map: the community drawing recoloured in the app’s palette, sharp at every zoom. Main roads are amber, streets slate. It is a reconstruction made before release: streets and the shore differ from the game in places. About 120 of the 6,512 markers sit on water where the game has land.',
+              )
           : basemap === 'game'
             ? L(
                 'Карта из самой игры на любом масштабе. Значки стоят точно: карта привязана к игровым координатам без подгонки.',
@@ -78,6 +87,11 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
           )}
         </p>
       )}
+      {OWN_MAP_SOURCE && basemap === 'own' ? (
+        <p className="lz-meta" style={{ marginTop: 6 }}>
+          {L('Основа', 'Based on')}: {OWN_MAP_SOURCE.name}. {OWN_MAP_SOURCE.attribution}. {L('Рисунков Rockstar Games в этой карте нет.', 'It holds no Rockstar Games artwork.')}
+        </p>
+      ) : null}
       {GAME_MAP_SOURCE && (basemap === 'auto' || basemap === 'game') ? (
         <p className="lz-meta" style={{ marginTop: 6 }}>
           {GAME_MAP_SOURCE.attribution}. {L('Рисунок карты', 'Map artwork')} © Rockstar Games.
