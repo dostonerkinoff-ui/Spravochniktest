@@ -1,6 +1,7 @@
 import type { IconName } from '../icons/icons.generated';
 import type { SearchDoc } from '../search/engine';
 import { CHARACTERS, CHARACTER_GROUPS } from './characters';
+import { EXTRA_CODES } from './codes';
 import { CHEATS } from './cheats';
 import { GLITCHES } from './glitches';
 import { CHAPTERS, MISSIONS } from './missions';
@@ -36,6 +37,7 @@ export const GUIDE_COUNTS = {
 
 const PAGE_DOCS: SearchDoc[] = [
   { ref: 'page:characters', kind: 'guide', title: 'Персонажи', fields: [[4, 'Персонажи герои актёры актеры озвучка кто играет Characters cast voice actors радио ведущие']], boost: 34 },
+  { ref: 'page:codes', kind: 'guide', title: 'Коды и сейфы', fields: [[4, 'Коды и сейфы код сейфа код двери код гаража пароль комбинация ограбление ломбард ювелирный банк safe codes door codes garage code password keypad']], boost: 36 },
   { ref: 'page:weapons', kind: 'guide', title: 'Оружие', fields: [[4, 'Оружие Weapons пушки стволы характеристики урон цена guns stats уникальное оружие']], boost: 34 },
   { ref: 'page:vehicles', kind: 'guide', title: 'Транспорт', fields: [[4, 'Транспорт Vehicles машины автомобили мотоциклы лодки самолёты самые быстрые cars fastest']], boost: 34 },
   { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
@@ -68,6 +70,8 @@ export function buildGuideDocs(): SearchDoc[] {
       boost: item.group === 'credit' || item.group === 'radio' ? 2 : 12,
     });
   }
+  for (const item of EXTRA_CODES)
+    docs.push({ ref: `code:code-${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `код сейф дверь гараж code safe door ${item.area} ${item.info.mission ?? ''}`]], boost: 14 });
   for (const item of WEAPONS) docs.push({ ref: `weapon:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `оружие weapon ${item.sub} ${item.where}`]], boost: 16 });
   for (const item of UNIQUE_WEAPONS) docs.push({ ref: `unique:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `уникальное оружие unique weapon ${item.how}`]], boost: 14 });
   for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });

@@ -11,6 +11,7 @@ import { go, openSearch, useCompanion, type GuideId } from '../../store';
 import { Icon, type IconName } from '../Icon';
 import { Bar, Chip, Glyph, Note, PageHead, Status } from '../primitives';
 import { CharactersPage } from './Characters';
+import { CodesPage, useCodeEntries } from './Codes';
 import { Check, Conf, ConfLegend, DPad, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips, statWidth } from './parts';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
@@ -636,6 +637,7 @@ function GlitchesPage() {
 
 const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string; count: number }[] = [
   { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто, актёры, поиск по имени и слову', subEn: 'Who is who, performers, search by name or word', count: GUIDE_COUNTS.characters },
+  { id: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Коды и сейфы', en: 'Codes and safes', subRu: 'Сейфы, двери, гаражи: какой код и где его узнать', subEn: 'Safes, doors, garages: the code and where to find it', count: 0 },
   { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики, цены, уникальные варианты', subEn: 'Stats, prices, unique variants', count: GUIDE_COUNTS.weapons + GUIDE_COUNTS.unique },
   { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Самые быстрые, каталог по классам', subEn: 'The fastest, catalogue by class', count: GUIDE_COUNTS.vehicles },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
@@ -646,6 +648,8 @@ const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: 
 /** The block on the Database screen that leads to the reference pages. */
 export function ReferenceIndex() {
   const L = useL();
+  // The number of locks with a published code depends on the loaded base.
+  const coded = useCodeEntries().filter((entry) => entry.info.values.length > 0).length;
   return (
     <div className="lz-panel">
       {PAGES.map((page) => (
@@ -658,7 +662,7 @@ export function ReferenceIndex() {
             </span>
           </span>
           <span className="trail num">
-            {formatNumber(page.count)}
+            {formatNumber(page.id === 'codes' ? coded : page.count)}
             <Icon name="chevron-right" size={16} />
           </span>
         </button>
@@ -669,6 +673,7 @@ export function ReferenceIndex() {
 
 export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings' | 'side'> }) {
   if (id === 'characters') return <CharactersPage />;
+  if (id === 'codes') return <CodesPage />;
   if (id === 'weapons') return <WeaponsPage />;
   if (id === 'vehicles') return <VehiclesPage />;
   if (id === 'trophies') return <TrophiesPage />;

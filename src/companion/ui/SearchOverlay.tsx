@@ -35,6 +35,7 @@ const GUIDE_HITS: Record<string, { page: GuideId; icon: IconName; color: string;
   vehicle: { page: 'vehicles', icon: 'car', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicle' },
   side: { page: 'side', icon: 'heart-handshake', color: '#ffc04d', ru: 'Побочные задания', en: 'Side missions' },
   char: { page: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонаж', en: 'Character' },
+  code: { page: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Код', en: 'Code' },
   fast: { page: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Самые быстрые машины', en: 'Fastest cars' },
 };
 const SECTION_ICON: Record<Section, IconName> = {

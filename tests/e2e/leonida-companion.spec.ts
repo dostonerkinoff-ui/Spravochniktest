@@ -279,6 +279,65 @@ test('a character card lists where the character appears and leads there and bac
   await expect(page.locator('#g-credit-donatello-lambrini')).toContainText('пока не упоминается');
 });
 
+test('codes page lists safes and doors with their codes, and place cards show the code', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: /Коды и сейфы/ }).first().click();
+  await expect(page.getByRole('heading', { name: 'Коды и сейфы' })).toBeVisible();
+  // Checked codes come first and say how well they are confirmed.
+  const garage = page.locator('#g-garage-016');
+  await expect(garage).toContainText('92665');
+  await expect(garage).toContainText('Несколько источников');
+  await expect(garage).toContainText('Где узнать в игре');
+
+  // The rules are one tap away and name the shops whose code is fixed only inside a job.
+  await page.getByText('Какие коды постоянные, а какие меняются').click();
+  await expect(page.locator('.lz-codehow.is-rules')).toContainText('Casa de Empeño 1680');
+
+  // Search by the place or by the digits themselves.
+  const search = page.getByRole('searchbox', { name: 'Поиск по кодам' });
+  await search.fill('7700');
+  await expect(page.locator('.lz-codecard')).toHaveCount(1);
+  await expect(page.locator('#g-fence-005')).toContainText('Миссия Lab Fees');
+
+  // Guides that disagree are shown side by side, never merged.
+  await search.fill('Palmer');
+  const palmer = page.locator('#g-safe-035');
+  await expect(palmer).toContainText('Версии расходятся');
+  await expect(palmer.locator('.lz-code')).toHaveCount(2);
+
+  // A robbery safe: reported values are examples, and the way to get the real code is explained.
+  await search.fill('Avery');
+  const avery = page.locator('#g-safe-108');
+  await expect(avery).toContainText('Меняется каждый раз');
+  await avery.getByText('Как узнать код при ограблении').click();
+  await expect(avery).toContainText('Threaten or Safe Code?');
+
+  // The same block sits on the place card, for a safe and for a shop without any published code.
+  await avery.getByRole('button', { name: /Открыть место/ }).click();
+  const sheet = page.getByRole('dialog');
+  await expect(sheet.getByRole('heading', { name: 'Код', exact: true })).toBeVisible();
+  // On a place card a code is a solution: at the strictest spoiler level it opens on request.
+  await expect(sheet.getByText('6499')).toHaveCount(0);
+  await sheet.getByRole('button', { name: 'Показать код' }).click();
+  await expect(sheet).toContainText('6499');
+  await sheet.getByRole('button', { name: 'Закрыть' }).click();
+
+  const everywhere = async (query: string) => {
+    await page.getByRole('button', { name: 'Поиск по всей базе' }).click();
+    await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill(query);
+  };
+  await everywhere('Hamlet Pawn');
+  // The base has the shop twice: as a place to sell loot and as a robbery target. The target has the safe.
+  await page.getByRole('button', { name: /Hamlet Pawn/ }).filter({ hasText: 'Налёты на витрины' }).first().click();
+  await expect(page.getByRole('dialog')).toContainText('Меняется каждый раз');
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
+
+  // A code the base has no point for is found through the app-wide search.
+  await everywhere('Moonstone');
+  await page.getByRole('button', { name: /Moonstone Boutique/ }).click();
+  await expect(page.locator('#g-code-moonstone')).toContainText('0420');
+});
+
 test('tools work on real data: nearby, route and money', async ({ page }) => {
   await open(page);
   await tab(page, 'Инструменты').click();

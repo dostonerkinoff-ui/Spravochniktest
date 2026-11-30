@@ -1,7 +1,7 @@
 import type { GuideSource } from './types';
 
 /** Date the publications below were read and compared. */
-export const GUIDE_CHECKED = '2026-11-29';
+export const GUIDE_CHECKED = '2026-11-30';
 
 /** Latest game version the guide refers to. */
 export const GAME_VERSION = '01.002.002';
@@ -79,6 +79,25 @@ export const GUIDE_SOURCES: GuideSource[] = [
   { id: 'vgc-marbelle', name: 'VGC: отель Marbelle и код сейфа', url: 'https://www.videogameschronicle.com/guide/gta-6-marbelle-hotel-location-and-safe-code-how-to-find-the-silent-hill-easter-egg/', what: 'Сверка входа и кода' },
   { id: 'push-tourists', name: 'Push Square: пропавшие туристы', url: 'https://www.pushsquare.com/guides/gta-6-gellhorn-missing-tourists-locations', what: 'Склад с фотографиями и три места' },
   { id: 'beebom-killer', name: 'Beebom: серийный убийца', url: 'https://beebom.com/gta-6-serial-killer-missing-persons-quest/', what: 'Порядок задания, развязка, награды' },
+  { id: 'atlas-safes', name: 'GTA 6 Atlas: коды сейфов', url: 'https://atlasgta6.com/safe-codes', what: 'Сводка 28 постоянных кодов: у каждого указано, сколько гайдов сходятся, спорные помечены' },
+  { id: 'atlas-doors', name: 'GTA 6 Atlas: коды дверей', url: 'https://atlasgta6.com/door-codes', what: '13 кодов дверей, гаражей и клавиатур, с пометками о спорных и единичных' },
+  { id: 'atlas-secrets', name: 'GTA 6 Atlas: секреты', url: 'https://atlasgta6.com/secrets', what: 'Коды бункеров, отеля Marbelle и лаборатории на аэродроме; неподтверждённые слухи отделены' },
+  { id: 'atlas-ops', name: 'GTA 6 Atlas: точки банд', url: 'https://atlasgta6.com/illegal-operations', what: 'Список 39 точек по бандам и коды их сейфов' },
+  { id: 'atlas-jewel', name: 'GTA 6 Atlas: ювелирные и ломбарды', url: 'https://atlasgta6.com/jewelry-stores', what: 'Как устроено ограбление, какие коды постоянные только в задании Yasmani' },
+  { id: 'atlas-banks', name: 'GTA 6 Atlas: банки', url: 'https://atlasgta6.com/banks', what: 'Хранилища, небольшие банки и займы: добыча, условия, расхождения между гайдами' },
+  { id: 'atlas-stores', name: 'GTA 6 Atlas: ограбления магазинов', url: 'https://atlasgta6.com/store-robberies', what: 'Как получить код сейфа у сотрудника, камеры, уход от погони' },
+  { id: 'atlas-garages', name: 'GTA 6 Atlas: гаражи', url: 'https://atlasgta6.com/garages', what: 'Цены, места и условия открытия гаражей' },
+  { id: 'atlas-missions', name: 'GTA 6 Atlas: миссии по главам', url: 'https://atlasgta6.com/missions', what: 'Длинные списки миссий по главам: задачи, которые одни гайды считают миссиями, а другие нет' },
+  { id: 'atlas-choices', name: 'GTA 6 Atlas: решения и пропускаемое', url: 'https://atlasgta6.com/choices-missables', what: 'Точки невозврата, пропускаемые задания и решения с последствиями' },
+  { id: 'atlas-heists', name: 'GTA 6 Atlas: ограбления по сюжету', url: 'https://atlasgta6.com/heists', what: 'Подготовка, выплаты и расхождения по двум большим ограблениям' },
+  { id: 'atlas-strangers', name: 'GTA 6 Atlas: незнакомцы', url: 'https://atlasgta6.com/strangers', what: 'Кто даёт побочные задания, награды, что идёт в счёт трофея' },
+  { id: 'atlas-eggs', name: 'GTA 6 Atlas: пасхалки', url: 'https://atlasgta6.com/easter-eggs', what: 'Отсылки и находки с указанием изданий, которые их описали' },
+  { id: 'beebom-safes', name: 'Beebom: коды сейфов', url: 'https://beebom.com/gta-6-safe-codes/', what: 'Четыре кода первой недели и как узнать код при ограблении' },
+  { id: 'click-pg', name: 'The Click: коды сейфов Port Gellhorn', url: 'https://www.theclick.gg/?p=118536', what: 'Три кода Kolt & Associates и где висит карта с ними' },
+  { id: 'click-avery', name: 'The Click: сейф Avery Pawn', url: 'https://www.theclick.gg/?p=118897', what: 'Код из одного прохождения и оговорка, что он может меняться' },
+  { id: 'click-labfees', name: 'The Click: коды в миссии Lab Fees', url: 'https://www.theclick.gg/?p=118538', what: 'Код лаборатории и код склада Brian' },
+  { id: 'gg-stores', name: 'Games.gg: ограбление магазинов', url: 'https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-store-robbery-guide/', what: 'Focus подсвечивает сотрудника, который знает код; взрывчатка портит деньги' },
+  { id: 'fuze-safes', name: 'GamesFuze: сейфы при ограблении', url: 'https://gamesfuze.com/guides/gta-6-how-to-unlock-safes-when-robbing-stores/', what: 'Код меняется даже при повторном ограблении того же магазина' },
   { id: 'wiki-missions', name: 'GTA Wiki: список миссий GTA VI', url: 'https://gta.wiki/w/Missions_in_GTA_VI', what: 'Описания сюжетных миссий: кто даёт задание и кого описание называет по имени' },
   { id: 'gtabase-chars', name: 'GTABase: персонажи GTA 6', url: 'https://www.gtabase.com/gta-6/characters/', what: 'Кто есть кто: занятие, связи, первое появление персонажей' },
   { id: 'ol-cast', name: 'Output Lag: актёры и роли', url: 'https://outputlag.com/guides/gta-6-cast-voice-actors/', what: 'Полный список ролей и актёров по официальным титрам Rockstar, радиоведущие, краткие роли' },

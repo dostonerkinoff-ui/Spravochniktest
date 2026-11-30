@@ -7,11 +7,13 @@ import { useData } from '../context';
 import { categoryDef, groupDef } from '../data/categories';
 import { describe, nameOf, useDescriptions } from '../data/descriptions';
 import { datasetOf, kindOf, leonidaMeta } from '../data/points';
+import { codeInfo } from '../guide/codes';
 import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { nearest } from '../geo/nearby';
 import { useL, useLangStore } from '../i18n';
 import { openSources, reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
+import { CodeBlock } from './guide/Codes';
 import { EventGuideBlock, RussianOnlyNote } from './guide/parts';
 import { Icon } from './Icon';
 import { PlaceGlyph, PlaceRow, Status, placeLook, usePlaceKindName } from './primitives';
@@ -108,6 +110,7 @@ export function PointSheet() {
   const named = nameOf(place, lang, russianNames);
   const isEvent = dataset === 'leonida' && kind !== null && EVENT_CATEGORIES.includes(kind);
   const eventGuide = isEvent ? eventGuideFor(place.id) : undefined;
+  const code = dataset === 'leonida' ? codeInfo({ id: place.id, title: place.title, description: place.description, kind }) : null;
 
   return (
     <>
@@ -193,6 +196,13 @@ export function PointSheet() {
             </button>
           ) : (
             <>
+              {code ? (
+                <div className="lz-block">
+                  <h3>{L('Код', 'Code')}</h3>
+                  <CodeBlock info={code} onReveal={code.values.length && spoilerLevel === 0 && !revealed ? () => reveal(place.id) : undefined} />
+                </div>
+              ) : null}
+
               <div className="lz-block">
                 <div className="lz-cover" style={{ '--c': look.color } as CSSProperties}>
                   <Icon name={look.icon} size={54} />

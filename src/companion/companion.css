@@ -1716,3 +1716,139 @@
   padding: 8px 12px;
   text-align: left;
 }
+
+/* Codes: safes, doors, garages */
+.lz-codelist {
+  display: grid;
+  gap: 12px;
+}
+.lz-codecard {
+  padding: 14px 16px 16px;
+  border-radius: 22px;
+  background: var(--lagoon);
+  border: 1px solid var(--line);
+}
+.lz-codecard > header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.lz-codecard > header .body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.lz-codecard > header .title {
+  font: 600 17px/1.25 var(--text);
+  color: var(--sand);
+  overflow-wrap: anywhere;
+}
+.lz-codecard > .lz-sub {
+  margin-top: 10px;
+}
+.lz-codeblock {
+  display: grid;
+  gap: 10px;
+}
+.lz-codeblock > .lz-meta {
+  margin: 0;
+}
+.lz-codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A code is the thing the player types: it gets the keypad look, big and evenly spaced. */
+.lz-code {
+  display: grid;
+  flex: 0 1 auto;
+  width: auto;
+  gap: 2px;
+  min-width: 104px;
+  min-height: 62px;
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  text-align: left;
+  background: color-mix(in srgb, var(--c, var(--foam)) 13%, var(--ink));
+  border: 1px solid color-mix(in srgb, var(--c, var(--foam)) 46%, transparent);
+}
+.lz-code b {
+  font: 700 27px/1.05 var(--display);
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--sand);
+}
+.lz-code small {
+  font: 500 12px/1.25 var(--text);
+  color: var(--mist);
+}
+.lz-code.is-word b {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+}
+.lz-code.is-ghost {
+  background: transparent;
+  border-style: dashed;
+}
+.lz-code.is-ghost b {
+  color: var(--mist);
+}
+.lz-code:active {
+  transform: scale(0.98);
+}
+.lz-codeline {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 8px;
+  margin: 0;
+  font: 400 14.5px/1.45 var(--text);
+  color: var(--mist);
+}
+.lz-codeline svg {
+  margin-top: 3px;
+  color: var(--dim);
+}
+.lz-codeline b {
+  font-weight: 600;
+  color: var(--sand);
+}
+.lz-codehow {
+  margin-top: 10px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+.lz-codehow > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px;
+  list-style: none;
+  cursor: pointer;
+  font: 600 14.5px/1.3 var(--text);
+  color: var(--sand);
+}
+.lz-codehow > summary::-webkit-details-marker {
+  display: none;
+}
+.lz-codehow > summary .chev {
+  margin-left: auto;
+  color: var(--dim);
+  transition: transform 0.15s ease;
+}
+.lz-codehow[open] > summary .chev {
+  transform: rotate(90deg);
+}
+.lz-codehow > :not(summary) {
+  margin: 0 12px 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lz-codehow > summary .chev,
+  .lz-code:active {
+    transition: none;
+    transform: none;
+  }
+}
