@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Keys, PadSequence } from '../Pad';
 import { CONFIDENCE, CONFIDENCE_ORDER } from '../../guide';
 import { guideSource } from '../../guide/sources';
 import type { Choice, Confidence, EventGuide } from '../../guide/types';
@@ -94,22 +95,9 @@ export function Check({ id, labelOn, labelOff }: { id: string; labelOn: string; 
   );
 }
 
-const ARROWS: Record<string, IconName> = { U: 'arrow-up', D: 'arrow-down', L: 'arrow-left', R: 'arrow-right' };
-const ARROW_WORDS: Record<string, [string, string]> = { U: ['вверх', 'up'], D: ['вниз', 'down'], L: ['влево', 'left'], R: ['вправо', 'right'] };
-
 /** A cheat input drawn as D-pad presses, with a spoken equivalent for screen readers. */
 export function DPad({ code }: { code: string }) {
-  const L = useL();
-  const spoken = [...code].map((key) => L(...ARROW_WORDS[key]!)).join(', ');
-  return (
-    <span className="lz-dpad" role="img" aria-label={spoken}>
-      {[...code].map((key, index) => (
-        <span key={index}>
-          <Icon name={ARROWS[key]!} size={16} />
-        </span>
-      ))}
-    </span>
-  );
+  return <PadSequence code={code} />;
 }
 
 export function Steps({ items }: { items: readonly string[] }) {
@@ -117,7 +105,9 @@ export function Steps({ items }: { items: readonly string[] }) {
     <ol className="lz-steps">
       {items.map((item) => (
         <li key={item}>
-          <span>{item}</span>
+          <span>
+            <Keys text={item} />
+          </span>
         </li>
       ))}
     </ol>
@@ -130,7 +120,9 @@ export function Tips({ items, icon = 'bulb' }: { items: readonly string[]; icon?
       {items.map((item) => (
         <li key={item}>
           <Icon name={icon} size={17} />
-          <span>{item}</span>
+          <span>
+            <Keys text={item} />
+          </span>
         </li>
       ))}
     </ul>

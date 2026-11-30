@@ -87,6 +87,21 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
       <div className="lz-block">
         <div className="lz-panel" style={{ padding: '0 14px' }}>
           <Switch
+            checked={settings.showAllMarkers}
+            onChange={(showAllMarkers) => updateSettings({ showAllMarkers })}
+            label={L('Все значки сразу', 'Every marker at once')}
+            hint={L('Каждый значок отдельно на любом масштабе, без групп. То же делает кнопка с точками на карте', 'Each marker separately at any zoom, with no groups. The dotted button on the map does the same')}
+          />
+          <Switch
+            checked={settings.mapNames}
+            onChange={(mapNames) => updateSettings({ mapNames })}
+            label={L('Названия на карте', 'Names on the map')}
+            hint={L(
+              'Штат и регионы издалека, округа и города ближе, районы вблизи. Русские написания — транслитерация, оригинал стоит ниже. Положение районов — середина мест сообщества GTADB с таким адресом, а не граница',
+              'The state and regions from afar, counties and towns closer, districts up close. A district sits at the middle of the GTADB community places with that address; it is not a border',
+            )}
+          />
+          <Switch
             checked={preferences.clusterMarkers}
             onChange={(clusterMarkers) => savePreference({ clusterMarkers })}
             label={L('Собирать близкие значки в группы', 'Group nearby markers')}

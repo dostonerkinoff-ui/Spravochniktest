@@ -654,7 +654,6 @@
 }
 .lz-maptop .lz-searchpill,
 .lz-maptop .lz-iconbtn,
-.lz-mapfabs .lz-iconbtn,
 .lz-maptop .lz-chip {
   background: #081d27f2;
   box-shadow: 0 4px 16px #00101859;
@@ -686,24 +685,52 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.lz-mapfabs {
+.lz-maprail {
   position: absolute;
   z-index: 600;
   right: 12px;
-  bottom: 148px;
-  display: grid;
-  gap: 8px;
-}
-.lz-mapscreen .atlas-map-navigation {
-  right: 12px;
   bottom: 44px;
-  border-radius: 14px;
-  border-color: var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.lz-mapscreen .atlas-map-navigation button {
-  width: 44px;
-  height: 44px;
+.lz-railgroup {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line-strong);
   background: #081d27f2;
+  box-shadow: 0 4px 16px #00101859;
+  backdrop-filter: blur(10px);
+}
+.lz-railgroup button {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  color: var(--sand);
+}
+.lz-railgroup button + button {
+  border-top: 1px solid var(--line);
+}
+.lz-railgroup button:disabled {
+  color: #ffffff40;
+}
+.lz-railgroup button[aria-pressed='true'] {
+  color: #08202b;
+  background: var(--teal, #5fe0c2);
+}
+.lz-railgroup button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+/* A short screen (landscape phone): the two groups stand side by side instead of stacking. */
+@media (max-height: 560px) {
+  .lz-maprail {
+    flex-direction: row;
+    align-items: flex-end;
+  }
 }
 .lz-mapscreen .atlas-map-caption {
   left: 12px;
@@ -736,8 +763,7 @@
   min-width: 0;
 }
 .lz[data-sheet='true'] .lz-mapbanner,
-.lz[data-sheet='true'] .lz-mapfabs,
-.lz[data-sheet='true'] .lz-mapscreen .atlas-map-navigation,
+.lz[data-sheet='true'] .lz-maprail,
 .lz[data-sheet='true'] .lz-mapscreen .atlas-map-caption {
   display: none;
 }
@@ -1376,20 +1402,35 @@
   color: #ffd76a;
   border-color: #ffd76a66;
 }
-.lz-dpad {
+.lz-pad {
+  --pad-fill: #ffffff14;
+  --pad-line: #ffffff73;
+  --pad-ink: var(--sand);
+  --pad-on: #ffc04d;
+  display: inline-flex;
+  vertical-align: -0.34em;
+  font-size: 1.5em;
+  line-height: 0;
+}
+.lz-pad svg {
+  display: block;
+}
+/* A button named inside a sentence: the glyph and its word never break apart. */
+.lz-padword {
+  white-space: nowrap;
+}
+.lz-padword .lz-pad {
+  margin-right: 0.22em;
+}
+.lz-padseq {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 3px;
+  margin-top: 6px;
 }
-.lz-dpad span {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  background: #ffffff12;
-  border: 1px solid var(--line);
-  color: var(--sand);
+.lz-padseq .lz-pad {
+  font-size: 30px;
+  vertical-align: 0;
 }
 .lz-item {
   border-bottom: 1px solid var(--line);
@@ -1875,4 +1916,101 @@
   display: grid;
   gap: 8px;
   line-height: 1.45;
+}
+
+
+/* ---------- names on the map ---------- */
+.atlas-map-name-anchor {
+  overflow: visible;
+}
+.atlas-map-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: center;
+  color: #f3faf4;
+  /* Drawn above markers, so the outline has to hold on the map, on water and on a cluster. */
+  text-shadow:
+    0 0 2px #04141c,
+    0 0 2px #04141c,
+    0 0 4px #04141c,
+    0 0 7px #04141c,
+    0 1px 12px #04141c;
+}
+.atlas-map-name b {
+  font: 600 13px/1.1 var(--body, inherit);
+}
+.atlas-map-name small {
+  font: 500 10px/1.1 var(--body, inherit);
+  opacity: 0.82;
+}
+.atlas-map-name.is-tier-0 b {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #c9e9e4;
+}
+.atlas-map-name.is-tier-0 small {
+  letter-spacing: 0.12em;
+}
+.atlas-map-name.is-tier-1 b {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.atlas-map-name.is-tier-1 small {
+  font-size: 10.5px;
+}
+.atlas-map-name.is-tier-3 b {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d9f1ea;
+}
+.atlas-all-markers {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+/* ---------- "how to use" sheets ---------- */
+.lz-help {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+.lz-help li {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.lz-help-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--teal, #5fe0c2);
+  background: #5fe0c214;
+  border: 1px solid #5fe0c23d;
+}
+.lz-help li > span:last-child {
+  display: grid;
+  gap: 3px;
+  line-height: 1.42;
+  color: var(--mist);
+  font-size: 14.5px;
+}
+.lz-help b {
+  color: var(--sand);
+  font-weight: 600;
+  font-size: 15px;
 }

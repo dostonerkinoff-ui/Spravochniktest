@@ -10,6 +10,7 @@ import { openPlace } from './actions';
 import { Icon } from './Icon';
 import { ReferenceIndex, ReferencePage } from './guide/Reference';
 import { Bar, Empty, Glyph, PageHead, PlaceRow, Segmented } from './primitives';
+import { HelpButton } from './Help';
 
 const PAGE = 60;
 
@@ -198,6 +199,7 @@ export function Database() {
   return (
     <div className="lz-col">
       <PageHead title={L('База', 'Database')}>
+        <HelpButton topic="database" />
         <button className="lz-iconbtn" aria-label={L('Фильтры', 'Filters')} onClick={() => useCompanion.setState({ sheet: 'filters' })}>
           <Icon name="adjustments-horizontal" size={21} />
         </button>

@@ -6,6 +6,7 @@ import { Glyph, PageHead } from './primitives';
 import { CoordsTool, GridTool, MeasureTool, NearbyTool } from './tools/GeoTools';
 import { MoneyTool, RouteTool, SessionTool } from './tools/PlanTools';
 import { CardsTool, CompareAreasTool, ProgressTool, RandomTool, SecretsTool } from './tools/TrackerTools';
+import { HelpButton, useFirstHelp } from './Help';
 
 const SCREENS: Record<ToolId, () => ReactNode> = {
   progress: () => <ProgressTool />,
@@ -26,6 +27,7 @@ export function Tools() {
   const L = useL();
   const toolId = useCompanion((state) => state.tool);
   const tool = TOOLS.find((item) => item.id === toolId);
+  useFirstHelp('tools', !tool);
   if (tool)
     return (
       <div className="lz-col">
@@ -35,7 +37,9 @@ export function Tools() {
     );
   return (
     <div className="lz-col">
-      <PageHead title={L('Инструменты', 'Tools')} />
+      <PageHead title={L('Инструменты', 'Tools')}>
+        <HelpButton topic="tools" />
+      </PageHead>
       <div className="lz-grid2">
         {TOOLS.map((item) => (
           <button key={item.id} className="lz-tile" onClick={() => go('tools', { tool: item.id })}>

@@ -11,6 +11,7 @@ import { copyText, openPlace } from '../actions';
 import { Icon } from '../Icon';
 import { Chip, Note, PageHead, Status, usePlaceKindName } from '../primitives';
 import { Conf, RussianOnlyNote, SourceLinks, Steps } from './parts';
+import { HelpButton } from '../Help';
 
 type CodedPlace = Place & { kind: string | null };
 
@@ -219,6 +220,7 @@ export function CodesPage() {
   return (
     <div className="lz-page">
       <PageHead title={L('Коды и сейфы', 'Codes and safes')} onBack={() => go('db')}>
+        <HelpButton topic="codes" />
         <button className="lz-iconbtn" aria-label={L('Поиск по всей базе', 'Search everything')} onClick={() => openSearch()}>
           <Icon name="search" size={21} />
         </button>

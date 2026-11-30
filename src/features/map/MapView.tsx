@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import L from 'leaflet';
 import type { LayerDefinition, Place, Position, Preferences } from '../../domain/types';
 import {
@@ -14,7 +14,9 @@ import {
   type MapBounds,
 } from './coordinates';
 import { ICONS, type IconName } from '../../companion/icons/icons.generated';
+import { LABEL_ZOOM, type MapLabel, type MapRailApi } from './map-labels';
 import { buildSpatialIndex, clusterPlaces, querySpatialIndex, type PlaceCluster } from './spatial';
+import { createAllMarkers, markerSpriteSvg, type AllMarkersLayer } from './all-markers';
 import 'leaflet/dist/leaflet.css';
 import './map.css';
 
@@ -65,7 +67,26 @@ export interface MapViewProps {
   bottomInset?: number;
   labelMinZoom?: number;
   text?: Partial<MapText>;
+  /**
+   * Draw every visible place as its own icon at any zoom, with no grouping. Painted on a canvas,
+   * so it stays usable with thousands of places.
+   */
+  showAll?: boolean;
+  /** Names written on the map itself: regions, towns, districts. Never interactive. */
+  labels?: MapLabel[];
+  /** Screen controls the names should not hide under: a CSS selector looked up in the document. */
+  labelAvoid?: string;
+  /** Replaces the built-in zoom buttons, so a host can put its own tools in the same column. */
+  rail?: (api: MapRailApi) => ReactNode;
 }
+
+export { LABEL_ZOOM, type MapLabel, type MapRailApi } from './map-labels';
+/** Where a name may move to when its own spot is taken, nearest first (in steps of about half a label). */
+const LABEL_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1],
+  [0, -2], [0, 2], [-2, 0], [2, 0], [-2, -1], [2, -1], [-2, 1], [2, 1], [-1, -2], [1, -2], [-1, 2], [1, 2],
+  [0, -3], [0, 3], [-3, 0], [3, 0],
+];
 
 export interface MapText {
   inView: (count: number) => string;
@@ -160,6 +181,7 @@ export default function MapView(props: MapViewProps) {
   const [counts, setCounts] = useState({ places: 0, groups: 0, groupedForPerformance: false });
   const descriptionId = useId();
   const baseRef = useRef<L.ImageOverlay | null>(null);
+  const allMarkersRef = useRef<AllMarkersLayer | null>(null);
   const index = useMemo(() => buildSpatialIndex(props.places), [props.places]);
   const text: MapText = { ...DEFAULT_TEXT, ...props.text };
   const textRef = useRef(text);
@@ -230,6 +252,11 @@ export default function MapView(props: MapViewProps) {
       activeMap.on('moveend zoomend', reportViewport);
       activeMap.on('click', (event: L.LeafletMouseEvent) => {
         if (callbacks.current.editorMode === 'none') {
+          const painted = allMarkersRef.current?.hit(event.containerPoint);
+          if (painted) {
+            callbacks.current.onSelect(painted);
+            return;
+          }
           const tapped = fromMapCoordinate(event.latlng);
           if (isValidPosition(tapped)) callbacks.current.onMapClick?.(tapped);
           return;
@@ -396,6 +423,9 @@ export default function MapView(props: MapViewProps) {
         north: bounds.getNorth(),
       }).filter((place) => {
         const layer = layersById.get(place.layerId);
+        // With every marker painted on the canvas, only the selected place and the user's own
+        // markers (which can be dragged) stay ordinary markers.
+        if (props.showAll) return Boolean(layer?.visible) && (place.id === props.selectedId || place.layerId === 'personal');
         return (
           layer?.visible &&
           (layer.minZoom === undefined || currentZoom >= layer.minZoom) &&
@@ -407,7 +437,7 @@ export default function MapView(props: MapViewProps) {
         enabled: props.preferences.clusterMarkers,
         selectedId: props.selectedId,
       });
-      setCounts((previous) => {
+      if (!props.showAll) setCounts((previous) => {
         const next = {
           places: visible.length,
           groups: groups.length,
@@ -558,7 +588,146 @@ export default function MapView(props: MapViewProps) {
     props.preferences.showLabels,
     props.foundIds,
     props.labelMinZoom,
+    props.showAll,
   ]);
+
+  // Every marker at once: sprites on a canvas, taps resolved by the nearest painted icon.
+  const sprites = useMemo(() => {
+    const images = new Map<string, HTMLImageElement>();
+    if (!props.showAll || typeof Image === 'undefined') return images;
+    for (const layer of props.layers) {
+      const name = layer.icon ?? '';
+      const filled = name.startsWith('filled:');
+      const markup = name && name in ICONS ? ICONS[name as IconName] : null;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markerSpriteSvg(layer.style.color, markup, filled))}`;
+      images.set(layer.id, image);
+    }
+    return images;
+  }, [props.showAll, props.layers]);
+
+  useEffect(() => {
+    if (!map || !props.showAll) return;
+    const layersById = new Map(props.layers.map((layer) => [layer.id, layer]));
+    const ordered = props.places
+      .filter((place): place is Place & { position: Position } => isValidPosition(place.position) && Boolean(layersById.get(place.layerId)?.visible) && place.layerId !== 'personal')
+      .sort((a, b) => (layersById.get(a.layerId)?.order ?? 0) - (layersById.get(b.layerId)?.order ?? 0));
+    const layer = createAllMarkers(map, MIN_ZOOM, {
+      places: () => ordered,
+      sprite: (id) => sprites.get(id) ?? null,
+      color: (id) => layersById.get(id)?.style.color ?? '#73cbbb',
+      dimmed: (id) => Boolean(props.foundIds?.has(id)),
+      skip: (id) => id === props.selectedId,
+      onCount: (count) =>
+        setCounts((previous) =>
+          previous.places === count && !previous.groupedForPerformance ? previous : { places: count, groups: count, groupedForPerformance: false },
+        ),
+    });
+    allMarkersRef.current = layer;
+    // Sprites decode asynchronously; repaint as each one becomes available.
+    const pending = [...sprites.values()].filter((image) => !image.complete);
+    for (const image of pending) image.addEventListener('load', layer.redraw, { once: true });
+    return () => {
+      for (const image of pending) image.removeEventListener('load', layer.redraw);
+      allMarkersRef.current = null;
+      layer.remove();
+    };
+  }, [map, props.showAll, props.places, props.layers, props.foundIds, props.selectedId, sprites]);
+
+  // Names on the map. Each tier has its own zoom range, so the state-wide view stays readable.
+  // A name moves a little off its anchor when a marker or a cluster would sit on top of it.
+  useEffect(() => {
+    if (!map || !props.labels?.length) return;
+    const pane = map.getPane('atlas-names') ?? map.createPane('atlas-names');
+    pane.style.zIndex = '640';
+    pane.style.pointerEvents = 'none';
+    const group = L.layerGroup().addTo(map);
+    type Box = { left: number; right: number; top: number; bottom: number };
+    const overlap = (a: Box, b: Box) =>
+      Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) * Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    let frame = 0;
+    const render = () => {
+      group.clearLayers();
+      const current = map.getZoom();
+      const bounds = map.getBounds().pad(0.15);
+      const whole = map.getBoundsZoom(leafletBounds(INITIAL_BOUNDS), false, L.point(48, 48));
+      const container = map.getContainer();
+      const origin = container.getBoundingClientRect();
+      // Markers and clusters already on screen; the canvas of the "show all" mode is not an obstacle.
+      const obstacles: Box[] = [];
+      for (const element of container.querySelectorAll<HTMLElement>('.leaflet-marker-pane .atlas-map-marker')) {
+        const rect = element.getBoundingClientRect();
+        if (rect.width === 0) continue;
+        obstacles.push({ left: rect.left - origin.left + 3, right: rect.right - origin.left - 3, top: rect.top - origin.top + 3, bottom: rect.bottom - origin.top - 3 });
+      }
+      if (props.labelAvoid) {
+        for (const element of document.querySelectorAll<HTMLElement>(props.labelAvoid)) {
+          const rect = element.getBoundingClientRect();
+          if (rect.width === 0) continue;
+          // Counted several times over, so a name goes under a control only when nothing else is free.
+          const box = { left: rect.left - origin.left, right: rect.right - origin.left, top: rect.top - origin.top, bottom: rect.bottom - origin.top };
+          obstacles.push(box, box, box);
+        }
+      }
+      // Earlier labels win: a name that would cover one already placed is left out at this zoom.
+      const taken: Box[] = [];
+      for (const label of props.labels ?? []) {
+        const range = LABEL_ZOOM[label.tier];
+        // The state line belongs to the view that shows the whole map, whatever zoom that is on this screen.
+        if (label.tier === 0 ? current > whole + 0.4 : current < range.from || current > range.to) continue;
+        const at = toMapCoordinate(label.position);
+        if (!bounds.contains(at)) continue;
+        const point = map.latLngToContainerPoint(at);
+        const halfWidth = (Math.max(label.text.length, (label.sub?.length ?? 0) * 0.78) * (label.tier <= 1 ? 9.4 : 7.8)) / 2 + 4;
+        const halfHeight = (label.sub ? 30 : 18) / 2 + 3;
+        const area = halfWidth * halfHeight * 4;
+        let best: { box: Box; dx: number; dy: number; cost: number } | null = null;
+        for (const [sx, sy] of LABEL_OFFSETS) {
+          const dx = sx * 30;
+          const dy = sy * 26;
+          const box = { left: point.x + dx - halfWidth, right: point.x + dx + halfWidth, top: point.y + dy - halfHeight, bottom: point.y + dy + halfHeight };
+          if (taken.some((other) => overlap(box, other) > 0)) continue;
+          const cost = obstacles.reduce((sum, other) => sum + overlap(box, other), 0) + (Math.abs(sx) + Math.abs(sy)) * area * 0.02;
+          if (!best || cost < best.cost) best = { box, dx, dy, cost };
+          if (cost === 0) break;
+        }
+        // A smaller name that would still be mostly covered is left out; the largest ones always stay.
+        if (!best || (label.tier > 1 && best.cost > area * 0.3)) continue;
+        taken.push(best.box);
+        const face = document.createElement('span');
+        face.className = `atlas-map-name is-tier-${label.tier}`;
+        face.style.transform = `translate(calc(-50% + ${best.dx}px), calc(-50% + ${best.dy}px))`;
+        const main = document.createElement('b');
+        main.textContent = label.text;
+        face.append(main);
+        if (label.sub) {
+          const sub = document.createElement('small');
+          sub.textContent = label.sub;
+          face.append(sub);
+        }
+        L.marker(at, {
+          icon: L.divIcon({ html: face, className: 'atlas-map-name-anchor', iconSize: [0, 0] }),
+          interactive: false,
+          keyboard: false,
+          pane: 'atlas-names',
+        }).addTo(group);
+      }
+    };
+    // Markers are redrawn on the same events, so the names are placed one frame later.
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(render);
+    };
+    schedule();
+    map.on('moveend zoomend', schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      map.off('moveend zoomend', schedule);
+      group.clearLayers();
+      group.remove();
+    };
+  }, [map, props.labels, props.labelAvoid, props.places, props.layers, props.showAll, props.selectedId]);
 
   useEffect(() => {
     if (!map || !props.focus || !isValidPosition(props.focus.position)) return;
@@ -666,40 +835,55 @@ export default function MapView(props: MapViewProps) {
           +
         </div>
       ) : null}
-      <div className="atlas-map-navigation" aria-label="Map navigation">
-        <button
-          type="button"
-          aria-label={text.zoomIn}
-          title={text.zoomIn}
-          disabled={!map || zoom >= MAX_ZOOM}
-          onClick={() => map?.zoomIn(0.5, { animate: !props.preferences.reducedMotion })}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          aria-label={text.zoomOut}
-          title={text.zoomOut}
-          disabled={!map || zoom <= MIN_ZOOM}
-          onClick={() => map?.zoomOut(0.5, { animate: !props.preferences.reducedMotion })}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          aria-label={text.fit}
-          title={text.fit}
-          disabled={!map}
-          onClick={() =>
+      {props.rail ? (
+        props.rail({
+          ready: Boolean(map),
+          canZoomIn: Boolean(map) && zoom < MAX_ZOOM,
+          canZoomOut: Boolean(map) && zoom > MIN_ZOOM,
+          zoomIn: () => map?.zoomIn(0.5, { animate: !props.preferences.reducedMotion }),
+          zoomOut: () => map?.zoomOut(0.5, { animate: !props.preferences.reducedMotion }),
+          fit: () =>
             map?.fitBounds(leafletBounds(INITIAL_BOUNDS), {
               padding: [24, 24],
               animate: !props.preferences.reducedMotion,
-            })
-          }
-        >
-          ⌖
-        </button>
-      </div>
+            }),
+        })
+      ) : (
+        <div className="atlas-map-navigation" aria-label="Map navigation">
+          <button
+            type="button"
+            aria-label={text.zoomIn}
+            title={text.zoomIn}
+            disabled={!map || zoom >= MAX_ZOOM}
+            onClick={() => map?.zoomIn(0.5, { animate: !props.preferences.reducedMotion })}
+          >
+            +
+          </button>
+          <button
+            type="button"
+            aria-label={text.zoomOut}
+            title={text.zoomOut}
+            disabled={!map || zoom <= MIN_ZOOM}
+            onClick={() => map?.zoomOut(0.5, { animate: !props.preferences.reducedMotion })}
+          >
+            −
+          </button>
+          <button
+            type="button"
+            aria-label={text.fit}
+            title={text.fit}
+            disabled={!map}
+            onClick={() =>
+              map?.fitBounds(leafletBounds(INITIAL_BOUNDS), {
+                padding: [24, 24],
+                animate: !props.preferences.reducedMotion,
+              })
+            }
+          >
+            ⌖
+          </button>
+        </div>
+      )}
       <div className="atlas-map-caption">
         <span>{text.inView(counts.places)}</span>
         {counts.groupedForPerformance ? <span>{text.grouped}</span> : null}

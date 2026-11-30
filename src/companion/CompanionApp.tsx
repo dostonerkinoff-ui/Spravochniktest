@@ -28,6 +28,7 @@ import { Database } from './ui/Database';
 import { FilterSheet } from './ui/FilterSheet';
 import { Home } from './ui/Home';
 import { Icon, type IconName } from './ui/Icon';
+import { HelpSheet, type HelpTopic } from './ui/Help';
 import { LayersSheet } from './ui/LayersSheet';
 import { MapScreen } from './ui/MapScreen';
 import { restorePoster } from './poster';
@@ -122,6 +123,7 @@ export default function CompanionApp() {
   const found = useCompanion((state) => state.found);
   const page = useCompanion((state) => state.page);
   const sheet = useCompanion((state) => state.sheet);
+  const helpTopic = useCompanion((state) => state.helpTopic);
   const searchOpen = useCompanion((state) => state.searchOpen);
   const toastState = useCompanion((state) => state.toast);
   const needsBase = useCompanion((state) => state.needsBase);
@@ -368,6 +370,7 @@ export default function CompanionApp() {
           />
         ) : null}
         {sheet === 'layers' ? <LayersSheet onClose={() => useCompanion.setState({ sheet: null })} /> : null}
+        {sheet === 'help' && helpTopic ? <HelpSheet topic={helpTopic as HelpTopic} onClose={() => useCompanion.setState({ sheet: null, helpTopic: null })} /> : null}
         {page === 'poster' ? <PosterPage /> : null}
         {searchOpen && status === 'ready' ? <SearchOverlay /> : null}
         <Suspense fallback={null}>{editorOpen ? <MarkerEditor position={draftPosition} onClose={closeEditor} /> : null}</Suspense>

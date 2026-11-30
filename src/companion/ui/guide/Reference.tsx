@@ -13,15 +13,17 @@ import { Bar, Chip, Glyph, Note, PageHead, Status } from '../primitives';
 import { CharactersPage } from './Characters';
 import { CodesPage, useCodeEntries } from './Codes';
 import { Check, Conf, ConfLegend, DPad, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips, statWidth } from './parts';
+import { HelpButton, type HelpTopic } from '../Help';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
 const money = (value: number) => `$${formatNumber(value)}`;
 
-function Head({ title }: { title: string }) {
+function Head({ title, help }: { title: string; help?: HelpTopic }) {
   const L = useL();
   return (
     <>
       <PageHead title={title} onBack={() => go('db')}>
+        {help && <HelpButton topic={help} />}
         <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
           <Icon name="search" size={21} />
         </button>
@@ -273,7 +275,7 @@ function VehiclesPage() {
   useFocus();
   return (
     <div className="lz-col">
-      <Head title={L('Транспорт', 'Vehicles')} />
+      <Head title={L('Транспорт', 'Vehicles')} help="vehicles" />
       <h2 className="lz-h2" style={{ marginTop: 0 }}>
         {L('20 самых быстрых машин', 'The 20 fastest cars')}
       </h2>
@@ -495,7 +497,7 @@ function CheatsPage() {
   const hold = platform === 'xbox' ? CHEAT_HOLD.xbox : platform === 'ps5' ? CHEAT_HOLD.ps5 : `${CHEAT_HOLD.ps5} (${CHEAT_HOLD.xbox} на Xbox)`;
   return (
     <div className="lz-col">
-      <Head title={L('Чит-коды', 'Cheat codes')} />
+      <Head title={L('Чит-коды', 'Cheat codes')} help="cheats" />
       <div className="lz-panel is-pad">
         <Steps items={CHEAT_RULES.map((rule) => rule.replace('{hold}', hold))} />
       </div>

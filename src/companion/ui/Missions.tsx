@@ -10,6 +10,7 @@ import { backFromMission, go, openSearch, reveal, showMap, toggleFound, updateSe
 import { Check, ChoiceCard, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
 import { Icon, type IconName } from './Icon';
 import { Bar, Note, PageHead, Segmented, Status } from './primitives';
+import { HelpButton, useFirstHelp } from './Help';
 
 export const SPOILER_LEVELS: [ru: string, en: string, ruHint: string, enHint: string][] = [
   ['Без спойлеров', 'No spoilers', 'Видна только цель миссии. Прохождение, последствия решений, сюжет и названия миссий следующих глав закрыты, пока вы сами их не откроете.', 'Only the mission goal is shown. Walkthroughs, decision outcomes, story and the mission names of later chapters stay closed until you open them.'],
@@ -231,9 +232,11 @@ function MissionList() {
   const level = useCompanion((state) => state.settings.spoilerLevel);
   const revealed = useCompanion((state) => state.revealed);
   const { done, next, chapter } = useStoryProgress();
+  useFirstHelp('missions');
   return (
     <div className="lz-col">
       <PageHead title={L('Миссии', 'Missions')}>
+        <HelpButton topic="missions" />
         <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
           <Icon name="search" size={21} />
         </button>

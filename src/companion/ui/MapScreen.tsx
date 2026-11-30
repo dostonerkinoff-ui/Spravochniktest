@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import type { LayerDefinition, Position } from '../../domain/types';
-import MapView, { type MapText } from '../../features/map/MapView';
+import MapView, { type MapRailApi, type MapText } from '../../features/map/MapView';
 import { useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { GROUPS } from '../data/categories';
@@ -10,6 +10,7 @@ import { GAME_MAP } from '../gamemap';
 import georef from '../data/poster-georef.json';
 import { activeFilterCount, applyFilters, toggleValue } from '../filters';
 import { distance, formatDistance, formatPosition } from '../geo/coordinates';
+import { buildMapNames, mapLabels } from '../geo/map-names';
 import { findNearby } from '../geo/nearby';
 import { formatNumber, pluralRu, useL, useLangStore } from '../i18n';
 import {
@@ -20,8 +21,10 @@ import {
   resetFilters,
   setFilters,
   useCompanion,
+  updateSettings,
   type Section, openSources } from '../store';
 import { openPlace } from './actions';
+import { openHelp, useFirstHelp } from './Help';
 import { Icon } from './Icon';
 import { Chip } from './primitives';
 
@@ -174,6 +177,11 @@ export function MapScreen() {
     [lang],
   );
 
+  // Names of regions, towns and districts: derived once from the loaded data, redrawn per language.
+  const mapNames = useMemo(() => buildMapNames(data.all), [data.all]);
+  const labels = useMemo(() => (settings.mapNames ? mapLabels(mapNames, lang) : undefined), [settings.mapNames, mapNames, lang]);
+  useFirstHelp('map', ready);
+
   const activeCount = activeFilterCount(filters);
   const pickText: Record<string, string> = {
     nearby: L('Нажмите на карту — покажу, что вокруг', 'Tap the map to see what is around'),
@@ -182,6 +190,54 @@ export function MapScreen() {
     'route-start': L('Нажмите, откуда начать маршрут', 'Tap where the route starts'),
   };
   const visited = route ? route.visited.filter((id) => route.order.includes(id)).length : 0;
+
+  // One column for every map button, so tools and zoom can never sit on top of each other.
+  const rail = useCallback(
+    (api: MapRailApi) => (
+      <div className="lz-maprail">
+        <div className="lz-railgroup" role="group" aria-label={L('Инструменты карты', 'Map tools')}>
+          <button aria-label={L('Как пользоваться картой', 'How to use the map')} onClick={() => openHelp('map')}>
+            <Icon name="help" size={21} />
+          </button>
+          <button aria-label={L('Слои карты', 'Map layers')} onClick={() => useCompanion.setState({ sheet: 'layers' })}>
+            <Icon name="stack-2" size={21} />
+          </button>
+          <button
+            aria-label={L('Показать все значки сразу', 'Show every marker at once')}
+            aria-pressed={settings.showAllMarkers}
+            onClick={() => updateSettings({ showAllMarkers: !settings.showAllMarkers })}
+          >
+            <Icon name="grain" size={21} />
+          </button>
+          <button aria-label={L('Что рядом с точкой', 'What is near a point')} onClick={() => useCompanion.setState({ pick: 'nearby' })}>
+            <Icon name="radar-2" size={21} />
+          </button>
+          <button
+            disabled={!ready}
+            aria-label={L('Поставить свою метку', 'Add my marker')}
+            onClick={() => {
+              useMapStore.getState().select(null);
+              useMapStore.getState().setEditor('create');
+            }}
+          >
+            <Icon name="map-pin-plus" size={21} />
+          </button>
+        </div>
+        <div className="lz-railgroup" role="group" aria-label={L('Масштаб', 'Zoom')}>
+          <button aria-label={L('Приблизить', 'Zoom in')} disabled={!api.canZoomIn} onClick={api.zoomIn}>
+            <Icon name="plus" size={22} />
+          </button>
+          <button aria-label={L('Отдалить', 'Zoom out')} disabled={!api.canZoomOut} onClick={api.zoomOut}>
+            <Icon name="minus" size={22} />
+          </button>
+          <button aria-label={L('Показать весь штат', 'Show the whole state')} disabled={!api.ready} onClick={api.fit}>
+            <Icon name="maximize" size={20} />
+          </button>
+        </div>
+      </div>
+    ),
+    [L, ready, settings.showAllMarkers],
+  );
 
   return (
     <div className="lz-mapscreen">
@@ -206,6 +262,10 @@ export function MapScreen() {
         bottomInset={0.46}
         labelMinZoom={0.5}
         text={text}
+        showAll={settings.showAllMarkers}
+        labels={labels}
+        labelAvoid=".lz-railgroup, .lz-maptop, .lz-mapcredit, .atlas-map-caption"
+        rail={rail}
       />
 
       <button className="lz-mapcredit" onClick={() => openSources([])}>
@@ -253,30 +313,6 @@ export function MapScreen() {
             </Chip>
           ))}
         </div>
-      </div>
-
-      <div className="lz-mapfabs">
-        <button className="lz-iconbtn" aria-label={L('Слои карты', 'Map layers')} onClick={() => useCompanion.setState({ sheet: 'layers' })}>
-          <Icon name="stack-2" size={21} />
-        </button>
-        <button
-          className="lz-iconbtn"
-          aria-label={L('Что рядом с точкой', 'What is near a point')}
-          onClick={() => useCompanion.setState({ pick: 'nearby' })}
-        >
-          <Icon name="radar-2" size={21} />
-        </button>
-        <button
-          className="lz-iconbtn"
-          disabled={!ready}
-          aria-label={L('Поставить свою метку', 'Add my marker')}
-          onClick={() => {
-            useMapStore.getState().select(null);
-            useMapStore.getState().setEditor('create');
-          }}
-        >
-          <Icon name="plus" size={22} />
-        </button>
       </div>
 
       {editorMode !== 'none' ? (

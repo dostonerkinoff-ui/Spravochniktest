@@ -34,6 +34,12 @@ export interface CompanionSettings {
   /** auto: poster with place names in the overview, the sharper Atlas drawing up close. */
   basemap: 'auto' | 'game' | 'atlas' | 'poster';
   communityLayer: boolean;
+  /** Draw every marker as its own icon at any zoom instead of grouping them. */
+  showAllMarkers: boolean;
+  /** Names of regions, towns and districts written on the map. */
+  mapNames: boolean;
+  /** Short "how to use" sheets the reader has already seen, so each opens by itself only once. */
+  helpSeen: string[];
 }
 
 export const DEFAULT_SETTINGS: CompanionSettings = {
@@ -44,6 +50,9 @@ export const DEFAULT_SETTINGS: CompanionSettings = {
   gameVersion: '',
   basemap: 'auto',
   communityLayer: false,
+  showAllMarkers: false,
+  mapNames: true,
+  helpSeen: [],
 };
 
 export interface FilterPreset {
@@ -95,7 +104,9 @@ interface CompanionState {
   needsBase: boolean;
   searchOpen: boolean;
   searchSeed: string;
-  sheet: 'filters' | 'layers' | null;
+  sheet: 'filters' | 'layers' | 'help' | null;
+  /** Which "how to use" sheet is open. */
+  helpTopic: string | null;
   filters: CompanionFilters;
   hiddenKinds: string[];
   found: Record<string, string>;
@@ -135,6 +146,7 @@ export const useCompanion = create<CompanionState>(() => ({
   searchOpen: false,
   searchSeed: '',
   sheet: null,
+  helpTopic: null,
   filters: DEFAULT_COMPANION_FILTERS,
   hiddenKinds: [],
   found: {},
@@ -232,6 +244,9 @@ export function sanitizeSettings(input: unknown): CompanionSettings {
     gameVersion: safeText(item.gameVersion, 40),
     basemap: item.basemap === 'atlas' || item.basemap === 'poster' || item.basemap === 'game' ? item.basemap : 'auto',
     communityLayer: item.communityLayer === true,
+    showAllMarkers: item.showAllMarkers === true,
+    mapNames: item.mapNames !== false,
+    helpSeen: Array.isArray(item.helpSeen) ? [...new Set(item.helpSeen.filter((id): id is string => typeof id === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(id)))].slice(0, 40) : [],
   };
 }
 

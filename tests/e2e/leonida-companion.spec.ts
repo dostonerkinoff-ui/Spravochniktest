@@ -540,3 +540,100 @@ test('mission cards show what the second guide confirmed and where guides disagr
   await page.getByRole('button', { name: 'Показать прохождение' }).click();
   await expect(page.getByText(/Точка невозврата четвёртой главы по VGC и The Click/)).toBeVisible();
 });
+
+test('map buttons: plus zooms in, a separate button adds a marker, one tap shows every icon, names are written', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page);
+  await tab(page, 'Карта').click();
+  await expect(page.getByRole('region', { name: 'Leonida interactive map', exact: true })).toBeVisible();
+  const caption = page.locator('.atlas-map-caption');
+  await expect(caption).toContainText(/6\s512 объектов на экране/);
+
+  // Names: Russian on top, the original under it in a smaller line.
+  const vice = page.locator('.atlas-map-name', { hasText: 'Вайс-Сити' }).first();
+  await expect(vice).toBeVisible();
+  await expect(vice.locator('small')).toHaveText('Vice City');
+  await expect(page.locator('.atlas-map-name', { hasText: 'Штат Леонида' })).toBeVisible();
+
+  // Plus only zooms in: fewer places fit the screen and no marker is being placed.
+  await page.getByRole('button', { name: 'Приблизить', exact: true }).click();
+  await page.getByRole('button', { name: 'Приблизить', exact: true }).click();
+  await expect(caption).not.toContainText(/6\s512/);
+  await expect(page.getByText('Нажмите на карту, чтобы поставить метку')).toHaveCount(0);
+  // The buttons do not overlap: each one is the top element at its own centre.
+  for (const name of ['Как пользоваться картой', 'Слои карты', 'Показать все значки сразу', 'Что рядом с точкой', 'Поставить свою метку', 'Приблизить', 'Отдалить', 'Показать весь штат']) {
+    const button = page.getByRole('button', { name, exact: true });
+    const box = (await button.boundingBox())!;
+    const onTop = await page.evaluate(([x, y]) => document.elementFromPoint(x!, y!)?.closest('button')?.getAttribute('aria-label'), [box.x + box.width / 2, box.y + box.height / 2]);
+    expect(onTop, name).toBe(name);
+  }
+  await page.getByRole('button', { name: 'Показать весь штат', exact: true }).click();
+  await expect(caption).toContainText(/6\s512/);
+
+  // One tap paints every icon separately; groups are gone at the widest zoom.
+  const all = page.getByRole('button', { name: 'Показать все значки сразу', exact: true });
+  await expect(all).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.atlas-map-marker.is-cluster').first()).toBeVisible();
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('canvas.atlas-all-markers')).toBeVisible();
+  await expect(page.locator('.atlas-map-marker.is-cluster')).toHaveCount(0);
+  await expect(caption).toContainText(/6\s512/);
+  const painted = await page.locator('canvas.atlas-all-markers').evaluate((canvas: HTMLCanvasElement) => {
+    const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+    let filled = 0;
+    for (let index = 3; index < data.length; index += 4) if (data[index]! > 0) filled += 1;
+    return filled;
+  });
+  expect(painted).toBeGreaterThan(5000);
+  // The choice survives a reload, and a tap on a painted icon still opens its card.
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Показать все значки сразу', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/?place=fence-005');
+  await expect(page.getByRole('dialog').first()).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
+  await page.getByRole('button', { name: 'Показать все значки сразу', exact: true }).click();
+  await expect(page.locator('canvas.atlas-all-markers')).toHaveCount(0);
+
+  // The marker button is its own button and says what to do next.
+  await page.getByRole('button', { name: 'Поставить свою метку', exact: true }).click();
+  await expect(page.getByText('Нажмите на карту, чтобы поставить метку')).toBeVisible();
+  await page.getByRole('button', { name: 'Отмена', exact: true }).click();
+
+  // The question mark explains the map; names can be switched off under layers.
+  await page.getByRole('button', { name: 'Как пользоваться картой', exact: true }).click();
+  const help = page.getByRole('dialog', { name: 'Как пользоваться картой' });
+  await expect(help).toContainText('Все значки сразу');
+  await expect(help).toContainText('Своя метка');
+  await help.getByRole('button', { name: 'Понятно' }).click();
+  await page.getByRole('button', { name: 'Слои карты', exact: true }).click();
+  const layers = page.getByRole('dialog', { name: 'Слои карты' });
+  await layers.getByRole('switch', { name: /Названия на карте/ }).click();
+  await expect(page.locator('.atlas-map-name')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('cheats show controller buttons, and each section explains itself', async ({ page }) => {
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Чит-коды/ }).click();
+  // Every input is drawn as D-pad presses and read out as words.
+  const first = page.getByRole('img', { name: 'вверх, вправо, вниз, влево, вверх, влево, вниз, вправо' });
+  await expect(first).toBeVisible();
+  expect(await first.locator('svg').count()).toBe(8);
+  // The rule above the list names the buttons to hold, with their glyphs.
+  const rules = page.locator('.lz-steps').first();
+  await expect(rules).toContainText('L1');
+  expect(await rules.locator('.lz-pad').count()).toBeGreaterThanOrEqual(3);
+  await page.getByRole('button', { name: 'Как вводить читы' }).click();
+  await expect(page.getByRole('dialog', { name: 'Как вводить читы' })).toContainText('Сначала открыть');
+  await page.getByRole('dialog').getByRole('button', { name: 'Понятно' }).click();
+
+  for (const [section, title] of [['Миссии', 'Как читать миссии'], ['База', 'Как пользоваться базой'], ['Инструменты', 'Как пользоваться инструментами']] as const) {
+    await tab(page, section).click();
+    await page.getByRole('button', { name: title, exact: true }).click();
+    await expect(page.getByRole('dialog', { name: title })).toBeVisible();
+    await page.getByRole('dialog').getByRole('button', { name: 'Понятно' }).click();
+  }
+});
