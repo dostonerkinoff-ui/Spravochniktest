@@ -284,7 +284,16 @@ export function MapScreen() {
         onPlacePosition={placePosition}
         onViewport={onViewport}
         overlay={overlay}
-        tiles={settings.basemap === 'atlas' || (settings.basemap === 'poster' && posterUrl) ? null : settings.basemap === 'own' ? OWN_MAP : GAME_MAP}
+        tiles={
+          // Until the user picks a basemap the own map is shown; "auto" with a poster keeps the game tiles under it.
+          settings.basemap === 'atlas' || (settings.basemap === 'poster' && posterUrl)
+            ? null
+            : settings.basemap === 'game'
+              ? (GAME_MAP ?? OWN_MAP)
+              : settings.basemap === 'own' || !posterUrl
+                ? (OWN_MAP ?? GAME_MAP)
+                : GAME_MAP
+        }
         initialView={initialView}
         foundIds={found}
         route={routeLine}

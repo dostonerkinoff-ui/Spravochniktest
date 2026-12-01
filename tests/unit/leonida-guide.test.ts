@@ -263,6 +263,30 @@ describe('bugs and glitches', () => {
     }
   });
 
+  it('records the stash bag and car copy glitches as press reports, with their caveats', () => {
+    const bag = GLITCH_BY_ID.get('stash-bag')!;
+    const copy = GLITCH_BY_ID.get('car-dupe-garage')!;
+    const van = GLITCH_BY_ID.get('car-dupe-burrito')!;
+    for (const item of [bag, copy]) {
+      expect(item.conf, item.id).toBe('multi');
+      expect(item.version, item.id).toBe('01.003.000');
+      expect(item.note, item.id).toContain('Сами мы способ не проверяли');
+      expect(item.note, item.id).toMatch(/[Сс]охранитесь в отдельный слот/);
+      expect(item.how!.length, item.id).toBeGreaterThan(4);
+    }
+    // Where the outlets disagree, both versions are kept.
+    expect(bag.note).toContain('удваивается');
+    expect(bag.note).toContain('прибавляется исходная цена');
+    expect(bag.note).toContain('часть игроков сообщает об исправлении');
+    // Steps taken from search summaries only are said to be so.
+    expect(copy.note).toContain('открыть не удалось');
+    expect(van.conf).toBe('community');
+    expect(van.state).toBe('mixed');
+    // A trick the press says has stopped working is not called fixed by Rockstar.
+    expect(GLITCH_BY_ID.get('apollo')!.state).toBe('closed');
+    expect(GLITCH_BY_ID.get('apollo')!.note).toContain('не «исправлено Rockstar»');
+  });
+
   it('never presents a player report as confirmed', () => {
     for (const item of GLITCHES.filter((glitch) => glitch.src.length === 1 && glitch.src[0] === 'meow')) expect(item.conf, item.id).toBe('community');
     for (const item of GLITCHES.filter((glitch) => glitch.conf === 'multi')) expect(item.src.length, item.id).toBeGreaterThan(1);

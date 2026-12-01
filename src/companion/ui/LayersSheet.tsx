@@ -28,10 +28,11 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
     setHiddenKinds([...next]);
   };
   const hasPoster = useCompanion((state) => Boolean(state.posterUrl));
-  // Without a poster the stored "auto" or "poster" choice shows the game map, so that is what is marked;
-  // a stored "own" in a build without its tiles shows the sketch.
-  const stored = settings.basemap === 'own' && !OWN_MAP ? 'atlas' : settings.basemap;
-  const basemap = stored === 'own' || stored === 'atlas' || hasPoster ? stored : GAME_MAP ? 'game' : 'atlas';
+  // Nothing chosen yet (the stored "auto", or "poster" without a poster) shows the own map, so that
+  // is what is marked. A stored choice whose tiles this build lacks falls back the same way.
+  const fallback = OWN_MAP ? ('own' as const) : GAME_MAP ? ('game' as const) : ('atlas' as const);
+  const stored = (settings.basemap === 'own' && !OWN_MAP) || (settings.basemap === 'game' && !GAME_MAP) ? fallback : settings.basemap;
+  const basemap = stored === 'own' || stored === 'game' || stored === 'atlas' || hasPoster ? stored : fallback;
   const savePreference = (patch: Partial<typeof preferences>) =>
     void saveLocal(() => atlasRepository.savePreferences({ ...preferences, ...patch }));
 
@@ -44,8 +45,8 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
         options={[
           // "Auto" and "Poster" only mean something when there is a poster: the bundled one or the owner's own file.
           ...(hasPoster ? [{ value: 'auto' as const, label: L('Авто', 'Auto') }] : []),
-          ...(GAME_MAP ? [{ value: 'game' as const, label: L('Игра', 'Game') }] : []),
           ...(OWN_MAP ? [{ value: 'own' as const, label: L('Своя', 'Own') }] : []),
+          ...(GAME_MAP ? [{ value: 'game' as const, label: L('Игра', 'Game') }] : []),
           ...(hasPoster ? [{ value: 'poster' as const, label: L('Постер', 'Poster') }] : []),
           { value: 'atlas' as const, label: L('Схема', 'Sketch') },
         ]}

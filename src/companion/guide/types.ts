@@ -210,7 +210,8 @@ export interface FastCar {
   how: string;
 }
 
-export type GlitchState = 'works' | 'mixed' | 'unconfirmed' | 'workaround' | 'open' | 'fixed' | 'not-a-bug';
+/** 'fixed' is Rockstar's word; 'closed' is the press or players saying a trick stopped working. */
+export type GlitchState = 'works' | 'mixed' | 'unconfirmed' | 'workaround' | 'open' | 'fixed' | 'closed' | 'not-a-bug';
 
 export interface Glitch {
   id: string;

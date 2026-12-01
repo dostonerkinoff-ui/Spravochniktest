@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useData } from '../../context';
 import { GUIDE_COUNTS } from '../../guide';
 import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../guide/cheats';
-import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH } from '../../guide/glitches';
+import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH, PATCH_NEXT } from '../../guide/glitches';
 import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
 import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
 import { STOCK_RU, buildUniquePlaces, buildWeaponPlaces, stocksOf, type WeaponPlaces } from '../../guide/weapon-places';
@@ -581,6 +581,9 @@ function GlitchesPage() {
         <div className="lz-badges">
           <Conf level="official" />
         </div>
+        <p className="lz-sub">
+          {L(`${PATCH_NEXT.date} года вышло обновление ${PATCH_NEXT.version}. ${PATCH_NEXT.note}`, `Update ${PATCH_NEXT.version} came out on 30 November 2026. Rockstar's own list of its fixes is not in the guide yet. GTA BOOM's test says it closed the loot loop at the Apollo Aggregates warehouse and left the stash bag glitch alone.`)}
+        </p>
       </div>
       <div style={{ margin: '12px 0' }}>
         <Note>

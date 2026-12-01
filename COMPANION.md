@@ -226,6 +226,31 @@ Numbers for full completion come from PowerPyx's checklist.
 - The offline cache pins levels 0–2 and keeps deeper tiles as they are viewed
   (`scripts/finalize-build.mjs`).
 
+## Default basemap, two glitches, sources pruned (2 December 2026)
+
+- **Default basemap.** Until the user picks one, the map shows "Own" (it was "Game"). A stored
+  choice is kept; a stored "auto" with the owner's poster loaded still means poster far, game
+  tiles near. The order of the buttons is Own, Game, Sketch.
+- **Glitches added** (`src/companion/guide/glitches.ts`): the stash bag money glitch
+  (`stash-bag`), copying a car through a garage and Scooter Bros (`car-dupe-garage`) and the
+  '98 Burrito variant (`car-dupe-burrito`). Written in the guide's own words from the press;
+  none was tried by this project and each note says so. Where outlets disagree (how much the
+  bag grows; whether it was patched) both versions are kept. Sportskeeda disallows automated
+  reading and the games.gg page did not open: only their search summaries were used, and the
+  source entries and the note say that.
+- **A newer game update.** 01.003.000 came out on 30 November 2026. Rockstar's page for it
+  could not be opened from the work session, so the guide's official list still ends at
+  01.002.002 and the screen says so. Rows re-read after the update carry `version:
+  '01.003.000'`; the others keep the version they were checked on.
+- **A new state, `closed`** ("the press says it stopped working"): the Apollo Aggregates loot
+  loop, by GTA BOOM's own test. `fixed` stays reserved for what Rockstar's notes list.
+- **Sources pruned.** Removed from the in-app list: nine sites that were only planned and never
+  used (GTABase as a general site, GTA Club, Leonida Guide, GTA Addict, Leonida Explorer, GTA
+  Wiki, IGN, r/GTA6, Rockstar's site), the poster file (not part of the app) and the separate
+  "reference only" entry for gta-vi.duckdns.org (where the base file came from is still said
+  in the base's own entry). Two guide sources nothing referred to were removed (`vgc-ch3`,
+  `atlas-eggs`). Every remaining source is used by something on screen.
+
 ## Comparison tool and guns on the map (30 November 2026)
 
 - `src/companion/tools/compare.ts` and `ui/tools/CompareTool.tsx`: two or three cars, or two

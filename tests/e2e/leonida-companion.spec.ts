@@ -31,23 +31,24 @@ test('opens on a phone with all 6,512 places and six sections', async ({ page })
   expect(errors).toEqual([]);
 });
 
-test('the map draws the game map tiles, credits them, and lets the reader pick another basemap', async ({ page }) => {
+test('the map draws its own basemap by default, names where it comes from, and lets the reader pick another', async ({ page }) => {
   const missing: string[] = [];
   page.on('response', (response) => {
-    if (response.url().includes('/assets/gtadb-map/') && !response.ok()) missing.push(response.url());
+    if (/\/assets\/(gtadb-map|own-map)\//.test(response.url()) && !response.ok()) missing.push(response.url());
   });
-  // A place opens close up: the tiles of the in-game map are under the markers.
+  // A place opens close up: map tiles are under the markers.
   await open(page, '/?place=fence-005');
   await expect(page.locator('img.leaflet-tile.leaflet-tile-loaded').first()).toBeVisible();
-  expect(await page.locator('img.leaflet-tile').first().getAttribute('src')).toMatch(/assets\/gtadb-map\/day\/\d\/\d,\d+,\d+\.jpg$/);
+  // Nothing chosen yet: the companion's own map is the one shown.
+  expect(await page.locator('img.leaflet-tile').first().getAttribute('src')).toMatch(/assets\/own-map\/(tiles\/\d\/\d,\d+,\d+|sea)\.webp$/);
   await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click();
 
   await page.getByRole('button', { name: 'Слои карты' }).click();
   const layers = page.getByRole('dialog', { name: 'Слои карты' });
   // The poster is not part of the app, so the game map, the own map and the sketch are offered.
-  for (const name of ['Игра', 'Своя', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
+  for (const name of ['Своя', 'Игра', 'Схема']) await expect(layers.getByRole('button', { name, exact: true })).toBeVisible();
   for (const name of ['Авто', 'Постер']) await expect(layers.getByRole('button', { name, exact: true })).toHaveCount(0);
-  await expect(layers.getByRole('button', { name: 'Игра', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(layers.getByRole('button', { name: 'Своя', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(layers).toContainText('Постер в приложение не входит');
   // The licence of the tiles and the owner of the artwork are named where the choice is made.
   await expect(layers).toContainText('GTA VI Map Tiles (CC BY 4.0)');
