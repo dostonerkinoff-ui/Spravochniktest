@@ -991,13 +991,13 @@ test('own map: a third basemap redrawn from the game map, sharp up close, kept a
   const sources = await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src));
   expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) expect(source).toMatch(/assets\/own-map\/(tiles\/\d\/\d,\d+,\d+|sea)\.webp$/);
-  // Zoomed in, the deepest level is drawn: one pixel per game unit, as on the game map.
-  for (let step = 0; step < 3; step += 1) {
+  // Zoomed in, the deepest level is drawn: two pixels per game unit, one level past the game map.
+  for (let step = 0; step < 5; step += 1) {
     await page.getByRole('button', { name: 'Приблизить' }).click();
     await page.waitForTimeout(700); // a tap during the zoom animation is swallowed
   }
   await expect
-    .poll(async () => (await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src))).some((source) => /tiles\/5\/5,/.test(source)))
+    .poll(async () => (await page.locator('.atlas-own-tiles img.leaflet-tile').evaluateAll((items) => items.map((item) => (item as HTMLImageElement).src))).some((source) => /tiles\/6\/6,/.test(source)))
     .toBe(true);
   // A drawn tile really holds a picture of that size.
   const size = await page.locator('.atlas-own-tiles img.leaflet-tile.leaflet-tile-loaded').first().evaluate((item) => [(item as HTMLImageElement).naturalWidth, (item as HTMLImageElement).naturalHeight]);

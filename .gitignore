@@ -34,3 +34,6 @@ dist-classic/
 
 # Python bytecode left by scripts/*.py
 __pycache__/
+
+# Level-6 tiles of the in-game map: input of scripts/build-own-map.py, fetched by scripts/fetch-game-map-z6.sh
+data/sources/gtadb-day-z6/

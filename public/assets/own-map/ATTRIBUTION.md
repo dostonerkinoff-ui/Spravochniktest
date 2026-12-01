@@ -4,10 +4,12 @@ Since 2 December 2026 this basemap is a **redrawing of the in-game map of Grand 
 
 ## Where the shapes come from
 
-A program, `scripts/build-own-map.py`, reads the level-5 tiles of the in-game map kept in
-`public/assets/gtadb-map/day/5` (one pixel per game unit) and works out where the water,
-vegetation, sand, buildings, railways, streets, lesser roads, paved yards and motorways are.
-The SHA-256 of those input tiles and the pinned GTADB revision are in `metadata.json`.
+A program, `scripts/build-own-map.py`, reads the level-6 tiles of the in-game map (two pixels
+per game unit) and works out where the water, vegetation, sand, buildings, railways, streets,
+lesser roads, paved yards and main roads are. Those input tiles are fetched from GTADB by
+`scripts/fetch-game-map-z6.sh` into `data/sources/gtadb-day-z6` and are **not** part of this
+repository: 23,182 files, 108 MB, at the same pinned GTADB revision as the level 0–5 tiles of
+the "Game" basemap. Their SHA-256 and the revision are in `metadata.json`.
 
 **The in-game map is the work of Rockstar Games.** There is no licence for it and nobody gave
 permission to trace it. The tiles were published by GTADB; GTADB's licence
@@ -31,8 +33,11 @@ This is a redrawing, not a copy of the picture:
 
 No pixel of the game map is in the result. **The position of everything is the game map's.**
 
-Rebuild: `python3 scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow;
-no network; about five minutes).
+Rebuild: `sh scripts/fetch-game-map-z6.sh` once (git, one partial clone of the GTADB
+repository), then `python3 scripts/build-own-map.py` (Python 3 with numpy, opencv-python and
+Pillow; no network; about forty minutes). Without the level-6 input,
+`python3 scripts/build-own-map.py --game public/assets/gtadb-map/day/5` draws a less sharp map
+of levels 0–5 from the tiles the app already ships.
 
 ## What this map is not
 
@@ -42,7 +47,8 @@ no network; about five minutes).
 - **Not an independent map.** Calling the drawing "own" describes who painted it, not who
   designed the world it shows.
 - **Not free of mistakes.** The program can miss a narrow lane, take a pale roof for a yard,
-  or lose a stretch of the elevated railway where it passes over blue roofs.
+  or lose a stretch of the elevated railway where it passes over blue roofs. Building
+  outlines are redrawn from a soft-edged colour difference and are right to about a metre.
 
 ## The earlier version
 

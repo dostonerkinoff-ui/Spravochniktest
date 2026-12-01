@@ -5,12 +5,15 @@
     python3 scripts/build-own-map.py --geometry community   # the Yanis v16 community map restyled
 
 Writes a tile pyramid to public/assets/own-map. No network. Needs Python 3 with numpy,
-opencv-python and Pillow. About five minutes.
+opencv-python and Pillow.
 
 --geometry game (since 2 December 2026)
 
-Reads the level-5 tiles of the in-game map in public/assets/gtadb-map/day/5 (one pixel per game
-unit). survey() works out where the water, vegetation, sand, buildings, railways, streets, lesser
+Reads the level-6 tiles of the in-game map (two pixels per game unit) in
+data/sources/gtadb-day-z6, which scripts/fetch-game-map-z6.sh fetches from GTADB and which are
+not committed; about forty minutes, levels 0-6. With `--game public/assets/gtadb-map/day/5` it
+reads the level-5 tiles the app ships instead: about five minutes, levels 0-5, less sharp.
+survey() works out where the water, vegetation, sand, buildings, railways, streets, lesser
 roads, paved yards and main roads are; draw() paints each afresh in the companion's palette.
 No pixel of the game map is copied and its colours, roof shading and sea depth pattern are not
 reproduced, but the position of everything is the game map's, and that map is the work of
@@ -86,6 +89,20 @@ NEUTRAL = [('street', 85, 10), ('highway', 119, 13), ('tarmac', 119, 13), ('buil
 
 def k(n: int) -> np.ndarray:
     return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * n + 1, 2 * n + 1))
+
+
+# Pixels per game unit (metre) of the picture being surveyed: 1 at level 5, 2 at level 6. Set by main().
+ZOOM = 1
+
+
+def m(metres: float) -> np.ndarray:
+    """A disc of this radius in game units."""
+    return k(max(1, int(round(metres * ZOOM))))
+
+
+def sq(area: float) -> int:
+    """An area given in square game units, in pixels."""
+    return int(area * ZOOM * ZOOM)
 
 
 def u8(mask: np.ndarray) -> np.ndarray:
@@ -368,7 +385,8 @@ def survey(rgb: np.ndarray) -> dict:
     """Reads the in-game map: where the water, vegetation, sand, buildings, railways and roads are.
 
     Only positions and kinds are taken. Nothing of the game's drawing goes into the result:
-    draw() paints every surface afresh in the companion's palette.
+    draw() paints every surface afresh in the companion's palette. Sizes below are in game units
+    (m(), sq(), ZOOM) unless they are about single pixels of the source.
     """
     raw = rgb.astype(np.int16)
     rgb = cv2.bilateralFilter(rgb, 5, 14, 1.5)
@@ -377,6 +395,9 @@ def survey(rgb: np.ndarray) -> dict:
     spread = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
     warm = r - b
     two = np.ones((2, 2), np.uint8)
+
+    def reach_of(stats: np.ndarray) -> np.ndarray:
+        return np.hypot(stats[:, cv2.CC_STAT_WIDTH], stats[:, cv2.CC_STAT_HEIGHT]) / ZOOM
 
     water_w = soft(b - r, 30, 56) * soft(b - g, -10, 2) * soft(g - r, 18, 34)
     veg_w = soft(g - r, 8, 22) * soft(g - b, -2, 8) * (1 - water_w)
@@ -387,90 +408,91 @@ def survey(rgb: np.ndarray) -> dict:
 
     # Roofs are a touch bluer than the ground they stand on. The blue is soft-edged in the source
     # (colour is stored coarser than lightness), so it is sharpened along the steps of the lightness.
-    blue = guided(lum, b - r, 3, 9.0)
-    roofish = (blue >= 17.5) & (g - r < 22) & (lum > 138) & (lum < 206) & (water_w < 0.3)
+    # The outline is put halfway between the ground's blue and the roof's own: a fixed bar would
+    # let a strongly blue roof swell by the width of that softness.
+    blue = guided(lum, cv2.GaussianBlur(b - r, (0, 0), 0.8), 3, 2.0)
+    crest = np.minimum(cv2.dilate(blue, k(4)), 45)
+    roofish = (blue >= np.maximum(17.5, 0.5 * (14.0 + crest))) & (g - r < 22) & (lum > 138) & (lum < 206) & (water_w < 0.3)
     roofish = cv2.medianBlur(u8(roofish) * 255, 3) > 127
     # The railway and the metro: two thin blue lines side by side, laid over whatever they cross.
     # A long thin blue line alone is the edge of something else; only a pair with a gap makes a track.
     steel0 = (b - r >= 27) & (lum >= 150) & (lum <= 197) & (g - r >= 6) & (g - r <= 37)
-    steel = steel0 & ~(cv2.dilate(cv2.morphologyEx(u8(steel0), cv2.MORPH_OPEN, k(5)), k(5)) > 0)
+    steel = steel0 & ~(cv2.dilate(cv2.morphologyEx(u8(steel0), cv2.MORPH_OPEN, m(5)), m(5)) > 0)
     lab, stats = components(cv2.morphologyEx(u8(steel), cv2.MORPH_CLOSE, k(1)) > 0)
-    reach = np.hypot(stats[:, cv2.CC_STAT_WIDTH], stats[:, cv2.CC_STAT_HEIGHT])
-    lines = (reach >= 60)[lab] & (lab > 0)
-    pair = cv2.morphologyEx(u8(lines), cv2.MORPH_CLOSE, k(4)) > 0
+    lines = (reach_of(stats) >= 60)[lab] & (lab > 0)
+    pair = cv2.morphologyEx(u8(lines), cv2.MORPH_CLOSE, m(4)) > 0
     lab, stats = components(pair)
     n = stats.shape[0]
-    reach = np.hypot(stats[:, cv2.CC_STAT_WIDTH], stats[:, cv2.CC_STAT_HEIGHT])
     gap = np.bincount(lab[pair & ~lines], minlength=n) / np.maximum(stats[:, cv2.CC_STAT_AREA], 1)
-    track = (reach >= 130) & (gap >= 0.08)
+    track = (reach_of(stats) >= 130) & (gap >= 0.08)
     track[0] = False
     rail = track[lab]
     # A station or a stretch where the two lines run together: a long blue piece that touches the track.
     lab, stats = components(cv2.morphologyEx(u8(steel0), cv2.MORPH_CLOSE, k(1)) > 0)
     n = stats.shape[0]
-    reach = np.hypot(stats[:, cv2.CC_STAT_WIDTH], stats[:, cv2.CC_STAT_HEIGHT])
-    area = stats[:, cv2.CC_STAT_AREA]
-    touching = np.bincount(lab[cv2.dilate(u8(rail), k(8)) > 0], minlength=n) > 0
+    reach = reach_of(stats)
+    area = stats[:, cv2.CC_STAT_AREA] / (ZOOM * ZOOM)
+    touching = np.bincount(lab[cv2.dilate(u8(rail), m(8)) > 0], minlength=n) > 0
     joins = touching & (area < 2500) & (reach >= 30) & (area < 0.25 * reach * reach)
     joins[0] = False
     rail |= joins[lab]
     # Carried across a short gap wherever something blue lies between two stretches of track.
     loose = (b - r >= 23) & (lum >= 138) & (lum <= 200) & (g - r >= 6) & (g - r <= 40)
-    rail |= (cv2.morphologyEx(u8(rail), cv2.MORPH_CLOSE, k(24)) > 0) & (loose | roofish)
-    under_rail = cv2.dilate(u8(rail), k(3)) > 0
+    rail |= (cv2.morphologyEx(u8(rail), cv2.MORPH_CLOSE, m(24)) > 0) & (loose | roofish)
+    under_rail = cv2.dilate(u8(rail), m(3)) > 0
 
-    # Motorways: cream lanes between white edge lines. Sand is warmer and darker; its fringe is kept out.
-    core = (warm > 9) & (lum > 184) & ~(cv2.dilate(u8(sand), k(2)) > 0)
+    # Main roads and motorways: cream lanes between white edge lines. Sand is warmer and darker; its fringe is kept out.
+    core = (warm > 9) & (lum > 184) & ~(cv2.dilate(u8(sand), m(2)) > 0)
     core = cv2.morphologyEx(u8(core), cv2.MORPH_OPEN, two)
-    region = (cv2.morphologyEx(core, cv2.MORPH_CLOSE, k(3)) > 0) & ((core > 0) | lightish)
-    region = drop_small(region, 250)
-    near = cv2.dilate(u8(region), k(3)) > 0
+    region = (cv2.morphologyEx(core, cv2.MORPH_CLOSE, m(3)) > 0) & ((core > 0) | lightish)
+    region = drop_small(region, sq(250))
+    near = cv2.dilate(u8(region), m(3)) > 0
     whitish = (lum > 199) & (spread < 22)
-    thin = whitish & ~(cv2.morphologyEx(u8(whitish), cv2.MORPH_OPEN, k(2)) > 0)
-    highway = region | (thin & near) | ((cv2.dilate(u8(region), k(1)) > 0) & lightish)
+    thin = whitish & ~(cv2.morphologyEx(u8(whitish), cv2.MORPH_OPEN, m(2)) > 0)
+    highway = region | (thin & near) | ((cv2.dilate(u8(region), m(1)) > 0) & lightish)
     # A road runs on under a railway, and under any narrow roof-coloured band laid across it.
-    slim = roofish & ~(cv2.morphologyEx(u8(roofish), cv2.MORPH_OPEN, k(8)) > 0)
+    slim = roofish & ~(cv2.morphologyEx(u8(roofish), cv2.MORPH_OPEN, m(8)) > 0)
     across = under_rail | slim
-    highway |= (cv2.morphologyEx(u8(highway), cv2.MORPH_CLOSE, k(8)) > 0) & across
-    highway = fill_holes(highway, 500)
+    highway |= (cv2.morphologyEx(u8(highway), cv2.MORPH_CLOSE, m(8)) > 0) & across
+    highway = fill_holes(highway, sq(500))
 
     # Streets and paved yards: flat white. A yard is white wider than a street can be.
     white = (lum > 199) & (spread < 19) & ~highway
     white = cv2.morphologyEx(u8(white), cv2.MORPH_OPEN, two) > 0
-    white |= (cv2.morphologyEx(u8(white), cv2.MORPH_CLOSE, k(8)) > 0) & across & ~highway
+    white |= (cv2.morphologyEx(u8(white), cv2.MORPH_CLOSE, m(8)) > 0) & across & ~highway
     # A white island closed in by ramps, or a sliver left beside one, is part of the junction, not a street.
     lab, stats = components(white)
     n = stats.shape[0]
-    grown = cv2.dilate(lab.astype(np.float32), k(2)).astype(np.int32)
+    grown = cv2.dilate(lab.astype(np.float32), m(2)).astype(np.int32)
     ring = (grown > 0) & (lab == 0)
     closed_in = np.bincount(grown[ring & highway], minlength=n) / np.maximum(np.bincount(grown[ring], minlength=n), 1)
-    area = stats[:, cv2.CC_STAT_AREA]
+    area = stats[:, cv2.CC_STAT_AREA] / (ZOOM * ZOOM)
     island = ((area < 700) & (closed_in > 0.55)) | ((area < 160) & (closed_in > 0.2))
     island &= ~touches_border(stats, white.shape)
     island[0] = False
     gore = island[lab]
     highway |= gore
     white &= ~gore
-    highway = cv2.morphologyEx(cv2.morphologyEx(u8(highway), cv2.MORPH_OPEN, k(1)), cv2.MORPH_CLOSE, k(1)) > 0   # no hairs
-    highway_w = straighten(highway, 0.8)                                               # a smooth outline
+    highway = cv2.morphologyEx(cv2.morphologyEx(u8(highway), cv2.MORPH_OPEN, m(1)), cv2.MORPH_CLOSE, m(1)) > 0   # no hairs
+    highway_w = straighten(highway, 0.3 + 0.5 * ZOOM)                                  # a smooth outline
     highway = highway_w > 0.5
     white &= ~highway
-    # Inside a motorway: lanes, the paler lane markings, and the white edge lines. Where a ramp passes
+    # Inside a main road: lanes, the paler lane markings, and the white edge lines. Where a ramp passes
     # over another road its edge lines run on across it, which is what tells the two apart.
     raw_lum = raw.sum(2).astype(np.float32) / 3
     raw_warm = (raw[..., 0] - raw[..., 2]).astype(np.float32)
     inside = highway & ~gore & ~under_rail
     line = np.where(inside, soft(raw_lum, 211.5, 216.5) * (1 - soft(raw_warm, 13, 19)), 0).astype(np.float32)
-    line *= drop_small(line > 0.4, 6)
+    line *= drop_small(line > 0.4, sq(6))
     mark = np.where(inside, soft(raw_lum, 203, 210), 0).astype(np.float32) * (1 - line)
 
     # A yard, an apron, a car park: white wider than a street can be, and the lanes that lead out of it
     # for a little way, fading into street. Measured along the white, so it never jumps across a block.
-    wide = drop_small(cv2.morphologyEx(u8(white), cv2.MORPH_OPEN, k(20)) > 0, 200)
-    reached = cv2.dilate(u8(wide), k(22)) & u8(white)
+    wide = drop_small(cv2.morphologyEx(u8(white), cv2.MORPH_OPEN, m(20)) > 0, sq(200))
+    reached = cv2.dilate(u8(wide), m(22)) & u8(white)
     steps = np.where(reached > 0, 0, 255).astype(np.uint8)
-    for step in range(1, 65):
-        grown = cv2.dilate(reached, k(1)) & u8(white)
+    for step in range(1, 65):                                          # one game unit a step
+        grown = cv2.dilate(reached, m(1)) & u8(white)
         steps[(grown > 0) & (reached == 0)] = step
         reached = grown
     yard = np.where(white, 1 - soft(steps.astype(np.float32), 30, 64), 0).astype(np.float32)
@@ -487,18 +509,19 @@ def survey(rgb: np.ndarray) -> dict:
     taken = (cv2.dilate(u8(white | highway), k(1)) > 0) | under_rail
     dim = (lum >= 184) & (lum <= 201) & (spread < 17) & (blue < 16.5) & ~white & ~highway & ~water
     body = cv2.morphologyEx(u8(dim), cv2.MORPH_OPEN, k(1))             # three pixels wide at least: not the rim of a street
-    lane = drop_small((cv2.dilate(body, k(1)) > 0) & dim, 30)
-    top = cv2.morphologyEx(np.clip(lum, 0, 255).astype(np.uint8), cv2.MORPH_TOPHAT, k(5)).astype(np.float32)
-    back = cv2.morphologyEx(rgb, cv2.MORPH_OPEN, k(5)).astype(np.int16)
+    lane = drop_small((cv2.dilate(body, k(1)) > 0) & dim, sq(30))
+    top = cv2.morphologyEx(np.clip(lum, 0, 255).astype(np.uint8), cv2.MORPH_TOPHAT, m(5)).astype(np.float32)
+    back = cv2.morphologyEx(rgb, cv2.MORPH_OPEN, m(5)).astype(np.int16)
     on_green = (back[..., 1] - back[..., 0] > 14) & (back[..., 1] - back[..., 2] > 4)
-    track = (top > 15) & on_green & (b - g < 8) & (lum > 140) & ~(cv2.dilate(u8(white | highway), k(2)) > 0) & ~under_rail & ~water & ~lane
-    track &= ~(cv2.dilate(cv2.morphologyEx(u8(track), cv2.MORPH_OPEN, k(3)), k(3)) > 0)  # a blob is a roof, not a track
-    track = drop_small(cv2.morphologyEx(u8(track), cv2.MORPH_CLOSE, k(1)) > 0, 36) & track
+    track = (top > 15) & on_green & (b - g < 8) & (lum > 140) & ~(cv2.dilate(u8(white | highway), m(2)) > 0) & ~under_rail & ~water & ~lane
+    track &= ~(cv2.dilate(cv2.morphologyEx(u8(track), cv2.MORPH_OPEN, m(3)), m(3)) > 0)  # a blob is a roof, not a track
+    track = drop_small(cv2.morphologyEx(u8(track), cv2.MORPH_CLOSE, k(1)) > 0, sq(36)) & track
     lane_a = cv2.GaussianBlur((lane & ~taken).astype(np.float32), (0, 0), 0.6)
     path_a = np.maximum(lane_a, soft(top, 12, 40) * track).astype(np.float32)
 
-    building = drop_small(roofish & ~(cv2.dilate(u8(rail), k(2)) > 0) & ~white & ~highway, 16)
-    return dict(lum=lum, warm=warm, water_w=water_w, veg_w=veg_w, sand_w=sand_w, building_w=straighten(building, 1.5),
+    building = drop_small(roofish & ~(cv2.dilate(u8(rail), m(2)) > 0) & ~white & ~highway, sq(16))
+    return dict(lum=lum, warm=warm, water_w=water_w, veg_w=veg_w, sand_w=sand_w,
+                building_w=straighten(building, 0.75 + 0.375 * ZOOM),
                 rail=rail, highway=highway, highway_w=highway_w, line=line, mark=mark,
                 white_a=white_a, yard=yard, runway=runway, path_a=path_a)
 
@@ -515,7 +538,7 @@ def draw(s: dict, shore: np.ndarray) -> np.ndarray:
         out = out * (1 - alpha[..., None]) + c * alpha[..., None]
 
     # Vegetation keeps a hint of the lie of the land: darker in the hollows, lighter on open ground.
-    relief = soft(cv2.GaussianBlur(lum, (0, 0), 3.0), 98, 152)[..., None]
+    relief = soft(cv2.GaussianBlur(lum, (0, 0), 3.0 * ZOOM), 98, 152)[..., None]
     veg = colour['veg_dark'] * (1 - relief) + colour['veg_light'] * relief
     dry = soft(s['warm'], -6, 8)[..., None]
     veg = veg * (1 - dry) + colour['field'] * dry
@@ -532,29 +555,29 @@ def draw(s: dict, shore: np.ndarray) -> np.ndarray:
     concrete = (s['runway'] * s['yard'])[..., None]
     surface = colour['street'] * (1 - yard) + colour['paved'] * (yard - concrete) + colour['runway'] * concrete
     out = out * (1 - s['white_a'][..., None]) + surface * s['white_a'][..., None]
-    # A motorway keeps its edge lines, so a ramp passing over another road reads as passing over it.
+    # A main road keeps its edge lines, so a ramp passing over another road reads as passing over it.
     highway = s['highway']
-    edge = highway & ~(cv2.erode(u8(highway), np.ones((3, 3), np.uint8)) > 0)
+    edge = highway & ~(cv2.erode(u8(highway), np.ones((2 * ZOOM + 1, 2 * ZOOM + 1), np.uint8)) > 0)
     line = cv2.GaussianBlur(np.maximum(s['line'], edge.astype(np.float32)), (0, 0), 0.45)[..., None]
     mark = (cv2.GaussianBlur(s['mark'], (0, 0), 0.45) * 0.55)[..., None] * (1 - line)
     paint = colour['highway'] * (1 - line - mark) + colour['highway_mark'] * mark + colour['highway_edge'] * line
     out = out * (1 - s['highway_w'][..., None]) + paint * s['highway_w'][..., None]
     # Over water a road gets a pale casing: a bridge.
     solid = highway | (s['white_a'] > 0.5)
-    casing = (cv2.dilate(u8(solid), k(2)) > 0) & ~(cv2.dilate(u8(solid), k(1)) > 0) & water0
+    casing = (cv2.dilate(u8(solid), m(2)) > 0) & ~(cv2.dilate(u8(solid), m(1)) > 0) & water0
     over(colour['light'], cv2.GaussianBlur(casing.astype(np.float32), (0, 0), 0.6) * 0.92)
     # The railway runs over everything it crosses: a line down the middle of its band, on a pale bed.
     depth = cv2.distanceTransform(u8(s['rail']), cv2.DIST_L2, 5)
-    spine = (depth >= cv2.dilate(depth, k(3)) - 1.0) & (depth >= 1.5)
-    bed = cv2.dilate(u8(spine), k(2)).astype(np.float32)
+    spine = (depth >= cv2.dilate(depth, m(3)) - 1.0 * ZOOM) & (depth >= 1.5 * ZOOM)
+    bed = cv2.dilate(u8(spine), m(2)).astype(np.float32)
     over(colour['light'], cv2.GaussianBlur(bed, (0, 0), 0.7) * 0.9)
     over(colour['rail'], np.clip(cv2.GaussianBlur(spine.astype(np.float32), (0, 0), 0.75) * 1.7, 0, 1))
     return np.clip(out + 0.5, 0, 255).astype(np.uint8)
 
 
 # ---------------------------------------------------------------------------------------------
-def tile_path(source: Path, x: int, y: int) -> Path:
-    return source / f'5,{y},{x}.jpg'
+def tile_path(source: Path, x: int, y: int, level: int = 5) -> Path:
+    return source / f'{level},{y},{x}.jpg'
 
 
 def load_region(source: Path, px0: int, py0: int, width: int, height: int) -> np.ndarray:
@@ -578,15 +601,16 @@ def load_region(source: Path, px0: int, py0: int, width: int, height: int) -> np
     return region
 
 
-def load_game_region(game: Path, px0: int, py0: int, width: int, height: int) -> np.ndarray:
-    """In-game map pixels of a level-5 rectangle; sea where it has no tile."""
+def load_game_region(game: Path, px0: int, py0: int, width: int, height: int, level: int = 5) -> np.ndarray:
+    """In-game map pixels of a rectangle of that level; sea where it has no tile."""
+    up = level - 5
     region = np.empty((height, width, 3), np.uint8)
     region[:] = GAME_SEA
     for ty in range(py0 // TILE, (py0 + height - 1) // TILE + 1):
         for tx in range(px0 // TILE, (px0 + width - 1) // TILE + 1):
-            if not (GAME_X[0] <= tx <= GAME_X[1] and GAME_Y[0] <= ty <= GAME_Y[1]):
+            if not (GAME_X[0] <= tx >> up <= GAME_X[1] and GAME_Y[0] <= ty >> up <= GAME_Y[1]):
                 continue
-            path = tile_path(game, tx, ty)
+            path = tile_path(game, tx, ty, level)
             if not path.exists():
                 continue
             tile = np.asarray(Image.open(path).convert('RGB'))
@@ -616,18 +640,21 @@ def land_mask_quarter(source: Path) -> np.ndarray:
     return cv2.morphologyEx(land, cv2.MORPH_OPEN, k(3))
 
 
-def land_mask_quarter_game(game: Path) -> np.ndarray:
-    """Land of the whole worked area at a quarter of the resolution, read from the in-game map."""
+def land_mask_quarter_game(game: Path, level: int = 5) -> np.ndarray:
+    """Land of the whole worked area at four game units a pixel, read from the in-game map."""
+    up = level - 5
+    cell = 64 >> up
     wx, wy = (WORK_X[1] - WORK_X[0]) * 64, (WORK_Y[1] - WORK_Y[0]) * 64
     land = np.zeros((wy, wx), np.uint8)
-    for ty in range(GAME_Y[0], GAME_Y[1] + 1):
-        for tx in range(GAME_X[0], GAME_X[1] + 1):
-            path = tile_path(game, tx, ty)
+    for ty in range(GAME_Y[0] << up, (GAME_Y[1] + 1) << up):
+        for tx in range(GAME_X[0] << up, (GAME_X[1] + 1) << up):
+            path = tile_path(game, tx, ty, level)
             if not path.exists():
                 continue
-            small = cv2.resize(np.asarray(Image.open(path).convert('RGB')), (64, 64), interpolation=cv2.INTER_AREA).astype(np.float32)
+            small = cv2.resize(np.asarray(Image.open(path).convert('RGB')), (cell, cell), interpolation=cv2.INTER_AREA).astype(np.float32)
             water = soft(small[..., 2] - small[..., 0], 30, 56) * soft(small[..., 2] - small[..., 1], -10, 2)
-            land[(ty - WORK_Y[0]) * 64:(ty - WORK_Y[0] + 1) * 64, (tx - WORK_X[0]) * 64:(tx - WORK_X[0] + 1) * 64] = water < 0.5
+            y0, x0 = (ty - (WORK_Y[0] << up)) * cell, (tx - (WORK_X[0] << up)) * cell
+            land[y0:y0 + cell, x0:x0 + cell] = water < 0.5
     return cv2.morphologyEx(land, cv2.MORPH_OPEN, k(3))
 
 
@@ -646,36 +673,57 @@ def main() -> None:
     parser.add_argument('--out', default=str(ROOT / 'public/assets/own-map'))
     parser.add_argument('--geometry', choices=['game', 'community'], default='game',
                         help='game: shapes read from the in-game map (default); community: the Yanis v16 map restyled')
-    parser.add_argument('--game', default=str(ROOT / 'public/assets/gtadb-map/day/5'))
+    parser.add_argument('--game', default=str(ROOT / 'data/sources/gtadb-day-z6'),
+                        help='tiles of the in-game map: level 6 (scripts/fetch-game-map-z6.sh) or level 5 (public/assets/gtadb-map/day/5)')
     args = parser.parse_args()
     from_game = args.geometry == 'game'
     source, out = Path(args.game if from_game else args.source), Path(args.out)
-    if not tile_path(source, 60, 60).exists():
-        sys.exit(f'No source tiles in {source}')
+    # The deepest level drawn: that of the source. Level 6 has two pixels per game unit.
+    deep = 6 if from_game and any(source.glob('6,*.jpg')) else 5
+    up = deep - 5
+    global ZOOM
+    ZOOM = 1 << up
+    if not tile_path(source, 60 << up, 60 << up, deep).exists():
+        hint = ' Run scripts/fetch-game-map-z6.sh first.' if from_game else ''
+        sys.exit(f'No source tiles in {source}.{hint}')
     shutil.rmtree(out / 'tiles', ignore_errors=True)
     out.mkdir(parents=True, exist_ok=True)
 
     sea = np.array(P['water_deep'], np.uint8)
     digest = hashlib.sha256()
-    for path in sorted(source.glob('5,*.jpg')):
+    for path in sorted(source.glob(f'{deep},*.jpg')):
         digest.update(path.name.encode())
         digest.update(path.read_bytes())
 
     print('land mask…', flush=True)
-    glow = shore_glow(land_mask_quarter_game(source) if from_game else land_mask_quarter(source), 4)
+    glow = shore_glow(land_mask_quarter_game(source, deep) if from_game else land_mask_quarter(source), 4)
 
-    # ---- level 5, block by block; level 4 is collected on the way ----
-    wx, wy = WORK_X[1] - WORK_X[0], WORK_Y[1] - WORK_Y[0]
-    half = np.empty((wy * 128, wx * 128, 3), np.uint8)
+    # ---- the deepest level, block by block; the levels down to 4 are made from each block on the way ----
+    work_x = (WORK_X[0] << up, WORK_X[1] << up)
+    work_y = (WORK_Y[0] << up, WORK_Y[1] << up)
+    margin = MARGIN << up
+    cell = 4 << up                                          # source pixels per pixel of the shore field
+    part = (BLOCK * TILE) >> (deep - 4)                     # a block at level 4, in pixels
+    half = np.empty(((WORK_Y[1] - WORK_Y[0]) * 128, (WORK_X[1] - WORK_X[0]) * 128, 3), np.uint8)
     half[:] = sea
-    present: dict[int, set[tuple[int, int]]] = {level: set() for level in range(6)}
+    present: dict[int, set[tuple[int, int]]] = {level: set() for level in range(deep + 1)}
     total_bytes = 0
-    for by in range(WORK_Y[0], WORK_Y[1], BLOCK):
-        for bx in range(WORK_X[0], WORK_X[1], BLOCK):
-            px0, py0 = bx * TILE - MARGIN, by * TILE - MARGIN
-            size = BLOCK * TILE + 2 * MARGIN
+
+    def keep(level: int, tx: int, ty: int, tile: np.ndarray) -> int:
+        shift = 5 - level
+        lx = (OUT_X[0] >> shift, OUT_X[1] >> shift) if shift >= 0 else (OUT_X[0] << -shift, ((OUT_X[1] + 1) << -shift) - 1)
+        ly = (OUT_Y[0] >> shift, OUT_Y[1] >> shift) if shift >= 0 else (OUT_Y[0] << -shift, ((OUT_Y[1] + 1) << -shift) - 1)
+        if not (lx[0] <= tx <= lx[1] and ly[0] <= ty <= ly[1]) or (tile == sea).all():
+            return 0
+        present[level].add((tx, ty))
+        return write_tile(out, level, tx, ty, tile)
+
+    for by in range(work_y[0], work_y[1], BLOCK):
+        for bx in range(work_x[0], work_x[1], BLOCK):
+            px0, py0 = bx * TILE - margin, by * TILE - margin
+            size = BLOCK * TILE + 2 * margin
             if from_game:
-                raw = load_game_region(source, px0, py0, size, size)
+                raw = load_game_region(source, px0, py0, size, size, deep)
                 thumb = raw[::8, ::8].astype(np.int16)
                 open_sea = ((thumb[..., 2] - thumb[..., 0] > 60) & (thumb[..., 1] - thumb[..., 0] > 40)).all()
             else:
@@ -683,24 +731,23 @@ def main() -> None:
                 open_sea = (raw == np.array(SRC_SEA, np.uint8)).all()
             if open_sea:
                 continue                                   # open sea: nothing to draw, nothing to write
-            gx0, gy0 = (px0 - WORK_X[0] * TILE) // 4, (py0 - WORK_Y[0] * TILE) // 4
-            field = np.zeros((size // 4, size // 4), np.float32)
+            gx0, gy0 = (px0 - work_x[0] * TILE) // cell, (py0 - work_y[0] * TILE) // cell
+            field = np.zeros((size // cell, size // cell), np.float32)
             sx0, sy0 = max(gx0, 0), max(gy0, 0)
-            sx1, sy1 = min(gx0 + size // 4, glow.shape[1]), min(gy0 + size // 4, glow.shape[0])
+            sx1, sy1 = min(gx0 + size // cell, glow.shape[1]), min(gy0 + size // cell, glow.shape[0])
             field[sy0 - gy0:sy1 - gy0, sx0 - gx0:sx1 - gx0] = glow[sy0:sy1, sx0:sx1]
             shore = cv2.resize(field, (size, size), interpolation=cv2.INTER_CUBIC).clip(0, 1)
-            styled = (draw(survey(raw), shore) if from_game else restyle(raw, shore))[MARGIN:-MARGIN, MARGIN:-MARGIN]
-            hx, hy = (bx - WORK_X[0]) * 128, (by - WORK_Y[0]) * 128
-            half[hy:hy + BLOCK * 128, hx:hx + BLOCK * 128] = cv2.resize(styled, (BLOCK * 128, BLOCK * 128), interpolation=cv2.INTER_AREA)
-            for ty in range(by, by + BLOCK):
-                for tx in range(bx, bx + BLOCK):
-                    if not (OUT_X[0] <= tx <= OUT_X[1] and OUT_Y[0] <= ty <= OUT_Y[1]):
-                        continue
-                    tile = styled[(ty - by) * TILE:(ty - by + 1) * TILE, (tx - bx) * TILE:(tx - bx + 1) * TILE]
-                    if (tile == sea).all():
-                        continue
-                    total_bytes += write_tile(out, 5, tx, ty, tile)
-                    present[5].add((tx, ty))
+            styled = (draw(survey(raw), shore) if from_game else restyle(raw, shore))[margin:-margin, margin:-margin]
+            hx, hy = ((bx - work_x[0]) * TILE) >> (deep - 4), ((by - work_y[0]) * TILE) >> (deep - 4)
+            half[hy:hy + part, hx:hx + part] = cv2.resize(styled, (part, part), interpolation=cv2.INTER_AREA)
+            for ty in range(BLOCK):
+                for tx in range(BLOCK):
+                    total_bytes += keep(deep, bx + tx, by + ty, styled[ty * TILE:(ty + 1) * TILE, tx * TILE:(tx + 1) * TILE])
+            if deep == 6:                                  # level 5 from the same block, averaged down
+                lower = cv2.resize(styled, (BLOCK * TILE // 2, BLOCK * TILE // 2), interpolation=cv2.INTER_AREA)
+                for ty in range(BLOCK // 2):
+                    for tx in range(BLOCK // 2):
+                        total_bytes += keep(5, bx // 2 + tx, by // 2 + ty, lower[ty * TILE:(ty + 1) * TILE, tx * TILE:(tx + 1) * TILE])
             print(f'block {bx},{by} done', flush=True)
 
     # ---- levels 4 to 0 by halving ----
@@ -729,19 +776,22 @@ def main() -> None:
         image = cv2.resize(padded, (padded.shape[1] // 2, padded.shape[0] // 2), interpolation=cv2.INTER_AREA)
         x0, y0 = (x0 - left) // 2, (y0 - top) // 2
 
-    for level in range(6):
+    for level in range(deep + 1):
         shift = 5 - level
-        lx = (OUT_X[0] >> shift, OUT_X[1] >> shift)
-        ly = (OUT_Y[0] >> shift, OUT_Y[1] >> shift)
-        metres = 2 ** shift
+        if shift >= 0:
+            lx, ly = (OUT_X[0] >> shift, OUT_X[1] >> shift), (OUT_Y[0] >> shift, OUT_Y[1] >> shift)
+        else:
+            lx = (OUT_X[0] << -shift, ((OUT_X[1] + 1) << -shift) - 1)
+            ly = (OUT_Y[0] << -shift, ((OUT_Y[1] + 1) << -shift) - 1)
+        metres = 2 ** shift if shift >= 0 else 1 / (2 ** -shift)
         span = TILE * metres
         rows = []
         for ty in range(ly[0], ly[1] + 1):
             rows.append(''.join('1' if (tx, ty) in present[level] else '0' for tx in range(lx[0], lx[1] + 1)))
         levels.append({
             'level': level, 'tiles': len(present[level]), 'x': list(lx), 'y': list(ly), 'metresPerPixel': metres,
-            'bounds': {'west': lx[0] * span - 16384, 'east': (lx[1] + 1) * span - 16384,
-                       'north': 16384 - ly[0] * span, 'south': 16384 - (ly[1] + 1) * span},
+            'bounds': {'west': int(lx[0] * span - 16384), 'east': int((lx[1] + 1) * span - 16384),
+                       'north': int(16384 - ly[0] * span), 'south': int(16384 - (ly[1] + 1) * span)},
             # One string per tile row, west to east: "1" where a tile file exists, "0" where the sea tile is used.
             'rows': rows,
         })
@@ -757,7 +807,7 @@ def main() -> None:
         commit = ''
     if from_game:
         try:
-            pinned = json.loads((source.parent.parent / 'metadata.json').read_text())['source']['revision']
+            pinned = json.loads((ROOT / 'public/assets/gtadb-map/metadata.json').read_text())['source']['revision']
         except (OSError, KeyError, ValueError):
             pinned = ''
         described = {
@@ -767,7 +817,7 @@ def main() -> None:
                 'name': 'the in-game map of GTA VI (© Rockstar Games), read from the GTADB "day" tiles',
                 'repository': 'https://github.com/rolux/gtadb.org',
                 'revision': pinned,
-                'path': 'maps/tiles/6/day/5',
+                'path': f'maps/tiles/6/day/{deep}',
                 'license': 'No licence for the in-game map itself (© Rockstar Games). GTADB tile work: CC BY 4.0',
                 'licenseUrl': 'https://creativecommons.org/licenses/by/4.0/',
                 'attribution': 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org',

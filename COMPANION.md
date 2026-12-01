@@ -180,18 +180,24 @@ Numbers for full completion come from PowerPyx's checklist.
 - A third basemap, "Own" (`settings.basemap === 'own'`), next to the game map and the old
   sketch. Nothing was removed: the owner compares the three.
 - `scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow; no network; about
-  five minutes) writes `public/assets/own-map`: 2,902 WebP tiles for levels 0–5 (19 MB),
+  forty minutes) writes `public/assets/own-map`: 10,731 WebP tiles for levels 0–6 (46 MB),
   `sea.webp`, `metadata.json`. Open sea has no tile files; `rows` in the metadata says where a
   file exists and `src/companion/ownmap.ts` hands out the shared sea tile elsewhere.
-- The pyramid shares the grid of GTADB's game tiles (one pixel per game unit at level 5), so
-  `MapView` draws it through the same `tiles` prop (`variant: 'own'`: no filter, own sea colour).
+- The pyramid shares the grid of GTADB's game tiles and goes one level deeper: level 6 has two
+  pixels per game unit, where the "Game" basemap stops at one. `MapView` draws it through the
+  same `tiles` prop (`variant: 'own'`: no filter, own sea colour); the deepest level sets
+  `maxNativeZoom`.
+- Its input, the level-6 tiles of the in-game map (23,182 files, 108 MB), is fetched by
+  `scripts/fetch-game-map-z6.sh` into `data/sources/gtadb-day-z6` and is not committed
+  (`.gitignore`): the repository carries no more of the game's picture than the "Game" basemap
+  already did. Levels 5 and below are averaged down from the level-6 drawing.
 - **Why it was redrawn.** The first version restyled the Yanis v16 community map. Measured
   against the game map it showed about six tenths of the game's road area (86% in a Vice City
   sample, 10–20% in parts of the countryside), nearly all of what it drew was real (97%) but
   shifted by a few metres, and the newer community map (v18) was no better on the same
   samples. The owner asked for roads that match the game.
-- **What it is now** (`--geometry game`, the default). `survey()` reads the level-5 tiles of
-  the in-game map (`public/assets/gtadb-map/day/5`) and classifies every pixel: water,
+- **What it is now** (`--geometry game`, the default). `survey()` reads the level-6 tiles of
+  the in-game map and classifies every pixel: water,
   vegetation, sand, buildings, railways, streets (the game's white), lesser roads (its dimmer
   white: back lanes, car-park aisles; and thin tracks in the green), paved yards and runways
   (white wider than a street), main roads and motorways (its cream). `draw()` paints each in
@@ -207,12 +213,14 @@ Numbers for full completion come from PowerPyx's checklist.
 - Measured: of the 6,512 points of the base, none falls on water here where the game map has
   land (the first version had about 120); 345 fall on water on both maps (boats, reefs,
   wrecks, piers).
-- Known limits: the source is a JPEG at one pixel per metre, so building outlines are
-  approximate (colour is stored coarser than lightness); the elevated railway in Vice City is
-  recognised only where it does not run over blue roofs, elsewhere it shows as a narrow
-  building; a pale roof can be taken for a yard and the other way round. GTADB also publishes
-  the game map at level 6 (two pixels per metre), which this repository does not carry; a
-  redrawing from it would be sharper and about four times heavier.
+- The first redrawing (2 December, early) read the level-5 tiles the app ships: 2,902 tiles,
+  19 MB, ragged ramp edges and rounded buildings up close. The owner asked for the sharper
+  one. `--game public/assets/gtadb-map/day/5` still builds it without any download.
+- Known limits: roofs are told from the ground by a soft-edged colour difference (the source
+  stores colour coarser than lightness), so building outlines are right to about a metre; the
+  elevated railway in Vice City is recognised only where it does not run over blue roofs,
+  elsewhere it shows as a narrow building; a pale roof can be taken for a yard and the other
+  way round.
 - The first version is still buildable: `python3 scripts/build-own-map.py --geometry community`
   (input in `data/sources/gtadb-yanis-16-z5`), and it is in the history at commit `a70b09f`.
 - The offline cache pins levels 0–2 and keeps deeper tiles as they are viewed

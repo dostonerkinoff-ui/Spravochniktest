@@ -31,7 +31,7 @@ async function pixelAt(x: number, y: number): Promise<number[]> {
 
 describe('own basemap', () => {
   it('ships exactly the tiles its metadata lists, and one sea tile for the rest', () => {
-    expect(meta.levels.map((item) => item.level)).toEqual([0, 1, 2, 3, 4, 5]);
+    expect(meta.levels.map((item) => item.level)).toEqual([0, 1, 2, 3, 4, 5, 6]);
     let total = 0;
     for (const level of meta.levels) {
       const names = new Set(readdirSync(`public/assets/own-map/tiles/${level.level}`));
@@ -51,7 +51,7 @@ describe('own basemap', () => {
       expect(listed).toBe(level.tiles);
       total += level.tiles;
     }
-    expect(total).toBe(2902);
+    expect(total).toBe(10731);
     expect(existsSync('public/assets/own-map/sea.webp')).toBe(true);
     expect(meta.sea).toBe('#265e70');
     // Open sea takes no files: well under half of the rectangle is drawn at the deepest level.
@@ -59,18 +59,32 @@ describe('own basemap', () => {
     expect(deepest.tiles).toBeLessThan(0.4 * deepest.rows.length * deepest.rows[0]!.length);
   });
 
-  it('shares the grid and the extent of the game-map tiles', () => {
+  it('shares the grid and the extent of the game-map tiles, and goes one level deeper', () => {
     const map = OWN_MAP!;
     expect(map.minLevel).toBe(0);
-    expect(map.maxLevel).toBe(5);
+    expect(map.maxLevel).toBe(6);
     expect(map.variant).toBe('own');
     expect(map.bounds).toEqual(GAME_MAP!.bounds);
-    meta.levels.forEach((level, index) => {
-      expect(level.x).toEqual(game.levels[index]!.x);
-      expect(level.y).toEqual(game.levels[index]!.y);
-      expect(level.metresPerPixel).toBe(game.levels[index]!.metresPerPixel);
+    game.levels.forEach((level, index) => {
+      expect(meta.levels[index]!.x).toEqual(level.x);
+      expect(meta.levels[index]!.y).toEqual(level.y);
+      expect(meta.levels[index]!.metresPerPixel).toBe(level.metresPerPixel);
     });
+    // Level 6 is drawn from the game map's own level 6: two pixels per game unit, the same ground.
+    const [five, six] = [meta.levels[5]!, meta.levels[6]!];
+    expect(six.metresPerPixel).toBe(0.5);
+    expect(six.x).toEqual([five.x[0]! * 2, five.x[1]! * 2 + 1]);
+    expect(six.y).toEqual([five.y[0]! * 2, five.y[1]! * 2 + 1]);
+    expect(six.bounds).toEqual(five.bounds);
+    // Every level-5 tile has at least one of its four level-6 tiles, and the other way round.
+    for (let y = five.y[0]!; y <= five.y[1]!; y += 1) {
+      for (let x = five.x[0]!; x <= five.x[1]!; x += 1) {
+        const below = [0, 1].some((dy) => [0, 1].some((dx) => ownTileExists(6, 2 * x + dx, 2 * y + dy)));
+        expect(below, `5,${y},${x}`).toBe(ownTileExists(5, x, y));
+      }
+    }
     expect(map.url(5, 62, 61)).toMatch(/assets\/own-map\/tiles\/5\/5,61,62\.webp$/);
+    expect(map.url(6, 124, 122)).toMatch(/assets\/own-map\/tiles\/6\/6,122,124\.webp$/);
     // Far out at sea there is no file: the shared sea tile is used.
     expect(ownTileExists(5, 80, 20)).toBe(false);
     expect(map.url(5, 80, 20)).toMatch(/assets\/own-map\/sea\.webp$/);
