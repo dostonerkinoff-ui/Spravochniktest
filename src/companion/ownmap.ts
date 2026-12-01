@@ -1,11 +1,12 @@
 /**
- * The companion's own basemap: the Yanis v16 community map (GTADB, CC BY 4.0), redrawn at full
- * resolution in the app's palette by `scripts/build-own-map.py`. It shares the grid of the
+ * The companion's own basemap, drawn by `scripts/build-own-map.py`. It shares the grid of the
  * game-map tiles, so it is registered to game coordinates the same way.
  *
- * The drawing is a reconstruction made before the game's release: approximate. Its coast agrees
- * with the game map closely but not exactly, so about 120 of the 6,512 points of the base sit
- * on water where the game has land. It holds no Rockstar Games artwork.
+ * Since 2 December 2026 it is a redrawing of the in-game map: a program reads from the game map
+ * where the water, land cover, buildings, railways and roads are and paints each afresh in the
+ * app's palette. No pixel of the game map is copied, but every position is the game map's, and
+ * that map is Rockstar Games' work. The builder can still draw the earlier version from the
+ * Yanis v16 community map (`--geometry community`), which is approximate.
  *
  * Open sea has no tile files: one shared sea tile stands in, and `rows` says where.
  */
@@ -20,6 +21,8 @@ interface Level {
   rows: string[];
 }
 interface Meta {
+  /** 'game': shapes read from the in-game map; 'community': the Yanis v16 map restyled. */
+  geometry?: 'game' | 'community';
   source: { name: string; attribution: string; revision: string; license: string };
   sea: string;
   bytes: number;
@@ -53,4 +56,6 @@ export const OWN_MAP = deepest
   : null;
 
 export const OWN_MAP_SOURCE = meta?.source ?? null;
+/** Whether the shapes of the own map follow the in-game map (true) or the community reconstruction. */
+export const OWN_MAP_FROM_GAME = meta?.geometry === 'game';
 export const OWN_MAP_LEVELS: readonly Level[] = levels;

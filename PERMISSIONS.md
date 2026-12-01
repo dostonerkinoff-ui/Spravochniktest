@@ -63,11 +63,36 @@ the map:
 - GTADB's own notes on the Yanis map should be checked before relying on it.
 
 What this fork did: on 1 December 2026 it added a third basemap, "Own", drawn from the Yanis
-v16 tiles (`public/assets/own-map`, see its `ATTRIBUTION.md`). GTADB's FAQ was read: it says
+v16 tiles (`public/assets/own-map`). That version was replaced the next day; see the next
+section. GTADB's FAQ was read: it says
 that GTADB uses materials owned by Rockstar Games, that the mapping project drew on leaks
 among other things, and that GTADB has no commercial interest. So this basemap holds no
 Rockstar Games artwork, but it depicts their game's world, and GTADB's own reasoning does not
 carry over to a paid app.
+
+### The "Own" basemap redrawn from the in-game map (2 December 2026)
+
+On 2 December 2026 the owner of this fork decided to redraw the "Own" basemap from the in-game
+map, because the community map lacked a large share of the game's roads and players would be
+misled. A program reads the positions of roads, buildings, the shore and the railway from the
+in-game map and paints them afresh in the app's palette (`scripts/build-own-map.py`,
+`public/assets/own-map/ATTRIBUTION.md`).
+
+What is true of it:
+
+- no pixel of the in-game map is in the result, and its colours and shading are not repeated;
+- every position in it is the in-game map's, and that map is the work of Rockstar Games.
+  There is no licence for it and nobody gave permission;
+- the author of Leonida Atlas was not asked about this version. His follow-up of 30 November
+  named "its own sketch" as one of the alternatives to the in-game tiles; it did not say
+  whether a sketch traced by a program from the in-game map counts. Issue 45 was closed on
+  30 November 2026, and his permission says he is not responsible for the app, its content or
+  its distribution;
+- the owner's position is that the drawing is his own and that the in-game map is not used
+  directly. That is the owner's reading, not a ruling by the author or by a rights holder.
+
+The version drawn from the Yanis v16 community map, which the author's follow-up did name,
+is kept: `python3 scripts/build-own-map.py --geometry community`, or commit `a70b09f`.
 
 ### What still stands between this fork and the App Store
 
@@ -77,8 +102,10 @@ App Store build does, and condition 4 is not met while the build contains:
 - the base of 6,512 points and its Russian translation: no licence; permission was asked from
   GTABase in November 2026 and no answer has come;
 - the in-game map tiles: the tiles are CC BY 4.0 from GTADB, but the map artwork is Rockstar
-  Games', and the GTADB licence does not cover it. An App Store build has to leave them out
-  and use the "Own" basemap or the sketch;
+  Games', and the GTADB licence does not cover it. An App Store build has to leave them out;
+- the "Own" basemap as it stands since 2 December 2026 (see below): a redrawing whose every
+  position is read from the in-game map. Whether it is material the owner "has no right to
+  redistribute" has not been settled by anyone;
 - the names of the game, its places and characters, which belong to their owners.
 
 Until each of these is licensed or removed, no App Store build is to be made from this

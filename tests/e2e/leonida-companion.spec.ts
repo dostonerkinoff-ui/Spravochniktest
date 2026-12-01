@@ -960,7 +960,7 @@ test('weapons: a gun card leads to its points and shops on the map, and one swit
   expect(errors).toEqual([]);
 });
 
-test('own map: a third basemap drawn from the community map, sharp up close, kept across a reload', async ({ page }) => {
+test('own map: a third basemap redrawn from the game map, sharp up close, kept across a reload', async ({ page }) => {
   const errors: string[] = [];
   const missing: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -974,13 +974,14 @@ test('own map: a third basemap drawn from the community map, sharp up close, kep
   await layers.getByRole('button', { name: 'Своя', exact: true }).click();
   await expect(layers.getByRole('button', { name: 'Своя', exact: true })).toHaveAttribute('aria-pressed', 'true');
   // The choice says what the map is, where it comes from and what it is not.
-  await expect(layers).toContainText('Своя карта: рисунок сообщества, перекрашенный в цвета справочника');
-  await expect(layers).toContainText('реконструкция, сделанная до выхода игры');
-  await expect(layers).toContainText('Yanis v16 GTA VI Community Map via GTADB');
+  await expect(layers).toContainText('Своя карта: дороги, дома, берег и железная дорога стоят там же, где в игре, а нарисовано всё заново');
+  await expect(layers).toContainText('У жёлтых дорог есть кромка, поэтому видно, где эстакада идёт над другой дорогой');
+  // It does not pass for an independent map: the game map and its owner are named.
+  await expect(layers).toContainText('расположение всего на этой карте снято программой с карты самой игры (© Rockstar Games)');
   await expect(layers).toContainText('GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org');
-  await expect(layers).toContainText('Рисунков Rockstar Games в этой карте нет.');
-  // The credit of the game tiles belongs to the game map only.
-  await expect(layers).not.toContainText('© Rockstar Games');
+  await expect(layers).toContainText('ни одной точки игровой картинки в нём нет');
+  await expect(layers).toContainText('её уберут, если попросит правообладатель');
+  await expect(layers).not.toContainText('Рисунков Rockstar Games в этой карте нет');
   await layers.getByRole('button', { name: 'Закрыть' }).last().click();
 
   // Only own tiles are drawn, at the deepest level up close, and none of the game's.

@@ -31,3 +31,6 @@ leonida-atlas-backup-*.json
 .superpowers/
 dist-preview/
 dist-classic/
+
+# Python bytecode left by scripts/*.py
+__pycache__/

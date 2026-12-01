@@ -1,36 +1,56 @@
 # The companion's own basemap
 
-Source: **Yanis v16 GTA VI Community Map**, distributed by **GTADB** at pinned revision
-`7c3f8c295d64254e6b6d269b77c6f84fc4339f9c`, tile set `maps/tiles/6/yanis,16`, level 5
-([source](https://github.com/rolux/gtadb.org/tree/7c3f8c295d64254e6b6d269b77c6f84fc4339f9c/maps)).
-The input tiles are kept in `data/sources/gtadb-yanis-16-z5`; their SHA-256 is in `metadata.json`.
+Since 2 December 2026 this basemap is a **redrawing of the in-game map of Grand Theft Auto VI**.
 
-Licence of the source: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
-Attribution: **GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org**, gtadb.org and all
-contributors of the GTA VI Mapping Project. No endorsement by the source authors is implied.
+## Where the shapes come from
+
+A program, `scripts/build-own-map.py`, reads the level-5 tiles of the in-game map kept in
+`public/assets/gtadb-map/day/5` (one pixel per game unit) and works out where the water,
+vegetation, sand, buildings, railways, streets, lesser roads, paved yards and motorways are.
+The SHA-256 of those input tiles and the pinned GTADB revision are in `metadata.json`.
+
+**The in-game map is the work of Rockstar Games.** There is no licence for it and nobody gave
+permission to trace it. The tiles were published by GTADB; GTADB's licence
+([Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), attribution
+**GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org**, gtadb.org and all contributors)
+covers GTADB's tile work, not the map itself.
 
 ## Changes made
 
-This is an adaptation, not the source drawing:
+This is a redrawing, not a copy of the picture:
 
-- recoloured to the companion's palette at the source's full resolution (one pixel per game unit);
-- the left panel of the source (credits, legend, trailer frames) is left out entirely;
-- reference marks, route shields and lettering are removed and the gaps are filled from the
-  nearest drawn surface;
-- relief shading is dropped, the sea is one colour with a decorative shore glow (not depth);
-- railways are redrawn as thin lines; main roads and streets get different colours.
+- every surface is painted afresh in the companion's palette; the game map's colours, its
+  roof shading and its sea depth pattern are not reproduced;
+- buildings are redrawn as straight-sided polygons in two flat tones;
+- motorways are amber with their edge lines kept, so that a ramp passing over another road
+  reads as passing over it; streets are dark, lesser roads (back lanes, car-park aisles,
+  tracks) lighter; paved yards, aprons and runways have their own pale tones;
+- a road over water gets a pale casing (a bridge); railways are a thin line on a pale bed;
+- the sea is one colour with a decorative shore glow (it is not depth);
+- vegetation keeps only a faint hint of the lie of the land.
 
-No coast, road or building was added. Rebuild: `python3 scripts/build-own-map.py`
-(Python 3 with numpy, opencv-python and Pillow; no network).
+No pixel of the game map is in the result. **The position of everything is the game map's.**
+
+Rebuild: `python3 scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow;
+no network; about five minutes).
 
 ## What this map is not
 
-- **Not official.** It is a community reconstruction made before the game's release:
-  **APPROXIMATE**. Streets and the coast differ from the game in places: the land of this map
-  and of the game map overlap by about nine tenths, and about 120 of the 6,512 points of the
-  base sit on water here where the game has land. Leftovers of removed marks may remain here
-  and there and are not evidence of anything.
-- **Not Rockstar Games artwork**, but a depiction of the world of their game. GTADB's own FAQ
-  says the mapping project drew on trailers, screenshots and leaks, and that GTADB has no
-  commercial interest. This project is unofficial and not affiliated with Rockstar Games or
+- **Not official**, and not a licensed product. It is an unofficial fan redrawing made by
+  decision of the owner of this fork. This project is not affiliated with Rockstar Games or
   Take-Two Interactive; the basemap will be removed if a rights holder asks.
+- **Not an independent map.** Calling the drawing "own" describes who painted it, not who
+  designed the world it shows.
+- **Not free of mistakes.** The program can miss a narrow lane, take a pale roof for a yard,
+  or lose a stretch of the elevated railway where it passes over blue roofs.
+
+## The earlier version
+
+Until 2 December 2026 this folder held a restyling of the **Yanis v16 GTA VI Community Map**
+(GTADB tile set `maps/tiles/6/yanis,16`, revision
+`7c3f8c295d64254e6b6d269b77c6f84fc4339f9c`, CC BY 4.0), a reconstruction drawn by the
+community before the game's release: APPROXIMATE. Measured against the game map it showed
+about six tenths of the game's road area, and its land overlapped the game's by about nine
+tenths. The same script still builds it: `python3 scripts/build-own-map.py --geometry community`
+(input tiles in `data/sources/gtadb-yanis-16-z5`). It is also in the history of this
+repository at commit `a70b09f`.

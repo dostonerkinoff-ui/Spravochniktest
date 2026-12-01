@@ -175,29 +175,46 @@ Numbers for full completion come from PowerPyx's checklist.
   (`src/companion/data/photos.ts`, raw bytes in IndexedDB so Safari private windows work), and
   links to an image search. Any place card can take a screenshot the same way.
 
-## Own basemap (1 December 2026)
+## Own basemap (1 December 2026, redrawn from the game map on 2 December 2026)
 
 - A third basemap, "Own" (`settings.basemap === 'own'`), next to the game map and the old
   sketch. Nothing was removed: the owner compares the three.
-- `scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow; no network) reads
-  the pinned Yanis v16 level-5 tiles in `data/sources/gtadb-yanis-16-z5` and writes
-  `public/assets/own-map`: 2,908 WebP tiles for levels 0–5 (10.2 MB), `sea.webp`,
-  `metadata.json`. Open sea has no tile files; `rows` in the metadata says where a file exists
-  and `src/companion/ownmap.ts` hands out the shared sea tile elsewhere.
+- `scripts/build-own-map.py` (Python 3 with numpy, opencv-python and Pillow; no network; about
+  five minutes) writes `public/assets/own-map`: 2,902 WebP tiles for levels 0–5 (19 MB),
+  `sea.webp`, `metadata.json`. Open sea has no tile files; `rows` in the metadata says where a
+  file exists and `src/companion/ownmap.ts` hands out the shared sea tile elsewhere.
 - The pyramid shares the grid of GTADB's game tiles (one pixel per game unit at level 5), so
   `MapView` draws it through the same `tiles` prop (`variant: 'own'`: no filter, own sea colour).
-- What the script changes is listed in `public/assets/own-map/ATTRIBUTION.md`: recolour at full
-  resolution, the source's panel left out, reference marks, shields and lettering removed and
-  filled from the nearest drawn surface, relief shading dropped, a decorative shore glow.
-  Nothing is added to the geography.
-- Measured against the game map: the two land masks overlap by 0.895 (intersection over union
-  at 8 m per pixel) with no shift; 429 of the 6,512 points of the base fall on water here
-  against 482 on the game map by the same kind of colour test, and 120 fall on water here
-  where the game map has land. The drawing is a pre-release reconstruction: streets differ
-  in places.
-- Rights: the source is CC BY 4.0 and credited. The basemap holds no Rockstar Games artwork
-  but depicts their game's world, and GTADB's own FAQ says the mapping project drew on leaks
-  and has no commercial interest. Lower risk than the game tiles, not none.
+- **Why it was redrawn.** The first version restyled the Yanis v16 community map. Measured
+  against the game map it showed about six tenths of the game's road area (86% in a Vice City
+  sample, 10–20% in parts of the countryside), nearly all of what it drew was real (97%) but
+  shifted by a few metres, and the newer community map (v18) was no better on the same
+  samples. The owner asked for roads that match the game.
+- **What it is now** (`--geometry game`, the default). `survey()` reads the level-5 tiles of
+  the in-game map (`public/assets/gtadb-map/day/5`) and classifies every pixel: water,
+  vegetation, sand, buildings, railways, streets (the game's white), lesser roads (its dimmer
+  white: back lanes, car-park aisles; and thin tracks in the green), paved yards and runways
+  (white wider than a street), main roads and motorways (its cream). `draw()` paints each in
+  the companion palette. Buildings are redrawn as straight-sided polygons; main roads keep
+  their edge lines, so a ramp passing over another road reads as passing over it; a road over
+  water gets a pale casing; a railway is a thin line on a pale bed; a street runs on under a
+  narrow band laid across it.
+- **What it is not.** No pixel of the game map is in the result (a unit test compares a
+  downtown tile of both), but the position of everything is the game map's, and that map is
+  Rockstar Games' work. There is no licence for it. The layer says so where it is chosen, in
+  `ATTRIBUTION.md`, in `metadata.json` (`confidence: 'TRACED_FROM_GAME_MAP'`) and in the
+  sources list. See `PERMISSIONS.md` for what this means for an App Store build.
+- Measured: of the 6,512 points of the base, none falls on water here where the game map has
+  land (the first version had about 120); 345 fall on water on both maps (boats, reefs,
+  wrecks, piers).
+- Known limits: the source is a JPEG at one pixel per metre, so building outlines are
+  approximate (colour is stored coarser than lightness); the elevated railway in Vice City is
+  recognised only where it does not run over blue roofs, elsewhere it shows as a narrow
+  building; a pale roof can be taken for a yard and the other way round. GTADB also publishes
+  the game map at level 6 (two pixels per metre), which this repository does not carry; a
+  redrawing from it would be sharper and about four times heavier.
+- The first version is still buildable: `python3 scripts/build-own-map.py --geometry community`
+  (input in `data/sources/gtadb-yanis-16-z5`), and it is in the history at commit `a70b09f`.
 - The offline cache pins levels 0–2 and keeps deeper tiles as they are viewed
   (`scripts/finalize-build.mjs`).
 

@@ -5,7 +5,7 @@ import game from '../../public/assets/gtadb-map/metadata.json';
 import meta from '../../public/assets/own-map/metadata.json';
 import { SOURCES } from '../../src/companion/data/sources';
 import { GAME_MAP } from '../../src/companion/gamemap';
-import { OWN_MAP, OWN_MAP_SOURCE, ownTileExists } from '../../src/companion/ownmap';
+import { OWN_MAP, OWN_MAP_FROM_GAME, OWN_MAP_SOURCE, ownTileExists } from '../../src/companion/ownmap';
 
 const base = JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')) as {
   points: [string, string, number, number, number, string | null][];
@@ -51,7 +51,7 @@ describe('own basemap', () => {
       expect(listed).toBe(level.tiles);
       total += level.tiles;
     }
-    expect(total).toBe(2908);
+    expect(total).toBe(2902);
     expect(existsSync('public/assets/own-map/sea.webp')).toBe(true);
     expect(meta.sea).toBe('#265e70');
     // Open sea takes no files: well under half of the rectangle is drawn at the deepest level.
@@ -77,29 +77,49 @@ describe('own basemap', () => {
     expect(ownTileExists(9, 0, 0)).toBe(false);
   });
 
-  it('leaves the panel of the source out: no tile west of the geography', () => {
-    // The source keeps credits, a legend and trailer frames left of level-5 pixel 5384 (tile 21).
-    for (const name of readdirSync('public/assets/own-map/tiles/5')) {
-      const [, , x] = name.replace('.webp', '').split(',').map(Number);
-      expect(x, name).toBeGreaterThanOrEqual(21);
+  it('says plainly that it is a redrawing of the in-game map and claims no licence for it', () => {
+    expect(meta.geometry).toBe('game');
+    expect(OWN_MAP_FROM_GAME).toBe(true);
+    expect(meta.official).toBe(false);
+    expect(meta.confidence).toBe('TRACED_FROM_GAME_MAP');
+    expect(OWN_MAP_SOURCE!.name).toContain('© Rockstar Games');
+    expect(OWN_MAP_SOURCE!.license).toMatch(/^No licence for the in-game map itself/);
+    expect(meta.source.attribution).toBe('GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org');
+    // The redrawing is made from the very tiles the game-map layer ships, at their pinned revision.
+    expect(meta.source.revision).toBe(game.source.revision);
+    expect(meta.changes).toMatch(/A redrawing, not a copy/);
+    expect(meta.changes).toMatch(/No pixel of the game map is copied/);
+    expect(meta.changes).toMatch(/The positions of everything are those of the game map/);
+    const note = readFileSync('public/assets/own-map/ATTRIBUTION.md', 'utf8');
+    for (const text of ['redrawing of the in-game map', 'work of Rockstar Games', 'There is no licence for it', 'GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org', 'Changes made', 'Not official', 'Not an independent map', '--geometry community']) {
+      expect(note, text).toContain(text);
     }
+    const listed = SOURCES.find((item) => item.id === 'own-map')!;
+    expect(listed.name).toContain('© Rockstar Games');
+    expect(listed.license).toMatch(/^Нет лицензии на саму карту/);
+    expect(listed.termsRu).toContain('лицензии на это нет, разрешения никто не давал');
+    expect(listed.termsRu).toContain('будет убрана по требованию правообладателя');
+    expect(listed.termsEn).toContain('there is no licence for that and nobody gave permission');
   });
 
-  it('credits the community map, says what was changed and claims nothing official', () => {
-    expect(OWN_MAP_SOURCE!.license).toBe('CC BY 4.0');
-    expect(meta.source.attribution).toBe('GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org');
-    expect(meta.source.revision).toBe('7c3f8c295d64254e6b6d269b77c6f84fc4339f9c');
-    expect(meta.official).toBe(false);
-    expect(meta.confidence).toBe('APPROXIMATE');
-    expect(meta.changes).toMatch(/Recoloured/);
-    expect(meta.changes).toMatch(/No coast, road or building was added/);
-    const note = readFileSync('public/assets/own-map/ATTRIBUTION.md', 'utf8');
-    for (const text of ['Yanis v16 GTA VI Community Map', 'CC BY 4.0', 'https://map.gtadb.org', 'Changes made', 'APPROXIMATE', 'Not official', 'trailer frames']) expect(note, text).toContain(text);
-    const listed = SOURCES.find((item) => item.id === 'own-map')!;
-    expect(listed.license).toBe('CC BY 4.0');
-    expect(listed.termsRu).toContain('Rockstar Games');
-    expect(listed.termsRu).toContain('приблизительная');
-    expect(listed.termsEn).toContain('approximate');
+  it('holds no pixel of the game map: its colours are the companion palette, not the game\'s', async () => {
+    // The same tile of both maps: downtown Vice City. The game draws streets near-white on blue-grey;
+    // the redrawing has dark streets on cream, and none of the game's blue-grey ground.
+    const own = await sharp(file(5, 60, 58)).removeAlpha().raw().toBuffer();
+    const theirs = await sharp('public/assets/gtadb-map/day/5/5,58,60.jpg').removeAlpha().raw().toBuffer();
+    let same = 0;
+    let gameGround = 0;
+    let darkStreet = 0;
+    for (let i = 0; i < own.length; i += 3) {
+      const [r, g, b] = [own[i]!, own[i + 1]!, own[i + 2]!];
+      if (Math.abs(r - theirs[i]!) + Math.abs(g - theirs[i + 1]!) + Math.abs(b - theirs[i + 2]!) < 24) same += 1;
+      if (Math.abs(r - 158) + Math.abs(g - 165) + Math.abs(b - 173) < 18) gameGround += 1;
+      if (Math.abs(r - 96) + Math.abs(g - 114) + Math.abs(b - 118) < 18) darkStreet += 1;
+    }
+    const pixels = own.length / 3;
+    expect(same / pixels).toBeLessThan(0.01);
+    expect(gameGround / pixels).toBeLessThan(0.01);
+    expect(darkStreet / pixels).toBeGreaterThan(0.1);
   });
 
   it('is registered to game coordinates: known places fall where they should', async () => {
@@ -109,14 +129,34 @@ describe('own basemap', () => {
     for (const [x, y] of [[-260, 715], [-1200, 7600], [-3600, -300]]) expect(isWater(await pixelAt(x!, y!)), `${x},${y}`).toBe(false);
   });
 
-  it('puts nearly every point of the base on land, as the game map does', async () => {
+  it('puts no point of the base on water where the game map has land', async () => {
+    const gameTiles = new Map<string, Buffer | null>();
+    async function gamePixel(x: number, y: number): Promise<number[]> {
+      const px = Math.floor(x + 16384);
+      const py = Math.floor(16384 - y);
+      const tx = Math.floor(px / 256);
+      const ty = Math.floor(py / 256);
+      const key = `public/assets/gtadb-map/day/5/5,${ty},${tx}.jpg`;
+      if (!gameTiles.has(key)) gameTiles.set(key, existsSync(key) ? await sharp(key).removeAlpha().raw().toBuffer() : null);
+      const data = gameTiles.get(key);
+      if (!data) return [46, 146, 178];
+      const offset = ((py - ty * 256) * 256 + (px - tx * 256)) * 3;
+      return [data[offset]!, data[offset + 1]!, data[offset + 2]!];
+    }
+    const gameWater = ([r, g, b]: number[]) => b! - r! > 40 && b! > g! - 6 && g! - r! > 26;
     let wet = 0;
-    for (const point of base.points) if (isWater(await pixelAt(point[3], point[4]))) wet += 1;
-    // Points on water are boats, piers, reefs and wrecks (the game map has about as many), plus
-    // the places where this drawing's coast differs from the game's. Every point lies within the drawing.
-    expect(wet).toBeGreaterThan(300);
+    let wetOnlyHere = 0;
+    for (const point of base.points) {
+      if (!isWater(await pixelAt(point[3], point[4]))) continue;
+      wet += 1;
+      if (!gameWater(await gamePixel(point[3], point[4]))) wetOnlyHere += 1;
+    }
+    // Points on water are boats, reefs and wrecks, as on the game map. The earlier version of this
+    // basemap, drawn from the community map, had about 120 points on water where the game has land.
+    expect(wetOnlyHere).toBe(0);
+    expect(wet).toBeGreaterThan(250);
     expect(wet / base.points.length).toBeLessThan(0.08);
     const south = Math.min(...base.points.map((point) => point[4]));
     expect(south).toBeGreaterThan(OWN_MAP!.bounds.south + 4 * 256);
-  }, 120_000);
+  }, 180_000);
 });

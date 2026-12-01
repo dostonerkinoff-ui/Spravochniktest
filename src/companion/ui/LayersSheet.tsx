@@ -1,5 +1,5 @@
 import { GAME_MAP, GAME_MAP_SOURCE } from '../gamemap';
-import { OWN_MAP, OWN_MAP_SOURCE } from '../ownmap';
+import { OWN_MAP, OWN_MAP_FROM_GAME, OWN_MAP_SOURCE } from '../ownmap';
 import { useMemo, useState } from 'react';
 import { atlasRepository } from '../../db/repository';
 import { saveLocal, useUserStore } from '../../stores/atlas';
@@ -59,10 +59,15 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
               )
             : L('Издалека постер с названиями районов, вблизи схема улиц.', 'From afar, the poster with district names; up close, the street sketch.')
           : basemap === 'own'
-            ? L(
-                'Своя карта: рисунок сообщества, перекрашенный в цвета справочника, чёткий на любом масштабе. Жёлтым показаны главные дороги, серо-синим улицы. Это реконструкция, сделанная до выхода игры: местами улицы и берег не совпадают с игрой. Около 120 значков из 6 512 стоят на воде там, где в игре суша.',
-                'The companion’s own map: the community drawing recoloured in the app’s palette, sharp at every zoom. Main roads are amber, streets slate. It is a reconstruction made before release: streets and the shore differ from the game in places. About 120 of the 6,512 markers sit on water where the game has land.',
-              )
+            ? OWN_MAP_FROM_GAME
+              ? L(
+                  'Своя карта: дороги, дома, берег и железная дорога стоят там же, где в игре, а нарисовано всё заново, в цветах справочника. Жёлтым показаны шоссе и главные дороги, тёмным улицы, светлее проезды и стоянки. У жёлтых дорог есть кромка, поэтому видно, где эстакада идёт над другой дорогой. Мост над водой обведён светлым.',
+                  'The companion’s own map: roads, buildings, the shore and the railway stand where they do in the game, and everything is drawn afresh in the app’s palette. Motorways and main roads are amber, streets dark, lanes and car parks lighter. An amber road has an edge line, so you can see where a ramp passes over another road. A bridge over water has a pale outline.',
+                )
+              : L(
+                  'Своя карта: рисунок сообщества, перекрашенный в цвета справочника, чёткий на любом масштабе. Жёлтым показаны главные дороги, серо-синим улицы. Это реконструкция, сделанная до выхода игры: местами улицы и берег не совпадают с игрой. Около 120 значков из 6 512 стоят на воде там, где в игре суша.',
+                  'The companion’s own map: the community drawing recoloured in the app’s palette, sharp at every zoom. Main roads are amber, streets slate. It is a reconstruction made before release: streets and the shore differ from the game in places. About 120 of the 6,512 markers sit on water where the game has land.',
+                )
           : basemap === 'game'
             ? L(
                 'Карта из самой игры на любом масштабе. Значки стоят точно: карта привязана к игровым координатам без подгонки.',
@@ -89,7 +94,12 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
       )}
       {OWN_MAP_SOURCE && basemap === 'own' ? (
         <p className="lz-meta" style={{ marginTop: 6 }}>
-          {L('Основа', 'Based on')}: {OWN_MAP_SOURCE.name}. {OWN_MAP_SOURCE.attribution}. {L('Рисунков Rockstar Games в этой карте нет.', 'It holds no Rockstar Games artwork.')}
+          {OWN_MAP_FROM_GAME
+            ? L(
+                'Откуда взято: расположение всего на этой карте снято программой с карты самой игры (© Rockstar Games), плитки которой опубликовал GTADB: GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org. Сам рисунок сделан заново: ни одной точки игровой картинки в нём нет. Это неофициальная перерисовка; её уберут, если попросит правообладатель.',
+                'Where it comes from: the position of everything on this map was read by a program from the map of the game itself (© Rockstar Games), whose tiles GTADB published: GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org. The drawing itself is made afresh: it holds no pixel of the game picture. It is an unofficial redrawing and will be removed if the rights holder asks.',
+              )
+            : `${L('Основа', 'Based on')}: ${OWN_MAP_SOURCE.name}. ${OWN_MAP_SOURCE.attribution}. ${L('Рисунков Rockstar Games в этой карте нет.', 'It holds no Rockstar Games artwork.')}`}
         </p>
       ) : null}
       {GAME_MAP_SOURCE && (basemap === 'auto' || basemap === 'game') ? (
