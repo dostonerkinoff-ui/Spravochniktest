@@ -109,3 +109,22 @@ export function communityLine(place: Pick<Place, 'tags' | 'description'>, lang: 
   if (prototype) parts.push(`${lang === 'ru' ? 'прототип' : 'based on'}: ${prototype}`);
   return [...new Set(parts.filter(Boolean))].join(' · ');
 }
+
+const UNNAMED = /^\?\s*(,|$)/;
+const bare = new WeakMap<object, boolean>();
+
+/**
+ * A community record that holds nothing but a position: GTADB does not know the building's name
+ * ("?"), compares it with no real building, and its tags say neither what it is nor that it can
+ * be entered. A third of the community base is like this. Such records are kept in the data and
+ * hidden from the lists and the map unless the reader asks for them.
+ */
+export function isBareCommunityPlace(place: Pick<Place, 'title' | 'tags' | 'description'>): boolean {
+  let known = bare.get(place);
+  if (known === undefined) {
+    known = UNNAMED.test(place.title) && !place.tags.includes('enterable') && !PROTOTYPE.test(place.description) && communityKinds(place.tags, 'en').length === 0;
+    bare.set(place, known);
+  }
+  return known;
+}
+

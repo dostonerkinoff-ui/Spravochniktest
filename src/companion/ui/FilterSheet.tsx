@@ -180,6 +180,14 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
             hint={L('Здания и места из открытых данных GTADB. Положение приблизительное, у многих нет названия', 'Buildings and places from GTADB open data. Positions are approximate and many have no name')}
           />
           )}
+          {IS_PREVIEW || !filters.datasets.includes('gtadb') ? null : (
+          <Switch
+            checked={filters.bareCommunity}
+            onChange={(bareCommunity) => patch({ bareCommunity })}
+            label={L('Показывать записи без названия и сведений', 'Show records with no name or details')}
+            hint={L('Треть базы сообщества: о здании известно только положение на карте', 'A third of the community base: only the position of the building is known')}
+          />
+          )}
         </div>
       </div>
 

@@ -243,6 +243,7 @@ export function sanitizeFilters(input: unknown): CompanionFilters {
     withNotes: item.withNotes === true,
     withDescription: item.withDescription === true,
     trackableOnly: item.trackableOnly === true,
+    bareCommunity: item.bareCommunity === true,
   };
 }
 
@@ -537,7 +538,7 @@ export function setFilters(patch: Partial<CompanionFilters>): void {
 export function resetFilters(): void {
   // The choice to add the community base to the lists survives a reset; a view of another base alone does not.
   const current = get().filters;
-  set({ filters: { ...DEFAULT_COMPANION_FILTERS, datasets: withoutMainBase(current) ? DEFAULT_COMPANION_FILTERS.datasets : current.datasets } });
+  set({ filters: { ...DEFAULT_COMPANION_FILTERS, datasets: withoutMainBase(current) ? DEFAULT_COMPANION_FILTERS.datasets : current.datasets, bareCommunity: current.bareCommunity } });
 }
 
 export function savePreset(name: string): void {

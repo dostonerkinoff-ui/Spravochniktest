@@ -245,7 +245,14 @@ Numbers for full completion come from PowerPyx's checklist.
   tags (73 tags with a plain meaning are translated), "can be entered", "unconfirmed" and the
   first part of the real-world reference. The mapping project's working marks (levels, notes,
   colours, character tags) and tags of unclear meaning ("demolished", "closed", "reused") are
-  not shown. 2,579 records get a line; 1,769 nameless ones have nothing but a position.
+  not shown.
+- **Bare records are hidden by default** (owner's decision, 2 December 2026). 1,760 of the
+  5,072 community places hold nothing but a position: no name, no kind, no open door, no
+  real-world reference (`isBareCommunityPlace`). They stay in the data; the lists and the map
+  leave them out unless `filters.bareCommunity` is on. The community list says how many are
+  hidden and offers "Show all"; the filter sheet has the same switch. It is a way of looking,
+  not a filter: it does not count as one and a reset keeps it. The tile on the base screen
+  shows the number its list will show (3,312).
 
 ## Default basemap, two glitches, sources pruned (2 December 2026)
 

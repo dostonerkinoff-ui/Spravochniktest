@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { communityKinds, communityLine } from '../../src/companion/data/community-kinds';
+import { communityFromSnapshot } from '../../src/companion/data/community';
+import { communityKinds, communityLine, isBareCommunityPlace } from '../../src/companion/data/community-kinds';
 import { nameOf } from '../../src/companion/data/descriptions';
-import { DEFAULT_COMPANION_FILTERS, activeFilterCount, withMainBase, withoutMainBase } from '../../src/companion/filters';
+import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, withMainBase, withoutMainBase } from '../../src/companion/filters';
 import { go, resetFilters, showMap, useCompanion } from '../../src/companion/store';
 
 /**
@@ -73,5 +75,31 @@ describe('a list of another base alone does not hide the main base for good', ()
     expect(communityLine({ tags: ['unconfirmed', '#gas', 'retail'], description: '' }, 'ru')).toBe('Заправка, Магазины · не подтверждено');
     // Two tags for one kind give one word.
     expect(communityKinds(['supermarket', '#supermarket'], 'ru')).toEqual(['Супермаркет']);
+  });
+
+  it('hides the community records that hold nothing but a position, until asked', () => {
+    const empty = { title: '?, Ocean Beach, Vice Beach', tags: ['l4', '//pink', 'unconfirmed'], description: 'Approximate community-mapped position. Source uncertainty: unknown name.' };
+    expect(isBareCommunityPlace(empty)).toBe(true);
+    // A name, a kind, an open door or a real-world prototype each make a record worth showing.
+    expect(isBareCommunityPlace({ ...empty, title: 'The Atoll, Ocean Beach, Vice Beach' })).toBe(false);
+    expect(isBareCommunityPlace({ ...empty, tags: ['hotel'] })).toBe(false);
+    expect(isBareCommunityPlace({ ...empty, tags: ['enterable'] })).toBe(false);
+    expect(isBareCommunityPlace({ ...empty, description: 'Real-world reference (analogue only): Sorrento Tower, Miami Beach' })).toBe(false);
+
+    const all = communityFromSnapshot(JSON.parse(readFileSync('public/data/leonida/gtadb-landmarks.v1.json', 'utf8')));
+    const context = { found: new Set<string>(), favorites: new Set<string>(), notes: new Set<string>() };
+    const communityOnly = { ...DEFAULT_COMPANION_FILTERS, datasets: ['gtadb' as const] };
+    const shown = applyFilters(all, communityOnly, context);
+    const everything = applyFilters(all, { ...communityOnly, bareCommunity: true }, context);
+    expect(everything).toHaveLength(all.length);
+    expect(all).toHaveLength(5072);
+    expect(everything.length - shown.length).toBe(1760);
+    expect(shown.some(isBareCommunityPlace)).toBe(false);
+    // The switch is a way of looking, not a filter: it does not light the "filters on" mark, and a reset keeps it.
+    expect(activeFilterCount({ ...DEFAULT_COMPANION_FILTERS, bareCommunity: true })).toBe(0);
+    useCompanion.setState({ filters: { ...DEFAULT_COMPANION_FILTERS, bareCommunity: true, favoritesOnly: true } });
+    resetFilters();
+    expect(useCompanion.getState().filters).toEqual({ ...DEFAULT_COMPANION_FILTERS, bareCommunity: true });
+    useCompanion.setState({ filters: DEFAULT_COMPANION_FILTERS });
   });
 });

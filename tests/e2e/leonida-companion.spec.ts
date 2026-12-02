@@ -1032,7 +1032,13 @@ test('community base: a visit does not hide the main base afterwards, and a name
   await tabs.getByRole('button', { name: 'База' }).click();
   await page.getByRole('button', { name: /^База сообщества/ }).click();
   await expect(page.getByRole('heading', { name: 'База сообщества' })).toBeVisible();
+  // A third of the community records hold nothing but a position: they are hidden until asked for.
+  await expect(page.getByText(/^3\s312 в списке/)).toBeVisible();
+  await expect(page.getByText(/Скрыто записей базы сообщества без названия и сведений: 1\s760\./)).toBeVisible();
+  await page.getByRole('button', { name: 'Показать все' }).click();
   await expect(page.getByText(/^5\s072 в списке/)).toBeVisible();
+  await page.getByRole('button', { name: 'Скрыть их' }).click();
+  await expect(page.getByText(/^3\s312 в списке/)).toBeVisible();
   // GTADB writes "?" for a building whose name is not known; the list says it in words.
   await expect(page.locator('.lz-row .title', { hasText: /^Без названия, / }).first()).toBeVisible();
   await expect(page.locator('.lz-row .title', { hasText: /^\?/ })).toHaveCount(0);
@@ -1048,7 +1054,7 @@ test('community base: a visit does not hide the main base afterwards, and a name
   // Leaving by the back arrow does the same.
   await tabs.getByRole('button', { name: 'База' }).click();
   await page.getByRole('button', { name: /^База сообщества/ }).click();
-  await expect(page.getByText(/^5\s072 в списке/)).toBeVisible();
+  await expect(page.getByText(/^3\s312 в списке/)).toBeVisible();
   await page.getByRole('button', { name: 'Назад' }).click();
   await page.getByRole('button', { name: /^Все\s6\s512/ }).click();
   await expect(page.getByText(/^6\s512 в списке/)).toBeVisible();

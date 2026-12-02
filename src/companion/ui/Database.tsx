@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useData } from '../context';
 import { GROUPS, categoryDef, groupDef, kindsOfGroup } from '../data/categories';
 import { COLLECTIONS, collectionDef, inCollection } from '../data/collections';
+import { isBareCommunityPlace } from '../data/community-kinds';
 import { datasetOf } from '../data/points';
 import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, withMainBase, type CompanionFilters } from '../filters';
 import { formatNumber, useL } from '../i18n';
@@ -45,6 +46,7 @@ function PlaceList() {
   useEffect(() => setLimit(PAGE), [filters, sort]);
   const active = activeFilterCount(filters);
   const foundHere = places.reduce((sum, place) => sum + (found[place.id] ? 1 : 0), 0);
+  const bareCount = useMemo(() => data.all.filter((place) => datasetOf(place) === 'gtadb' && isBareCommunityPlace(place)).length, [data.all]);
 
   return (
     <div className="lz-col">
@@ -91,6 +93,17 @@ function PlaceList() {
           {L('Маршрут по ненайденным', 'Route through unfound')}
         </button>
       </div>
+
+      {filters.datasets.includes('gtadb') && bareCount ? (
+        <p className="lz-sub" style={{ marginBottom: 8 }}>
+          {filters.bareCommunity
+            ? L('Показаны и записи базы сообщества без названия и сведений.', 'Community records with no name or details are shown too.')
+            : L(`Скрыто записей базы сообщества без названия и сведений: ${formatNumber(bareCount)}.`, `Hidden community records with no name or details: ${formatNumber(bareCount)}.`)}{' '}
+          <button className="lz-link" onClick={() => setFilters({ bareCommunity: !filters.bareCommunity })}>
+            {filters.bareCommunity ? L('Скрыть их', 'Hide them') : L('Показать все', 'Show all')}
+          </button>
+        </p>
+      ) : null}
 
       <p className="lz-sub" style={{ display: 'flex', justifyContent: 'space-between', gap: 12, marginBottom: 8 }}>
         <span className="num">
@@ -192,10 +205,13 @@ export function Database() {
   const dbGroup = useCompanion((state) => state.dbGroup);
   const dbList = useCompanion((state) => state.dbList);
   const guide = useCompanion((state) => state.guide);
+  // Read before the early returns below: a hook must run on every render of this component.
+  const showBare = useCompanion((state) => state.filters.bareCommunity);
   if (guide && guide !== 'endings' && guide !== 'side') return <ReferencePage id={guide} />;
   if (dbList) return <PlaceList />;
   if (dbGroup) return <GroupView />;
-  const communityCount = data.all.filter((place) => datasetOf(place) === 'gtadb').length;
+  // The number on the tile is what its list will show: records with nothing but a position are hidden by default.
+  const communityCount = data.all.filter((place) => datasetOf(place) === 'gtadb' && (showBare || !isBareCommunityPlace(place))).length;
   return (
     <div className="lz-col">
       <PageHead title={L('База', 'Database')}>

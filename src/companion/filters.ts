@@ -1,3 +1,4 @@
+import { isBareCommunityPlace } from './data/community-kinds';
 import type { Place } from '../domain/types';
 import { categoryDef, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
@@ -22,6 +23,8 @@ export interface CompanionFilters {
   withDescription: boolean;
   /** Only categories that count toward completion. */
   trackableOnly: boolean;
+  /** Show the community records that hold nothing but a position (see isBareCommunityPlace). Off by default. */
+  bareCommunity: boolean;
 }
 
 export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
@@ -36,6 +39,7 @@ export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
   withNotes: false,
   withDescription: false,
   trackableOnly: false,
+  bareCommunity: false,
 };
 
 export interface FilterContext {
@@ -58,7 +62,7 @@ export function withoutMainBase(filters: CompanionFilters): boolean {
 
 /** The filters with the main base back in, if a list of another base alone had taken it out. */
 export function withMainBase(filters: CompanionFilters): CompanionFilters {
-  return withoutMainBase(filters) ? { ...DEFAULT_COMPANION_FILTERS } : filters;
+  return withoutMainBase(filters) ? { ...DEFAULT_COMPANION_FILTERS, bareCommunity: filters.bareCommunity } : filters;
 }
 
 export function activeFilterCount(filters: CompanionFilters): number {
@@ -119,6 +123,7 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
   return places.filter((place) => {
     const dataset = datasetOf(place);
     if (!datasets.has(dataset)) return false;
+    if (dataset === 'gtadb' && !filters.bareCommunity && isBareCommunityPlace(place)) return false;
     const kind = kindOf(place);
     const category = kind ? categoryDef(kind) : null;
     if (taxonomy) {
