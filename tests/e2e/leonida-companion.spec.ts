@@ -1068,3 +1068,59 @@ test('community base: a visit does not hide the main base afterwards, and a name
   await tabs.getByRole('button', { name: 'База' }).click();
   await expect(page.getByText(/^6\s512 в списке/)).toBeVisible();
 });
+
+test('closest zoom: no numbered circle is left, places on one spot stand side by side', async ({ page }) => {
+  // A watch (-1717, -2159) and a gang job (-1715, -2160) two metres apart: at every zoom they used
+  // to share one circle with "2". The map is opened right on them at the closest zoom, the way the
+  // app itself remembers where the map was left.
+  await open(page);
+  const spot = { x: -1716, y: -2159.5, zoom: 3 };
+  // The app saves the map position itself once the map has settled; write after that and check it stayed.
+  await expect
+    .poll(
+      async () => {
+        await page.waitForTimeout(600);
+        return page.evaluate(
+          (view) =>
+            new Promise<number>((resolve, reject) => {
+              const request = indexedDB.open('leonida-atlas');
+              request.onerror = () => reject(request.error);
+              request.onsuccess = () => {
+                const store = request.result.transaction('kv', 'readwrite').objectStore('kv');
+                const read = store.get('mapView');
+                read.onerror = () => reject(read.error);
+                read.onsuccess = () => {
+                  const zoom = (read.result as { value?: { zoom?: number } } | undefined)?.value?.zoom ?? -99;
+                  if (zoom !== view.zoom) store.put({ key: 'mapView', value: view });
+                  request.result.close();
+                  resolve(zoom);
+                };
+              };
+            }),
+          spot,
+        );
+      },
+      { timeout: 15_000 },
+    )
+    .toBe(3);
+  await page.reload();
+  await expect(page.getByText('Загружаю карту и базу объектов…')).toHaveCount(0);
+  await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Карта' }).click();
+  await expect(page.getByRole('button', { name: 'Приблизить' })).toBeDisabled();
+  const markers = page.locator('.atlas-map-marker');
+  await expect(markers.first()).toBeVisible();
+  await expect(page.locator('.atlas-map-marker.is-cluster')).toHaveCount(0);
+  // The two are a whole marker apart, left and right of the middle of the map: neither hides the other.
+  const frame = (await page.locator('.leaflet-container').first().boundingBox())!;
+  const middle = [frame.x + frame.width / 2, frame.y + frame.height / 2] as const;
+  const centres = await markers.evaluateAll((items) => items.map((item) => item.getBoundingClientRect()).map((box) => [box.x + box.width / 2, box.y + box.height / 2]));
+  const pair = centres.filter((centre) => Math.hypot(centre[0]! - middle[0], centre[1]! - middle[1]) < 40);
+  expect(pair).toHaveLength(2);
+  expect(Math.abs(pair[0]![0]! - pair[1]![0]!)).toBeGreaterThan(40);
+  expect(Math.abs(pair[0]![1]! - pair[1]![1]!)).toBeLessThan(2);
+  // Their names point away from each other: one to the left, one to the right.
+  await expect(page.locator('.atlas-place-label.leaflet-tooltip-left')).toHaveCount(1);
+  // One step out the circle is back: merging is only switched off where there is nowhere closer to go.
+  await page.getByRole('button', { name: 'Отдалить' }).click();
+  await expect(page.locator('.atlas-map-marker.is-cluster').first()).toBeVisible();
+});

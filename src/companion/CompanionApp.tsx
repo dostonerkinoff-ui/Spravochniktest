@@ -121,6 +121,15 @@ export default function CompanionApp() {
   const notes = useUserStore((state) => state.notes);
   const reducedMotion = useUserStore((state) => state.preferences.reducedMotion);
   const section = useCompanion((state) => state.section);
+  // The map starts where it was left, and that position is part of the saved state. The base of
+  // places can be ready first; a map created then would open on the whole state and stay there.
+  // So the map waits for the saved state, but not for ever: storage may be unavailable.
+  const stateRead = useCompanion((state) => state.ready);
+  const [waitedForState, setWaitedForState] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setWaitedForState(true), 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
   const found = useCompanion((state) => state.found);
   const page = useCompanion((state) => state.page);
   const sheet = useCompanion((state) => state.sheet);
@@ -307,7 +316,7 @@ export default function CompanionApp() {
           ) : status === 'ready' ? (
             <>
               <div className="lz-mapwrap" hidden={section !== 'map'} aria-hidden={section !== 'map'}>
-                <MapScreen />
+                {stateRead || waitedForState ? <MapScreen /> : null}
               </div>
               {section !== 'map' ? (
                 <main className="lz-page" ref={scroll} key={section}>

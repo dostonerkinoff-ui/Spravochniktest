@@ -62,6 +62,46 @@ describe('Atlas viewport grid', () => {
     expect(clusterPlaces(places, { zoom: -2, enabled: true, selectedId: 'b' }).some(group => group.places.length === 1 && group.places[0]?.id === 'b')).toBe(true);
     expect(clusterPlaces(places, { zoom: -2, enabled: false })).toHaveLength(3);
   });
+  it('merges nothing at the closest zoom: places that would cover each other are drawn side by side', () => {
+    // Two places a metre and a half apart share a grid cell even at zoom 3 (the cell is 7.5 units there).
+    const pair = [place('b', 101.5, 50), place('a', 100, 50), place('far', 400, 400)];
+    expect(clusterPlaces(pair, { zoom: 3, enabled: true })).toHaveLength(2);
+    const apart = clusterPlaces(pair, { zoom: 3, enabled: true, apart: 5.5 });
+    expect(apart).toHaveLength(3);
+    expect(apart.every((group) => group.places.length === 1)).toBe(true);
+    const of = (id: string) => apart.find((group) => group.id === id)!;
+    const at = (id: string) => of(id).position;
+    // Left and right of the centre they shared, one marker's width between them; the order follows the ids.
+    expect(Math.hypot(at('a').x - at('b').x, at('a').y - at('b').y)).toBeCloseTo(5.5, 6);
+    expect((at('a').x + at('b').x) / 2).toBeCloseTo(100.75, 6);
+    expect(at('a').y).toBeCloseTo(50, 6);
+    expect(at('a').x).toBeGreaterThan(at('b').x);
+    // Each name goes to the free side, so it does not lie across the neighbour.
+    expect(of('a').label).toBe('right');
+    expect(of('b').label).toBe('left');
+    // A place with room around it is drawn where it is, with the name where it always is.
+    expect(at('far')).toEqual({ x: 400, y: 400 });
+    expect(of('far').label).toBeUndefined();
+    // The places themselves are not changed.
+    expect(pair[0]!.position).toEqual({ x: 101.5, y: 50 });
+    // Two that merely touch stay where they are: 4 units is 32 px at this zoom, most of a marker.
+    const touching = clusterPlaces([place('a', 0, 0), place('b', 4, 0)], { zoom: 3, enabled: true, apart: 5.5 });
+    expect(touching.map((group) => group.position)).toEqual([{ x: 0, y: 0 }, { x: 4, y: 0 }]);
+    // Three on one spot form a ring with the same spacing, starting from the top (north is up).
+    const three = clusterPlaces([place('a', 0, 0), place('b', 0, 0), place('c', 0, 0)], { zoom: 3, enabled: true, apart: 5.5 });
+    expect(three).toHaveLength(3);
+    for (const [i, j] of [[0, 1], [1, 2], [0, 2]] as const) {
+      expect(Math.hypot(three[i]!.position.x - three[j]!.position.x, three[i]!.position.y - three[j]!.position.y)).toBeCloseTo(5.5, 6);
+    }
+    expect(three.map((group) => group.label)).toEqual(['top', 'right', 'left']);
+    expect(three[0]!.position.y).toBeGreaterThan(0);
+    // Four make a square: two names to the right, two to the left, none in the middle.
+    const four = clusterPlaces(['a', 'b', 'c', 'd'].map((id) => place(id, 10, 10)), { zoom: 3, enabled: true, apart: 5.5 });
+    expect(four.map((group) => group.label).sort()).toEqual(['left', 'left', 'right', 'right']);
+    expect(new Set(four.map((group) => Math.abs(group.position.x - 10).toFixed(6))).size).toBe(1);
+    // The setting to merge markers or not makes no difference here.
+    expect(clusterPlaces(pair, { zoom: 3, enabled: false, apart: 5.5 })).toHaveLength(3);
+  });
   it('keeps the six regional reference labels outside community clusters', () => {
     const region = { ...place('region:vice-city', 2, 2, 'regions'), category: 'region' as const };
     const groups = clusterPlaces([region, place('a', 2, 2), place('b', 3, 3)], { zoom: -5, enabled: true });

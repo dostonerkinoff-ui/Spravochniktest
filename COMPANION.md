@@ -476,3 +476,26 @@ app asks for the point base on first launch (My game → Point base). `pnpm test
   (`playwright.config.ts`).
 - Upstream's Dependabot configuration is removed: this is a personal fork, and weekly
   dependency pull requests would only add noise. Dependencies are updated by hand from upstream.
+
+## Closest zoom: no numbered circle; the map opens where it was left
+
+- **Reported:** at the closest zoom some markers stayed merged in a circle with "2" that could
+  only be opened by tapping it. Cause: markers are merged per grid cell of `60 / 2^zoom` game
+  units, so two places in one 7.5-unit cell stayed merged with nowhere closer to zoom to.
+- **Now:** at the closest zoom nothing is merged (`apart` in `clusterPlaces`,
+  `src/features/map/spatial.ts`). Places nearer than 0.7 of a marker's width (about 3.9 game
+  units there) are drawn one marker apart around their common centre: two left and right, four
+  as a square, an odd number starting from the top; the order follows the ids. Each moved place
+  carries the side for its name, so names point away from the neighbours. Only the drawing
+  moves: the card, search, routes and distances use the place's own coordinates. In the main
+  base this touches 459 places (169 pairs, 29 threes, 7 fours, one six).
+- The map reads a little beyond the screen edge at that zoom, so a close group is drawn the
+  same way whether or not all of it is on screen; the "on screen" counter still counts only
+  what is on screen.
+- **Found on the way:** the map could be created before the saved state (with the last map
+  position) had been read, and then opened on the whole state instead of where it was left.
+  `CompanionApp` now mounts the map once the saved state is read, or after 3 s if storage does
+  not answer.
+- Not tested on a real iPhone; checked in Chrome with phone emulation (unit test in
+  `tests/unit/atlas-map-core.test.ts`, browser test "closest zoom…" in
+  `tests/e2e/leonida-companion.spec.ts`).

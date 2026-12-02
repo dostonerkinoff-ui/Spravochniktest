@@ -84,6 +84,9 @@ export interface MapViewProps {
 
 export { LABEL_ZOOM, type MapLabel, type MapRailApi } from './map-labels';
 /** Where a name may move to when its own spot is taken, nearest first (in steps of about half a label). */
+/** A marker with its ring is about this wide on screen. */
+const MARKER_WIDTH_PX = 44;
+
 const LABEL_OFFSETS: ReadonlyArray<readonly [number, number]> = [
   [0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1],
   [0, -2], [0, 2], [-2, 0], [2, 0], [-2, -1], [2, -1], [-2, 1], [2, 1], [-1, -2], [1, -2], [-1, 2], [1, 2],
@@ -419,11 +422,15 @@ export default function MapView(props: MapViewProps) {
       markerGroup.clearLayers();
       const bounds = map.getBounds();
       const currentZoom = map.getZoom();
-      const visible = querySpatialIndex(index, {
-        west: bounds.getWest(),
-        east: bounds.getEast(),
-        south: bounds.getSouth(),
-        north: bounds.getNorth(),
+      // At the closest zoom there is nowhere further to go: a numbered circle would never open.
+      // Markers that would cover each other are drawn side by side there instead.
+      const atLimit = currentZoom >= map.getMaxZoom();
+      const markerWidth = MARKER_WIDTH_PX / Math.pow(2, currentZoom);
+      const within = (reach: number) => querySpatialIndex(index, {
+        west: bounds.getWest() - reach,
+        east: bounds.getEast() + reach,
+        south: bounds.getSouth() - reach,
+        north: bounds.getNorth() + reach,
       }).filter((place) => {
         const layer = layersById.get(place.layerId);
         // With every marker painted on the canvas, only the selected place and the user's own
@@ -435,10 +442,14 @@ export default function MapView(props: MapViewProps) {
           (layer.maxZoom === undefined || currentZoom <= layer.maxZoom)
         );
       });
-      const groups = clusterPlaces(visible, {
+      const visible = within(0);
+      // A little beyond the edge is read as well, so a group of close places is drawn the same way
+      // whether or not all of it is on screen; the counter still counts only what is on screen.
+      const groups = clusterPlaces(atLimit ? within(markerWidth * 4) : visible, {
         zoom: currentZoom,
         enabled: props.preferences.clusterMarkers,
         selectedId: props.selectedId,
+        apart: atLimit ? markerWidth : undefined,
       });
       if (!props.showAll) setCounts((previous) => {
         const next = {
@@ -559,10 +570,11 @@ export default function MapView(props: MapViewProps) {
         ) {
           const label = document.createElement('span');
           label.textContent = place.title;
+          const side = group.label ?? 'right';
           marker.bindTooltip(label, {
             permanent: true,
-            direction: 'right',
-            offset: [10, 0],
+            direction: side,
+            offset: side === 'left' ? [-10, 0] : side === 'top' ? [0, -10] : side === 'bottom' ? [0, 10] : [10, 0],
             className: `atlas-place-label ${selected ? 'is-selected' : ''}`,
           });
           labelCount++;
