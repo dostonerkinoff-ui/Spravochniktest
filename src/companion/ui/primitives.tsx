@@ -4,7 +4,8 @@ import { categoryDef } from '../data/categories';
 import { datasetOf, kindOf } from '../data/points';
 import { usePlaceNamed } from '../data/descriptions';
 import { placeRu } from '../geo/map-names';
-import { useL } from '../i18n';
+import { useL, useLangStore } from '../i18n';
+import { communityLine } from '../data/community-kinds';
 import { Icon, type IconName } from './Icon';
 
 const tone = (color: string): CSSProperties => ({ '--c': color }) as CSSProperties;
@@ -35,13 +36,16 @@ export function PlaceGlyph({ place, large }: { place: Place; large?: boolean }) 
 
 export function usePlaceKindName(): (place: Place) => string {
   const L = useL();
+  const lang = useLangStore((state) => state.lang);
   return (place) => {
     const kind = kindOf(place);
     if (kind) {
       const category = categoryDef(kind);
       return L(category.ru, category.en);
     }
-    return datasetOf(place) === 'personal' ? L('Моя метка', 'My marker') : L('База сообщества', 'Community base');
+    if (datasetOf(place) === 'personal') return L('Моя метка', 'My marker');
+    // A community place has no category of the main base: say what its own record says about it.
+    return communityLine(place, lang) || L('База сообщества', 'Community base');
   };
 }
 

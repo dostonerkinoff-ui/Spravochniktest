@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { communityKinds, communityLine } from '../../src/companion/data/community-kinds';
 import { nameOf } from '../../src/companion/data/descriptions';
 import { DEFAULT_COMPANION_FILTERS, activeFilterCount, withMainBase, withoutMainBase } from '../../src/companion/filters';
 import { go, resetFilters, showMap, useCompanion } from '../../src/companion/store';
@@ -57,5 +58,20 @@ describe('a list of another base alone does not hide the main base for good', ()
     expect(nameOf({ title: 'Who? Bar, Vice Beach', layerId: 'community' }, 'ru', null).text).toBe('Who? Bar, Vice Beach');
     // The main base keeps its own naming.
     expect(nameOf({ title: '?, something', layerId: 'leo:atm' }, 'ru', null).text).toBe('?, something');
+  });
+
+  it('tells what a community record says about the place: kind, entry, real-world prototype', () => {
+    const hotel = {
+      tags: ['hotel', 'l4', 'enterable', '//pink'],
+      description: 'Approximate community-mapped position. Real-world reference (analogue only): The Ritz-Carlton Bal Harbour, 10295 Collins Ave, Bal Harbour, FL 33154, USA',
+    };
+    expect(communityLine(hotel, 'ru')).toBe('Отель · можно войти · прототип: The Ritz-Carlton Bal Harbour');
+    expect(communityLine(hotel, 'en')).toBe('Hotel · can be entered · based on: The Ritz-Carlton Bal Harbour');
+    // The mapping project's working marks are not shown, and nothing is made up for an empty record.
+    expect(communityKinds(['l4', '//todo', '@moses', 'demolished', 'closed'], 'ru')).toEqual([]);
+    expect(communityLine({ tags: ['l1'], description: 'Approximate community-mapped position.' }, 'ru')).toBe('');
+    expect(communityLine({ tags: ['unconfirmed', '#gas', 'retail'], description: '' }, 'ru')).toBe('Заправка, Магазины · не подтверждено');
+    // Two tags for one kind give one word.
+    expect(communityKinds(['supermarket', '#supermarket'], 'ru')).toEqual(['Супермаркет']);
   });
 });

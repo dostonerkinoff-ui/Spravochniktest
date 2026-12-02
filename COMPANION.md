@@ -226,6 +226,27 @@ Numbers for full completion come from PowerPyx's checklist.
 - The offline cache pins levels 0–2 and keeps deeper tiles as they are viewed
   (`scripts/finalize-build.mjs`).
 
+## Community base: the stuck filter and readable rows (2 December 2026)
+
+- **The bug.** "Community base" and "My markers" open a list of that base alone by narrowing
+  the shared filters (`datasets`). The narrowing outlived the list: the map and the other lists
+  then showed only the 5,072 community places, and "Reset" kept `datasets`. The owner took it
+  for lost data. Filters are not saved, so a reload cleared it.
+- **The fix** (`withMainBase` / `withoutMainBase` in `src/companion/filters.ts`): leaving such
+  a list by the back arrow, the tab bar or any `go()` puts the main base back; `showMap()`
+  ("Show on the map") keeps the view on purpose; the view counts as an active filter, so the
+  map offers "Clear filters"; "Reset" ends it but still keeps a community base that was added
+  next to the main one.
+- **What a community record is.** GTADB's landmarks: an in-game address, a position, tags and,
+  for 2,080 of 5,066, the real building it is compared with. There is no description and, for
+  3,271, no name: GTADB writes "?" there. The app shows "Unnamed" ("Без названия") instead of
+  the bare question mark and never invents a name.
+- **The line under the name** (`src/companion/data/community-kinds.ts`): kind of place from the
+  tags (73 tags with a plain meaning are translated), "can be entered", "unconfirmed" and the
+  first part of the real-world reference. The mapping project's working marks (levels, notes,
+  colours, character tags) and tags of unclear meaning ("demolished", "closed", "reused") are
+  not shown. 2,579 records get a line; 1,769 nameless ones have nothing but a position.
+
 ## Default basemap, two glitches, sources pruned (2 December 2026)
 
 - **Default basemap.** Until the user picks one, the map shows "Own" (it was "Game"). A stored

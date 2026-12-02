@@ -1036,6 +1036,8 @@ test('community base: a visit does not hide the main base afterwards, and a name
   // GTADB writes "?" for a building whose name is not known; the list says it in words.
   await expect(page.locator('.lz-row .title', { hasText: /^Без названия, / }).first()).toBeVisible();
   await expect(page.locator('.lz-row .title', { hasText: /^\?/ })).toHaveCount(0);
+  // Under the name: what the record says about the place, not the name of the base repeated on every row.
+  await expect(page.locator('.lz-row', { hasText: 'прототип: ' }).first()).toBeVisible();
 
   // Leaving by the tab bar and coming back: the list is the whole base again, not the community one alone.
   await tabs.getByRole('button', { name: 'Миссии' }).click();
