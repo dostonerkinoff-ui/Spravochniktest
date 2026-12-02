@@ -4,7 +4,7 @@ import { atlasRepository, type SavedRouteRecord } from '../db/repository';
 import { useLangStore, type Lang } from './i18n';
 import { GROUPS, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
-import { DEFAULT_COMPANION_FILTERS, type CompanionFilters } from './filters';
+import { DEFAULT_COMPANION_FILTERS, withMainBase, withoutMainBase, type CompanionFilters } from './filters';
 
 export type Section = 'home' | 'missions' | 'map' | 'db' | 'tools' | 'me';
 export const SECTIONS: Section[] = ['home', 'missions', 'map', 'db', 'tools', 'me'];
@@ -390,7 +390,9 @@ export async function hydrateCompanion(): Promise<void> {
 // ---------- navigation ----------
 
 export function go(section: Section, extra: Partial<CompanionState> = {}): void {
-  set({ section, returnTo: null, page: null, sourceFocus: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, origin: null, ...extra });
+  // Moving to another section drops a "this base alone" view, so the map and the lists are not left
+  // showing only community places. "Show on the map" (showMap) keeps it on purpose.
+  set({ section, returnTo: null, page: null, sourceFocus: null, sheet: null, pick: null, missionId: null, guide: null, guideFocus: null, origin: null, filters: withMainBase(get().filters), ...extra });
 }
 
 /** "Back" on a mission or side-mission page: to the record that led here, else to the mission list. */
@@ -533,7 +535,9 @@ export function setFilters(patch: Partial<CompanionFilters>): void {
 }
 
 export function resetFilters(): void {
-  set({ filters: { ...DEFAULT_COMPANION_FILTERS, datasets: get().filters.datasets } });
+  // The choice to add the community base to the lists survives a reset; a view of another base alone does not.
+  const current = get().filters;
+  set({ filters: { ...DEFAULT_COMPANION_FILTERS, datasets: withoutMainBase(current) ? DEFAULT_COMPANION_FILTERS.datasets : current.datasets } });
 }
 
 export function savePreset(name: string): void {

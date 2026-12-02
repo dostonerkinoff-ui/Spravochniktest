@@ -48,8 +48,22 @@ export interface FilterContext {
   russianNames?: ReadonlyMap<string, string> | null;
 }
 
+/**
+ * A list of another base alone ("Community base", "My markers") leaves the main base out. That is a
+ * narrowing like any other: it is counted, it can be reset, and it does not outlive the list.
+ */
+export function withoutMainBase(filters: CompanionFilters): boolean {
+  return !filters.datasets.includes('leonida');
+}
+
+/** The filters with the main base back in, if a list of another base alone had taken it out. */
+export function withMainBase(filters: CompanionFilters): CompanionFilters {
+  return withoutMainBase(filters) ? { ...DEFAULT_COMPANION_FILTERS } : filters;
+}
+
 export function activeFilterCount(filters: CompanionFilters): number {
   return (
+    (withoutMainBase(filters) ? 1 : 0) +
     filters.groups.length +
     filters.categories.length +
     (collectionDef(filters.collection) ? 1 : 0) +

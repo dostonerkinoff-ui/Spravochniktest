@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useData } from '../context';
 import { GROUPS, kindsOfGroup, type GroupId } from '../data/categories';
-import { activeFilterCount, applyFilters, toggleValue, type CompanionFilters } from '../filters';
+import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, toggleValue, type CompanionFilters } from '../filters';
 import { formatNumber, useL } from '../i18n';
 import { deletePreset, resetFilters, savePreset, setFilters, useCompanion } from '../store';
 import { IS_PREVIEW } from './actions';
@@ -170,10 +170,14 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
           <Switch
             checked={filters.datasets.includes('gtadb')}
             onChange={(on) =>
-              patch({ datasets: on ? [...new Set([...filters.datasets, 'gtadb' as const])] : filters.datasets.filter((item) => item !== 'gtadb') })
+{
+                // Turning it off inside the community list alone would leave nothing: go back to the main base.
+                const rest = filters.datasets.filter((item) => item !== 'gtadb');
+                patch({ datasets: on ? [...new Set([...filters.datasets, 'gtadb' as const])] : rest.includes('leonida') ? rest : [...DEFAULT_COMPANION_FILTERS.datasets] });
+              }
             }
             label={L('Добавить базу сообщества', 'Include the community base')}
-            hint={L('3 437 записей из открытых данных, положение приблизительное', '3,437 records from open data, approximate positions')}
+            hint={L('Здания и места из открытых данных GTADB. Положение приблизительное, у многих нет названия', 'Buildings and places from GTADB open data. Positions are approximate and many have no name')}
           />
           )}
         </div>

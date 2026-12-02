@@ -3,7 +3,7 @@ import { useData } from '../context';
 import { GROUPS, categoryDef, groupDef, kindsOfGroup } from '../data/categories';
 import { COLLECTIONS, collectionDef, inCollection } from '../data/collections';
 import { datasetOf } from '../data/points';
-import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, type CompanionFilters } from '../filters';
+import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, withMainBase, type CompanionFilters } from '../filters';
 import { formatNumber, useL } from '../i18n';
 import { go, openSearch, resetFilters, setFilters, showMap, toast, useCompanion } from '../store';
 import { openPlace } from './actions';
@@ -48,7 +48,7 @@ function PlaceList() {
 
   return (
     <div className="lz-col">
-      <PageHead title={listTitle(filters, L)} onBack={() => useCompanion.setState({ dbList: false, dbGroup })}>
+      <PageHead title={listTitle(filters, L)} onBack={() => useCompanion.setState({ dbList: false, dbGroup, filters: withMainBase(filters) })}>
         <button className="lz-iconbtn" aria-label={L('Поиск', 'Search')} onClick={() => openSearch()}>
           <Icon name="search" size={21} />
         </button>

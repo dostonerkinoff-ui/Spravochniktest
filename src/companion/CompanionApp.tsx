@@ -22,6 +22,7 @@ import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
 import { Wordmark } from './ui/Wordmark';
 import { useL, useLangStore } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
+import { withMainBase } from './filters';
 import { IS_PREVIEW, openPlace } from './ui/actions';
 import { BaseManager } from './ui/BaseManager';
 import { Database } from './ui/Database';
@@ -350,7 +351,7 @@ export default function CompanionApp() {
                 closeSearch();
                 if (tab.id === section) {
                   // A second tap on the active tab returns to that section's start.
-                  useCompanion.setState({ page: null, tool: null, dbGroup: null, dbList: false, missionId: null, guide: null, guideFocus: null });
+                  useCompanion.setState({ page: null, tool: null, dbGroup: null, dbList: false, missionId: null, guide: null, guideFocus: null, filters: withMainBase(useCompanion.getState().filters) });
                   scroll.current?.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
                 } else go(tab.id);
               }}

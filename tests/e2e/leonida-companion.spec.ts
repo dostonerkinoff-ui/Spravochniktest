@@ -1025,3 +1025,38 @@ test('own map: a third basemap redrawn from the game map, sharp up close, kept a
   expect(missing).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test('community base: a visit does not hide the main base afterwards, and a nameless place says so', async ({ page }) => {
+  await open(page);
+  const tabs = page.getByRole('navigation', { name: 'Разделы' });
+  await tabs.getByRole('button', { name: 'База' }).click();
+  await page.getByRole('button', { name: /^База сообщества/ }).click();
+  await expect(page.getByRole('heading', { name: 'База сообщества' })).toBeVisible();
+  await expect(page.getByText(/^5\s072 в списке/)).toBeVisible();
+  // GTADB writes "?" for a building whose name is not known; the list says it in words.
+  await expect(page.locator('.lz-row .title', { hasText: /^Без названия, / }).first()).toBeVisible();
+  await expect(page.locator('.lz-row .title', { hasText: /^\?/ })).toHaveCount(0);
+
+  // Leaving by the tab bar and coming back: the list is the whole base again, not the community one alone.
+  await tabs.getByRole('button', { name: 'Миссии' }).click();
+  await tabs.getByRole('button', { name: 'База' }).click();
+  await expect(page.getByRole('heading', { name: 'База сообщества' })).toHaveCount(0);
+  await expect(page.getByText(/^6\s512 в списке/)).toBeVisible();
+
+  // Leaving by the back arrow does the same.
+  await tabs.getByRole('button', { name: 'База' }).click();
+  await page.getByRole('button', { name: /^База сообщества/ }).click();
+  await expect(page.getByText(/^5\s072 в списке/)).toBeVisible();
+  await page.getByRole('button', { name: 'Назад' }).click();
+  await page.getByRole('button', { name: /^Все\s6\s512/ }).click();
+  await expect(page.getByText(/^6\s512 в списке/)).toBeVisible();
+
+  // "Show on the map" keeps the community places alone on purpose; the filter button counts it and "Reset" ends it.
+  await tabs.getByRole('button', { name: 'База' }).click();
+  await page.getByRole('button', { name: /^База сообщества/ }).click();
+  await page.locator('.lz-row-btns').getByRole('button', { name: 'Показать на карте' }).click();
+  // The map now says a filter is on and offers the way out right there.
+  await page.locator('.lz-mapwrap').getByRole('button', { name: 'Сбросить фильтры' }).click();
+  await tabs.getByRole('button', { name: 'База' }).click();
+  await expect(page.getByText(/^6\s512 в списке/)).toBeVisible();
+});

@@ -192,6 +192,12 @@ export function russianText(place: DescribedPlace, ru: ReadonlyMap<string, strin
  */
 export function nameOf(place: NamedPlace, lang: Lang, names: ReadonlyMap<string, string> | null): Described {
   const original = place.title;
+  // GTADB writes "?" where the name of a building is not known: "?, Ocean Beach, Vice Beach".
+  // A bare question mark reads as missing data, so the app says what it means.
+  if (datasetOf(place) === 'gtadb' && /^\?\s*(,|$)/.test(original)) {
+    const text = original.replace(/^\?/, lang === 'ru' ? 'Без названия' : 'Unnamed');
+    return { text, translated: false, original };
+  }
   const same: Described = { text: original, translated: false, original };
   if (lang !== 'ru' || !names || datasetOf(place) !== 'leonida') return same;
   const text = names.get(textKey(original));
