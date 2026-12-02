@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
 import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
 import { SIDE_LINES, SIDE_NOTES, type SideLine } from '../guide/side';
@@ -105,6 +105,26 @@ function MissionRow({ mission, done }: { mission: Mission; done: boolean }) {
   );
 }
 
+/**
+ * A line that stands in the list right before a mission with advice for the time before it:
+ * a player who goes down the list in story order cannot miss it. It says only that advice
+ * exists; the advice itself waits behind the spoiler button on the mission page.
+ */
+function PrepRow({ mission, done }: { mission: Mission; done: boolean }) {
+  const L = useL();
+  if (!mission.prep || done) return null;
+  return (
+    <button className="lz-row lz-preprow" onClick={() => openMission(mission.id)}>
+      <Icon name="bulb" size={20} />
+      <span className="body">
+        <span className="title">{L('Перед этой миссией есть советы', 'There is advice before this mission')}</span>
+        <span className="sub">{L('Что успеть сделать до её начала', 'What to get done before it starts')}</span>
+      </span>
+      <Icon name="chevron-right" size={18} />
+    </button>
+  );
+}
+
 function ChapterBlock({ chapter, open, done }: { chapter: Chapter; open: boolean; done: Set<string> }) {
   const L = useL();
   const missions = MISSIONS.filter((item) => item.ch === chapter.n);
@@ -128,7 +148,10 @@ function ChapterBlock({ chapter, open, done }: { chapter: Chapter; open: boolean
           <Bar value={doneHere} total={missions.length} color="#ffc04d" />
           <div className="lz-panel lz-list" style={{ marginTop: 10 }}>
             {missions.map((item) => (
-              <MissionRow key={item.id} mission={item} done={done.has(item.id)} />
+              <Fragment key={item.id}>
+                <PrepRow mission={item} done={done.has(item.id)} />
+                <MissionRow mission={item} done={done.has(item.id)} />
+              </Fragment>
             ))}
           </div>
           <div className="lz-panel" style={{ marginTop: 10 }}>
@@ -372,6 +395,28 @@ function MissionPage({ mission }: { mission: Mission }) {
       <div className="lz-panel is-pad">
         <p>{mission.goal}</p>
       </div>
+
+      {mission.prep ? (
+        <>
+          <h2 className="lz-h2">{L('Перед миссией', 'Before the mission')}</h2>
+          <Reveal
+            id={`prep:${mission.id}`}
+            auto={level >= 1}
+            icon="bulb"
+            hint={L('Что стоит успеть до начала. Советы называют места и предметы.', 'What is worth doing before it starts. The advice names places and items.')}
+            label={L('Показать советы', 'Show the advice')}
+          >
+            <div className="lz-panel is-pad" style={{ display: 'grid', gap: 14 }}>
+              <Tips items={mission.prep.items} />
+              {mission.prep.note ? <p className="lz-sub">{mission.prep.note}</p> : null}
+              <div className="lz-badges">
+                <Conf level={mission.prep.conf} />
+              </div>
+              <SourceLinks ids={mission.prep.src} />
+            </div>
+          </Reveal>
+        </>
+      ) : null}
 
       <h2 className="lz-h2">{L('Как пройти', 'How to complete it')}</h2>
       <Reveal id={`how:${mission.id}`} auto={level >= 1} hint={L('Шаги называют места и противников миссии.', 'The steps name the places and enemies of the mission.')} label={L('Показать прохождение', 'Show the walkthrough')} icon="list-check">

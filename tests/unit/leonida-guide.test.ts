@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/companion/guide';
 import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
-import { GLITCHES, GLITCH_BY_ID } from '../../src/companion/guide/glitches';
+import { GLITCHES, GLITCH_BY_ID, PATCH, PATCH_EFFECT } from '../../src/companion/guide/glitches';
 import { CROSSCHECK, UNREAD } from '../../src/companion/guide/crosscheck';
 import { ADDENDA, CHAPTERS, ENDINGS, MISSIONS, MISSION_BY_ID, detailOf, missionKey } from '../../src/companion/guide/missions';
 import { SIDE_LINES } from '../../src/companion/guide/side';
@@ -241,6 +241,33 @@ describe('weapons and vehicles', () => {
   });
 });
 
+describe('advice before a mission', () => {
+  const withPrep = MISSIONS.filter((mission) => mission.prep);
+
+  it('is sourced, labelled and says it was not tried in the game', () => {
+    expect(withPrep.map((mission) => mission.id)).toEqual(['coming-home', 'tourist-trap', 'checking-out']);
+    for (const mission of withPrep) {
+      const prep = mission.prep!;
+      expect(prep.items.length, mission.id).toBeGreaterThan(1);
+      expect(prep.src.length, mission.id).toBeGreaterThan(0);
+      for (const id of prep.src) expect(guideSource(id), `${mission.id}: ${id}`).toBeDefined();
+      if (prep.conf === 'multi') expect(prep.src.length, mission.id).toBeGreaterThan(1);
+      expect(prep.note, mission.id).toContain('Сами мы это в игре не проверяли');
+    }
+  });
+
+  it('keeps both versions where the guides disagree about the house repairs', () => {
+    const prep = MISSIONS.find((mission) => mission.id === 'coming-home')!.prep!;
+    expect(prep.items.join(' ')).toContain('Fix Steps, Fix Leaky Roof, Fix Railing, Fix Wall, Paint Wall');
+    expect(prep.items.join(' ')).toContain('розы $25');
+    expect(prep.note).toContain('Всё это необязательно');
+    expect(prep.note).toContain('Zero1 пишет');
+    expect(prep.note).toContain('Alucare');
+    // A page known only from a search summary is named as such.
+    expect(prep.note).toContain('только по краткому описанию в поиске');
+  });
+});
+
 describe('bugs and glitches', () => {
   it('has unique ids and known sources', () => {
     expect(unique(GLITCHES.map((item) => item.id))).toBe(true);
@@ -250,17 +277,52 @@ describe('bugs and glitches', () => {
     }
   });
 
-  it('calls official only what Rockstar published, and fixed only what Rockstar fixed', () => {
+  it('calls official only what was read on Rockstar\'s page, and fixed only what Rockstar\'s notes list', () => {
     const official = GLITCHES.filter((item) => item.conf === 'official');
     expect(official).toHaveLength(7);
     for (const item of official) {
       expect(item.src).toContain('rs');
       expect(item.state).toBe('fixed');
+      expect(item.version).toBe('01.002.002');
+    }
+    // The notes for 01.003.000 were read as outlets reproduce them, not on Rockstar's page:
+    // those rows cite at least two such outlets and are not labelled official.
+    const notes = ['gr-103', 'ig-103', 'meow-103'];
+    const fixed = GLITCHES.filter((item) => item.state === 'fixed' && item.conf !== 'official');
+    expect(fixed.filter((item) => item.id.startsWith('p3-'))).toHaveLength(16);
+    expect(fixed.filter((item) => !item.id.startsWith('p3-')).map((item) => item.id).sort()).toEqual(['first-person', 'traffic-vanish', 'xbox-60']);
+    for (const item of fixed) {
+      expect(item.conf, item.id).toBe('multi');
+      expect(item.version, item.id).toBe('01.003.000');
+      expect(item.src.filter((id) => notes.includes(id)).length, item.id).toBeGreaterThanOrEqual(2);
     }
     for (const item of GLITCHES) {
-      if (item.state === 'fixed') expect(item.conf, item.id).toBe('official');
       if (item.src.includes('rs') && item.conf !== 'official') expect(item.src.length, item.id).toBeGreaterThan(1);
     }
+  });
+
+  it('marks as possibly fixed only what the notes do not name, and says so', () => {
+    const likely = GLITCHES.filter((item) => item.state === 'likely');
+    expect(likely.map((item) => item.id).sort()).toEqual([...PATCH_EFFECT.likely].sort());
+    for (const item of likely) {
+      expect(item.version, item.id).toBe('01.003.000');
+      expect(item.note, item.id).toMatch(/список Rockstar не называет|никто не сообщал/);
+      expect(item.src, item.id).toContain('gr-103');
+    }
+    // A fix for a different mission is not passed off as a fix for this one.
+    expect(GLITCH_BY_ID.get('jason-grey')!.note).toContain('после другой миссии, Missing Tourists');
+    // Every id in the summary on top of the page exists, and "fixed" there is fixed in the list.
+    for (const id of [...PATCH_EFFECT.fixed, ...PATCH_EFFECT.likely, ...PATCH_EFFECT.still]) expect(GLITCH_BY_ID.get(id), id).toBeDefined();
+    for (const id of PATCH_EFFECT.fixed) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('fixed');
+    for (const id of PATCH_EFFECT.still) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('works');
+    expect(PATCH.version).toBe('01.003.000');
+    expect(PATCH.fixes).toBe(117);
+    // The stash bag glitch is not in the notes: only an unrelated fix is, and the row says so.
+    expect(GLITCH_BY_ID.get('stash-bag')!.note).toContain('этого способа нет');
+    expect(GLITCH_BY_ID.get('p3-dye')!.note).toContain('Это не глитч с ростом цены сумки');
+    // Where reports about the warehouse disagree, both sides stay, and unopened pages are named as such.
+    expect(GLITCH_BY_ID.get('apollo')!.note).toContain('Сообщения расходятся');
+    expect(GLITCH_BY_ID.get('apollo')!.note).toContain('открыть не удалось');
   });
 
   it('records the stash bag and car copy glitches as press reports, with their caveats', () => {

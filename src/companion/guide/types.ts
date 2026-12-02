@@ -57,6 +57,18 @@ export interface MissionCheck {
   independent: boolean;
 }
 
+/**
+ * Things worth doing before a mission is started: errands that go away, a save, money to move.
+ * Shown ahead of the mission in the story order, behind a spoiler button, so it is not missed.
+ */
+export interface MissionPrep {
+  items: string[];
+  conf: Confidence;
+  src: SourceId[];
+  /** What is optional, where the guides disagree, what was not checked. */
+  note?: string;
+}
+
 export interface Mission {
   /** Stable id, also used to store completion. */
   id: string;
@@ -89,6 +101,8 @@ export interface Mission {
   /** What happens in the story. Shown only on request. */
   spoiler: string;
   tips?: string[];
+  /** What to do before starting it. */
+  prep?: MissionPrep;
   reward?: string;
   choices?: Choice[];
   noReturn?: boolean;
@@ -211,7 +225,8 @@ export interface FastCar {
 }
 
 /** 'fixed' is Rockstar's word; 'closed' is the press or players saying a trick stopped working. */
-export type GlitchState = 'works' | 'mixed' | 'unconfirmed' | 'workaround' | 'open' | 'fixed' | 'closed' | 'not-a-bug';
+/** 'likely': an update fixed this kind of problem, but its notes do not name this very case. */
+export type GlitchState = 'works' | 'mixed' | 'unconfirmed' | 'workaround' | 'open' | 'fixed' | 'likely' | 'closed' | 'not-a-bug';
 
 export interface Glitch {
   id: string;

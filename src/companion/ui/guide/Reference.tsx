@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useData } from '../../context';
 import { GUIDE_COUNTS } from '../../guide';
 import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../guide/cheats';
-import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH, PATCH_NEXT } from '../../guide/glitches';
+import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH, PATCH_EFFECT, PATCH_PREV } from '../../guide/glitches';
 import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
 import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
 import { STOCK_RU, buildUniquePlaces, buildWeaponPlaces, stocksOf, type WeaponPlaces } from '../../guide/weapon-places';
@@ -568,22 +568,55 @@ function GlitchesPage() {
   const L = useL();
   useFocus();
   const [type, setType] = useState<Glitch['type'] | 'all'>('all');
+  // What the latest update did to this list: one tap leaves only those rows.
+  const [effect, setEffect] = useState<keyof typeof PATCH_EFFECT | null>(null);
+  const shown = effect ? GLITCHES.filter((item) => PATCH_EFFECT[effect].includes(item.id)) : GLITCHES;
+  const effects: [keyof typeof PATCH_EFFECT, string, string][] = [
+    ['fixed', 'Исправлено', 'Fixed'],
+    ['likely', 'Возможно, исправлено', 'Possibly fixed'],
+    ['still', 'Работает и после него', 'Still works after it'],
+  ];
   return (
     <div className="lz-col">
       <Head title={L('Баги и глитчи', 'Bugs and glitches')} />
-      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10 }}>
+      <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10, gridTemplateColumns: 'minmax(0, 1fr)' }}>
         <p>
           {L('Последнее обновление', 'Latest update')}: <b style={{ fontWeight: 500 }}>{PATCH.version}</b> ({PATCH.xbox} {L('на Xbox', 'on Xbox')}), {PATCH.date}
         </p>
         <p className="lz-sub">
-          {L(`Размер: ${PATCH.size}. Rockstar перечислила семь исправлений; денежных эксплойтов среди них нет.`, `Size: ${PATCH.size}. Rockstar listed seven fixes; no money exploit is among them.`)}
+          {L(
+            `Rockstar перечислила ${PATCH.fixes} исправлений. Читов и глитча с сумкой среди них нет. Размер: ${PATCH.size}.`,
+            `Rockstar listed ${PATCH.fixes} fixes. No cheat and no stash bag glitch is among them. Size: ${PATCH.size}.`,
+          )}
         </p>
-        <div className="lz-badges">
-          <Conf level="official" />
+        <div>
+          <p className="lz-meta" style={{ marginBottom: 6 }}>
+            {L('Что оно изменило в нашем списке', 'What it changed in this list')}
+          </p>
+          <div className="lz-chips">
+            {effects.map(([id, ru, en]) => (
+              <Chip
+                key={id}
+                active={effect === id}
+                onClick={() => {
+                  setEffect(effect === id ? null : id);
+                  setType('all');
+                }}
+              >
+                {L(ru, en)} {PATCH_EFFECT[id].length}
+              </Chip>
+            ))}
+          </div>
         </div>
-        <p className="lz-sub">
-          {L(`${PATCH_NEXT.date} года вышло обновление ${PATCH_NEXT.version}. ${PATCH_NEXT.note}`, `Update ${PATCH_NEXT.version} came out on 30 November 2026. Rockstar's own list of its fixes is not in the guide yet. GTA BOOM's test says it closed the loot loop at the Apollo Aggregates warehouse and left the stash bag glitch alone.`)}
-        </p>
+        <details className="lz-more">
+          <summary>{L('Откуда сведения', 'Where this comes from')}</summary>
+          <p className="lz-sub">
+            {L(
+              `Список Rockstar к обновлению ${PATCH.version} (сборка ${PATCH.title}) прочитан в изложении Game Rant, Insider Gaming и MeowDB: они совпадают пункт в пункт. Отдельной страницы Rockstar для этого обновления найти не удалось, поэтому у его строк пометка «Несколько источников», а не «Официально». «Возможно, исправлено» значит: Rockstar исправила ошибки такого рода, но этот случай не назвала. Предыдущее обновление — ${PATCH_PREV.version} от ${PATCH_PREV.date} года, семь исправлений; оно прочитано на странице Rockstar.`,
+              `Rockstar's list for update ${PATCH.version} (build ${PATCH.title}) was read as Game Rant, Insider Gaming and MeowDB reproduce it: they agree line by line. Rockstar's own page for this update could not be found, so its rows are labelled "Several sources", not "Official". "Possibly fixed" means Rockstar fixed problems of this kind without naming this case. The update before it, ${PATCH_PREV.version} of 23 November 2026, had seven fixes and was read on Rockstar's page.`,
+            )}
+          </p>
+        </details>
       </div>
       <div style={{ margin: '12px 0' }}>
         <Note>
@@ -594,17 +627,31 @@ function GlitchesPage() {
         </Note>
       </div>
       <div className="lz-chips" style={{ marginBottom: 4 }}>
-        <Chip active={type === 'all'} onClick={() => setType('all')}>
+        <Chip
+          active={type === 'all' && !effect}
+          onClick={() => {
+            setType('all');
+            setEffect(null);
+          }}
+        >
           {L('Все', 'All')} {GLITCHES.length}
         </Chip>
         {GLITCH_TYPES.map((item) => (
-          <Chip key={item.id} active={type === item.id} onClick={() => setType(item.id)}>
+          <Chip
+            key={item.id}
+            active={type === item.id}
+            onClick={() => {
+              setType(item.id);
+              setEffect(null);
+            }}
+          >
             {item.name}
           </Chip>
         ))}
       </div>
       {GLITCH_TYPES.filter((item) => type === 'all' || type === item.id).map((group) => {
-        const rows = GLITCHES.filter((item) => item.type === group.id);
+        const rows = shown.filter((item) => item.type === group.id);
+        if (!rows.length) return null;
         return (
           <section key={group.id}>
             <h2 className="lz-h2">

@@ -195,7 +195,7 @@ export function Home() {
           <span className="body">
             <span className="title">{story.next ? story.next.name : L('Сюжет пройден', 'Story completed')}</span>
             <span className="sub">
-              {story.next ? `${L('Следующая миссия, глава', 'Next mission, chapter')} ${story.next.ch}` : L('Все 91 миссия отмечены', 'All 91 missions are marked')}
+              {story.next ? `${L('Следующая миссия, глава', 'Next mission, chapter')} ${story.next.ch}${story.next.prep ? L('. Перед ней есть советы', '. There is advice before it') : ''}` : L('Все 91 миссия отмечены', 'All 91 missions are marked')}
             </span>
             <Bar value={story.done.size} total={GUIDE_COUNTS.missions} color="#ffc04d" />
           </span>

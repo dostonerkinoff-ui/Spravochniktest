@@ -531,3 +531,29 @@ Findings and what part 1 changes:
 Left for the next parts: place card and mission card, filters, settings (paragraphs about
 translation), reference pages, the duplicated "tracker" and "current chapter" entries, six tabs
 in the bottom bar. Not tested on a real iPhone.
+
+## Update 01.003.000 on the bugs page; advice before a mission (2 December 2026)
+
+- **Patch.** Rockstar's notes for 01.003.000 (title update 930.087.001, 30 November 2026, 117
+  fixes) were read as Game Rant, Insider Gaming and MeowDB reproduce them; the three agree line
+  by line. Rockstar's own "Launch Updates" page still lists only 23 November, and a separate page
+  for this update could not be found, so the new rows are labelled "several sources", not
+  "official". Sixteen rows (`p3-…`) retell the fixes players are most likely to care about.
+- **What it did to our rows** (`PATCH_EFFECT` in `src/companion/guide/glitches.ts`):
+  fixed — the Xbox frame-rate trick, the first-person view, cars vanishing in front of the player
+  (the notes name the symptom); *possibly fixed* (new state `likely`) — fifteen rows where the
+  notes fix that kind of problem without naming the case (missions that do not start, the store
+  reset, JoySystem, pool, items stuck in the hand, menus); still working — the stash bag glitch
+  (not in the notes; outlets say it survived) and the garage car copy. The row about Jason greyed
+  out is *not* called fixed: the notes fix character switching after a different mission.
+  The Apollo warehouse keeps both sides of conflicting reports. Cheats are not in the notes.
+- The bugs page opens with the update, three one-tap filters (fixed, possibly fixed, still
+  works) and a fold saying where the list was read.
+- **Advice before a mission** (`Mission.prep`). A line stands in the mission list right before a
+  mission that has such advice ("There is advice before this mission"), so a player going down
+  the story cannot miss it; the advice itself is behind a spoiler button on the mission page
+  (open by default from spoiler level 1). Filled for three missions so far: Coming Home (house
+  repairs and five errands before picking Lucia up; three guides opened, one known from a search
+  summary, the disagreement about repairs after her return is kept), Tourist Trap and Checking
+  Out (from the advice the guide already had). The rest of the story still has to be read
+  mission by mission. Nothing was tried in the game.

@@ -876,6 +876,16 @@
   display: none;
 }
 
+/* A line before a mission in the list: there is advice for the time before it. */
+.lz-preprow {
+  width: 100%;
+  background: #ffd76a14;
+  color: var(--sand);
+}
+.lz-preprow > svg:first-child {
+  color: #ffd76a;
+}
+
 /* A fold for the long read: the short line stays in view, details open on request. */
 .lz-more {
   margin-top: 4px;

@@ -461,9 +461,14 @@ test('reference pages label what is official and what is only reported', async (
   await open(page);
   await tab(page, 'База').click();
   await page.getByRole('button', { name: /Баги и глитчи/ }).click();
-  await expect(page.getByText(/01\.002\.002/).first()).toBeVisible();
+  await expect(page.getByText(/01\.003\.000/).first()).toBeVisible();
+  // Read on Rockstar's own page: official. Read as outlets reproduce Rockstar's notes: several sources.
   const fixed = page.locator('details', { hasText: 'Розыск не сбрасывался' });
   await expect(fixed.getByText('Официально')).toBeVisible();
+  const retold = page.locator('details', { hasText: 'GPS вёл неправильно' });
+  await expect(retold.getByText('Исправлено')).toBeVisible();
+  await expect(retold.getByText('Несколько источников')).toBeVisible();
+  await expect(retold.getByText('Официально')).toHaveCount(0);
   const reported = page.locator('details', { hasText: 'Переполнение сумки' });
   await expect(reported.getByText('Из обсуждений')).toBeVisible();
   await expect(reported.getByText('Не подтверждено')).toBeVisible();
@@ -1173,4 +1178,50 @@ test('first visit: no page of text opens by itself, the home screen offers three
   await tab(page, 'Главная').click();
   await expect(page.getByRole('region', { name: 'Прогресс' })).toContainText('Найдено 0 из');
   await expect(page.getByText('С чего начнём?')).toHaveCount(0);
+});
+
+test('the bugs page says what update 01.003.000 fixed, and advice stands before its mission', async ({ page }) => {
+  await open(page);
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Баги и глитчи/ }).click();
+  await expect(page.getByText(/Rockstar перечислила 117 исправлений\. Читов и глитча с сумкой среди них нет/)).toBeVisible();
+  // One tap leaves only the rows the update touched; nothing is called fixed beyond Rockstar's list.
+  const rows = page.locator('details.lz-item');
+  await page.getByRole('button', { name: /^Исправлено 3$/ }).click();
+  await expect(rows).toHaveCount(3);
+  await expect(rows.filter({ hasText: 'Разблокировка частоты кадров на Xbox Series X' })).toContainText('Исправлено');
+  await expect(rows.filter({ hasText: 'Вид от первого лица' })).toContainText('Исправлено');
+  await page.getByRole('button', { name: /^Возможно, исправлено 15$/ }).click();
+  await expect(rows).toHaveCount(15);
+  for (const row of await rows.all()) await expect(row).toContainText('Возможно, исправлено');
+  await page.getByRole('button', { name: /^Работает и после него 2$/ }).click();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.filter({ hasText: 'Сумка с добычей' })).toContainText('Работает');
+  // Where the list was read is one tap away, and it does not claim Rockstar's own page.
+  await page.getByText('Откуда сведения').click();
+  await expect(page.getByText(/Отдельной страницы Rockstar для этого обновления найти не удалось/)).toBeVisible();
+
+  // Missions: a line before Coming Home says there is advice; the advice itself is behind a spoiler button.
+  await tab(page, 'Миссии').click();
+  const hints = page.getByRole('button', { name: /Перед этой миссией есть советы/ });
+  await expect(hints).toHaveCount(2);
+  const list = page.locator('.lz-list').first();
+  const order = await list.locator('> *').evaluateAll((items) => items.map((item) => item.textContent ?? ''));
+  const hintAt = order.findIndex((text) => text.includes('Перед этой миссией есть советы'));
+  expect(order[hintAt + 1]).toContain('Coming Home');
+  await hints.first().click();
+  await expect(page.getByRole('heading', { name: 'Coming Home' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Перед миссией' })).toBeVisible();
+  await expect(page.getByText(/розы \$25/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Показать советы' }).click();
+  await expect(page.getByText(/розы \$25/)).toBeVisible();
+  await expect(page.getByText(/Fix Steps, Fix Leaky Roof, Fix Railing, Fix Wall, Paint Wall/)).toBeVisible();
+  await expect(page.getByText(/Всё это необязательно: миссия начнётся и так/)).toBeVisible();
+  await expect(page.getByText(/Сами мы это в игре не проверяли/)).toBeVisible();
+  // Once the mission is marked, its line leaves the list.
+  await page.getByRole('button', { name: 'Отметить пройденной' }).click();
+  await expect(page.getByRole('button', { name: /Пройдена\. Снять отметку/ })).toBeVisible();
+  await page.reload();
+  await open(page, '/#missions');
+  await expect(page.getByRole('button', { name: /Перед этой миссией есть советы/ })).toHaveCount(1);
 });
