@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { GLITCH_BY_ID, GLITCH_STATES } from '../guide/glitches';
 import { CHAPTERS, ENDINGS, ENDING_FACTORS, ENDING_NOTES, MISSIONS, MISSION_BY_ID, missionKey } from '../guide/missions';
 import { SIDE_LINES, SIDE_NOTES, type SideLine } from '../guide/side';
@@ -10,7 +10,7 @@ import { backFromMission, go, openSearch, reveal, showMap, toggleFound, updateSe
 import { Check, ChoiceCard, Conf, ConfLegend, Reveal, RussianOnlyNote, SourceLinks, Steps, Tips } from './guide/parts';
 import { Icon, type IconName } from './Icon';
 import { Bar, Note, PageHead, Segmented, Status } from './primitives';
-import { HelpButton, useFirstHelp } from './Help';
+import { HelpButton } from './Help';
 
 export const SPOILER_LEVELS: [ru: string, en: string, ruHint: string, enHint: string][] = [
   ['Без спойлеров', 'No spoilers', 'Видна только цель миссии. Прохождение, последствия решений, сюжет и названия миссий следующих глав закрыты, пока вы сами их не откроете.', 'Only the mission goal is shown. Walkthroughs, decision outcomes, story and the mission names of later chapters stay closed until you open them.'],
@@ -232,7 +232,8 @@ function MissionList() {
   const level = useCompanion((state) => state.settings.spoilerLevel);
   const revealed = useCompanion((state) => state.revealed);
   const { done, next, chapter } = useStoryProgress();
-  useFirstHelp('missions');
+  const chapterSetting = useCompanion((state) => state.settings.chapter);
+  const [protection, setProtection] = useState(false);
   return (
     <div className="lz-col">
       <PageHead title={L('Миссии', 'Missions')}>
@@ -263,12 +264,26 @@ function MissionList() {
         )}
       </div>
 
-      <h2 className="lz-h2">{L('Защита от спойлеров', 'Spoiler protection')}</h2>
-      <div className="lz-panel is-pad">
-        <SpoilerControl />
-      </div>
-      <div className="lz-panel is-pad" style={{ marginTop: 10 }}>
-        <ChapterControl />
+      {/* One row instead of a screen of settings: the list of missions starts right below. */}
+      <div className="lz-panel" style={{ marginTop: 10 }}>
+        <button className="lz-row" aria-expanded={protection} onClick={() => setProtection(!protection)}>
+          <Icon name={level === 3 ? 'eye' : 'eye-off'} size={22} />
+          <span className="body">
+            <span className="title">{L('Защита от спойлеров', 'Spoiler protection')}</span>
+            <span className="sub">
+              {L(SPOILER_LEVELS[level]![0], SPOILER_LEVELS[level]![1])}, {L('глава', 'chapter')}: {chapterSetting ?? L('авто', 'auto')}
+            </span>
+          </span>
+          <Icon name={protection ? 'chevron-up' : 'chevron-down'} size={18} />
+        </button>
+        {protection ? (
+          <div style={{ padding: '4px 14px 14px' }}>
+            <SpoilerControl />
+            <div style={{ marginTop: 14 }}>
+              <ChapterControl />
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {CHAPTERS.map((item) => (

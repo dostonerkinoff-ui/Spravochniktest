@@ -499,3 +499,35 @@ app asks for the point base on first launch (My game → Point base). `pnpm test
 - Not tested on a real iPhone; checked in Chrome with phone emulation (unit test in
   `tests/unit/atlas-map-core.test.ts`, browser test "closest zoom…" in
   `tests/e2e/leonida-companion.spec.ts`).
+
+## First visit: less text, clearer first steps (interface review, part 1)
+
+Walked every main screen on a phone-sized viewport as a first-time visitor (2 December 2026).
+Findings and what part 1 changes:
+
+- **A page of text opened before anything else.** The map is mounted hidden on every screen,
+  and its "how to use" sheet (eight paragraphs) opened by itself on the first launch, on top of
+  the home screen. Automated browsers were spared (`navigator.webdriver`), so tests never saw
+  it. Now no help sheet opens by itself anywhere (`useFirstHelp` is gone); each stays behind
+  its question-mark button, and the map sheet is cut to one line per item.
+- **Map buttons had icons only.** The first two times the map is opened, the names of the five
+  tool buttons stand beside them for seven seconds (`.lz-railtips`, counted in
+  `settings.helpSeen` as `rail-tips-1`, `rail-tips-2`).
+- **Home.** The subtitle was cut to "GTA V" under the settings button: it wraps now. With
+  nothing marked yet, the top card asks "Where do we start?" with three buttons (map, missions,
+  codes) instead of "0% found"; progress returns once something is marked. The eight reference
+  tiles are a compact grid without descriptions; the tools block is left to its tab; the closing
+  paragraph is one line with the link to sources and licences. The page went from about 2,220 px
+  to about 1,320 px on an iPhone 14.
+- **Missions.** Spoiler level and current chapter took the whole first screen. They are one
+  folded row now ("Spoiler protection: No spoilers, chapter: auto"); the mission list starts
+  right under the progress card.
+- **Map layers.** Three paragraphs stood before the switches. One line now says what the chosen
+  map is and whose the original is (for the own map: "…map © Rockstar Games… Unofficial"); the
+  long description, sources and the note on district names open under "More, and where the map
+  comes from". Switch hints are a few words each.
+- **Tools.** Descriptions are four to five words.
+
+Left for the next parts: place card and mission card, filters, settings (paragraphs about
+translation), reference pages, the duplicated "tracker" and "current chapter" entries, six tabs
+in the bottom bar. Not tested on a real iPhone.

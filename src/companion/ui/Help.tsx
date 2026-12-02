@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import type { IconName } from '../icons/icons.generated';
 import { useL } from '../i18n';
 import { updateSettings, useCompanion } from '../store';
@@ -6,8 +5,8 @@ import { Icon } from './Icon';
 import { Sheet } from './primitives';
 
 /**
- * Short "how to use this" sheets. Each one opens by itself the first time its screen is shown
- * and stays one tap away behind a question-mark button afterwards.
+ * Short "how to use this" sheets, one tap away behind a question-mark button. None of them opens
+ * by itself: a first-time visitor gets the screen, not a page of text in front of it.
  */
 export type HelpTopic = 'map' | 'missions' | 'database' | 'tools' | 'cheats' | 'codes' | 'vehicles' | 'tips';
 
@@ -28,14 +27,14 @@ export const HELP: Record<HelpTopic, HelpPage> = {
     ru: 'Как пользоваться картой',
     en: 'How to use the map',
     items: [
-      { icon: 'hand-finger', ru: ['Двигать и приближать', 'Ведите пальцем, чтобы двигать карту. Разводите два пальца, чтобы приблизить, или жмите «плюс» и «минус» справа.'], en: ['Move and zoom', 'Drag to move the map. Pinch to zoom, or use the plus and minus buttons on the right.'] },
-      { icon: 'map-pin', ru: ['Значок — это место', 'Нажмите на значок: снизу откроется карточка с описанием, кодом, отметкой «найдено» и заметкой. Кружок с числом — группа: нажмите, чтобы приблизиться к ней.'], en: ['A marker is a place', 'Tap a marker: a card opens with its description, code, a "found" mark and your note. A circle with a number is a group: tap it to zoom in.'] },
-      { icon: 'grain', ru: ['Все значки сразу', 'Кнопка с точками справа показывает каждый значок отдельно на любом масштабе, без групп. Нажмите ещё раз, чтобы вернуть группы.'], en: ['Every marker at once', 'The dotted button on the right draws every marker separately at any zoom, with no groups. Tap again to bring groups back.'] },
-      { icon: 'adjustments-horizontal', ru: ['Что показывать', 'Полоска сверху и кнопка фильтров оставляют на карте только нужное: тайники, сейфы, машины. «Не найдено» скрывает то, что вы уже отметили.'], en: ['What to show', 'The strip at the top and the filter button keep only what you need: stashes, safes, cars. "Not found" hides what you have already marked.'] },
-      { icon: 'stack-2', ru: ['Слои', 'Здесь выбирается подложка (карта из игры, своя карта или схема), включаются названия районов и слой сообщества, скрываются целые категории. Своя карта повторяет игровую по расположению, но нарисована заново: шоссе и главные дороги жёлтые с кромкой, улицы тёмные, проезды светлее.'], en: ['Layers', 'Choose the basemap (game map, own map or sketch), turn district names and the community layer on, hide whole categories. The own map follows the game map in position but is drawn afresh: motorways and main roads amber with an edge line, streets dark, lanes lighter.'] },
-      { icon: 'radar-2', ru: ['Что рядом', 'Нажмите кнопку с радаром, затем точку на карте: покажу всё вокруг неё и расстояния.'], en: ['What is near', 'Tap the radar button, then a point on the map: you get everything around it with distances.'] },
-      { icon: 'map-pin-plus', ru: ['Своя метка', 'Кнопка с булавкой и плюсом ставит вашу собственную метку: нажмите её, затем место на карте. Метки хранятся только на этом устройстве.'], en: ['Your own marker', 'The pin-with-plus button adds your own marker: tap it, then a spot on the map. Markers stay on this device only.'] },
-      { icon: 'search', ru: ['Поиск', 'Строка сверху ищет по названиям, описаниям, миссиям, персонажам и кодам, на русском и английском.'], en: ['Search', 'The bar at the top searches names, descriptions, missions, characters and codes, in Russian and English.'] },
+      { icon: 'hand-finger', ru: ['Двигать и приближать', 'Ведите пальцем. Приближайте двумя пальцами или кнопками «плюс» и «минус».'], en: ['Move and zoom', 'Drag with a finger. Pinch or use the plus and minus buttons to zoom.'] },
+      { icon: 'map-pin', ru: ['Значок — это место', 'Нажмите на значок: откроется карточка. Кружок с числом — несколько мест рядом.'], en: ['A marker is a place', 'Tap a marker to open its card. A circle with a number is several places close together.'] },
+      { icon: 'grain', ru: ['Все значки сразу', 'Кнопка с точками: каждый значок отдельно, без кружков.'], en: ['Every marker at once', 'The dotted button: each marker on its own, no circles.'] },
+      { icon: 'adjustments-horizontal', ru: ['Что показывать', 'Полоска сверху и фильтры оставляют на карте только нужное.'], en: ['What to show', 'The strip on top and the filters keep only what you need on the map.'] },
+      { icon: 'stack-2', ru: ['Слои', 'Вид карты, названия районов и слой сообщества.'], en: ['Layers', 'The look of the map, district names and the community layer.'] },
+      { icon: 'radar-2', ru: ['Что рядом', 'Кнопка с радаром, затем точка на карте: всё вокруг и расстояния.'], en: ['What is near', 'The radar button, then a point on the map: everything around it with distances.'] },
+      { icon: 'map-pin-plus', ru: ['Своя метка', 'Булавка с плюсом, затем место на карте.'], en: ['Your own marker', 'The pin with a plus, then a spot on the map.'] },
+      { icon: 'search', ru: ['Поиск', 'Ищет места, миссии, персонажей и коды, на русском и английском.'], en: ['Search', 'Finds places, missions, characters and codes, in Russian and English.'] },
     ],
   },
   missions: {
@@ -110,21 +109,6 @@ export function openHelp(topic: HelpTopic): void {
   const seen = useCompanion.getState().settings.helpSeen;
   if (!seen.includes(topic)) updateSettings({ helpSeen: [...seen, topic] });
   useCompanion.setState({ sheet: 'help', helpTopic: topic });
-}
-
-/** Opens a topic by itself the first time its screen is shown. */
-export function useFirstHelp(topic: HelpTopic, enabled = true): void {
-  useEffect(() => {
-    if (!enabled) return;
-    const state = useCompanion.getState();
-    // Never over another sheet, a tool that waits for a tap on the map, or an automated run.
-    if (state.settings.helpSeen.includes(topic) || state.sheet || state.pick || navigator.webdriver) return;
-    const timer = setTimeout(() => {
-      const now = useCompanion.getState();
-      if (!now.sheet && !now.pick && !now.settings.helpSeen.includes(topic)) openHelp(topic);
-    }, 600);
-    return () => clearTimeout(timer);
-  }, [topic, enabled]);
 }
 
 export function HelpButton({ topic, plain }: { topic: HelpTopic; plain?: boolean }) {

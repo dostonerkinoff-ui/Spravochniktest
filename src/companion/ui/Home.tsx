@@ -2,12 +2,10 @@ import { useMemo } from 'react';
 import { useUserStore } from '../../stores/atlas';
 import { useData } from '../context';
 import { GROUPS } from '../data/categories';
-import { leonidaMeta } from '../data/points';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
 import { GUIDE_COUNTS, isGuideKey } from '../guide';
 import { formatNumber, pluralRu, useL } from '../i18n';
 import { go, openSearch, showMap, useCompanion, type GuideId } from '../store';
-import { TOOLS } from '../tools/registry';
 import { openPlace } from './actions';
 import { Icon, type IconName } from './Icon';
 import { Wordmark } from './Wordmark';
@@ -15,15 +13,16 @@ import { isMachineTranslated } from '../translate';
 import { useStoryProgress } from './Missions';
 import { Bar, Glyph, Note, PlaceRow } from './primitives';
 
-const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; subRu: string; subEn: string }[] = [
-  { id: 'tips', icon: 'bulb', color: '#ffd76a', ru: 'Советы', en: 'Tips', subRu: 'Что делать и что нажимать', subEn: 'What to do and what to press' },
-  { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters', subRu: 'Кто есть кто и кто играет', subEn: 'Who is who and who plays them' },
-  { id: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Коды и сейфы', en: 'Codes and safes', subRu: 'Сейфы, двери, гаражи', subEn: 'Safes, doors, garages' },
-  { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Условия и отметки', subEn: 'Conditions and a tracker' },
-  { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons', subRu: 'Характеристики и где взять', subEn: 'Stats and where to get it' },
-  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Рейтинги и где достать', subEn: 'Ratings and where to get one' },
-  { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'Комбинации и как открыть', subEn: 'Inputs and how to unlock' },
-  { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено и что работает', subEn: 'What is fixed and what works' },
+/** The reference sections as a compact grid: an icon and a word, no descriptions to read. */
+const REFERENCE_TILES: { id: GuideId; icon: IconName; color: string; ru: string; en: string; shortRu?: string; shortEn?: string }[] = [
+  { id: 'tips', icon: 'bulb', color: '#ffd76a', ru: 'Советы', en: 'Tips' },
+  { id: 'characters', icon: 'users', color: '#8fd9c0', ru: 'Персонажи', en: 'Characters' },
+  { id: 'codes', icon: 'lock-open', color: '#ffc04d', ru: 'Коды и сейфы', en: 'Codes and safes', shortRu: 'Коды', shortEn: 'Codes' },
+  { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies' },
+  { id: 'weapons', icon: 'leo:pistol', color: '#ff8f70', ru: 'Оружие', en: 'Weapons' },
+  { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles' },
+  { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', shortEn: 'Cheats' },
+  { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', shortRu: 'Баги', shortEn: 'Bugs' },
 ];
 
 /** The sun's height over the gulf is the share of trackable items already found. */
@@ -73,8 +72,9 @@ export function Home() {
   const { stats } = data;
   const share = stats.trackTotal ? stats.trackFound / stats.trackTotal : 0;
   const percent = Math.floor(share * 1000) / 10;
-  const meta = leonidaMeta();
   const story = useStoryProgress();
+  // Nothing marked yet: "0% found" says nothing to a newcomer, so the top card offers ways in.
+  const firstTime = stats.trackFound === 0 && story.done.size === 0;
 
   const lastFound = useMemo(
     () =>
@@ -106,7 +106,7 @@ export function Home() {
       <header className="lz-head">
         <h1>
           <Wordmark />
-          <span className="lz-tagline">{L('неофициальный любительский помощник по GTA VI', 'an unofficial fan helper for GTA VI')}</span>
+          <span className="lz-tagline">{L('неофициальный любительский помощник по GTA\u00a0VI', 'an unofficial fan helper for GTA\u00a0VI')}</span>
         </h1>
         <button className="lz-iconbtn" aria-label={L('Настройки', 'Settings')} onClick={() => go('me', { page: 'settings' })}>
           <Icon name="settings" size={21} />
@@ -137,28 +137,51 @@ export function Home() {
         </div>
       ) : null}
 
-      <section className="lz-hero" style={{ marginTop: 14 }} aria-label={L('Прогресс', 'Progress')}>
-        <SunDial share={share} />
-        <div className="copy">
-          <div className="pct num">
-            {percent.toLocaleString('ru-RU')}
-            <small>%</small>
+      {firstTime ? (
+        <section className="lz-hero" style={{ marginTop: 14 }} aria-label={L('С чего начать', 'Where to start')}>
+          <SunDial share={0} />
+          <div className="copy">
+            <p className="ask">{L('С чего начнём?', 'Where do we start?')}</p>
+            <div className="starts">
+              <button className="is-first" onClick={() => showMap('home')}>
+                <Icon name="map-2" size={24} />
+                {L('Карта', 'Map')}
+              </button>
+              <button onClick={() => go('missions')}>
+                <Icon name="list-check" size={24} />
+                {L('Миссии', 'Missions')}
+              </button>
+              <button aria-label={L('Коды и сейфы', 'Codes and safes')} onClick={() => go('db', { guide: 'codes' })}>
+                <Icon name="lock-open" size={24} />
+                {L('Коды', 'Codes')}
+              </button>
+            </div>
           </div>
-          <p className="lead">
-            {L('Найдено', 'Found')} {formatNumber(stats.trackFound)} {L('из', 'of')} {formatNumber(stats.trackTotal)}
-          </p>
-          <div className="foot">
-            <button className="lz-btn is-primary" onClick={() => showMap('home')}>
-              <Icon name="map-2" size={19} />
-              {L('Открыть карту', 'Open the map')}
-            </button>
-            <button className="lz-btn" onClick={() => go('tools', { tool: 'progress' })}>
-              <Icon name="trophy" size={19} />
-              {L('Счётчик', 'Tracker')}
-            </button>
+        </section>
+      ) : (
+        <section className="lz-hero" style={{ marginTop: 14 }} aria-label={L('Прогресс', 'Progress')}>
+          <SunDial share={share} />
+          <div className="copy">
+            <div className="pct num">
+              {percent.toLocaleString('ru-RU')}
+              <small>%</small>
+            </div>
+            <p className="lead">
+              {L('Найдено', 'Found')} {formatNumber(stats.trackFound)} {L('из', 'of')} {formatNumber(stats.trackTotal)}
+            </p>
+            <div className="foot">
+              <button className="lz-btn is-primary" onClick={() => showMap('home')}>
+                <Icon name="map-2" size={19} />
+                {L('Открыть карту', 'Open the map')}
+              </button>
+              <button className="lz-btn" onClick={() => go('tools', { tool: 'progress' })}>
+                <Icon name="trophy" size={19} />
+                {L('Счётчик', 'Tracker')}
+              </button>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <h2 className="lz-h2">
         {L('Сюжет', 'Story')}
@@ -181,12 +204,17 @@ export function Home() {
           </span>
         </button>
       </div>
-      <div className="lz-grid2" style={{ marginTop: 10 }}>
+      <h2 className="lz-h2">
+        {L('Справочник', 'Reference')}
+        <button className="lz-link" onClick={() => go('db', { dbGroup: null, dbList: false })}>
+          {L('Весь', 'All of it')}
+        </button>
+      </h2>
+      <div className="lz-grid4">
         {REFERENCE_TILES.map((tile) => (
-          <button key={tile.id} className="lz-tile" onClick={() => go('db', { guide: tile.id })}>
+          <button key={tile.id} className="lz-mini" aria-label={L(tile.ru, tile.en)} onClick={() => go('db', { guide: tile.id })}>
             <Glyph icon={tile.icon} color={tile.color} />
-            <b>{L(tile.ru, tile.en)}</b>
-            <small>{L(tile.subRu, tile.subEn)}</small>
+            <span>{L(tile.shortRu ?? tile.ru, tile.shortEn ?? tile.en)}</span>
           </button>
         ))}
       </div>
@@ -235,22 +263,6 @@ export function Home() {
         ))}
       </div>
 
-      <h2 className="lz-h2">
-        {L('Инструменты', 'Tools')}
-        <button className="lz-link" onClick={() => go('tools', { tool: null })}>
-          {L('Все', 'All')}
-        </button>
-      </h2>
-      <div className="lz-grid2">
-        {TOOLS.filter((tool) => ['nearby', 'route', 'session', 'money'].includes(tool.id)).map((tool) => (
-          <button key={tool.id} className="lz-tile" onClick={() => go('tools', { tool: tool.id })}>
-            <Glyph icon={tool.icon} color="#5fe0c2" />
-            <b>{L(tool.ru, tool.en)}</b>
-            <small>{L(tool.ruHint, tool.enHint)}</small>
-          </button>
-        ))}
-      </div>
-
       {lastFound.length ? (
         <>
           <h2 className="lz-h2">{L('Недавно найдено', 'Recently found')}</h2>
@@ -281,25 +293,15 @@ export function Home() {
         </>
       ) : null}
 
-      <h2 className="lz-h2">{L('Что в базе', 'What is in the base')}</h2>
-      <div className="lz-panel is-pad">
-        <p>
-          {L(
-            `${formatNumber(stats.total)} ${pluralRu(stats.total, 'объект', 'объекта', 'объектов')} в ${data.kinds.length} категориях — все с координатами на карте.`,
-            `${formatNumber(stats.total)} places in ${data.kinds.length} categories, all positioned on the map.`,
-          )}
-        </p>
-        <p className="lz-meta" style={{ marginTop: 6 }}>
-          {L('Импорт', 'Imported')}: {meta?.importedAt ?? '—'}.{' '}
-          {L(
-            `Справочник: ${GUIDE_COUNTS.missions} миссия, ${GUIDE_COUNTS.weapons} ствола и ${GUIDE_COUNTS.unique} уникальных вариантов, ${GUIDE_COUNTS.trophies} трофеев, ${GUIDE_COUNTS.cheats} чит-код, ${GUIDE_COUNTS.glitches} багов и глитчей.`,
-            `Reference: ${GUIDE_COUNTS.missions} missions, ${GUIDE_COUNTS.weapons} guns and ${GUIDE_COUNTS.unique} unique variants, ${GUIDE_COUNTS.trophies} trophies, ${GUIDE_COUNTS.cheats} cheats, ${GUIDE_COUNTS.glitches} bugs and glitches.`,
-          )}
-        </p>
-        <button className="lz-link" style={{ marginTop: 10, minHeight: 32 }} onClick={() => go('me', { page: 'sources' })}>
+      <p className="lz-meta" style={{ marginTop: 26 }}>
+        {L(
+          `На карте ${formatNumber(stats.total)} ${pluralRu(stats.total, 'объект', 'объекта', 'объектов')}.`,
+          `${formatNumber(stats.total)} places on the map.`,
+        )}{' '}
+        <button className="lz-link" style={{ minHeight: 32 }} onClick={() => go('me', { page: 'sources' })}>
           {L('Источники и лицензии', 'Sources and licences')}
         </button>
-      </div>
+      </p>
     </div>
   );
 }

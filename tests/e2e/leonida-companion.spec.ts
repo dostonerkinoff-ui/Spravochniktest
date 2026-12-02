@@ -21,7 +21,7 @@ test('opens on a phone with all 6,512 places and six sections', async ({ page })
   page.on('pageerror', (error) => errors.push(error.message));
   await open(page);
   for (const name of ['Главная', 'Миссии', 'Карта', 'База', 'Инструменты', 'Моя игра']) await expect(tab(page, name)).toBeVisible();
-  await expect(page.getByText(/6\s512 объектов в 115 категориях/)).toBeVisible();
+  await expect(page.getByText(/На карте 6\s512 объектов/)).toBeVisible();
   // Nothing may scroll sideways on a phone.
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await tab(page, 'Карта').click();
@@ -840,7 +840,7 @@ test('comparison tool: two or three cars bar by bar, guns too, and a car card op
   page.on('pageerror', (error) => errors.push(error.message));
   await open(page);
   await tab(page, 'Инструменты').click();
-  await page.getByRole('button', { name: /^Сравнение Машина с машиной/ }).click();
+  await page.getByRole('button', { name: /^Сравнение Машины и оружие бок о бок/ }).click();
   await expect(page.getByText(/Выберите две машины/)).toBeVisible();
   // The third picker is offered only once there is a pair.
   await expect(page.getByLabel('Третья машина, если нужна')).toHaveCount(0);
@@ -974,7 +974,11 @@ test('own map: a third basemap redrawn from the game map, sharp up close, kept a
   const layers = page.getByRole('dialog', { name: 'Слои карты' });
   await layers.getByRole('button', { name: 'Своя', exact: true }).click();
   await expect(layers.getByRole('button', { name: 'Своя', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  // The choice says what the map is, where it comes from and what it is not.
+  // One line says what the map is and whose the original is; the long read opens on request.
+  await expect(layers.getByText('Всё стоит как в игре (карта © Rockstar Games), нарисовано заново. Неофициальная.')).toBeVisible();
+  await expect(layers.getByText(/Откуда взято/)).toBeHidden();
+  await layers.getByText('Подробнее и откуда карта').click();
+  await expect(layers.getByText(/Откуда взято/)).toBeVisible();
   await expect(layers).toContainText('Своя карта: дороги, дома, берег и железная дорога стоят там же, где в игре, а нарисовано всё заново');
   await expect(layers).toContainText('У жёлтых дорог есть кромка, поэтому видно, где эстакада идёт над другой дорогой');
   // It does not pass for an independent map: the game map and its owner are named.
@@ -1123,4 +1127,50 @@ test('closest zoom: no numbered circle is left, places on one spot stand side by
   // One step out the circle is back: merging is only switched off where there is nowhere closer to go.
   await page.getByRole('button', { name: 'Отдалить' }).click();
   await expect(page.locator('.atlas-map-marker.is-cluster').first()).toBeVisible();
+});
+
+test('first visit: no page of text opens by itself, the home screen offers three ways in', async ({ page }) => {
+  // Automated browsers used to be spared the hint sheets; a real visitor was not. Look like a real one.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
+  await open(page);
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  // The subtitle names the right game in full: it used to be cut to "GTA V" under the settings button.
+  await expect(page.locator('.lz-tagline')).toHaveText('неофициальный любительский помощник по GTA\u00a0VI');
+  const tagline = (await page.locator('.lz-tagline').boundingBox())!;
+  const gear = (await page.getByRole('button', { name: 'Настройки' }).boundingBox())!;
+  expect(tagline.x + tagline.width).toBeLessThanOrEqual(gear.x);
+  // Nothing is marked yet, so instead of "0% found" the top card asks where to start.
+  const start = page.getByRole('region', { name: 'С чего начать' });
+  await expect(start.getByText('С чего начнём?')).toBeVisible();
+  for (const name of ['Карта', 'Миссии', 'Коды и сейфы']) await expect(start.getByRole('button', { name, exact: true })).toBeVisible();
+  await expect(page.getByText(/Найдено 0 из/)).toHaveCount(0);
+  // The reference is a compact grid of eight; the home screen is two screens long, not three and a half.
+  await expect(page.locator('.lz-grid4 .lz-mini')).toHaveCount(8);
+  expect(await page.locator('.lz-page').first().evaluate((element) => element.scrollHeight)).toBeLessThan(1500);
+
+  // The map: no sheet, but the five icon buttons are named for a few seconds.
+  await start.getByRole('button', { name: 'Карта', exact: true }).click();
+  await expect(page.locator('.lz-railtips li')).toHaveText(['Подсказки', 'Слои карты', 'Все значки', 'Что рядом', 'Своя метка']);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.lz-railtips')).toHaveCount(0, { timeout: 10_000 });
+
+  // Missions: the list starts on the first screen; spoiler settings are one row that opens.
+  await tab(page, 'Миссии').click();
+  await page.waitForTimeout(900);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: /Gone Fishing/ })).toBeInViewport();
+  const protection = page.getByRole('button', { name: /Защита от спойлеров/ });
+  await expect(protection).toHaveAttribute('aria-expanded', 'false');
+  await expect(protection).toContainText('Без спойлеров, глава: авто');
+  await protection.click();
+  await page.getByRole('group', { name: 'Уровень спойлеров' }).getByRole('button', { name: '1', exact: true }).click();
+  await expect(protection).toContainText('Прохождение, глава: авто');
+
+  // Once something is marked, the top card shows progress again.
+  await page.getByRole('button', { name: /Следующая: Prologue/ }).click();
+  await page.getByRole('button', { name: 'Отметить пройденной' }).click();
+  await tab(page, 'Главная').click();
+  await expect(page.getByRole('region', { name: 'Прогресс' })).toContainText('Найдено 0 из');
+  await expect(page.getByText('С чего начнём?')).toHaveCount(0);
 });

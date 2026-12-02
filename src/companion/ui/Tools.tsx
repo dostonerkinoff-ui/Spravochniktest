@@ -7,7 +7,7 @@ import { CoordsTool, GridTool, MeasureTool, NearbyTool } from './tools/GeoTools'
 import { CompareTool } from './tools/CompareTool';
 import { MoneyTool, RouteTool, SessionTool } from './tools/PlanTools';
 import { CardsTool, CompareAreasTool, ProgressTool, RandomTool, SecretsTool } from './tools/TrackerTools';
-import { HelpButton, useFirstHelp } from './Help';
+import { HelpButton } from './Help';
 
 const SCREENS: Record<ToolId, () => ReactNode> = {
   progress: () => <ProgressTool />,
@@ -29,7 +29,6 @@ export function Tools() {
   const L = useL();
   const toolId = useCompanion((state) => state.tool);
   const tool = TOOLS.find((item) => item.id === toolId);
-  useFirstHelp('tools', !tool);
   if (tool)
     return (
       <div className="lz-col">

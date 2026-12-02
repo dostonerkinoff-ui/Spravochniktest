@@ -51,6 +51,22 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
           { value: 'atlas' as const, label: L('Схема', 'Sketch') },
         ]}
       />
+      {/* One line says what the chosen map is and whose it is; the rest is one tap away. */}
+      <p className="lz-meta" style={{ marginTop: 6 }}>
+        {basemap === 'auto'
+          ? L('Издалека постер, вблизи карта.', 'The poster from afar, the map up close.')
+          : basemap === 'own'
+            ? OWN_MAP_FROM_GAME
+              ? L('Всё стоит как в игре (карта © Rockstar Games), нарисовано заново. Неофициальная.', 'Everything stands where it does in the game (map © Rockstar Games), drawn afresh. Unofficial.')
+              : L('Рисунок сообщества в цветах справочника. Неточный.', 'The community drawing in the app’s palette. Approximate.')
+            : basemap === 'game'
+              ? L('Карта из самой игры (© Rockstar Games).', 'The map from the game itself (© Rockstar Games).')
+              : basemap === 'poster'
+                ? L('Ваш постер.', 'Your poster.')
+                : L('Старая схема сообщества. Неточная.', 'The old community sketch. Approximate.')}
+      </p>
+      <details className="lz-more">
+        <summary>{L('Подробнее и откуда карта', 'More, and where the map comes from')}</summary>
       <p className="lz-meta" style={{ marginTop: 6 }}>
         {basemap === 'auto'
           ? GAME_MAP
@@ -108,6 +124,13 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
           {GAME_MAP_SOURCE.attribution}. {L('Рисунок карты', 'Map artwork')} © Rockstar Games.
         </p>
       ) : null}
+        <p className="lz-meta" style={{ marginTop: 6 }}>
+          {L(
+            'Названия на карте: русские написания — транслитерация, оригинал стоит ниже. Положение районов — середина мест сообщества GTADB с таким адресом, а не граница.',
+            'Names on the map: a district sits at the middle of the GTADB community places with that address; it is not a border.',
+          )}
+        </p>
+      </details>
 
       <div className="lz-block">
         <div className="lz-panel" style={{ padding: '0 14px' }}>
@@ -115,16 +138,13 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
             checked={settings.showAllMarkers}
             onChange={(showAllMarkers) => updateSettings({ showAllMarkers })}
             label={L('Все значки сразу', 'Every marker at once')}
-            hint={L('Каждый значок отдельно на любом масштабе, без групп. То же делает кнопка с точками на карте', 'Each marker separately at any zoom, with no groups. The dotted button on the map does the same')}
+            hint={L('Без групп, на любом масштабе', 'No groups, at any zoom')}
           />
           <Switch
             checked={settings.mapNames}
             onChange={(mapNames) => updateSettings({ mapNames })}
             label={L('Названия на карте', 'Names on the map')}
-            hint={L(
-              'Штат и регионы издалека, округа и города ближе, районы вблизи. Русские написания — транслитерация, оригинал стоит ниже. Положение районов — середина мест сообщества GTADB с таким адресом, а не граница',
-              'The state and regions from afar, counties and towns closer, districts up close. A district sits at the middle of the GTADB community places with that address; it is not a border',
-            )}
+            hint={L('Регионы, города и районы', 'Regions, towns and districts')}
           />
           <Switch
             checked={preferences.clusterMarkers}

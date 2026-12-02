@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { LayerDefinition, Position } from '../../domain/types';
 import MapView, { type MapRailApi, type MapText } from '../../features/map/MapView';
 import { useMapStore, usePersistenceStore, useUiStore, useUserStore } from '../../stores/atlas';
@@ -25,7 +25,7 @@ import {
   updateSettings,
   type Section, openSources } from '../store';
 import { openPlace } from './actions';
-import { openHelp, useFirstHelp } from './Help';
+import { openHelp } from './Help';
 import { Icon } from './Icon';
 import { Chip } from './primitives';
 
@@ -74,6 +74,10 @@ function FitOnRequest({ api }: { api: MapRailApi }) {
   return null;
 }
 
+/** How many openings of the map show the names of the tool buttons, and for how long. */
+const RAIL_TIPS_VISITS = 2;
+const RAIL_TIPS_MS = 7000;
+
 export function MapScreen() {
   const L = useL();
   const lang = useLangStore((state) => state.lang);
@@ -95,6 +99,24 @@ export function MapScreen() {
   const editorMode = useMapStore((state) => state.editorMode);
   const preferences = useUserStore((state) => state.preferences);
   const ready = usePersistenceStore((state) => state.ready);
+
+  // The five tool buttons carry only icons. The first two times the map is opened their names
+  // stand next to them for a few seconds: that teaches the buttons without a page of text.
+  const onMap = useCompanion((state) => state.section === 'map');
+  const [railTips, setRailTips] = useState(false);
+  useEffect(() => {
+    if (!onMap || !ready) return;
+    const seen = useCompanion.getState().settings.helpSeen;
+    const shown = seen.filter((id) => id.startsWith('rail-tips-')).length;
+    if (shown >= RAIL_TIPS_VISITS) return;
+    updateSettings({ helpSeen: [...seen, `rail-tips-${shown + 1}`] });
+    setRailTips(true);
+    const timer = window.setTimeout(() => setRailTips(false), RAIL_TIPS_MS);
+    return () => {
+      window.clearTimeout(timer);
+      setRailTips(false);
+    };
+  }, [onMap, ready]);
 
   const mapFilters = useMemo(
     () =>
@@ -211,7 +233,6 @@ export function MapScreen() {
   // Names of regions, towns and districts: derived once from the loaded data, redrawn per language.
   const mapNames = useMemo(() => buildMapNames(data.all), [data.all]);
   const labels = useMemo(() => (settings.mapNames ? mapLabels(mapNames, lang) : undefined), [settings.mapNames, mapNames, lang]);
-  useFirstHelp('map', ready);
 
   const activeCount = activeFilterCount(filters);
   const pickText: Record<string, string> = {
@@ -227,6 +248,16 @@ export function MapScreen() {
     (api: MapRailApi) => (
       <div className="lz-maprail">
         <FitOnRequest api={api} />
+        <div className="lz-railwrap">
+          {railTips ? (
+            <ul className="lz-railtips" aria-hidden="true">
+              {[L('Подсказки', 'Help'), L('Слои карты', 'Map layers'), L('Все значки', 'All markers'), L('Что рядом', 'Nearby'), L('Своя метка', 'My marker')].map((text) => (
+                <li key={text}>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         <div className="lz-railgroup" role="group" aria-label={L('Инструменты карты', 'Map tools')}>
           <button aria-label={L('Как пользоваться картой', 'How to use the map')} onClick={() => openHelp('map')}>
             <Icon name="help" size={21} />
@@ -255,6 +286,7 @@ export function MapScreen() {
             <Icon name="map-pin-plus" size={21} />
           </button>
         </div>
+        </div>
         <div className="lz-railgroup" role="group" aria-label={L('Масштаб', 'Zoom')}>
           <button aria-label={L('Приблизить', 'Zoom in')} disabled={!api.canZoomIn} onClick={api.zoomIn}>
             <Icon name="plus" size={22} />
@@ -268,7 +300,7 @@ export function MapScreen() {
         </div>
       </div>
     ),
-    [L, ready, settings.showAllMarkers],
+    [L, ready, settings.showAllMarkers, railTips],
   );
 
   return (

@@ -555,6 +555,32 @@
   font-size: 12.5px;
   line-height: 1.35;
 }
+/* Compact tiles: an icon and one word, four in a row. */
+.lz-grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.lz-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-height: 88px;
+  padding: 12px 4px 10px;
+  border-radius: 16px;
+  background: var(--lagoon);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.2;
+  text-align: center;
+}
+@media (max-width: 350px) {
+  .lz-mini {
+    font-size: 11px;
+    padding-inline: 2px;
+  }
+}
 .lz-stat {
   font: 500 26px/1 var(--display);
 }
@@ -609,6 +635,36 @@
   color: #fff4e6;
   text-shadow: 0 1px 8px #1b1340cc;
   max-width: 15em;
+}
+.lz-hero .ask {
+  font: 500 31px/1.05 var(--display);
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 18px #1b134099;
+}
+.lz-hero .starts {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.lz-hero .starts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-height: 76px;
+  padding: 13px 6px 11px;
+  border-radius: 16px;
+  border: 1px solid #ffffff38;
+  background: #06171fd9;
+  backdrop-filter: blur(6px);
+  color: var(--sand);
+  font: 500 14.5px/1.1 var(--text);
+}
+.lz-hero .starts button.is-first {
+  border-color: transparent;
+  background: var(--sand);
+  color: #1a0d14;
 }
 .lz-hero .foot {
   margin-top: auto;
@@ -725,11 +781,63 @@
   outline: 2px solid #fff;
   outline-offset: -3px;
 }
+/* Names of the tool buttons, shown beside them on the first visits to the map. */
+.lz-railwrap {
+  position: relative;
+}
+.lz-railtips {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 47px;
+  justify-items: end;
+  align-items: center;
+  pointer-events: none;
+  animation: lz-railtips 7s ease both;
+}
+.lz-railtips span {
+  white-space: nowrap;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #081d27f2;
+  box-shadow: 0 4px 16px #00101859;
+  color: var(--sand);
+  font: 500 12.5px/1 var(--text);
+}
+@keyframes lz-railtips {
+  0% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  6% {
+    opacity: 1;
+    transform: none;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lz-railtips {
+    animation: none;
+  }
+}
 /* A short screen (landscape phone): the two groups stand side by side instead of stacking. */
 @media (max-height: 560px) {
   .lz-maprail {
     flex-direction: row;
     align-items: flex-end;
+  }
+  .lz-railtips {
+    display: none;
   }
 }
 .lz-mapscreen .atlas-map-caption {
@@ -766,6 +874,35 @@
 .lz[data-sheet='true'] .lz-maprail,
 .lz[data-sheet='true'] .lz-mapscreen .atlas-map-caption {
   display: none;
+}
+
+/* A fold for the long read: the short line stays in view, details open on request. */
+.lz-more {
+  margin-top: 4px;
+}
+.lz-more > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--foam);
+  font-size: 13.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.lz-more > summary::-webkit-details-marker {
+  display: none;
+}
+.lz-more > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-left: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.lz-more[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
 /* ---------- sheets ---------- */
@@ -1691,6 +1828,8 @@
 .lz-tagline {
   display: block;
   margin-top: 7px;
+  white-space: normal;
+  text-wrap: balance;
   font: 400 12px/1.3 var(--text);
   letter-spacing: 0;
   color: var(--mist);
