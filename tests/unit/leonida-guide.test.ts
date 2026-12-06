@@ -243,28 +243,49 @@ describe('weapons and vehicles', () => {
 
 describe('advice before a mission', () => {
   const withPrep = MISSIONS.filter((mission) => mission.prep);
+  const prepOf = (id: string) => MISSIONS.find((mission) => mission.id === id)!.prep!;
 
-  it('is sourced, labelled and says it was not tried in the game', () => {
-    expect(withPrep.map((mission) => mission.id)).toEqual(['coming-home', 'tourist-trap', 'checking-out']);
+  it('covers the whole story, is sourced, labelled and says it was not tried in the game', () => {
+    expect(withPrep.map((mission) => mission.id)).toEqual([
+      'prologue', 'gone-fishing', 'pipework', 'coming-home', 'clear-skies', 'day-release', 'don-gone', 'tourist-trap',
+      'just-moved-in', 'slam-dunk', 'checking-out',
+      'dubious-provenance', 'the-missing-link', 'safe-word', 'bricked-up', 'the-cartel-heist',
+      'ocean-beach', 'party-hard', 'making-gainz', 'power-play', 'vcia-takedown', 'sunset', 'starting-from-zero',
+      'protective-custody', 'the-end-of-the-road',
+    ]);
+    // Every chapter has some, and every mission that closes a chapter has it.
+    expect(new Set(withPrep.map((mission) => mission.ch)).size).toBe(5);
+    for (const id of ['tourist-trap', 'checking-out', 'the-cartel-heist', 'sunset', 'protective-custody']) expect(prepOf(id).items[0] + prepOf(id).items.join(' '), id).toContain('ручное сохранение');
     for (const mission of withPrep) {
       const prep = mission.prep!;
-      expect(prep.items.length, mission.id).toBeGreaterThan(1);
+      expect(prep.items.length, mission.id).toBeGreaterThan(0);
       expect(prep.src.length, mission.id).toBeGreaterThan(0);
       for (const id of prep.src) expect(guideSource(id), `${mission.id}: ${id}`).toBeDefined();
       if (prep.conf === 'multi') expect(prep.src.length, mission.id).toBeGreaterThan(1);
+      expect(prep.conf, mission.id).not.toBe('official');
       expect(prep.note, mission.id).toContain('Сами мы это в игре не проверяли');
     }
   });
 
-  it('keeps both versions where the guides disagree about the house repairs', () => {
-    const prep = MISSIONS.find((mission) => mission.id === 'coming-home')!.prep!;
-    expect(prep.items.join(' ')).toContain('Fix Steps, Fix Leaky Roof, Fix Railing, Fix Wall, Paint Wall');
-    expect(prep.items.join(' ')).toContain('розы $25');
-    expect(prep.note).toContain('Всё это необязательно');
-    expect(prep.note).toContain('Zero1 пишет');
-    expect(prep.note).toContain('Alucare');
+  it('keeps both versions where the guides disagree', () => {
+    const home = prepOf('coming-home');
+    expect(home.items.join(' ')).toContain('Fix Steps, Fix Leaky Roof, Fix Railing, Fix Wall, Paint Wall');
+    expect(home.items.join(' ')).toContain('розы $25');
+    expect(home.note).toContain('Всё это необязательно');
+    expect(home.note).toContain('Zero1 и Game Checklists пишут');
+    expect(home.note).toContain('Alucare');
     // A page known only from a search summary is named as such.
-    expect(prep.note).toContain('только по краткому описанию в поиске');
+    expect(home.note).toContain('только по краткому описанию в поиске');
+    // The pistol's name, the watch, the meditation and the motel cards: neither version is dropped.
+    expect(prepOf('the-missing-link').note).toMatch(/Monty’s 1992.*Monty’s 1922/);
+    expect(prepOf('dubious-provenance').note).toMatch(/Crowex Chronograph.*Crowex Octane/);
+    expect(prepOf('tourist-trap').note).toContain('для него она не засчитывается');
+    expect(prepOf('checking-out').note).toContain('встречаются и в других местах');
+    expect(prepOf('party-hard').conf).toBe('disputed');
+    // What rests on one player's report or on a site that says it was written by AI is labelled so.
+    expect(prepOf('clear-skies').conf).toBe('community');
+    expect(prepOf('clear-skies').note).toContain('со слов одного игрока');
+    expect(prepOf('sunset').note).toContain('составлена ИИ по чужим источникам');
   });
 });
 

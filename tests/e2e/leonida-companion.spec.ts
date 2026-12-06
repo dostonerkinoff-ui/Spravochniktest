@@ -1201,15 +1201,16 @@ test('the bugs page says what update 01.003.000 fixed, and advice stands before 
   await page.getByText('Откуда сведения').click();
   await expect(page.getByText(/Отдельной страницы Rockstar для этого обновления найти не удалось/)).toBeVisible();
 
-  // Missions: a line before Coming Home says there is advice; the advice itself is behind a spoiler button.
+  // Missions: a line before a mission says there is advice; the advice itself is behind a spoiler button.
+  // Chapter 1 is the only one open at the start: eight of its missions carry advice.
   await tab(page, 'Миссии').click();
   const hints = page.getByRole('button', { name: /Перед этой миссией есть советы/ });
-  await expect(hints).toHaveCount(2);
+  await expect(hints).toHaveCount(8);
   const list = page.locator('.lz-list').first();
   const order = await list.locator('> *').evaluateAll((items) => items.map((item) => item.textContent ?? ''));
-  const hintAt = order.findIndex((text) => text.includes('Перед этой миссией есть советы'));
-  expect(order[hintAt + 1]).toContain('Coming Home');
-  await hints.first().click();
+  const before = (name: string) => order.findIndex((text, index) => text.includes('Перед этой миссией есть советы') && (order[index + 1] ?? '').includes(name));
+  for (const name of ['Prologue', 'Gone Fishing', 'Pipework', 'Coming Home', 'Clear Skies', 'Day Release', 'Don Gone', 'Tourist Trap']) expect(before(name), name).toBeGreaterThanOrEqual(0);
+  await list.locator('> *').nth(before('Coming Home')).click();
   await expect(page.getByRole('heading', { name: 'Coming Home' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Перед миссией' })).toBeVisible();
   await expect(page.getByText(/розы \$25/)).toHaveCount(0);
@@ -1223,5 +1224,6 @@ test('the bugs page says what update 01.003.000 fixed, and advice stands before 
   await expect(page.getByRole('button', { name: /Пройдена\. Снять отметку/ })).toBeVisible();
   await page.reload();
   await open(page, '/#missions');
-  await expect(page.getByRole('button', { name: /Перед этой миссией есть советы/ })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /Перед этой миссией есть советы/ })).toHaveCount(7);
+
 });

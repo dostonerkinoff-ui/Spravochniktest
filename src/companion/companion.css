@@ -879,8 +879,13 @@
 /* A line before a mission in the list: there is advice for the time before it. */
 .lz-preprow {
   width: 100%;
+  min-height: 40px;
+  padding-block: 7px;
   background: #ffd76a14;
   color: var(--sand);
+}
+.lz-preprow .title {
+  font-size: 13.5px;
 }
 .lz-preprow > svg:first-child {
   color: #ffd76a;

@@ -557,3 +557,21 @@ in the bottom bar. Not tested on a real iPhone.
   summary, the disagreement about repairs after her return is kept), Tourist Trap and Checking
   Out (from the advice the guide already had). The rest of the story still has to be read
   mission by mission. Nothing was tried in the game.
+
+## Advice before a mission: the whole story (6 December 2026)
+
+- All 91 missions were checked against guides that list missables and points of no return.
+  Opened and read: GameRiv (all chapters), Game Checklists (all chapters, with its own notes on
+  what is unconfirmed), Leonida Hub (overview with disagreements), KeenGamer (chapters 2 and 3),
+  gta6.house (chapter 4; a fan site that says its article was written by AI from listed
+  sources), VICE (chapter 5). A few pages are known only from search summaries and are named so.
+- `Mission.prep` now stands on 25 missions (was 3): eight in chapter 1, three in chapter 2, five
+  in chapter 3, seven in chapter 4 (counting Ocean Beach, which opens it), two in chapter 5. It
+  holds both "do this before it starts" and "do not miss this inside the mission" (a unique
+  weapon on the floor, a bag on a table), since neither can be recovered afterwards.
+- Disagreements are kept, not resolved: the pistol's name (Monty's 1992 or 1922), the watch
+  from Halifax, whether the balcony meditation counts for the trophy, which motel cards are
+  really missable, when Shayna's hourglass job appears, what happens to money in chapter 5.
+  One item rests on a single player's report and is labelled "from discussions".
+- The line in the mission list is a slim single row now, since chapter 1 alone has eight.
+- Nothing was tried in the game; every block says so.

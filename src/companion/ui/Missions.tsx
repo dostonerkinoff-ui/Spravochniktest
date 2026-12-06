@@ -115,10 +115,9 @@ function PrepRow({ mission, done }: { mission: Mission; done: boolean }) {
   if (!mission.prep || done) return null;
   return (
     <button className="lz-row lz-preprow" onClick={() => openMission(mission.id)}>
-      <Icon name="bulb" size={20} />
+      <Icon name="bulb" size={18} />
       <span className="body">
         <span className="title">{L('Перед этой миссией есть советы', 'There is advice before this mission')}</span>
-        <span className="sub">{L('Что успеть сделать до её начала', 'What to get done before it starts')}</span>
       </span>
       <Icon name="chevron-right" size={18} />
     </button>
@@ -403,7 +402,7 @@ function MissionPage({ mission }: { mission: Mission }) {
             id={`prep:${mission.id}`}
             auto={level >= 1}
             icon="bulb"
-            hint={L('Что стоит успеть до начала. Советы называют места и предметы.', 'What is worth doing before it starts. The advice names places and items.')}
+            hint={L('Что успеть до начала и что не пропустить в самой миссии. Советы называют места и предметы.', 'What to do before it starts and what not to miss in the mission itself. The advice names places and items.')}
             label={L('Показать советы', 'Show the advice')}
           >
             <div className="lz-panel is-pad" style={{ display: 'grid', gap: 14 }}>
