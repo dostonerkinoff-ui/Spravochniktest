@@ -8,6 +8,7 @@ import { IS_PREVIEW } from './actions';
 import { Icon } from './Icon';
 import { COLLECTIONS } from '../data/collections';
 import { Chip, Segmented, Sheet, Switch } from './primitives';
+import { CommunityChips } from './CommunityChips';
 
 export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?: () => void }) {
   const L = useL();
@@ -188,6 +189,7 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
             hint={L('Треть базы сообщества: о здании известно только положение на карте', 'A third of the community base: only the position of the building is known')}
           />
           )}
+          {IS_PREVIEW || !(filters.datasets.includes('gtadb') || data.stats.total === 0) ? null : <CommunityChips />}
         </div>
       </div>
 

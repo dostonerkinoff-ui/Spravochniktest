@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { communityFromSnapshot } from '../../src/companion/data/community';
-import { communityKinds, communityLine, isBareCommunityPlace } from '../../src/companion/data/community-kinds';
+import { COMMUNITY_SETS, communityKinds, communityLine, inCommunitySet, isBareCommunityPlace, knownCommunitySets } from '../../src/companion/data/community-kinds';
 import { nameOf } from '../../src/companion/data/descriptions';
 import { DEFAULT_COMPANION_FILTERS, activeFilterCount, applyFilters, withMainBase, withoutMainBase } from '../../src/companion/filters';
 import { go, resetFilters, showMap, useCompanion } from '../../src/companion/store';
@@ -75,6 +75,37 @@ describe('a list of another base alone does not hide the main base for good', ()
     expect(communityLine({ tags: ['unconfirmed', '#gas', 'retail'], description: '' }, 'ru')).toBe('Заправка, Магазины · не подтверждено');
     // Two tags for one kind give one word.
     expect(communityKinds(['supermarket', '#supermarket'], 'ru')).toEqual(['Супермаркет']);
+  });
+
+  it('narrows the community places to a kind: shops, transport, places one can enter', () => {
+    const all = communityFromSnapshot(JSON.parse(readFileSync('public/data/leonida/gtadb-landmarks.v1.json', 'utf8')));
+    const context = { found: new Set<string>(), favorites: new Set<string>(), notes: new Set<string>() };
+    const own = { ...all[0]!, id: 'own-1', layerId: 'personal' };
+    const pick = (communitySets: string[]) => applyFilters([...all, own], { ...DEFAULT_COMPANION_FILTERS, datasets: ['leonida', 'gtadb', 'personal'], communitySets }, context);
+
+    // Every selection holds something, and nothing in it comes from another base.
+    for (const set of COMMUNITY_SETS) {
+      const list = pick([set.id]);
+      expect(list.length, set.id).toBeGreaterThan(0);
+      expect(list.every((place) => place.layerId !== 'personal' && inCommunitySet(place, set.id)), set.id).toBe(true);
+    }
+    const transport = pick(['transport']);
+    expect(transport.some((place) => place.tags.includes('#bus'))).toBe(true);
+    expect(transport.some((place) => place.tags.includes('#airport'))).toBe(true);
+    // Two selections add up; a place in both is listed once.
+    const both = pick(['transport', 'cars']);
+    expect(both.length).toBeGreaterThan(transport.length);
+    expect(new Set(both.map((place) => place.id)).size).toBe(both.length);
+    // A place one can enter is found even when GTADB does not know its name.
+    expect(pick(['enter']).length).toBe(all.filter((place) => place.tags.includes('enterable')).length);
+
+    // It is a filter like any other: counted, and gone after a reset; stored ids that mean nothing are dropped.
+    expect(activeFilterCount({ ...DEFAULT_COMPANION_FILTERS, communitySets: ['shops', 'food'] })).toBe(2);
+    expect(knownCommunitySets(['shops', 'nope', 7, 'shops', 'real'])).toEqual(['shops', 'real']);
+    useCompanion.setState({ filters: { ...DEFAULT_COMPANION_FILTERS, datasets: ['leonida', 'gtadb', 'personal'], communitySets: ['shops'] } });
+    resetFilters();
+    expect(useCompanion.getState().filters.communitySets).toEqual([]);
+    expect(useCompanion.getState().filters.datasets).toContain('gtadb');
   });
 
   it('hides the community records that hold nothing but a position, until asked', () => {

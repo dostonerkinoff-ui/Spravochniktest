@@ -4,6 +4,7 @@ import { atlasRepository, type SavedRouteRecord } from '../db/repository';
 import { useLangStore, type Lang } from './i18n';
 import { GROUPS, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
+import { knownCommunitySets } from './data/community-kinds';
 import { DEFAULT_COMPANION_FILTERS, withMainBase, withoutMainBase, type CompanionFilters } from './filters';
 
 export type Section = 'home' | 'missions' | 'map' | 'db' | 'tools' | 'me';
@@ -241,6 +242,7 @@ export function sanitizeFilters(input: unknown): CompanionFilters {
     withDescription: item.withDescription === true,
     trackableOnly: item.trackableOnly === true,
     bareCommunity: item.bareCommunity === true,
+    communitySets: Array.isArray(item.communitySets) ? knownCommunitySets(item.communitySets) : [],
   };
 }
 

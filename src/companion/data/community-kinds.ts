@@ -114,6 +114,37 @@ export function communityLine(place: Pick<Place, 'tags' | 'description'>, lang: 
   return [...new Set(parts.filter(Boolean))].join(' · ');
 }
 
+/**
+ * Ready-made selections of community places by what the place is, for the chips above the list
+ * and in the filters. A place may sit in several of them; "real" is every building GTADB compares
+ * with a real one. The tags are GTADB's own; the grouping and its names are ours.
+ */
+export const COMMUNITY_SETS: readonly { id: string; ru: string; en: string; tags: readonly string[] }[] = [
+  { id: 'enter', ru: 'Можно войти', en: 'Can be entered', tags: ['enterable'] },
+  { id: 'shops', ru: 'Магазины', en: 'Shops', tags: ['#clothes', '#clothing', 'clothes', '#shoes', '#supermarket', 'supermarket', '#convenience', '#electronics', '#jewels', '#diamonds', '#jewelry', '#guns', '#pharmacy', '#liquor', '#vendor', '#fence', 'fence'] },
+  { id: 'food', ru: 'Еда и бары', en: 'Food and bars', tags: ['#food', '#fastfood', 'fastfood', 'restaurant', '#drinks', '#bar', '#nightclub', '#stripclub'] },
+  { id: 'transport', ru: 'Транспорт', en: 'Transport', tags: ['#bus', '#train', '#metro', '#metromover', '#airport', '#airbase', '#marina'] },
+  { id: 'cars', ru: 'Для машины', en: 'For the car', tags: ['#gas', '#carwash', '#garage', '#modshop', "#pay'n'spray", '#racetrack'] },
+  { id: 'services', ru: 'Услуги и службы', en: 'Services', tags: ['#hair', '#tattoos', '#bank', '#police', '#jail', '#hospital', '#safehouse', '#gym'] },
+  { id: 'hotels', ru: 'Отели', en: 'Hotels', tags: ['hotel'] },
+  { id: 'sights', ru: 'Интересные места', en: 'Sights', tags: ['#landmark', 'landmark', '#curiosity', '#curiosities', '#sculpture', '#ferriswheel', '#blimp', 'point-of-interest'] },
+  { id: 'real', ru: 'Есть прототип', en: 'Has a real counterpart', tags: [] },
+];
+
+const SET_BY_ID = new Map(COMMUNITY_SETS.map((set) => [set.id, set]));
+
+/** Whether a community place belongs to one of the ready-made selections. */
+export function inCommunitySet(place: Pick<Place, 'tags' | 'description'>, id: string): boolean {
+  if (id === 'real') return PROTOTYPE.test(place.description);
+  const set = SET_BY_ID.get(id);
+  return set ? place.tags.some((tag) => set.tags.includes(tag)) : false;
+}
+
+/** The ids that name a selection, in the order given; anything else is dropped. */
+export function knownCommunitySets(ids: readonly unknown[]): string[] {
+  return [...new Set(ids.filter((id): id is string => typeof id === 'string' && SET_BY_ID.has(id)))];
+}
+
 const UNNAMED = /^\?\s*(,|$)/;
 const bare = new WeakMap<object, boolean>();
 

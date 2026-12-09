@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONFIDENCE, GUIDE_COUNTS, buildGuideDocs, isGuideKey } from '../../src/companion/guide';
 import { CHEATS, cheatKey } from '../../src/companion/guide/cheats';
-import { GLITCHES, GLITCH_BY_ID, PATCH, PATCH_EFFECT } from '../../src/companion/guide/glitches';
+import { GLITCHES, GLITCH_BY_ID, PATCH, PATCH_EFFECT, PATCH_LATEST, PATCH_LATEST_EFFECT } from '../../src/companion/guide/glitches';
 import { CROSSCHECK, UNREAD } from '../../src/companion/guide/crosscheck';
 import { ADDENDA, CHAPTERS, ENDINGS, MISSIONS, MISSION_BY_ID, detailOf, missionKey } from '../../src/companion/guide/missions';
 import { SIDE_LINES } from '../../src/companion/guide/side';
@@ -18,8 +18,8 @@ const unique = <T>(items: T[]) => new Set(items).size === items.length;
 describe('guide sources', () => {
   it('marks only Rockstar pages as official', () => {
     const official = GUIDE_SOURCES.filter((source) => source.official);
-    expect(official.map((source) => source.id)).toEqual(['rs']);
-    expect(official[0]!.url).toContain('support.rockstargames.com');
+    expect(official.map((source) => source.id)).toEqual(['rs', 'rs-930']);
+    for (const source of official) expect(source.url, source.id).toContain('support.rockstargames.com');
   });
 
   it('has unique ids and https links', () => {
@@ -300,22 +300,28 @@ describe('bugs and glitches', () => {
 
   it('calls official only what was read on Rockstar\'s page, and fixed only what Rockstar\'s notes list', () => {
     const official = GLITCHES.filter((item) => item.conf === 'official');
-    expect(official).toHaveLength(7);
+    expect(official).toHaveLength(15);
     for (const item of official) {
-      expect(item.src).toContain('rs');
       expect(item.state).toBe('fixed');
-      expect(item.version).toBe('01.002.002');
+      // The notes of 8 December were read on Rockstar's page for build 930.087.001; the seven older rows on the launch notes.
+      const latest = item.id.startsWith('p4-');
+      expect(item.src, item.id).toContain(latest ? 'rs-930' : 'rs');
+      expect(item.version, item.id).toBe(latest ? '01.003.001' : '01.002.002');
     }
+    expect(official.filter((item) => item.id.startsWith('p4-'))).toHaveLength(8);
     // The notes for 01.003.000 were read as outlets reproduce them, not on Rockstar's page:
     // those rows cite at least two such outlets and are not labelled official.
     const notes = ['gr-103', 'ig-103', 'meow-103'];
     const fixed = GLITCHES.filter((item) => item.state === 'fixed' && item.conf !== 'official');
     expect(fixed.filter((item) => item.id.startsWith('p3-'))).toHaveLength(16);
-    expect(fixed.filter((item) => !item.id.startsWith('p3-')).map((item) => item.id).sort()).toEqual(['first-person', 'traffic-vanish', 'xbox-60']);
+    expect(fixed.filter((item) => !item.id.startsWith('p3-')).map((item) => item.id).sort()).toEqual(['first-person', 'phone-clip', 'traffic-vanish', 'xbox-60']);
+    // The notes of 8 December were read the same way, from two outlets that agree.
+    const latestNotes = ['gr-1031', 'pd-1031'];
     for (const item of fixed) {
       expect(item.conf, item.id).toBe('multi');
-      expect(item.version, item.id).toBe('01.003.000');
-      expect(item.src.filter((id) => notes.includes(id)).length, item.id).toBeGreaterThanOrEqual(2);
+      const latest = item.version === '01.003.001';
+      expect(['01.003.000', '01.003.001'], item.id).toContain(item.version);
+      expect(item.src.filter((id) => (latest ? latestNotes : notes).includes(id)).length, item.id).toBeGreaterThanOrEqual(2);
     }
     for (const item of GLITCHES) {
       if (item.src.includes('rs') && item.conf !== 'official') expect(item.src.length, item.id).toBeGreaterThan(1);
@@ -324,11 +330,12 @@ describe('bugs and glitches', () => {
 
   it('marks as possibly fixed only what the notes do not name, and says so', () => {
     const likely = GLITCHES.filter((item) => item.state === 'likely');
-    expect(likely.map((item) => item.id).sort()).toEqual([...PATCH_EFFECT.likely].sort());
+    expect(likely.map((item) => item.id).sort()).toEqual([...PATCH_EFFECT.likely, ...PATCH_LATEST_EFFECT.likely].sort());
     for (const item of likely) {
-      expect(item.version, item.id).toBe('01.003.000');
+      const latest = PATCH_LATEST_EFFECT.likely.includes(item.id);
+      expect(item.version, item.id).toBe(latest ? '01.003.001' : '01.003.000');
       expect(item.note, item.id).toMatch(/список Rockstar не называет|никто не сообщал/);
-      expect(item.src, item.id).toContain('gr-103');
+      expect(item.src, item.id).toContain(latest ? 'gr-1031' : 'gr-103');
     }
     // A fix for a different mission is not passed off as a fix for this one.
     expect(GLITCH_BY_ID.get('jason-grey')!.note).toContain('после другой миссии, Missing Tourists');
@@ -338,6 +345,11 @@ describe('bugs and glitches', () => {
     for (const id of PATCH_EFFECT.still) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('works');
     expect(PATCH.version).toBe('01.003.000');
     expect(PATCH.fixes).toBe(117);
+    // The update of 8 December: what its notes fix is "fixed"; what only the press reports is "closed".
+    expect(PATCH_LATEST.version).toBe('01.003.001');
+    for (const id of PATCH_LATEST_EFFECT.fixed) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('fixed');
+    for (const id of PATCH_LATEST_EFFECT.closed) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('closed');
+    expect(GLITCH_BY_ID.get('stash-bag')!.note).toContain('не «исправлено Rockstar»');
     // The stash bag glitch is not in the notes: only an unrelated fix is, and the row says so.
     expect(GLITCH_BY_ID.get('stash-bag')!.note).toContain('этого способа нет');
     expect(GLITCH_BY_ID.get('p3-dye')!.note).toContain('Это не глитч с ростом цены сумки');
@@ -350,9 +362,11 @@ describe('bugs and glitches', () => {
     const bag = GLITCH_BY_ID.get('stash-bag')!;
     const copy = GLITCH_BY_ID.get('car-dupe-garage')!;
     const van = GLITCH_BY_ID.get('car-dupe-burrito')!;
+    expect(bag.version).toBe('01.003.001');
+    expect(copy.version).toBe('01.003.000');
+    expect(copy.note).toContain('издания пока не сообщали');
     for (const item of [bag, copy]) {
       expect(item.conf, item.id).toBe('multi');
-      expect(item.version, item.id).toBe('01.003.000');
       expect(item.note, item.id).toContain('Сами мы способ не проверяли');
       expect(item.note, item.id).toMatch(/[Сс]охранитесь в отдельный слот/);
       expect(item.how!.length, item.id).toBeGreaterThan(4);

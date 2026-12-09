@@ -12,6 +12,7 @@ import { Icon } from './Icon';
 import { ReferenceIndex, ReferencePage } from './guide/Reference';
 import { Bar, Empty, Glyph, PageHead, PlaceRow, Segmented } from './primitives';
 import { HelpButton } from './Help';
+import { CommunityChips } from './CommunityChips';
 
 const PAGE = 60;
 
@@ -93,6 +94,12 @@ function PlaceList() {
           {L('Маршрут по ненайденным', 'Route through unfound')}
         </button>
       </div>
+
+      {filters.datasets.includes('gtadb') ? (
+        <div style={{ marginBottom: 10 }}>
+          <CommunityChips />
+        </div>
+      ) : null}
 
       {filters.datasets.includes('gtadb') && bareCount ? (
         <p className="lz-sub" style={{ marginBottom: 8 }}>
