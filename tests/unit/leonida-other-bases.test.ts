@@ -92,8 +92,8 @@ describe('a list of another base alone does not hide the main base for good', ()
     const shown = applyFilters(all, communityOnly, context);
     const everything = applyFilters(all, { ...communityOnly, bareCommunity: true }, context);
     expect(everything).toHaveLength(all.length);
-    expect(all).toHaveLength(5072);
-    expect(everything.length - shown.length).toBe(1760);
+    expect(all).toHaveLength(6055);
+    expect(everything.length - shown.length).toBe(2005);
     expect(shown.some(isBareCommunityPlace)).toBe(false);
     // The switch is a way of looking, not a filter: it does not light the "filters on" mark, and a reset keeps it.
     expect(activeFilterCount({ ...DEFAULT_COMPANION_FILTERS, bareCommunity: true })).toBe(0);

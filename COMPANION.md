@@ -422,6 +422,13 @@ not the live site; the header of the script has the sparse-checkout commands):
 Tiles and data are CC BY 4.0 (attribution: gtadb.org and all contributors). The map artwork on
 the tiles is Rockstar Games': see the next section.
 
+Refreshing the community layer alone, without touching the tiles:
+`node scripts/sync-leonida-gtadb.mjs path/to/gtadb.org --landmarks-only` (the checkout then needs
+only `/LICENSE-DATA` and `/map/data/6/`). Last refreshed on 9 December 2026 from revision
+`12a297d`: 6,049 records, 5,951 of them with a position (the snapshot of 29 November had 5,066).
+GTADB holds buildings and places with their real-world counterparts; it has no collectibles,
+safes or ATMs, so it does not stand in for a point base.
+
 ## Data without a licence in the published build
 
 The published build includes material that is not fully covered by the project's licences:
