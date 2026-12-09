@@ -129,10 +129,12 @@ export function Home() {
       {stats.total === 0 ? (
         <div style={{ marginTop: 14 }}>
           <Note info icon="map-2">
-            <p>{L('Карта пока пустая: база объектов не загружена. Миссии и справочник работают и без неё.', 'The map is empty for now: the point base is not loaded. Missions and the reference work without it.')}</p>
-            <button className="lz-link" style={{ minHeight: 32 }} onClick={() => go('me', { page: 'base' })}>
-              {L('Загрузить базу из файла', 'Load the base from a file')}
-            </button>
+            <p>
+              {L(
+                'Своя база мест для карты ещё собирается. Пока на карте только места сообщества GTADB; миссии и справочник работают как обычно.',
+                'The companion’s own base of places is still being collected. For now the map shows GTADB community places only; missions and the reference work as usual.',
+              )}
+            </p>
           </Note>
         </div>
       ) : null}

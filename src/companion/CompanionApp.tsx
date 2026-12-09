@@ -24,7 +24,6 @@ import { useL, useLangStore } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
 import { withMainBase } from './filters';
 import { IS_PREVIEW, openPlace } from './ui/actions';
-import { BaseManager } from './ui/BaseManager';
 import { Database } from './ui/Database';
 import { FilterSheet } from './ui/FilterSheet';
 import { Home } from './ui/Home';
@@ -65,7 +64,10 @@ const TABS: { id: Section; icon: IconName; ru: string; en: string }[] = [
 ];
 
 let catalogue: Promise<{ places: Place[]; missingBase: boolean }> | undefined;
-/** The point base is required; the Atlas community catalogue is optional. */
+/**
+ * Loads every registered source. The app has no point base of its own at the moment, so a
+ * missing base is a normal state: the map then shows the community catalogue only.
+ */
 function loadEverything() {
   catalogue ??= Promise.allSettled(
     [...atlasRegistry.sources.entries()].map(async ([id, source]) => ({ id, places: await source.load() })),
@@ -86,23 +88,6 @@ function loadEverything() {
     return { places, missingBase };
   });
   return catalogue;
-}
-
-/** Remembers that the owner chose to use the guide without a point base, so the prompt does not return on every launch. */
-const SKIP_BASE_KEY = 'leonida:skip-base';
-function baseSkipped(): boolean {
-  try {
-    return localStorage.getItem(SKIP_BASE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-function skipBase(): void {
-  try {
-    localStorage.setItem(SKIP_BASE_KEY, '1');
-  } catch {
-    /* Without storage the prompt simply comes back next time. */
-  }
 }
 
 function sectionFromHash(): Section | null {
@@ -136,7 +121,6 @@ export default function CompanionApp() {
   const helpTopic = useCompanion((state) => state.helpTopic);
   const searchOpen = useCompanion((state) => state.searchOpen);
   const toastState = useCompanion((state) => state.toast);
-  const needsBase = useCompanion((state) => state.needsBase);
   const selectedId = useMapStore((state) => state.selectedId);
   const draftPosition = useMapStore((state) => state.draftPosition);
   const editorOpen = useUiStore((state) => state.editorOpen);
@@ -185,7 +169,6 @@ export default function CompanionApp() {
     void restorePoster();
     void loadEverything()
       .then((result) => {
-        useCompanion.setState({ needsBase: result.missingBase && !baseSkipped() });
         useDomainStore.getState().setPlaces(result.places);
       })
       .catch(() => useDomainStore.getState().fail('load'));
@@ -290,30 +273,7 @@ export default function CompanionApp() {
     <CompanionDataProvider value={data}>
       <div className="lz" data-section={section} data-sheet={hasSheet}>
         <div className="lz-stage">
-          {status === 'ready' && needsBase ? (
-            <main className="lz-page">
-              <div className="lz-col" style={{ display: 'grid', gap: 16, paddingTop: 24 }}>
-                <Wordmark />
-                <h1 style={{ font: '500 27px/1.2 var(--display)' }}>{L('Загрузите базу объектов', 'Load the point base')}</h1>
-                <p className="lz-sub">
-                  {L(
-                    'База объектов в приложение не встроена: её файл хранится только у вас. Выберите ваш файл с координатами, и карта, поиск и инструменты заработают сразу. База сохранится на этом устройстве.',
-                    'The point base is not built into the app: its file stays with you. Choose your coordinates file and the map, search and tools start working at once. The base is kept on this device.',
-                  )}
-                </p>
-                <BaseManager first />
-                <button
-                  className="lz-btn is-quiet"
-                  onClick={() => {
-                    skipBase();
-                    go('missions', { needsBase: false });
-                  }}
-                >
-                  {L('Пока без карты: открыть миссии и справочник', 'Skip the map for now: open missions and the reference')}
-                </button>
-              </div>
-            </main>
-          ) : status === 'ready' ? (
+          {status === 'ready' ? (
             <>
               <div className="lz-mapwrap" hidden={section !== 'map'} aria-hidden={section !== 'map'}>
                 {stateRead || waitedForState ? <MapScreen /> : null}
@@ -333,8 +293,8 @@ export default function CompanionApp() {
               <Icon name={offline ? 'wifi-off' : 'alert-triangle'} size={38} />
               <p>
                 {L(
-                  'Не удалось загрузить базу объектов. Проверьте соединение и попробуйте ещё раз — ваши отметки и заметки не затронуты.',
-                  'The point base could not be loaded. Check the connection and try again: your marks and notes are untouched.',
+                  'Не удалось загрузить данные карты. Проверьте соединение и попробуйте ещё раз — ваши отметки и заметки не затронуты.',
+                  'The map data could not be loaded. Check the connection and try again: your marks and notes are untouched.',
                 )}
               </p>
               <button className="lz-btn is-primary" onClick={() => location.reload()}>
@@ -345,12 +305,12 @@ export default function CompanionApp() {
           ) : (
             <div className="lz-loading" role="status">
               <Wordmark />
-              <p>{L('Загружаю карту и базу объектов…', 'Loading the map and the point base…')}</p>
+              <p>{L('Загружаю карту…', 'Loading the map…')}</p>
             </div>
           )}
         </div>
 
-        <nav className="lz-tabs" aria-label={L('Разделы', 'Sections')} hidden={needsBase}>
+        <nav className="lz-tabs" aria-label={L('Разделы', 'Sections')}>
           {TABS.map((tab) => (
             <button
               key={tab.id}
@@ -371,7 +331,7 @@ export default function CompanionApp() {
           ))}
         </nav>
 
-        {status === 'ready' && !needsBase ? <PointSheet /> : null}
+        {status === 'ready' ? <PointSheet /> : null}
         {sheet === 'filters' ? (
           <FilterSheet
             onClose={() => useCompanion.setState({ sheet: null })}

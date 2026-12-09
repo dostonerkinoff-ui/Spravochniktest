@@ -220,8 +220,8 @@ export function EventGuideBlock({ guide, level }: { guide: EventGuide; level: nu
       {guide.base ? (
         <p className="lz-meta" style={{ marginTop: 8 }}>
           {L(
-            'Часть сведений взята из описаний игроков в общедоступной базе: они никем не проверены.',
-            'Part of this comes from player descriptions in the public point base; nobody has verified them.',
+            'Часть сведений взята из описаний игроков в базе справочника: они никем не проверены.',
+            'Part of this comes from player descriptions in the companion point base; nobody has verified them.',
           )}
         </p>
       ) : null}

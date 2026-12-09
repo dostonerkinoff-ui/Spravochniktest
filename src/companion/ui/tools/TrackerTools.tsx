@@ -33,10 +33,15 @@ export function ProgressTool() {
         </div>
         <Bar value={found} total={total} color="#ff6fae" />
         <p className="lz-meta" style={{ marginTop: 10 }}>
-          {L(
-            'Это счётчик по базе объектов, а не игровой процент: миссии и достижения добавятся, когда появятся проверенные данные.',
-            'This counts the point base, not the in-game percentage: missions and achievements join once verified data exists.',
-          )}
+          {stats.total === 0
+            ? L(
+                'Своей базы мест у справочника пока нет, поэтому считать нечего. Счётчик заработает, когда она появится; отметки миссий и трофеев ведутся в своих разделах.',
+                'The companion has no base of places of its own yet, so there is nothing to count. The counter starts working once it has one; missions and trophies are ticked off in their own sections.',
+              )
+            : L(
+                'Это счётчик по базе объектов, а не игровой процент: миссии и достижения добавятся, когда появятся проверенные данные.',
+                'This counts the point base, not the in-game percentage: missions and achievements join once verified data exists.',
+              )}
         </p>
       </div>
       <div className="lz-panel" style={{ padding: '0 14px', marginTop: 12 }}>

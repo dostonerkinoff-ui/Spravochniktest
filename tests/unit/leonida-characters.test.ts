@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildGuideDocs } from '../../src/companion/guide';
 import { APPEARS_UNMATCHED, CHARACTERS, CHARACTER_GROUPS, findCharacters, mentions, missionNameKey } from '../../src/companion/guide/characters';
@@ -10,8 +9,13 @@ import { whereabouts } from '../../src/companion/guide/whereabouts';
 
 const byName = (name: string) => CHARACTERS.find((item) => item.name === name)!;
 
-const base = JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')) as { points: [string, string, number, number, number, string | null][] };
-const places = base.points.map((point) => ({ id: point[0], title: point[1], description: point[5] }));
+// Invented map points: a place that names a character, and cards that carry namesakes.
+const places = [
+  { id: 'landmark-900', title: 'Sample Dive Shop', description: 'Kenton keeps his boat at this made-up dock.' },
+  { id: 'card-900', title: 'Sample card: Kyle Lewicki', description: '' },
+  { id: 'card-901', title: 'Sample card: Noah Marcus', description: '' },
+  { id: 'card-902', title: 'Delights card: Nicole', description: '' },
+];
 const placeById = new Map(places.map((place) => [place.id, place]));
 const where = (name: string) => whereabouts(byName(name), places, placeById);
 
@@ -108,13 +112,11 @@ describe('characters', () => {
     const kenton = where('Kenton Rees');
     expect(kenton.missions.map((mission) => mission.name)).toContain('Island Dreams');
     expect(kenton.sides.map((line) => line.id)).toEqual(['kenton']);
-    expect(kenton.places.length).toBeGreaterThan(20);
+    expect(kenton.places.map((place) => place.id)).toEqual(['landmark-900']);
 
-    const shirley = where('Shirley Baker');
-    expect(shirley.events.map((entry) => entry.guide.id)).toContain('shirley');
-    // A point that already opens through its encounter is not listed twice.
-    const viaEvents = new Set(shirley.events.flatMap((entry) => entry.guide.points));
-    expect(shirley.places.some((place) => viaEvents.has(place.id))).toBe(false);
+    // An encounter guide is listed only when it is attached to a point of the base: none is yet.
+    expect(byName('Dr. Merle').event).toBe('final-flush');
+    expect(where('Dr. Merle').events).toEqual([]);
 
     // Credit-only roles get their missions from the mission list too.
     expect(where('Senator Camila Fuentes').missions.map((mission) => mission.name)).toContain('VCIA Takedown');
@@ -133,7 +135,5 @@ describe('characters', () => {
     expect(where('Kyle McKittrick').places.some((place) => place.title.includes('Lewicki'))).toBe(false);
     expect(where('Dodo Noah').places.some((place) => place.title.includes('Noah Marcus'))).toBe(false);
     expect(where('Nicole Park').places).toEqual([]);
-    expect(where('Brian Heder').places.some((place) => place.title.includes('Fridge'))).toBe(false);
-    expect(where('Lori Heder').places.some((place) => place.title.includes('Lori Scott'))).toBe(false);
   });
 });

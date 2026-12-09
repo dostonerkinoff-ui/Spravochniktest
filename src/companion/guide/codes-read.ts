@@ -1,7 +1,7 @@
 /**
- * Reads door, safe and computer codes out of the wording of the point base.
+ * Reads door, safe and computer codes out of the wording of a point base.
  *
- * The base states codes inside free text ("Code: 6823", "A member reports the code 1122",
+ * A base may state codes inside free text ("Code: 1234", "A member reports the code 5678",
  * "The code is one of: ..."). Nothing here is guessed: a value is taken only from a sentence
  * that talks about a code, a PIN, a password or a member's report, and money amounts, years in
  * unrelated sentences and room numbers are left alone.
@@ -34,9 +34,9 @@ const PASSWORD = /password[^.;]*?(?::\s*|\bis\s+)["“]?([A-Z][A-Za-z0-9]{3,})["
 const REPORT = /\b(?:members?|reports?|reported|another|had)\b/i;
 const REPORT_AFTER = /^\s*(?:for one member|for another)/i;
 const JOINER = /^[\s,]*(?:and|or)?[\s,]*$/i;
-/** "door code 7700", "garage opens with the code 360782", "Keypad code 1999", "the PIN 8554013". */
+/** "door code 1234", "garage opens with the code 123456", "Keypad code 1234", "the PIN 1234567". */
 const DOOR = /\b(?:door|garage|hatch|shutter|gate|keypad|barn|shed|bunker)\b[^.]{0,25}\b(?:code|keycode)\b[^.\d]{0,6}$|\bpin\b[^.\d]{0,6}$/i;
-/** "Safe code: 7869", "a safe in the garage (code 02605)". */
+/** "Safe code: 1234", "a safe in the garage (code 01234)". */
 const SAFE = /\bsafe code\b[^.\d]{0,24}$|\bsafe\b[^.]{0,30}\(code\b[^.\d]{0,3}$/i;
 const VARIES =
   /changes every game|new code every game|code changes|codes? (?:can|may) (?:differ|change)|may differ|differ between players|\(it varies|a variation of/i;

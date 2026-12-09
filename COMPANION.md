@@ -17,10 +17,10 @@ removed from this fork, because the permission covers the author's own code only
 
 ## What is added
 
-- A publicly available point base: 6,512 places in 115 categories, imported without changing ids,
-  names, raw X/Y or descriptions (`data/sources/public-base/` → `public/data/leonida/points.v1.json`).
-- Russian descriptions for all of them: a machine translation shown above the untouched original
-  and marked as translated (see "Russian descriptions" below).
+- No point base at the moment. The base the project started with was removed on 9 December 2026
+  at its rights holder's request (see "The point base was removed" below). Everything that reads
+  a base is still in place and waits for the owner's own one: one map layer per category,
+  search, filters, the tracker, the tools. Until then the map shows the GTADB community places.
 - A Russian/English phone interface with six sections: Home, Missions, Map, Database, Tools, My game.
 - Category icons (Tabler Icons, MIT) on the map and in lists; one map layer per category.
 - Global search: Russian and English, typos, transliteration, wrong keyboard layout, coordinates,
@@ -63,20 +63,26 @@ pnpm icons:build         # regenerate icon table and app icons
 pnpm build:preview       # sandbox-friendly build without service worker
 ```
 
-## Updating the point base
+## Adding the owner's own point base
+
+The app is built to carry a base of places, and has none right now. Only places the owner found
+himself, or has permission to use, may go into it.
 
 From the app, without rebuilding: My game → Point base → Update from a file. The file is checked,
-a summary of what changes is shown, and nothing is replaced until confirmed.
+a summary of what changes is shown, and nothing is replaced until confirmed. A base loaded this
+way stays on that device only.
 
-In the repository (changes the bundled base for everyone):
+In the repository (the bundled base for everyone):
 
-1. Replace `data/sources/public-base/gta6_leonida_all_coordinates.json` (same record shape:
-   `id`, `name`, `category`, `x`, `y`, `description`).
-2. Run `pnpm data:import`. The import stops if a record is invalid or if an id that was published
-   before has disappeared (`--allow-removal` overrides that on purpose).
+1. Put the list at `data/sources/own-base/points.json`: an array of records with `id`, `name`,
+   `category`, `x`, `y` and an optional `description`.
+2. Run `pnpm data:import`. It writes `public/data/leonida/points.v1.json` and stops if a record is
+   invalid or if an id that was published before has disappeared (`--allow-removal` overrides
+   that on purpose). Without the source file it does nothing.
 3. New categories work at once with a neutral icon in the "Other" group. To give one a name, icon
    and group, add a row to `src/companion/data/categories.ts`.
-4. Run `pnpm test:unit`; the suite compares the published base with the source record by record.
+4. Run `pnpm test:unit`. The suites for map points run on invented records
+   (`tests/fixtures/sample-base.ts`); add checks for the real base next to them.
 
 ## Publishing
 
@@ -106,43 +112,14 @@ variants, vehicles, and bugs and glitches.
   `guide/glitches.ts`), move fixed entries to `official-fix` only when Rockstar's notes say so,
   and set `GUIDE_CHECKED` to the date the sources were re-read.
 
-## Russian descriptions
+## Russian descriptions and names of base points
 
-The 3,370 distinct English descriptions and all 6,068 distinct names of the point base have a Russian rendering (4,182 names by hand, the rest by fixed rules: see the next section).
-
-- `data/sources/translations/leonida-descriptions.ru.json` holds the English → Russian pairs.
-  They are a machine translation made by Claude; nobody has reviewed the meaning by hand.
-- `pnpm data:descriptions` checks the pairs against the base (every description covered, every
-  run of digits identical, so safe codes and sums cannot drift) and writes
-  `public/data/leonida/descriptions.ru.v1.json`, which the app loads when Russian is chosen.
-- `data/sources/translations/leonida-names.ru.json` holds the same for the 4,182 distinct point
-  names. Only the generic part of a name is translated ("Safe: Balsero" → «Сейф: Balsero»);
-  the stored title stays English, the Russian form is applied where a name is drawn, and the
-  original is printed under it on the card.
-- Names of places, brands, vehicles, weapons, cards, characters and missions stay as written in
-  the source, so they match the game.
-- In the app the Russian text is always followed by a "translated from English" mark and the
-  original. A description without a translation is shown as supplied.
-- Translations are looked up by the English text, not by record id: an edited description, or
-  a base loaded from a file, falls back to the original instead of showing a stale text.
-
-## Russian names for every object (30 November 2026)
-
-Every one of the 6,068 distinct point names now has a Russian line.
-
-- The hand-made list (4,182 pairs) is unchanged.
-- `scripts/build-leonida-auto-names.mjs` writes `leonida-names.auto.ru.json` for the 1,886
-  proper names that list leaves alone. It works by fixed rules, never by guessing: a known
-  ending is translated and moved to the front ("Ambrosia Police Department" → «Полицейский
-  участок Амброзия»), otherwise the kind of object is put in front («Журнал: Dazzle»), and a
-  district after a dash is written in Russian («Магазин: 247, Бейсайд»). Brands, car models,
-  weapon names and streets stay in Latin letters, as the game shows them.
-- `pnpm data:descriptions` runs both scripts and stops if any name is left without a Russian
-  line. Hand-made pairs win over rule-made ones.
-- Lists and cards show the Russian line on top and the original under it, a little smaller.
-- Russian spellings of regions, towns and districts live in `src/companion/geo/names-ru.json`
-  and are shared by the map labels and the naming script. Six of them are the spellings the
-  Russian-language press uses for the announced regions; the rest are transliterations.
+The app can show a Russian rendering of a point's name and description above the untouched
+original, marked as translated (`src/companion/data/descriptions.ts` reads
+`public/data/leonida/descriptions.ru.v1.json` when Russian is chosen). The translation that was
+made from the removed base was removed with it, so no such file is shipped now.
+`scripts/build-leonida-auto-names.mjs` and `scripts/build-leonida-descriptions.mjs` are kept for
+the owner's own base and do nothing while there is no base and no list of pairs.
 
 ## What objects of a category are for
 
@@ -210,9 +187,6 @@ Numbers for full completion come from PowerPyx's checklist.
   Rockstar Games' work. There is no licence for it. The layer says so where it is chosen, in
   `ATTRIBUTION.md`, in `metadata.json` (`confidence: 'TRACED_FROM_GAME_MAP'`) and in the
   sources list. See `PERMISSIONS.md` for what this means for an App Store build.
-- Measured: of the 6,512 points of the base, none falls on water here where the game map has
-  land (the first version had about 120); 345 fall on water on both maps (boats, reefs,
-  wrecks, piers).
 - The first redrawing (2 December, early) read the level-5 tiles the app ships: 2,902 tiles,
   19 MB, ragged ramp edges and rounded buildings up close. The owner asked for the sharper
   one. `--game public/assets/gtadb-map/day/5` still builds it without any download.
@@ -273,10 +247,8 @@ Numbers for full completion come from PowerPyx's checklist.
 - **A new state, `closed`** ("the press says it stopped working"): the Apollo Aggregates loot
   loop, by GTA BOOM's own test. `fixed` stays reserved for what Rockstar's notes list.
 - **Sources pruned.** Removed from the in-app list: nine sites that were only planned and never
-  used (GTABase as a general site, GTA Club, Leonida Guide, GTA Addict, Leonida Explorer, GTA
-  Wiki, IGN, r/GTA6, Rockstar's site), the poster file (not part of the app) and the separate
-  "reference only" entry for gta-vi.duckdns.org (where the base file came from is still said
-  in the base's own entry). Two guide sources nothing referred to were removed (`vgc-ch3`,
+  used (GTA Club, Leonida Guide, GTA Addict, Leonida Explorer, GTA Wiki, IGN, r/GTA6,
+  Rockstar's site) and the poster file (not part of the app). Two guide sources nothing referred to were removed (`vgc-ch3`,
   `atlas-eggs`). Every remaining source is used by something on screen.
 
 ## Comparison tool and guns on the map (30 November 2026)
@@ -454,25 +426,50 @@ the tiles is Rockstar Games': see the next section.
 
 The published build includes material that is not fully covered by the project's licences:
 
-- the point base (`data/sources/public-base/gta6_leonida_all_coordinates.json`, the generated
-  `public/data/leonida/points.v1.json` and the Russian descriptions derived from it): loaded from
-  a publicly available base whose contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; permission was requested from GTABase in November 2026, no answer yet);
 - the game map tiles (`public/assets/gtadb-map/day/`): GTADB publishes the tiles under CC BY 4.0,
   but the artwork they show is the in-game map, which is Rockstar Games'. Deleting the folder
   leaves the map on the sketch.
 
 They are not AGPL or CC BY material and are included without a redistribution licence. If a
-rights holder objects, delete the files and push: nothing else has to change. Without them the
-app asks for the point base on first launch (My game → Point base). `pnpm test:unit` then skips the suites that check the real 6,512 records
-(`vitest.config.ts`), and the browser tests switch to `tests/e2e/leonida-public.spec.ts`.
+rights holder objects, delete the files and push: nothing else has to change.
+
+## The point base was removed (9 December 2026)
+
+The base of 6,512 points the project started with had no licence. Its rights holder answered
+the request for permission on 9 December 2026: the data may not be reused in other sites or
+apps. The same day the following left the app and the current tree of the repository:
+
+- the base itself (`data/sources/public-base/`, `public/data/leonida/points.v1.json`,
+  `import-report.json`) and the Russian translation of its names and descriptions
+  (`data/sources/translations/`, `public/data/leonida/descriptions.ru.v1.json`);
+- 99 guides for random events and easter eggs: the 65 that rested on player notes of the base
+  alone, and 34 guides for random encounters in which notes of the base and one publication
+  were mixed and could not be told apart. Twenty guides written from publications stay
+  (fourteen of them without the sentences that came from the base), with no point ids;
+- the codes attached to points of the base (`FACTS` in `src/companion/guide/codes.ts`). The codes
+  the guides give for places that are not map points, the rules and the robbery steps stay;
+- the tests that checked the real records. The suites for map points now run on invented records
+  (`tests/fixtures/sample-base.ts`), and the browser suite covers the app without a base.
+
+What stays: the code that reads a base, the list of kinds of places with their Russian names and
+icons (`src/companion/data/categories.ts`: names of things in the game, no positions), and the
+texts written from published articles, with their sources.
+
+Without a base the app opens as usual. The map shows the GTADB community places, the home screen
+says the companion's own base is still being collected, the codes page lists only what the
+guides give, and the tracker says there is nothing to count. Earlier commits of this repository
+still contain the removed files.
+
+To restore later, from the publications already listed in the sources: codes of safes and doors
+by place, and guides for random encounters, each attached to a point of the owner's own base.
 
 ## Automation in this fork
 
 - `.github/workflows/pages.yml` builds and publishes the app. GitHub Pages must be switched on
   once in the repository settings (Settings → Pages → Source: GitHub Actions); until then the deploy job
   only prints a notice.
-- `.github/workflows/ci.yml` is upstream's quality gate. It runs the full companion suite when the
-  point base is in the repository and `tests/e2e/leonida-public.spec.ts` when it is not
+- `.github/workflows/ci.yml` is upstream's quality gate. It runs the companion suite
+  (`tests/e2e/leonida-companion.spec.ts`), which covers the app without a point base
   (`playwright.config.ts`).
 - Upstream's Dependabot configuration is removed: this is a personal fork, and weekly
   dependency pull requests would only add noise. Dependencies are updated by hand from upstream.

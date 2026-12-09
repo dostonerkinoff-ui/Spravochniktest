@@ -290,8 +290,8 @@ export function CodesPage() {
       {hasBase ? null : (
         <Note>
           {L(
-            'База точек не загружена, поэтому здесь только коды из гайдов. Загрузите базу в разделе «Моя игра», чтобы увидеть сейфы с карты.',
-            'The point base is not loaded, so only codes from the guides are listed. Load the base in My Game to see the safes from the map.',
+            'Своей базы мест у справочника пока нет, поэтому здесь только коды из гайдов.',
+            'The companion has no base of places of its own yet, so only codes from the guides are listed.',
           )}
         </Note>
       )}
@@ -313,8 +313,8 @@ export function CodesPage() {
 
       <Note info>
         {L(
-          `Списки сверены ${CODES_CHECKED}. Коды с пометкой «несколько источников» сходятся в нескольких гайдах. Остальное взято из базы точек и сообщений игроков: такие коды могут не совпасть с вашей игрой.`,
-          `Lists checked on ${CODES_CHECKED}. Codes marked "several sources" agree across guides. The rest comes from the point base and players' reports and may not match your game.`,
+          `Списки сверены ${CODES_CHECKED}. Коды с пометкой «несколько источников» сходятся в нескольких гайдах. Остальные приводит один источник: такие коды могут не совпасть с вашей игрой.`,
+          `Lists checked on ${CODES_CHECKED}. Codes marked "several sources" agree across guides. The rest come from a single source and may not match your game.`,
         )}
       </Note>
     </div>

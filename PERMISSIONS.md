@@ -99,8 +99,6 @@ is kept: `python3 scripts/build-own-map.py --geometry community`, or commit `a70
 The free website is distributed under the AGPL-3.0 and does not rely on this permission. An
 App Store build does, and condition 4 is not met while the build contains:
 
-- the base of 6,512 points and its Russian translation: no licence; permission was asked from
-  GTABase in November 2026 and no answer has come;
 - the in-game map tiles: the tiles are CC BY 4.0 from GTADB, but the map artwork is Rockstar
   Games', and the GTADB licence does not cover it. An App Store build has to leave them out;
 - the "Own" basemap as it stands since 2 December 2026 (see below): a redrawing whose every
@@ -110,5 +108,14 @@ App Store build does, and condition 4 is not met while the build contains:
 
 Until each of these is licensed or removed, no App Store build is to be made from this
 repository.
+
+### The point base (9 December 2026)
+
+The base of points an earlier version carried had no licence. Its rights holder was asked for
+permission in November 2026 and answered on 9 December 2026: the data may not be reused in
+other sites or apps, free or paid. The base, the Russian translation made from it, the notes
+retold from its descriptions and the codes attached to its points were removed from the app and
+from the repository's current tree the same day. The app has no point base now; the owner is
+collecting his own. Only places the owner found himself, or has permission to use, may be added.
 
 This file is a record, not legal advice.

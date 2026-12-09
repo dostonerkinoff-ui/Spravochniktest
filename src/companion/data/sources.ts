@@ -22,40 +22,6 @@ export interface SourceEntry {
 
 export const SOURCES: SourceEntry[] = [
   {
-    id: 'public-base',
-    name: 'База объектов: совпадает с картой GTABase',
-    url: 'https://www.gtabase.com/gta-6/map/',
-    kindRu: 'Координаты, названия и описания объектов',
-    kindEn: 'Coordinates, names and descriptions of places',
-    useRu: 'Все 6 512 объектов карты и базы, 115 категорий',
-    useEn: 'All 6,512 map and database places, 115 categories',
-    license: 'Не указана; разрешение запрошено, ответа пока нет',
-    termsRu:
-      'Файл получен из общедоступного каталога gta-vi.duckdns.org. По названиям категорий и числу объектов в них он совпадает с интерактивной картой сайта GTABase, а описания написаны её участниками, поэтому источником считается GTABase. Лицензии на повторное использование нет: владелец отправил GTABase письмо с просьбой о разрешении (ноябрь 2026 года), ответа пока нет; до ответа база используется только в этом бесплатном любительском проекте. Будет убрана по первой просьбе: приложение работает и с файлом, который владелец загружает сам.',
-    termsEn:
-      'The file was obtained from the publicly available catalogue at gta-vi.duckdns.org. Its category names and the number of places in each match the interactive map of GTABase, and the descriptions were written by its members, so GTABase is treated as the source. There is no licence for reuse: the owner has sent GTABase a request for permission (November 2026) and has no answer yet, and until an answer the base is used only in this free amateur project. It will be removed on the first request; the app also works with a file the owner loads.',
-    automated: 'file',
-    status: 'in-use',
-    checked: '2026-11-29',
-  },
-  {
-    id: 'ru-descriptions',
-    name: 'Русский перевод названий и описаний объектов',
-    url: null,
-    kindRu: 'Машинный перевод названий и описаний с английского',
-    kindEn: 'Machine translation of the names and descriptions from English',
-    useRu: '3 370 описаний и 4 182 названия: показываются при русском языке с пометкой «Переведено», оригинал стоит под переводом',
-    useEn: '3,370 descriptions and 4,182 names: shown when Russian is chosen, marked as translated, with the original underneath',
-    license: 'Как у исходного файла',
-    termsRu:
-      'Перевод сделан Claude по названиям и описаниям из общедоступной базы объектов; это производный текст с тем же статусом, что и у исходного файла, и он будет убран вместе с ним. Оригинал не изменён. В названиях переведены только общие слова («Сейф», «Банкомат», «Пасхалка»); имена мест, машин, оружия, карточек и персонажей оставлены как в игре. Цифры, коды и суммы сверены с оригиналом автоматически при сборке; смысл перевода человеком не проверялся.',
-    termsEn:
-      'Made by Claude from the names and descriptions in the public point base; a derived text with the same standing as that file, to be removed together with it. The original is unchanged. Only the generic words of a name are translated (Safe, ATM, Easter Egg); names of places, vehicles, weapons, cards and characters are kept as in the game. Numbers, codes and sums are checked against the original at build time; the meaning has not been reviewed by a person.',
-    automated: 'file',
-    status: 'in-use',
-    checked: '2026-11-29',
-  },
-  {
     id: 'leonida-atlas',
     name: 'Leonida Atlas by Emanuel De Almeida',
     url: 'https://github.com/lmdatech/gta6-leonida-atlas',
