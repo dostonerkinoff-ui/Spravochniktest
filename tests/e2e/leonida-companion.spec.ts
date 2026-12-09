@@ -393,13 +393,22 @@ test('first visit: no page of text opens by itself, the home screen offers three
   await expect(page.getByText('С чего начнём?')).toHaveCount(0);
 });
 
-test('the bugs page says what update 01.003.000 fixed, and advice stands before its mission', async ({ page }) => {
+test('the bugs page says what the last two updates fixed, and advice stands before its mission', async ({ page }) => {
   await open(page);
   await tab(page, 'База').click();
   await page.getByRole('button', { name: /Баги и глитчи/ }).click();
+  // The update of 8 December leads; what only the press reports is "reported closed", not "fixed".
+  await expect(page.getByText(/Последнее обновление: 01\.003\.001, 8 декабря 2026/)).toBeVisible();
+  await expect(page.getByText(/Rockstar перечислила 13 исправлений/)).toBeVisible();
   await expect(page.getByText(/Rockstar перечислила 117 исправлений\. Читов и глитча с сумкой среди них нет/)).toBeVisible();
   // One tap leaves only the rows the update touched; nothing is called fixed beyond Rockstar's list.
   const rows = page.locator('details.lz-item');
+  await page.getByRole('button', { name: /^Исправлено 1$/ }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.filter({ hasText: 'Провал под карту через телефон' })).toContainText('Исправлено');
+  await page.getByRole('button', { name: /^Пишут, что закрыт 1$/ }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.filter({ hasText: 'Сумка с добычей' })).toContainText('Пишут, что закрыт');
   await page.getByRole('button', { name: /^Исправлено 3$/ }).click();
   await expect(rows).toHaveCount(3);
   await expect(rows.filter({ hasText: 'Разблокировка частоты кадров на Xbox Series X' })).toContainText('Исправлено');
@@ -407,12 +416,12 @@ test('the bugs page says what update 01.003.000 fixed, and advice stands before 
   await page.getByRole('button', { name: /^Возможно, исправлено 15$/ }).click();
   await expect(rows).toHaveCount(15);
   for (const row of await rows.all()) await expect(row).toContainText('Возможно, исправлено');
-  await page.getByRole('button', { name: /^Работает и после него 2$/ }).click();
-  await expect(rows).toHaveCount(2);
-  await expect(rows.filter({ hasText: 'Сумка с добычей' })).toContainText('Работает');
-  // Where the list was read is one tap away, and it does not claim Rockstar's own page.
+  await page.getByRole('button', { name: /^Работало и после него 1$/ }).click();
+  await expect(rows).toHaveCount(1);
+  await expect(rows.filter({ hasText: 'Копия машины' })).toContainText('Работает');
+  // Where the list was read is one tap away, and what the notes do not say is not put in Rockstar's mouth.
   await page.getByText('Откуда сведения').click();
-  await expect(page.getByText(/Отдельной страницы Rockstar для этого обновления найти не удалось/)).toBeVisible();
+  await expect(page.getByText(/9 декабря 2026 года она прочитана напрямую/)).toBeVisible();
 
   // Missions: a line before a mission says there is advice; the advice itself is behind a spoiler button.
   // Chapter 1 is the only one open at the start: eight of its missions carry advice.

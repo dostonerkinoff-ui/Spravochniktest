@@ -579,3 +579,25 @@ in the bottom bar. Not tested on a real iPhone.
   One item rests on a single player's report and is labelled "from discussions".
 - The line in the mission list is a slim single row now, since chapter 1 alone has eight.
 - Nothing was tried in the game; every block says so.
+
+## Kinds of community places; the update of 8 December on the bugs page (9 December 2026)
+
+**Kinds of community places.** GTADB tags say what a building is ("#bus", "#guns", "hotel") and
+whether it can be entered. `COMMUNITY_SETS` in `src/companion/data/community-kinds.ts` groups those
+tags into nine ready-made selections (can be entered, shops, food and bars, transport, for the car,
+services, hotels, sights, has a real counterpart). `filters.communitySets` holds the chosen ones;
+`applyFilters` then keeps only community places that sit in any of them. The chips
+(`ui/CommunityChips.tsx`) stand in the list of the community base and in the filter sheet, so they
+work on the map too. The tags are GTADB's; the grouping and its names are this fork's.
+
+**Update 01.003.001 (8 December 2026).** `PATCH_LATEST` and `PATCH_LATEST_EFFECT` in
+`src/companion/guide/glitches.ts` describe it; the bugs page shows it above the update of
+30 November. Rockstar's page for build 930.087.001 was read directly on 9 December 2026 (source
+`rs-930`): its section of 8 December has 13 lines, and the eight "p4-" rows written from it are
+labelled official. The section of 30 November has 117 lines, the number the page already gave; its
+"p3-" rows stay as they were written, from three outlets.
+
+The stash bag glitch is now "reported closed", not "fixed": Rockstar's notes do not name it, and
+the claim rests on Vice and Sirus Gaming, who tested it. "Falling under the map with the phone" is
+"fixed" (the notes name it); "walking through walls" is "possibly fixed". Whether the car copy
+glitch survived the update nobody has reported, and its row says so.

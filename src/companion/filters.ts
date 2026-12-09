@@ -1,4 +1,4 @@
-import { isBareCommunityPlace } from './data/community-kinds';
+import { inCommunitySet, isBareCommunityPlace } from './data/community-kinds';
 import type { Place } from '../domain/types';
 import { categoryDef, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
@@ -25,6 +25,8 @@ export interface CompanionFilters {
   trackableOnly: boolean;
   /** Show the community records that hold nothing but a position (see isBareCommunityPlace). Off by default. */
   bareCommunity: boolean;
+  /** Ready-made selections of community places (COMMUNITY_SETS). Any of them narrows the list to that base. */
+  communitySets: string[];
 }
 
 export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
@@ -40,6 +42,7 @@ export const DEFAULT_COMPANION_FILTERS: CompanionFilters = {
   withDescription: false,
   trackableOnly: false,
   bareCommunity: false,
+  communitySets: [],
 };
 
 export interface FilterContext {
@@ -77,6 +80,7 @@ export function activeFilterCount(filters: CompanionFilters): number {
     (filters.withNotes ? 1 : 0) +
     (filters.withDescription ? 1 : 0) +
     (filters.trackableOnly ? 1 : 0) +
+    filters.communitySets.length +
     (filters.query.trim() ? 1 : 0)
   );
 }
@@ -124,6 +128,8 @@ export function applyFilters(places: readonly Place[], filters: CompanionFilters
     const dataset = datasetOf(place);
     if (!datasets.has(dataset)) return false;
     if (dataset === 'gtadb' && !filters.bareCommunity && isBareCommunityPlace(place)) return false;
+    // A kind of community place was asked for: nothing from the other bases can answer that.
+    if (filters.communitySets.length && (dataset !== 'gtadb' || !filters.communitySets.some((id) => inCommunitySet(place, id)))) return false;
     const kind = kindOf(place);
     const category = kind ? categoryDef(kind) : null;
     if (taxonomy) {

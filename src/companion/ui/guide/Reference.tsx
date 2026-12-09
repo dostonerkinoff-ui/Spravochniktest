@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { useData } from '../../context';
 import { GUIDE_COUNTS } from '../../guide';
 import { CHEATS, CHEAT_CATS, CHEAT_HOLD, CHEAT_RULES, cheatKey } from '../../guide/cheats';
-import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH, PATCH_EFFECT, PATCH_PREV } from '../../guide/glitches';
+import { GLITCHES, GLITCH_STATES, GLITCH_TYPES, PATCH, PATCH_EFFECT, PATCH_LATEST, PATCH_LATEST_EFFECT, PATCH_PREV } from '../../guide/glitches';
 import { TROPHIES, TROPHY_GROUPS, TROPHY_ROADMAP, trophyKey } from '../../guide/trophies';
 import type { Cheat, Glitch, Trophy, UniqueWeapon, Weapon, WeaponClass } from '../../guide/types';
 import { STOCK_RU, buildUniquePlaces, buildWeaponPlaces, stocksOf, type WeaponPlaces } from '../../guide/weapon-places';
@@ -568,52 +568,80 @@ function GlitchesPage() {
   const L = useL();
   useFocus();
   const [type, setType] = useState<Glitch['type'] | 'all'>('all');
-  // What the latest update did to this list: one tap leaves only those rows.
-  const [effect, setEffect] = useState<keyof typeof PATCH_EFFECT | null>(null);
-  const shown = effect ? GLITCHES.filter((item) => PATCH_EFFECT[effect].includes(item.id)) : GLITCHES;
-  const effects: [keyof typeof PATCH_EFFECT, string, string][] = [
-    ['fixed', 'Исправлено', 'Fixed'],
-    ['likely', 'Возможно, исправлено', 'Possibly fixed'],
-    ['still', 'Работает и после него', 'Still works after it'],
+  // What the last two updates did to this list: one tap leaves only those rows.
+  const [effect, setEffect] = useState<string | null>(null);
+  const effectIds: Record<string, string[]> = {
+    'new:fixed': PATCH_LATEST_EFFECT.fixed,
+    'new:likely': PATCH_LATEST_EFFECT.likely,
+    'new:closed': PATCH_LATEST_EFFECT.closed,
+    'old:fixed': PATCH_EFFECT.fixed,
+    'old:likely': PATCH_EFFECT.likely,
+    'old:still': PATCH_EFFECT.still,
+  };
+  const shown = effect ? GLITCHES.filter((item) => effectIds[effect]!.includes(item.id)) : GLITCHES;
+  const latestEffects: [string, string, string][] = [
+    ['new:fixed', 'Исправлено', 'Fixed'],
+    ['new:likely', 'Возможно, исправлено', 'Possibly fixed'],
+    ['new:closed', 'Пишут, что закрыт', 'Reported closed'],
   ];
+  const effects: [string, string, string][] = [
+    ['old:fixed', 'Исправлено', 'Fixed'],
+    ['old:likely', 'Возможно, исправлено', 'Possibly fixed'],
+    ['old:still', 'Работало и после него', 'Still worked after it'],
+  ];
+  const chips = (list: [string, string, string][]) => (
+    <div className="lz-chips">
+      {list.map(([id, ru, en]) => (
+        <Chip
+          key={id}
+          active={effect === id}
+          onClick={() => {
+            setEffect(effect === id ? null : id);
+            setType('all');
+          }}
+        >
+          {L(ru, en)} {effectIds[id]!.length}
+        </Chip>
+      ))}
+    </div>
+  );
   return (
     <div className="lz-col">
       <Head title={L('Баги и глитчи', 'Bugs and glitches')} />
       <div className="lz-panel is-pad" style={{ display: 'grid', gap: 10, gridTemplateColumns: 'minmax(0, 1fr)' }}>
         <p>
-          {L('Последнее обновление', 'Latest update')}: <b style={{ fontWeight: 500 }}>{PATCH.version}</b> ({PATCH.xbox} {L('на Xbox', 'on Xbox')}), {PATCH.date}
+          {L('Последнее обновление', 'Latest update')}: <b style={{ fontWeight: 500 }}>{PATCH_LATEST.version}</b>, {PATCH_LATEST.date}
         </p>
         <p className="lz-sub">
           {L(
-            `Rockstar перечислила ${PATCH.fixes} исправлений. Читов и глитча с сумкой среди них нет. Размер: ${PATCH.size}.`,
-            `Rockstar listed ${PATCH.fixes} fixes. No cheat and no stash bag glitch is among them. Size: ${PATCH.size}.`,
+            `Rockstar перечислила ${PATCH_LATEST.fixes} исправлений: три застрявшие миссии, автосохранение, розыск и мелочи. Глитча с сумкой в списке нет, но после этого обновления он перестал работать: так пишут издания, которые проверили сами. Размер: ${PATCH_LATEST.size}.`,
+            `Rockstar listed ${PATCH_LATEST.fixes} fixes: three stuck missions, autosaves, wanted levels and small things. The stash bag glitch is not in the list, yet it stopped working after this update, say outlets that tested it. Size: ${PATCH_LATEST.size}.`,
           )}
         </p>
         <div>
           <p className="lz-meta" style={{ marginBottom: 6 }}>
             {L('Что оно изменило в нашем списке', 'What it changed in this list')}
           </p>
-          <div className="lz-chips">
-            {effects.map(([id, ru, en]) => (
-              <Chip
-                key={id}
-                active={effect === id}
-                onClick={() => {
-                  setEffect(effect === id ? null : id);
-                  setType('all');
-                }}
-              >
-                {L(ru, en)} {PATCH_EFFECT[id].length}
-              </Chip>
-            ))}
-          </div>
+          {chips(latestEffects)}
+        </div>
+        <p className="lz-sub">
+          {L(
+            `До него: ${PATCH.version} (${PATCH.xbox} на Xbox), ${PATCH.date}. Rockstar перечислила ${PATCH.fixes} исправлений. Читов и глитча с сумкой среди них нет. Размер: ${PATCH.size}.`,
+            `Before it: ${PATCH.version} (${PATCH.xbox} on Xbox), 30 November 2026. Rockstar listed ${PATCH.fixes} fixes. No cheat and no stash bag glitch is among them. Size: ${PATCH.size}.`,
+          )}
+        </p>
+        <div>
+          <p className="lz-meta" style={{ marginBottom: 6 }}>
+            {L('Что изменило обновление от 30 ноября', 'What the 30 November update changed')}
+          </p>
+          {chips(effects)}
         </div>
         <details className="lz-more">
           <summary>{L('Откуда сведения', 'Where this comes from')}</summary>
           <p className="lz-sub">
             {L(
-              `Список Rockstar к обновлению ${PATCH.version} (сборка ${PATCH.title}) прочитан в изложении Game Rant, Insider Gaming и MeowDB: они совпадают пункт в пункт. Отдельной страницы Rockstar для этого обновления найти не удалось, поэтому у его строк пометка «Несколько источников», а не «Официально». «Возможно, исправлено» значит: Rockstar исправила ошибки такого рода, но этот случай не назвала. Предыдущее обновление — ${PATCH_PREV.version} от ${PATCH_PREV.date} года, семь исправлений; оно прочитано на странице Rockstar.`,
-              `Rockstar's list for update ${PATCH.version} (build ${PATCH.title}) was read as Game Rant, Insider Gaming and MeowDB reproduce it: they agree line by line. Rockstar's own page for this update could not be found, so its rows are labelled "Several sources", not "Official". "Possibly fixed" means Rockstar fixed problems of this kind without naming this case. The update before it, ${PATCH_PREV.version} of 23 November 2026, had seven fixes and was read on Rockstar's page.`,
+              `Заметки Rockstar к сборке ${PATCH.title} лежат на странице поддержки Rockstar; 9 декабря 2026 года она прочитана напрямую. В разделе от 8 декабря ${PATCH_LATEST.fixes} пунктов: строки этого обновления сверены с ней и помечены «Официально». В разделе от 30 ноября ${PATCH.fixes} пунктов: его строки были записаны по изложению Game Rant, Insider Gaming и MeowDB и носят пометку «Несколько источников». То, что глитч с сумкой закрыт, в заметках не сказано: об этом сообщают Vice и Sirus Gaming по собственной проверке. «Возможно, исправлено» значит: Rockstar исправила ошибки такого рода, но этот случай не назвала. До них было обновление ${PATCH_PREV.version} от ${PATCH_PREV.date} года, семь исправлений.`,
+              `Rockstar's notes for build ${PATCH.title} are on the Rockstar Support page, read directly on 9 December 2026. Its section of 8 December has ${PATCH_LATEST.fixes} lines: the rows of that update were checked against it and are labelled "Official". Its section of 30 November has ${PATCH.fixes} lines: those rows were written from Game Rant, Insider Gaming and MeowDB and are labelled "Several sources". The notes do not say the stash bag glitch is closed: Vice and Sirus Gaming report that from their own tests. "Possibly fixed" means Rockstar fixed problems of this kind without naming this case. Before them came ${PATCH_PREV.version} of 23 November 2026, with seven fixes.`,
             )}
           </p>
         </details>
