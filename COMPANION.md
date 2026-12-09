@@ -601,3 +601,29 @@ The stash bag glitch is now "reported closed", not "fixed": Rockstar's notes do 
 the claim rests on Vice and Sirus Gaming, who tested it. "Falling under the map with the phone" is
 "fixed" (the notes name it); "walking through walls" is "possibly fixed". Whether the car copy
 glitch survived the update nobody has reported, and its row says so.
+
+## The point base from GTAVIMap (10 December 2026)
+
+The app has a point base again: 5,112 places of GTAVIMap, taken through the GTA6Help list.
+`data/sources/gtavimap/README.md` says where they come from and on what terms.
+
+To refresh it: check out the GTA6Help data, then run
+
+```
+node scripts/convert-gta6help-places.mjs <checkout>/data/map/places.csv
+pnpm data:import -- --date=YYYY-MM-DD
+pnpm data:descriptions
+```
+
+`scripts/import-leonida-points.mjs` now reads every list in `SOURCE_FILES`: the GTAVIMap list and,
+when it exists, the owner's own `data/sources/own-base/points.json`. A place whose id starts with
+`game:` is credited to GTAVIMap and GTA6Help (`sourceOfPoint` in `src/companion/data/points.ts`);
+any other id is the owner's own place.
+
+Russian names: twenty generic names are translated by hand
+(`data/sources/translations/leonida-names.ru.json`); the rest get a rule-made line with the kind of
+object in front and the original name kept. Safe codes are the only descriptions taken; the codes
+screen reads them from the description, as it did before.
+
+New categories for what the list holds and the app had no slug for: `pawn-shop`, `jewelry-store`,
+`pool-table`, `doubloon`, `reading`, `tattoo-magazine`, `gun-store`, `contact`.

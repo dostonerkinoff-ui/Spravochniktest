@@ -1,0 +1,7390 @@
+{
+ "schema": "leonida-name-translations",
+ "version": 1,
+ "from": "en",
+ "to": "ru",
+ "translatedBy": "scripts/build-leonida-auto-names.mjs (fixed rules)",
+ "note": "Russian lines for proper names the hand-made list leaves unchanged. A known ending is translated and moved to the front; otherwise the kind of object is put in front. Brands, car models and weapon names stay in Latin letters. Regenerate with the script; do not edit by hand.",
+ "pairs": [
+  [
+   "11:59 (Dawson Dam)",
+   "Издание: 11:59 (Dawson Dam)"
+  ],
+  [
+   "11:59 (Peacock Estates)",
+   "Издание: 11:59 (Peacock Estates)"
+  ],
+  [
+   "247",
+   "Магазин: 247"
+  ],
+  [
+   "247 - Bayside",
+   "Магазин: 247, Бейсайд"
+  ],
+  [
+   "247 - Belville",
+   "Магазин: 247, Белвилл"
+  ],
+  [
+   "247 - Downtown",
+   "Магазин: 247, Даунтаун"
+  ],
+  [
+   "247 - Emerald Springs",
+   "Магазин: 247, Эмеральд-Спрингс"
+  ],
+  [
+   "247 - Hamlet",
+   "Магазин: 247, Хэмлет"
+  ],
+  [
+   "247 - Key Lento",
+   "Магазин: 247, Ки-Ленто"
+  ],
+  [
+   "247 - Millport",
+   "Магазин: 247, Миллпорт"
+  ],
+  [
+   "247 - Ocean Beach",
+   "Магазин: 247, Оушен-Бич"
+  ],
+  [
+   "247 - Port Gellhorn",
+   "Магазин: 247, Порт-Геллхорн"
+  ],
+  [
+   "247 - Waning Sands",
+   "Магазин: 247, Уэйнинг-Сэндс"
+  ],
+  [
+   "247 - Washington Beach",
+   "Магазин: 247, Вашингтон-Бич"
+  ],
+  [
+   "247 - West Kalaga",
+   "Магазин: 247, West Kalaga"
+  ],
+  [
+   "247 - West Vice-Dale County",
+   "Магазин: 247, West Vice-Dale County"
+  ],
+  [
+   "247 Gas - Belville",
+   "Заправка: 247 Gas, Белвилл"
+  ],
+  [
+   "247 Gas - Emerald Springs",
+   "Заправка: 247 Gas, Эмеральд-Спрингс"
+  ],
+  [
+   "247 Gas - Key Lento",
+   "Заправка: 247 Gas, Ки-Ленто"
+  ],
+  [
+   "247 Gas - Millport",
+   "Заправка: 247 Gas, Миллпорт"
+  ],
+  [
+   "247 Gas - West Kalaga",
+   "Заправка: 247 Gas, West Kalaga"
+  ],
+  [
+   "247 Gas - West Vice-Dale County",
+   "Заправка: 247 Gas, West Vice-Dale County"
+  ],
+  [
+   "3-Point Range",
+   "Стрельбище 3-Point"
+  ],
+  [
+   "7th Avenue Garage",
+   "Гараж: 7th Avenue Garage"
+  ],
+  [
+   "A Better You",
+   "Парикмахерская: A Better You"
+  ],
+  [
+   "A&L Surf Mart",
+   "Магазин: A&L Surf Mart"
+  ],
+  [
+   "A-Roamer Wild Coffee",
+   "Кофейня A-Roamer Wild"
+  ],
+  [
+   "ACPC",
+   "Электроника: ACPC"
+  ],
+  [
+   "Abandoned Mining Pit",
+   "Гонка дронов: Abandoned Mining Pit"
+  ],
+  [
+   "Acai Dreams Balcony VIP Bar",
+   "Бар Acai Dreams Balcony VIP"
+  ],
+  [
+   "Acai Dreams Indoor Bar",
+   "Бар Acai Dreams, в зале"
+  ],
+  [
+   "Acai Dreams Rooftop Bar",
+   "Бар Acai Dreams, на крыше"
+  ],
+  [
+   "Acai Dreams Rooftop Pool Bar",
+   "Бар Acai Dreams, на крыше у бассейна"
+  ],
+  [
+   "Acai Dreams VIP Bar",
+   "Бар Acai Dreams VIP"
+  ],
+  [
+   "Adventure Golf Desk Deli",
+   "Кафе: Adventure Golf Desk Deli"
+  ],
+  [
+   "Aficiona Dough",
+   "Уличная еда: Aficiona Dough"
+  ],
+  [
+   "Aichi Condominiums Outdoor Gym",
+   "Уличный спортзал Aichi Condominiums"
+  ],
+  [
+   "Aimie - Deep Red",
+   "Карточка: Aimie, Deep Red"
+  ],
+  [
+   "Aimie - Pink",
+   "Карточка: Aimie, Pink"
+  ],
+  [
+   "Aimie - Purple",
+   "Карточка: Aimie, Purple"
+  ],
+  [
+   "Ajax Gym / Lawton Theater",
+   "Спортзал: Ajax Gym / Lawton Theater"
+  ],
+  [
+   "Ajax Gym Deli/Cafe",
+   "Кафе: Ajax Gym Deli/Cafe"
+  ],
+  [
+   "Ajax Gym Poolside Bar",
+   "Бар Ajax Gym, у бассейна"
+  ],
+  [
+   "Akio Hotel Poolside Bar",
+   "Бар Akio Hotel, у бассейна"
+  ],
+  [
+   "Albany Hotel Outdoor Bar",
+   "Бар Albany Hotel, на улице"
+  ],
+  [
+   "Albany Hotel Poolside Bar",
+   "Бар Albany Hotel, у бассейна"
+  ],
+  [
+   "Alderney Joe's - Bayside",
+   "Кафе: Alderney Joe's, Бейсайд"
+  ],
+  [
+   "Alderney Joe's - Downtown",
+   "Кафе: Alderney Joe's, Даунтаун"
+  ],
+  [
+   "Alderney Joe's - Waning Sands",
+   "Кафе: Alderney Joe's, Уэйнинг-Сэндс"
+  ],
+  [
+   "Aleja's Cafe",
+   "Кафе Aleja's"
+  ],
+  [
+   "Aletha's Panaderia Y Cafeteria",
+   "Кафе: Aletha's Panaderia Y Cafeteria"
+  ],
+  [
+   "Alexander Avain - Bright Orange",
+   "Карточка: Alexander Avain, Bright Orange"
+  ],
+  [
+   "Alexander Avain - Navy Blue",
+   "Карточка: Alexander Avain, Navy Blue"
+  ],
+  [
+   "Alexander Avain - Silver",
+   "Карточка: Alexander Avain, Silver"
+  ],
+  [
+   "Ali Zeidan - Standard",
+   "Карточка: Ali Zeidan, Standard"
+  ],
+  [
+   "Alien Range",
+   "Стрельбище Alien"
+  ],
+  [
+   "All That Glitters",
+   "Ювелирный: All That Glitters"
+  ],
+  [
+   "Allied Crystal",
+   "Эллайд-Кристал"
+  ],
+  [
+   "Alpha Convenience Store - Belville",
+   "Магазин: Alpha Convenience Store, Белвилл"
+  ],
+  [
+   "Alpha Convenience Store - Gellhorn",
+   "Магазин: Alpha Convenience Store, Gellhorn"
+  ],
+  [
+   "Alpha Gas - Belville",
+   "Заправка: Alpha Gas, Белвилл"
+  ],
+  [
+   "Alpha Gas - Gellhorn",
+   "Заправка: Alpha Gas, Gellhorn"
+  ],
+  [
+   "Alvin Orlowski - Standard",
+   "Карточка: Alvin Orlowski, Standard"
+  ],
+  [
+   "Amber - Standard",
+   "Карточка: Amber, Standard"
+  ],
+  [
+   "Ambrosia",
+   "Амброзия"
+  ],
+  [
+   "Ambrosia Liquors",
+   "Алкомаркет Амброзия"
+  ],
+  [
+   "Ambrosia Raceway Park",
+   "Гонка: Ambrosia Raceway Park"
+  ],
+  [
+   "Ambrosia Raceway Park Bar",
+   "Бар Ambrosia Raceway Park"
+  ],
+  [
+   "Ambrosia Raceway Park: Figure 8",
+   "Гонка: Ambrosia Raceway Park: Figure 8"
+  ],
+  [
+   "Ambrosia Raceway Park: Oval",
+   "Гонка: Ambrosia Raceway Park: Oval"
+  ],
+  [
+   "American Eel",
+   "Рыбалка: American Eel"
+  ],
+  [
+   "Ammunation Chuckstackle",
+   "Оружейный магазин: Ammunation Chuckstackle"
+  ],
+  [
+   "Anakala Sam's",
+   "Бар: Anakala Sam's"
+  ],
+  [
+   "Andre Stevenson - Standard",
+   "Карточка: Andre Stevenson, Standard"
+  ],
+  [
+   "Andrew Node's Thrax",
+   "Особый транспорт: Andrew Node's Thrax"
+  ],
+  [
+   "Angel - Bronze",
+   "Карточка: Angel, Bronze"
+  ],
+  [
+   "Angel - Gold",
+   "Карточка: Angel, Gold"
+  ],
+  [
+   "Angel - Silver",
+   "Карточка: Angel, Silver"
+  ],
+  [
+   "Angel Cienfuegos - Light Blue",
+   "Карточка: Angel Cienfuegos, Light Blue"
+  ],
+  [
+   "Angel Cienfuegos - Pink",
+   "Карточка: Angel Cienfuegos, Pink"
+  ],
+  [
+   "Angel Cienfuegos - Silver",
+   "Карточка: Angel Cienfuegos, Silver"
+  ],
+  [
+   "Animal Crackers: Farm Tour",
+   "Гонка: Animal Crackers: Farm Tour"
+  ],
+  [
+   "Animal Crackers: Golf Tour",
+   "Гонка: Animal Crackers: Golf Tour"
+  ],
+  [
+   "Animal Crackers: Landfill",
+   "Гонка: Animal Crackers: Landfill"
+  ],
+  [
+   "Animal Crackers: Log Jam",
+   "Гонка: Animal Crackers: Log Jam"
+  ],
+  [
+   "Animal Crackers: Mountainside",
+   "Гонка: Animal Crackers: Mountainside"
+  ],
+  [
+   "Animal Crackers: Red Canyon Run",
+   "Гонка: Animal Crackers: Red Canyon Run"
+  ],
+  [
+   "Animal Crackers: Strip Mine",
+   "Гонка: Animal Crackers: Strip Mine"
+  ],
+  [
+   "Animal Crackers: Wetlands Circuit",
+   "Гонка: Animal Crackers: Wetlands Circuit"
+  ],
+  [
+   "Annabelle Hotel Champagne Bar",
+   "Бар Annabelle Hotel Champagne"
+  ],
+  [
+   "Anne Florence - Dusty Pink",
+   "Карточка: Anne Florence, Dusty Pink"
+  ],
+  [
+   "Anne Florence - Silver",
+   "Карточка: Anne Florence, Silver"
+  ],
+  [
+   "Anne Florence - Teal",
+   "Карточка: Anne Florence, Teal"
+  ],
+  [
+   "Anthony Herndon - Bronze",
+   "Карточка: Anthony Herndon, Bronze"
+  ],
+  [
+   "Anthony Herndon - Gold",
+   "Карточка: Anthony Herndon, Gold"
+  ],
+  [
+   "Anthony Herndon - Silver",
+   "Карточка: Anthony Herndon, Silver"
+  ],
+  [
+   "Anthony Poke II - Deep Red",
+   "Карточка: Anthony Poke II, Deep Red"
+  ],
+  [
+   "Anthony Poke II - Navy Blue",
+   "Карточка: Anthony Poke II, Navy Blue"
+  ],
+  [
+   "Anthony Poke II - Silver",
+   "Карточка: Anthony Poke II, Silver"
+  ],
+  [
+   "Anthony Ross - Dusty Pink",
+   "Карточка: Anthony Ross, Dusty Pink"
+  ],
+  [
+   "Anthony Ross - Green",
+   "Карточка: Anthony Ross, Green"
+  ],
+  [
+   "Anthony Ross - Silver",
+   "Карточка: Anthony Ross, Silver"
+  ],
+  [
+   "Antoine Bello - Standard",
+   "Карточка: Antoine Bello, Standard"
+  ],
+  [
+   "Antonio Produce",
+   "Уличная еда: Antonio Produce"
+  ],
+  [
+   "Aoi Watanabe - Standard",
+   "Карточка: Aoi Watanabe, Standard"
+  ],
+  [
+   "Apollo Aggregates",
+   "Гонка дронов: Apollo Aggregates"
+  ],
+  [
+   "Aquatic Bones",
+   "Под водой: Aquatic Bones"
+  ],
+  [
+   "Arcade Machine (The Rusty Anchor)",
+   "Игровой автомат: Arcade Machine (The Rusty Anchor)"
+  ],
+  [
+   "Arcadian Bar",
+   "Бар Arcadian"
+  ],
+  [
+   "Armando Ibarra Jr. - Standard",
+   "Карточка: Armando Ibarra Jr., Standard"
+  ],
+  [
+   "Arrow Gas - Belville",
+   "Заправка: Arrow Gas, Белвилл"
+  ],
+  [
+   "Arrow Gas - Decor District",
+   "Заправка: Arrow Gas, Район Декор"
+  ],
+  [
+   "Arrow Gas - Hamlet",
+   "Заправка: Arrow Gas, Хэмлет"
+  ],
+  [
+   "Arrow Gas - La Perle",
+   "Заправка: Arrow Gas, Ла-Перль"
+  ],
+  [
+   "Arrow Gas - Port Gellhorn",
+   "Заправка: Arrow Gas, Порт-Геллхорн"
+  ],
+  [
+   "Arrow Gas - VCIA",
+   "Заправка: Arrow Gas, VCIA"
+  ],
+  [
+   "Arrow Gas - Waning Sands",
+   "Заправка: Arrow Gas, Уэйнинг-Сэндс"
+  ],
+  [
+   "Arthur Morgan's Hat: Orchard Avenue Yard Sale",
+   "Пасхалка: Arthur Morgan's Hat: Orchard Avenue Yard Sale"
+  ],
+  [
+   "Ascent Meditation",
+   "Медитация: Ascent Meditation"
+  ],
+  [
+   "Asher Rodriguez - Standard",
+   "Карточка: Asher Rodriguez, Standard"
+  ],
+  [
+   "Ashes of Glory",
+   "Издание: Ashes of Glory"
+  ],
+  [
+   "Asian Fusion",
+   "Кафе: Asian Fusion"
+  ],
+  [
+   "Atlantic Court Garage",
+   "Гараж: Atlantic Court Garage"
+  ],
+  [
+   "Atlantic Herring",
+   "Рыбалка: Atlantic Herring"
+  ],
+  [
+   "Atlantic Spadefish",
+   "Рыбалка: Atlantic Spadefish"
+  ],
+  [
+   "Atonga Alaalatoa - Standard",
+   "Карточка: Atonga Alaalatoa, Standard"
+  ],
+  [
+   "Attempted Carjacking",
+   "Событие: Attempted Carjacking"
+  ],
+  [
+   "Au Courant",
+   "Парикмахерская: Au Courant"
+  ],
+  [
+   "Aunt Zola's Soul Food",
+   "Кафе: Aunt Zola's Soul Food"
+  ],
+  [
+   "Aural Expert",
+   "Электроника: Aural Expert"
+  ],
+  [
+   "Aurum Condos Champagne Bar",
+   "Бар Aurum Condos Champagne"
+  ],
+  [
+   "Avarice Petroleum",
+   "Гонка дронов: Avarice Petroleum"
+  ],
+  [
+   "Avery Pawn",
+   "Ломбард Avery"
+  ],
+  [
+   "Axel Hughes - Standard",
+   "Карточка: Axel Hughes, Standard"
+  ],
+  [
+   "Ayoka Jewelers",
+   "Ювелирный магазин Ayoka"
+  ],
+  [
+   "Ayokunumi Kasimu - Standard",
+   "Карточка: Ayokunumi Kasimu, Standard"
+  ],
+  [
+   "B&G Ark Royal Ashore - Capri Sound",
+   "Часы: B&G Ark Royal Ashore, Capri Sound"
+  ],
+  [
+   "B&G Ark Royal Ashore - Saber Shipping Facility",
+   "Часы: B&G Ark Royal Ashore, Saber Shipping Facility"
+  ],
+  [
+   "B&G Ark Royal Ashore - Southside Trap House",
+   "Часы: B&G Ark Royal Ashore, Southside Trap House"
+  ],
+  [
+   "B&G Ark Royal Quantum - Watson Bay Safehouse",
+   "Часы: B&G Ark Royal Quantum, Watson Bay Safehouse"
+  ],
+  [
+   "B'Ryan Barnett - Bronze",
+   "Карточка: B'Ryan Barnett, Bronze"
+  ],
+  [
+   "B'Ryan Barnett - Gold",
+   "Карточка: B'Ryan Barnett, Gold"
+  ],
+  [
+   "B'Ryan Barnett - Silver",
+   "Карточка: B'Ryan Barnett, Silver"
+  ],
+  [
+   "Backyard Wrestler Belt & Luchadora",
+   "Тату-журнал: Backyard Wrestler Belt & Luchadora"
+  ],
+  [
+   "Badge - Bronze",
+   "Карточка: Badge, Bronze"
+  ],
+  [
+   "Badge - Dusty Pink",
+   "Карточка: Badge, Dusty Pink"
+  ],
+  [
+   "Badge - Gold",
+   "Карточка: Badge, Gold"
+  ],
+  [
+   "Badge - Silver",
+   "Карточка: Badge, Silver"
+  ],
+  [
+   "Badge - Teal",
+   "Карточка: Badge, Teal"
+  ],
+  [
+   "Bakery Stall",
+   "Уличная еда: Bakery Stall"
+  ],
+  [
+   "Bambi - Standard",
+   "Карточка: Bambi, Standard"
+  ],
+  [
+   "Banana Holdup",
+   "Событие: Banana Holdup"
+  ],
+  [
+   "Bank Robbery Getaway",
+   "Событие: Bank Robbery Getaway"
+  ],
+  [
+   "Barbershop Weed Front",
+   "База банды: Barbershop Weed Front"
+  ],
+  [
+   "Barnacle Beauties",
+   "Парикмахерская: Barnacle Beauties"
+  ],
+  [
+   "Barra Rosa Pool Bar",
+   "Бар Barra Rosa, у бассейна"
+  ],
+  [
+   "Barrage Gun Supply",
+   "Оружейный магазин Barrage"
+  ],
+  [
+   "Basic Beach - Ocean Beach",
+   "Уличная еда: Basic Beach, Оушен-Бич"
+  ],
+  [
+   "Basic Beach - Washington Beach",
+   "Уличная еда: Basic Beach, Вашингтон-Бич"
+  ],
+  [
+   "Beach Club Cafe",
+   "Кафе Beach Club"
+  ],
+  [
+   "Beach Rose Apartments Poolside Bar",
+   "Бар Beach Rose Apartments, у бассейна"
+  ],
+  [
+   "Bear Encounter",
+   "Событие: Bear Encounter"
+  ],
+  [
+   "Beck R. Heffer - Orange",
+   "Карточка: Beck R. Heffer, Orange"
+  ],
+  [
+   "Beck R. Heffer - Silver",
+   "Карточка: Beck R. Heffer, Silver"
+  ],
+  [
+   "Beck R. Heffer - Teal",
+   "Карточка: Beck R. Heffer, Teal"
+  ],
+  [
+   "Beer Nuts Yosemite",
+   "Особый транспорт: Beer Nuts Yosemite"
+  ],
+  [
+   "Bellissima Hair Salon",
+   "Парикмахерская Bellissima"
+  ],
+  [
+   "Belpoint Strait",
+   "Сокровище: Belpoint Strait"
+  ],
+  [
+   "Bembe's Kitchen",
+   "Уличная еда: Bembe's Kitchen"
+  ],
+  [
+   "Benjamin Quintana - Standard",
+   "Карточка: Benjamin Quintana, Standard"
+  ],
+  [
+   "Best Priced Electrical Supplies",
+   "Электроника: Best Priced Electrical Supplies"
+  ],
+  [
+   "Beta Audio and Electronics",
+   "Электроника: Beta Audio and Electronics"
+  ],
+  [
+   "Better Bread",
+   "Уличная еда: Better Bread"
+  ],
+  [
+   "Beverly - Bronze",
+   "Карточка: Beverly, Bronze"
+  ],
+  [
+   "Beverly - Gold",
+   "Карточка: Beverly, Gold"
+  ],
+  [
+   "Beverly - Silver",
+   "Карточка: Beverly, Silver"
+  ],
+  [
+   "Biff's Gun Supply",
+   "Оружейный магазин Biff's"
+  ],
+  [
+   "Big Cat Furia",
+   "Особый транспорт: Big Cat Furia"
+  ],
+  [
+   "Big City Coconuts",
+   "Уличная еда: Big City Coconuts"
+  ],
+  [
+   "Big City Coconuts - Waning Sands",
+   "Уличная еда: Big City Coconuts, Уэйнинг-Сэндс"
+  ],
+  [
+   "Big City Coconuts - Waxman Island",
+   "Уличная еда: Big City Coconuts, Waxman Island"
+  ],
+  [
+   "Big Shots",
+   "Магазин: Big Shots"
+  ],
+  [
+   "Bill Norton - Standard",
+   "Карточка: Bill Norton, Standard"
+  ],
+  [
+   "Bimyou",
+   "Кафе: Bimyou"
+  ],
+  [
+   "Bingo Johnson - Standard",
+   "Карточка: Bingo Johnson, Standard"
+  ],
+  [
+   "Black Bear Cafe",
+   "Кафе Black Bear"
+  ],
+  [
+   "Black Drum",
+   "Рыбалка: Black Drum"
+  ],
+  [
+   "Black Eagle",
+   "Оружейный магазин: Black Eagle"
+  ],
+  [
+   "Black Grouper",
+   "Рыбалка: Black Grouper"
+  ],
+  [
+   "Black Moth Kamacho",
+   "Особый транспорт: Black Moth Kamacho"
+  ],
+  [
+   "Black Spot Tattoo",
+   "Тату-салон Black Spot"
+  ],
+  [
+   "Blake Balls - Bronze",
+   "Карточка: Blake Balls, Bronze"
+  ],
+  [
+   "Blake Balls - Gold",
+   "Карточка: Blake Balls, Gold"
+  ],
+  [
+   "Blake Balls - Silver",
+   "Карточка: Blake Balls, Silver"
+  ],
+  [
+   "Blanc & Giroux",
+   "Ювелирный: Blanc & Giroux"
+  ],
+  [
+   "Blazed Burgers",
+   "Уличная еда: Blazed Burgers"
+  ],
+  [
+   "Blend Coffee House",
+   "Кофейня Blend"
+  ],
+  [
+   "Blessed Food Market",
+   "Магазин: Blessed Food Market"
+  ],
+  [
+   "Blood Smith - Standard",
+   "Карточка: Blood Smith, Standard"
+  ],
+  [
+   "Blood Sugar Tattoo",
+   "Тату-салон Blood Sugar"
+  ],
+  [
+   "Bloodbath Phoenix",
+   "Особый транспорт: Bloodbath Phoenix"
+  ],
+  [
+   "Bloodless Jugular",
+   "Особый транспорт: Bloodless Jugular"
+  ],
+  [
+   "Blue Striped Grunt",
+   "Рыбалка: Blue Striped Grunt"
+  ],
+  [
+   "Bluegill",
+   "Рыбалка: Bluegill"
+  ],
+  [
+   "Bobcat Dive Site",
+   "Сокровище: Bobcat Dive Site"
+  ],
+  [
+   "Bobcat Key Carcass",
+   "Под водой: Bobcat Key Carcass"
+  ],
+  [
+   "Bodega De Mora",
+   "Бар: Bodega De Mora"
+  ],
+  [
+   "Body Copy (Ajax Gym)",
+   "Издание: Body Copy (Ajax Gym)"
+  ],
+  [
+   "Body Copy (Peach Palm Drive)",
+   "Издание: Body Copy (Peach Palm Drive)"
+  ],
+  [
+   "Body Copy (Zenith Gym)",
+   "Издание: Body Copy (Zenith Gym)"
+  ],
+  [
+   "Boiled Peanuts Stand",
+   "Уличная еда: Boiled Peanuts Stand"
+  ],
+  [
+   "Bonds Bistro",
+   "Бар: Bonds Bistro"
+  ],
+  [
+   "Bonita Court Garage",
+   "Гараж: Bonita Court Garage"
+  ],
+  [
+   "Boone Speedway",
+   "Гонка: Boone Speedway"
+  ],
+  [
+   "Boris - Bronze",
+   "Карточка: Boris, Bronze"
+  ],
+  [
+   "Boris - Gold",
+   "Карточка: Boris, Gold"
+  ],
+  [
+   "Boris - Silver",
+   "Карточка: Boris, Silver"
+  ],
+  [
+   "Botched Robbery",
+   "Событие: Botched Robbery"
+  ],
+  [
+   "Bourbon Windsor",
+   "Особый транспорт: Bourbon Windsor"
+  ],
+  [
+   "Braelynn - Deep Red",
+   "Карточка: Braelynn, Deep Red"
+  ],
+  [
+   "Braelynn - Pink",
+   "Карточка: Braelynn, Pink"
+  ],
+  [
+   "Braelynn - Purple",
+   "Карточка: Braelynn, Purple"
+  ],
+  [
+   "Brandy Carmine Hotel Bar",
+   "Бар Brandy Carmine Hotel"
+  ],
+  [
+   "Branko Roncevic - Standard",
+   "Карточка: Branko Roncevic, Standard"
+  ],
+  [
+   "Brewtiful Coffee Co. - Capri",
+   "Кафе: Brewtiful Coffee Co., Капри"
+  ],
+  [
+   "Brewtiful Coffee Co. - Downtown",
+   "Кафе: Brewtiful Coffee Co., Даунтаун"
+  ],
+  [
+   "Brian's Lockup",
+   "Контакт: Brian's Lockup"
+  ],
+  [
+   "Brianna Blue - Deep Red",
+   "Карточка: Brianna Blue, Deep Red"
+  ],
+  [
+   "Brianna Blue - Pink",
+   "Карточка: Brianna Blue, Pink"
+  ],
+  [
+   "Brianna Blue - Purple",
+   "Карточка: Brianna Blue, Purple"
+  ],
+  [
+   "Bridge Jumpers",
+   "Событие: Bridge Jumpers"
+  ],
+  [
+   "Brilliant Cuts",
+   "Ювелирный: Brilliant Cuts"
+  ],
+  [
+   "Brodies Snack Bar - Catalan Key",
+   "Бар Brodies Snack, Каталан-Ки"
+  ],
+  [
+   "Brodies Snack Bar - Downtown",
+   "Бар Brodies Snack, Даунтаун"
+  ],
+  [
+   "Brodies Snack Bar - Waning Sands",
+   "Бар Brodies Snack, Уэйнинг-Сэндс"
+  ],
+  [
+   "Broken-Down Car",
+   "Событие: Broken-Down Car"
+  ],
+  [
+   "Bruce Goosen - Standard",
+   "Карточка: Bruce Goosen, Standard"
+  ],
+  [
+   "Bryson Powers - Standard",
+   "Карточка: Bryson Powers, Standard"
+  ],
+  [
+   "Buck Creek Country Store",
+   "Заправка: Buck Creek Country Store"
+  ],
+  [
+   "Buck's Burgers",
+   "Уличная еда: Buck's Burgers"
+  ],
+  [
+   "Buck's Jewelry & Pawn",
+   "Ломбард Buck's Jewelry &"
+  ],
+  [
+   "Bud the Alien Hunter",
+   "Событие: Bud the Alien Hunter"
+  ],
+  [
+   "Bump & Grind Coffee",
+   "Кофейня Bump & Grind"
+  ],
+  [
+   "Bunch Farms Country Store",
+   "Магазин: Bunch Farms Country Store"
+  ],
+  [
+   "Burg Facility 1",
+   "Под водой: Burg Facility 1"
+  ],
+  [
+   "Burg Facility 2",
+   "Под водой: Burg Facility 2"
+  ],
+  [
+   "Burg Facility 3",
+   "Под водой: Burg Facility 3"
+  ],
+  [
+   "Burg Facility 4",
+   "Под водой: Burg Facility 4"
+  ],
+  [
+   "Burg Facility 5",
+   "Под водой: Burg Facility 5"
+  ],
+  [
+   "Burger Shot - Ocean Beach",
+   "Закусочная: Burger Shot, Оушен-Бич"
+  ],
+  [
+   "Burger Stall",
+   "Уличная еда: Burger Stall"
+  ],
+  [
+   "Burning Car Crash",
+   "Событие: Burning Car Crash"
+  ],
+  [
+   "Burning Desire - Blue",
+   "Карточка: Burning Desire, Blue"
+  ],
+  [
+   "Burning Desire - Red",
+   "Карточка: Burning Desire, Red"
+  ],
+  [
+   "Burning Desire - White",
+   "Карточка: Burning Desire, White"
+  ],
+  [
+   "Buttermilk Comet Retro",
+   "Особый транспорт: Buttermilk Comet Retro"
+  ],
+  [
+   "Básica Living Bar",
+   "Бар Básica Living"
+  ],
+  [
+   "Cafe Orquídea",
+   "Кафе: Cafe Orquídea"
+  ],
+  [
+   "Caledonia Boulevard Garage",
+   "Гараж: Caledonia Boulevard Garage"
+  ],
+  [
+   "Calique Rooftop Bar",
+   "Бар Calique, на крыше"
+  ],
+  [
+   "Calique Rooftop Pool Bar",
+   "Бар Calique, на крыше у бассейна"
+  ],
+  [
+   "Calypso's Crab House",
+   "Кафе: Calypso's Crab House"
+  ],
+  [
+   "Camp Moonflower",
+   "Гонка дронов: Camp Moonflower"
+  ],
+  [
+   "Candy Fish",
+   "Рыбалка: Candy Fish"
+  ],
+  [
+   "Cane Grocery",
+   "Магазин: Cane Grocery"
+  ],
+  [
+   "Capri",
+   "Капри"
+  ],
+  [
+   "Capri Classic",
+   "Тюнинг-ателье: Capri Classic"
+  ],
+  [
+   "Capri Country Club Champagne Bar",
+   "Бар Capri Country Club Champagne"
+  ],
+  [
+   "Capri Lake",
+   "Гонка дронов: Capri Lake"
+  ],
+  [
+   "Capri Sound Carcass",
+   "Под водой: Capri Sound Carcass"
+  ],
+  [
+   "Capri Train Station",
+   "Вокзал Капри"
+  ],
+  [
+   "Capsule - Light Blue",
+   "Карточка: Capsule, Light Blue"
+  ],
+  [
+   "Capsule - Orange",
+   "Карточка: Capsule, Orange"
+  ],
+  [
+   "Capsule - Pink",
+   "Карточка: Capsule, Pink"
+  ],
+  [
+   "Captain Kreuks - Blue",
+   "Карточка: Captain Kreuks, Blue"
+  ],
+  [
+   "Captain Kreuks - Maroon",
+   "Карточка: Captain Kreuks, Maroon"
+  ],
+  [
+   "Captain Kreuks - Purple",
+   "Карточка: Captain Kreuks, Purple"
+  ],
+  [
+   "Captain O'Malley Marina",
+   "Гонка дронов: Captain O'Malley Marina"
+  ],
+  [
+   "Car Dealership Theft",
+   "Событие: Car Dealership Theft"
+  ],
+  [
+   "Caravan Fight",
+   "Событие: Caravan Fight"
+  ],
+  [
+   "Carl Camp - Standard",
+   "Карточка: Carl Camp, Standard"
+  ],
+  [
+   "Carl Kasey - Standard",
+   "Карточка: Carl Kasey, Standard"
+  ],
+  [
+   "Carla's Pantry",
+   "Кафе: Carla's Pantry"
+  ],
+  [
+   "Carlos Larios - Bronze",
+   "Карточка: Carlos Larios, Bronze"
+  ],
+  [
+   "Carlos Larios - Gold",
+   "Карточка: Carlos Larios, Gold"
+  ],
+  [
+   "Carlos Larios - Silver",
+   "Карточка: Carlos Larios, Silver"
+  ],
+  [
+   "Carolinestarling Barber",
+   "Парикмахерская: Carolinestarling Barber"
+  ],
+  [
+   "Carter Mining Boathouse",
+   "База банды: Carter Mining Boathouse"
+  ],
+  [
+   "Casa de Empeño",
+   "Ломбард: Casa de Empeño"
+  ],
+  [
+   "Cash Flow",
+   "Микрозаймы: Cash Flow"
+  ],
+  [
+   "Cash's Crawfish",
+   "Уличная еда: Cash's Crawfish"
+  ],
+  [
+   "Cell Phone Zone",
+   "Электроника: Cell Phone Zone"
+  ],
+  [
+   "Chacey's - Ocean Beach",
+   "Закусочная: Chacey's, Оушен-Бич"
+  ],
+  [
+   "Chacey's - Salton",
+   "Закусочная: Chacey's, Солтон"
+  ],
+  [
+   "Chacey's - Southside",
+   "Закусочная: Chacey's, Саутсайд"
+  ],
+  [
+   "Chameleon Elegy",
+   "Особый транспорт: Chameleon Elegy"
+  ],
+  [
+   "Chang Thai & Sushi",
+   "Кафе: Chang Thai & Sushi"
+  ],
+  [
+   "Channel Catfish",
+   "Рыбалка: Channel Catfish"
+  ],
+  [
+   "Charlie Spears - Standard",
+   "Карточка: Charlie Spears, Standard"
+  ],
+  [
+   "Charred Toros",
+   "Особый транспорт: Charred Toros"
+  ],
+  [
+   "Chastity - Standard",
+   "Карточка: Chastity, Standard"
+  ],
+  [
+   "Chatfield Storage & Logistics",
+   "База банды: Chatfield Storage & Logistics"
+  ],
+  [
+   "Cherry Bomb Chino",
+   "Особый транспорт: Cherry Bomb Chino"
+  ],
+  [
+   "Cherry O' Glade - Standard",
+   "Карточка: Cherry O' Glade, Standard"
+  ],
+  [
+   "Cherry Popper Boxville",
+   "Особый транспорт: Cherry Popper Boxville"
+  ],
+  [
+   "Chez Lovelie Restaurant",
+   "Кафе: Chez Lovelie Restaurant"
+  ],
+  [
+   "Chibuike Bello - Bronze",
+   "Карточка: Chibuike Bello, Bronze"
+  ],
+  [
+   "Chibuike Bello - Gold",
+   "Карточка: Chibuike Bello, Gold"
+  ],
+  [
+   "Chibuike Bello - Silver",
+   "Карточка: Chibuike Bello, Silver"
+  ],
+  [
+   "Chicha's Cuban Cafe",
+   "Кафе Chicha's Cuban"
+  ],
+  [
+   "Chicky's Tiki Bar",
+   "Бар Chicky's Tiki"
+  ],
+  [
+   "Chico Bonez - Standard",
+   "Карточка: Chico Bonez, Standard"
+  ],
+  [
+   "Chido! - Ocean Beach",
+   "Кафе: Chido!, Оушен-Бич"
+  ],
+  [
+   "Chido! - Stockyard",
+   "Кафе: Chido!, Стокъярд"
+  ],
+  [
+   "Chihuahua Hotdogs - Balsero",
+   "Уличная еда: Chihuahua Hotdogs, Бальсеро"
+  ],
+  [
+   "Chihuahua Hotdogs - Downtown",
+   "Уличная еда: Chihuahua Hotdogs, Даунтаун"
+  ],
+  [
+   "Chihuahua Hotdogs - Emerald Springs",
+   "Уличная еда: Chihuahua Hotdogs, Эмеральд-Спрингс"
+  ],
+  [
+   "Chihuahua Hotdogs - Grassrivers",
+   "Уличная еда: Chihuahua Hotdogs, Грассриверс"
+  ],
+  [
+   "Chihuahua Hotdogs - Key Lento",
+   "Уличная еда: Chihuahua Hotdogs, Ки-Ленто"
+  ],
+  [
+   "Chihuahua Hotdogs - Salton",
+   "Уличная еда: Chihuahua Hotdogs, Солтон"
+  ],
+  [
+   "Chihuahua Hotdogs - Southside",
+   "Уличная еда: Chihuahua Hotdogs, Саутсайд"
+  ],
+  [
+   "Chihuahua Hotdogs - Waxman Island",
+   "Уличная еда: Chihuahua Hotdogs, Waxman Island"
+  ],
+  [
+   "Children of Wizard Wang",
+   "Издание: Children of Wizard Wang"
+  ],
+  [
+   "Chimpanzee Sanctuary Protest",
+   "Событие: Chimpanzee Sanctuary Protest"
+  ],
+  [
+   "Chip - Standard",
+   "Карточка: Chip, Standard"
+  ],
+  [
+   "Chrissie - Deep Red",
+   "Карточка: Chrissie, Deep Red"
+  ],
+  [
+   "Chrissie - Pink",
+   "Карточка: Chrissie, Pink"
+  ],
+  [
+   "Chrissie - Purple",
+   "Карточка: Chrissie, Purple"
+  ],
+  [
+   "Chrissy DeAngelo - Standard",
+   "Карточка: Chrissy DeAngelo, Standard"
+  ],
+  [
+   "Christel - Deep Red",
+   "Карточка: Christel, Deep Red"
+  ],
+  [
+   "Christel - Pink",
+   "Карточка: Christel, Pink"
+  ],
+  [
+   "Christel - Purple",
+   "Карточка: Christel, Purple"
+  ],
+  [
+   "Christian Delgado - Standard",
+   "Карточка: Christian Delgado, Standard"
+  ],
+  [
+   "Christian Freeman - Deep Red",
+   "Карточка: Christian Freeman, Deep Red"
+  ],
+  [
+   "Christian Freeman - Navy Blue",
+   "Карточка: Christian Freeman, Navy Blue"
+  ],
+  [
+   "Christian Freeman - Silver",
+   "Карточка: Christian Freeman, Silver"
+  ],
+  [
+   "Christian Yee - Deep Red",
+   "Карточка: Christian Yee, Deep Red"
+  ],
+  [
+   "Christian Yee - Navy Blue",
+   "Карточка: Christian Yee, Navy Blue"
+  ],
+  [
+   "Christian Yee - Silver",
+   "Карточка: Christian Yee, Silver"
+  ],
+  [
+   "Christoph Schulz - Standard",
+   "Карточка: Christoph Schulz, Standard"
+  ],
+  [
+   "Chumbox Seafood",
+   "Уличная еда: Chumbox Seafood"
+  ],
+  [
+   "Cigar Import",
+   "База банды: Cigar Import"
+  ],
+  [
+   "Cirque de Cuisine",
+   "Бар: Cirque de Cuisine"
+  ],
+  [
+   "Citrus Ganado",
+   "Особый транспорт: Citrus Ganado"
+  ],
+  [
+   "Clarissa - Bronze",
+   "Карточка: Clarissa, Bronze"
+  ],
+  [
+   "Clarissa - Gold",
+   "Карточка: Clarissa, Gold"
+  ],
+  [
+   "Clarissa - Silver",
+   "Карточка: Clarissa, Silver"
+  ],
+  [
+   "Claws N' All",
+   "Уличная еда: Claws N' All"
+  ],
+  [
+   "Cleo - Standard",
+   "Карточка: Cleo, Standard"
+  ],
+  [
+   "Clip & Fade",
+   "Парикмахерская: Clip & Fade"
+  ],
+  [
+   "Coastal Auto Care",
+   "Тюнинг-ателье: Coastal Auto Care"
+  ],
+  [
+   "Cobia",
+   "Рыбалка: Cobia"
+  ],
+  [
+   "Cody's Famous Fresh Road Grill - Ambrosia",
+   "Уличная еда: Cody's Famous Fresh Road Grill, Амброзия"
+  ],
+  [
+   "Cody's Famous Fresh Road Grill - Gellhorn",
+   "Уличная еда: Cody's Famous Fresh Road Grill, Gellhorn"
+  ],
+  [
+   "Coffee Stall",
+   "Уличная еда: Coffee Stall"
+  ],
+  [
+   "Common Snook",
+   "Рыбалка: Common Snook"
+  ],
+  [
+   "Compound Range",
+   "Стрельбище Compound"
+  ],
+  [
+   "Conch King Outdoor Bar",
+   "Бар Conch King, на улице"
+  ],
+  [
+   "Cone Castle",
+   "Кафе: Cone Castle"
+  ],
+  [
+   "Cops & Robbers Range",
+   "Стрельбище Cops & Robbers"
+  ],
+  [
+   "Coral Farm",
+   "Под водой: Coral Farm"
+  ],
+  [
+   "Corked Wine Bank",
+   "Алкомаркет: Corked Wine Bank"
+  ],
+  [
+   "Corrupt Police Shakedown",
+   "Событие: Corrupt Police Shakedown"
+  ],
+  [
+   "Cotton Candy Devanity",
+   "Особый транспорт: Cotton Candy Devanity"
+  ],
+  [
+   "Couch Trap",
+   "Событие: Couch Trap"
+  ],
+  [
+   "Courthouse",
+   "Станция: Courthouse"
+  ],
+  [
+   "Courtyard Bar",
+   "Бар Courtyard"
+  ],
+  [
+   "Covgari",
+   "Ювелирный: Covgari"
+  ],
+  [
+   "Crastenburg Hotel Poolside Bar",
+   "Бар Crastenburg Hotel, у бассейна"
+  ],
+  [
+   "Craw Mama!",
+   "Кафе: Craw Mama!"
+  ],
+  [
+   "Crimson Palms Champagne Bar",
+   "Бар Crimson Palms Champagne"
+  ],
+  [
+   "Crop Circles Donuts & Coffee",
+   "Кофейня Crop Circles Donuts &"
+  ],
+  [
+   "Crop Dusting Job",
+   "Событие: Crop Dusting Job"
+  ],
+  [
+   "Crossmyheart",
+   "Тату-салон: Crossmyheart"
+  ],
+  [
+   "Crosstown",
+   "Кросстаун"
+  ],
+  [
+   "Crosstown Cutz",
+   "Парикмахерская: Crosstown Cutz"
+  ],
+  [
+   "Crowex Ambassador 'Breakfast' - Marbelle Hotel",
+   "Часы: Crowex Ambassador 'Breakfast', Marbelle Hotel"
+  ],
+  [
+   "Crowex Ambassador - Casa Guardia",
+   "Часы: Crowex Ambassador, Casa Guardia"
+  ],
+  [
+   "Crowex Octane 'Midas' - Leonida Carrier Warehouse",
+   "Часы: Crowex Octane 'Midas', Leonida Carrier Warehouse"
+  ],
+  [
+   "Crowex Octane 'Orca' - Kingpin Bowling",
+   "Часы: Crowex Octane 'Orca', Kingpin Bowling"
+  ],
+  [
+   "Crowex Octane Elite - Palmer Fishing Warehouse",
+   "Часы: Crowex Octane Elite, Palmer Fishing Warehouse"
+  ],
+  [
+   "Crown Jewels",
+   "Ювелирный: Crown Jewels"
+  ],
+  [
+   "Crust Fund - Downtown",
+   "Уличная еда: Crust Fund, Даунтаун"
+  ],
+  [
+   "Crust Fund - Stockyard",
+   "Уличная еда: Crust Fund, Стокъярд"
+  ],
+  [
+   "Crystal - Standard",
+   "Карточка: Crystal, Standard"
+  ],
+  [
+   "Crystal Beach Club Champagne Bar",
+   "Бар Crystal Beach Club Champagne"
+  ],
+  [
+   "Crystal Beach Club Outdoor Bar",
+   "Бар Crystal Beach Club, на улице"
+  ],
+  [
+   "Cuban Food Counter",
+   "Кафе: Cuban Food Counter"
+  ],
+  [
+   "Cultivator Sandking",
+   "Особый транспорт: Cultivator Sandking"
+  ],
+  [
+   "Cup & Squeeze",
+   "Уличная еда: Cup & Squeeze"
+  ],
+  [
+   "Curiosities: Abismo Key Carcass",
+   "WAiNK, диковина: Curiosities: Abismo Key Carcass"
+  ],
+  [
+   "Curiosities: Anti Sugar Residence",
+   "WAiNK, диковина: Curiosities: Anti Sugar Residence"
+  ],
+  [
+   "Curiosities: Beach Party Site",
+   "WAiNK, диковина: Curiosities: Beach Party Site"
+  ],
+  [
+   "Curiosities: Belville Topiary",
+   "WAiNK, диковина: Curiosities: Belville Topiary"
+  ],
+  [
+   "Curiosities: Big Entrance",
+   "WAiNK, диковина: Curiosities: Big Entrance"
+  ],
+  [
+   "Curiosities: C0-B8 Debris",
+   "WAiNK, диковина: Curiosities: C0-B8 Debris"
+  ],
+  [
+   "Curiosities: C0-B8 Engine",
+   "WAiNK, диковина: Curiosities: C0-B8 Engine"
+  ],
+  [
+   "Curiosities: C0-B8 Fairing",
+   "WAiNK, диковина: Curiosities: C0-B8 Fairing"
+  ],
+  [
+   "Curiosities: Camp Moonflower",
+   "WAiNK, диковина: Curiosities: Camp Moonflower"
+  ],
+  [
+   "Curiosities: Christmas House",
+   "WAiNK, диковина: Curiosities: Christmas House"
+  ],
+  [
+   "Curiosities: Dead Sharks",
+   "WAiNK, диковина: Curiosities: Dead Sharks"
+  ],
+  [
+   "Curiosities: Derelict Spy Vessel",
+   "WAiNK, диковина: Curiosities: Derelict Spy Vessel"
+  ],
+  [
+   "Curiosities: Desert Island Piano",
+   "WAiNK, диковина: Curiosities: Desert Island Piano"
+  ],
+  [
+   "Curiosities: Deserted Home",
+   "WAiNK, диковина: Curiosities: Deserted Home"
+  ],
+  [
+   "Curiosities: Dino Golf",
+   "WAiNK, диковина: Curiosities: Dino Golf"
+  ],
+  [
+   "Curiosities: Fairy Lane",
+   "WAiNK, диковина: Curiosities: Fairy Lane"
+  ],
+  [
+   "Curiosities: Fingerpost",
+   "WAiNK, диковина: Curiosities: Fingerpost"
+  ],
+  [
+   "Curiosities: Fossilized Prints",
+   "WAiNK, диковина: Curiosities: Fossilized Prints"
+  ],
+  [
+   "Curiosities: Goose Key Carcass",
+   "WAiNK, диковина: Curiosities: Goose Key Carcass"
+  ],
+  [
+   "Curiosities: Halloween House",
+   "WAiNK, диковина: Curiosities: Halloween House"
+  ],
+  [
+   "Curiosities: Hovercraft Crash",
+   "WAiNK, диковина: Curiosities: Hovercraft Crash"
+  ],
+  [
+   "Curiosities: Imperial Spanish Ruins",
+   "WAiNK, диковина: Curiosities: Imperial Spanish Ruins"
+  ],
+  [
+   "Curiosities: Intriguing Substance",
+   "WAiNK, диковина: Curiosities: Intriguing Substance"
+  ],
+  [
+   "Curiosities: Lovers Lookout",
+   "WAiNK, диковина: Curiosities: Lovers Lookout"
+  ],
+  [
+   "Curiosities: Mermaid Display",
+   "WAiNK, диковина: Curiosities: Mermaid Display"
+  ],
+  [
+   "Curiosities: NoFlusher Homestead",
+   "WAiNK, диковина: Curiosities: NoFlusher Homestead"
+  ],
+  [
+   "Curiosities: Pet Cemetery",
+   "WAiNK, диковина: Curiosities: Pet Cemetery"
+  ],
+  [
+   "Curiosities: Plunge Masters Deep Sea Chalet",
+   "WAiNK, диковина: Curiosities: Plunge Masters Deep Sea Chalet"
+  ],
+  [
+   "Curiosities: Promotional Sand Vehicles",
+   "WAiNK, диковина: Curiosities: Promotional Sand Vehicles"
+  ],
+  [
+   "Curiosities: Selkie Hole",
+   "WAiNK, диковина: Curiosities: Selkie Hole"
+  ],
+  [
+   "Curiosities: Spaceship House",
+   "WAiNK, диковина: Curiosities: Spaceship House"
+  ],
+  [
+   "Curiosities: Unidentified Animal Pen (UAP)",
+   "WAiNK, диковина: Curiosities: Unidentified Animal Pen (UAP)"
+  ],
+  [
+   "Curiosities: Vibrant Pond",
+   "WAiNK, диковина: Curiosities: Vibrant Pond"
+  ],
+  [
+   "Curiosities: Wetman Bay Carcass",
+   "WAiNK, диковина: Curiosities: Wetman Bay Carcass"
+  ],
+  [
+   "Curiosities: Wreck of the Meerwunder",
+   "WAiNK, диковина: Curiosities: Wreck of the Meerwunder"
+  ],
+  [
+   "Cyrus - Standard",
+   "Карточка: Cyrus, Standard"
+  ],
+  [
+   "D'Angelou Miles - Standard",
+   "Карточка: D'Angelou Miles, Standard"
+  ],
+  [
+   "DIY Chavos",
+   "Особый транспорт: DIY Chavos"
+  ],
+  [
+   "DWNPLY's Schutzen",
+   "Особый транспорт: DWNPLY's Schutzen"
+  ],
+  [
+   "Daisy - Standard",
+   "Карточка: Daisy, Standard"
+  ],
+  [
+   "Dale's Shopwell",
+   "Магазин: Dale's Shopwell"
+  ],
+  [
+   "Dalton Island",
+   "Остров Далтон"
+  ],
+  [
+   "Dalton Island Club Champagne Bar",
+   "Бар Dalton Island Club Champagne"
+  ],
+  [
+   "Damarion Carter - Purple",
+   "Карточка: Damarion Carter, Purple"
+  ],
+  [
+   "Damarion Carter - Silver",
+   "Карточка: Damarion Carter, Silver"
+  ],
+  [
+   "Damarion Carter - Yellow",
+   "Карточка: Damarion Carter, Yellow"
+  ],
+  [
+   "Danny McLean - Standard",
+   "Карточка: Danny McLean, Standard"
+  ],
+  [
+   "Dartanyon Pearson - Standard",
+   "Карточка: Dartanyon Pearson, Standard"
+  ],
+  [
+   "Death of Swallow - Blue",
+   "Карточка: Death of Swallow, Blue"
+  ],
+  [
+   "Death of Swallow - Maroon",
+   "Карточка: Death of Swallow, Maroon"
+  ],
+  [
+   "Death of Swallow - Purple",
+   "Карточка: Death of Swallow, Purple"
+  ],
+  [
+   "Deep Roots",
+   "Гонка дронов: Deep Roots"
+  ],
+  [
+   "Del Rio Boulevard Garage",
+   "Гараж: Del Rio Boulevard Garage"
+  ],
+  [
+   "Delgado & Sons",
+   "Магазин: Delgado & Sons"
+  ],
+  [
+   "Delights Cabaret",
+   "Бар: Delights Cabaret"
+  ],
+  [
+   "Delights Cabaret Bar",
+   "Бар Delights Cabaret"
+  ],
+  [
+   "Delord Nathan Alford - Standard",
+   "Карточка: Delord Nathan Alford, Standard"
+  ],
+  [
+   "Demario Richardson - Bronze",
+   "Карточка: Demario Richardson, Bronze"
+  ],
+  [
+   "Demario Richardson - Gold",
+   "Карточка: Demario Richardson, Gold"
+  ],
+  [
+   "Demario Richardson - Silver",
+   "Карточка: Demario Richardson, Silver"
+  ],
+  [
+   "Devil's Rope Gauntlet",
+   "Особый транспорт: Devil's Rope Gauntlet"
+  ],
+  [
+   "Diablo Roofing",
+   "Гараж: Diablo Roofing"
+  ],
+  [
+   "Diagnosis - Light Blue",
+   "Карточка: Diagnosis, Light Blue"
+  ],
+  [
+   "Diagnosis - Orange",
+   "Карточка: Diagnosis, Orange"
+  ],
+  [
+   "Diagnosis - Pink",
+   "Карточка: Diagnosis, Pink"
+  ],
+  [
+   "Diamond Jubilee",
+   "Особый транспорт: Diamond Jubilee"
+  ],
+  [
+   "Dicked Down in Deep Space: An Alien Love Saga",
+   "Издание: Dicked Down in Deep Space: An Alien Love Saga"
+  ],
+  [
+   "Dicken Buns",
+   "Уличная еда: Dicken Buns"
+  ],
+  [
+   "Diddler - Blue",
+   "Карточка: Diddler, Blue"
+  ],
+  [
+   "Diddler - Maroon",
+   "Карточка: Diddler, Maroon"
+  ],
+  [
+   "Diddler - Purple",
+   "Карточка: Diddler, Purple"
+  ],
+  [
+   "Diego - Standard",
+   "Карточка: Diego, Standard"
+  ],
+  [
+   "Dimitri Petrov - Standard",
+   "Карточка: Dimitri Petrov, Standard"
+  ],
+  [
+   "Dino Golf",
+   "Мини-гольф: Dino Golf"
+  ],
+  [
+   "Dirt Merchants",
+   "Тюнинг-ателье: Dirt Merchants"
+  ],
+  [
+   "Disastrous Duo - Blue",
+   "Карточка: Disastrous Duo, Blue"
+  ],
+  [
+   "Disastrous Duo - Maroon",
+   "Карточка: Disastrous Duo, Maroon"
+  ],
+  [
+   "Disastrous Duo - Purple",
+   "Карточка: Disastrous Duo, Purple"
+  ],
+  [
+   "Discount Liquors",
+   "Алкомаркет Discount"
+  ],
+  [
+   "Doigt d'Or Champagne Bar",
+   "Бар Doigt d'Or Champagne"
+  ],
+  [
+   "Domestic Timbers",
+   "Гараж: Domestic Timbers"
+  ],
+  [
+   "Dominic Brizzolato - Bronze",
+   "Карточка: Dominic Brizzolato, Bronze"
+  ],
+  [
+   "Dominic Brizzolato - Gold",
+   "Карточка: Dominic Brizzolato, Gold"
+  ],
+  [
+   "Dominic Brizzolato - Silver",
+   "Карточка: Dominic Brizzolato, Silver"
+  ],
+  [
+   "Dominion Ink",
+   "Тату-салон: Dominion Ink"
+  ],
+  [
+   "Donnie's Trailer",
+   "Контакт: Donnie's Trailer"
+  ],
+  [
+   "Donovan Banks & Co.",
+   "Ювелирный: Donovan Banks & Co."
+  ],
+  [
+   "Dorado Pawn Shop",
+   "Ломбард Dorado"
+  ],
+  [
+   "Down Time Café",
+   "Кафе: Down Time Café"
+  ],
+  [
+   "Down Town Pawn",
+   "Ломбард Down Town"
+  ],
+  [
+   "Downed Private Jet",
+   "Под водой: Downed Private Jet"
+  ],
+  [
+   "Downtown",
+   "Даунтаун"
+  ],
+  [
+   "Downtown North",
+   "Станция: Downtown North"
+  ],
+  [
+   "Dr. Placebo - Light Blue",
+   "Карточка: Dr. Placebo, Light Blue"
+  ],
+  [
+   "Dr. Placebo - Orange",
+   "Карточка: Dr. Placebo, Orange"
+  ],
+  [
+   "Dr. Placebo - Pink",
+   "Карточка: Dr. Placebo, Pink"
+  ],
+  [
+   "Dragon Gate Furia",
+   "Особый транспорт: Dragon Gate Furia"
+  ],
+  [
+   "Drake - Bronze",
+   "Карточка: Drake, Bronze"
+  ],
+  [
+   "Drake - Gold",
+   "Карточка: Drake, Gold"
+  ],
+  [
+   "Drake - Silver",
+   "Карточка: Drake, Silver"
+  ],
+  [
+   "Draper Island",
+   "Станция: Draper Island"
+  ],
+  [
+   "Draper Island Terminal",
+   "Гонка дронов: Draper Island Terminal"
+  ],
+  [
+   "Draper Refinery West",
+   "Гонка дронов: Draper Refinery West"
+  ],
+  [
+   "Dravy Mease - Deep Red",
+   "Карточка: Dravy Mease, Deep Red"
+  ],
+  [
+   "Dravy Mease - Silver",
+   "Карточка: Dravy Mease, Silver"
+  ],
+  [
+   "Dravy Mease - Yellow",
+   "Карточка: Dravy Mease, Yellow"
+  ],
+  [
+   "Drive Shaft (Belville)",
+   "Издание: Drive Shaft (Belville)"
+  ],
+  [
+   "Drive-By Shooting",
+   "Событие: Drive-By Shooting"
+  ],
+  [
+   "Drive-Thru Argument",
+   "Событие: Drive-Thru Argument"
+  ],
+  [
+   "DriveShaft (Dolos)",
+   "Издание: DriveShaft (Dolos)"
+  ],
+  [
+   "DriveShaft (Draper Island)",
+   "Издание: DriveShaft (Draper Island)"
+  ],
+  [
+   "DriveShaft (Neptune Circle)",
+   "Издание: DriveShaft (Neptune Circle)"
+  ],
+  [
+   "DriveShaft Gauntlet",
+   "Особый транспорт: DriveShaft Gauntlet"
+  ],
+  [
+   "DriveShaft Youga",
+   "Особый транспорт: DriveShaft Youga"
+  ],
+  [
+   "Drunk on a Police Car",
+   "Событие: Drunk on a Police Car"
+  ],
+  [
+   "Drunken Sea Captain",
+   "Событие: Drunken Sea Captain"
+  ],
+  [
+   "Duke King - Deep Red",
+   "Карточка: Duke King, Deep Red"
+  ],
+  [
+   "Duke King - Navy Blue",
+   "Карточка: Duke King, Navy Blue"
+  ],
+  [
+   "Duke King - Silver",
+   "Карточка: Duke King, Silver"
+  ],
+  [
+   "Dunk's Bar",
+   "Бар Dunk's"
+  ],
+  [
+   "Dunk's Trailer",
+   "Контакт: Dunk's Trailer"
+  ],
+  [
+   "Dutch Courage",
+   "Алкомаркет: Dutch Courage"
+  ],
+  [
+   "Dylan Ezequiel Mack Jr. - Bronze",
+   "Карточка: Dylan Ezequiel Mack Jr., Bronze"
+  ],
+  [
+   "Dylan Ezequiel Mack Jr. - Gold",
+   "Карточка: Dylan Ezequiel Mack Jr., Gold"
+  ],
+  [
+   "Dylan Ezequiel Mack Jr. - Silver",
+   "Карточка: Dylan Ezequiel Mack Jr., Silver"
+  ],
+  [
+   "Dynamix Fitness",
+   "Фитнес-клуб Dynamix"
+  ],
+  [
+   "Déjà Brew Coffee",
+   "Кофейня Déjà Brew"
+  ],
+  [
+   "Eager Beaver Express",
+   "Магазин: Eager Beaver Express"
+  ],
+  [
+   "Eager Beaver Gas",
+   "Заправка: Eager Beaver Gas"
+  ],
+  [
+   "Easy Electronics",
+   "Электроника: Easy Electronics"
+  ],
+  [
+   "Eden Grove",
+   "Бар: Eden Grove"
+  ],
+  [
+   "Effluvia",
+   "Бар: Effluvia"
+  ],
+  [
+   "El Jardin",
+   "Бар: El Jardin"
+  ],
+  [
+   "El Rincon Notorio Restaurant",
+   "Бар: El Rincon Notorio Restaurant"
+  ],
+  [
+   "Electric Boulevard",
+   "Электроника: Electric Boulevard"
+  ],
+  [
+   "Electric Fang",
+   "Тату-салон: Electric Fang"
+  ],
+  [
+   "Electronick",
+   "Электроника: Electronick"
+  ],
+  [
+   "Elena's Fruit Market",
+   "Уличная еда: Elena's Fruit Market"
+  ],
+  [
+   "Elias Delgado - Light Blue",
+   "Карточка: Elias Delgado, Light Blue"
+  ],
+  [
+   "Elias Delgado - Pink",
+   "Карточка: Elias Delgado, Pink"
+  ],
+  [
+   "Elias Delgado - Silver",
+   "Карточка: Elias Delgado, Silver"
+  ],
+  [
+   "Ellie Burke - Dusty Pink",
+   "Карточка: Ellie Burke, Dusty Pink"
+  ],
+  [
+   "Ellie Burke - Silver",
+   "Карточка: Ellie Burke, Silver"
+  ],
+  [
+   "Ellie Burke - Teal",
+   "Карточка: Ellie Burke, Teal"
+  ],
+  [
+   "Emancipator Stallion",
+   "Особый транспорт: Emancipator Stallion"
+  ],
+  [
+   "Emerald Springs Country Store",
+   "Магазин: Emerald Springs Country Store"
+  ],
+  [
+   "Emerald Springs Country Store Gas",
+   "Заправка: Emerald Springs Country Store Gas"
+  ],
+  [
+   "Emilio's Auto Center Food Store",
+   "Магазин: Emilio's Auto Center Food Store"
+  ],
+  [
+   "Emilio's Auto Center Gas",
+   "Заправка: Emilio's Auto Center Gas"
+  ],
+  [
+   "Emma Croydon - Dusty Pink",
+   "Карточка: Emma Croydon, Dusty Pink"
+  ],
+  [
+   "Emma Croydon - Gold",
+   "Карточка: Emma Croydon, Gold"
+  ],
+  [
+   "Emma Croydon - Silver",
+   "Карточка: Emma Croydon, Silver"
+  ],
+  [
+   "Empowered Electronics",
+   "Электроника: Empowered Electronics"
+  ],
+  [
+   "Endowed (Leaf Links)",
+   "Издание: Endowed (Leaf Links)"
+  ],
+  [
+   "Endowed (Vespucci Island)",
+   "Издание: Endowed (Vespucci Island)"
+  ],
+  [
+   "Endowed (Waning Sands)",
+   "Издание: Endowed (Waning Sands)"
+  ],
+  [
+   "Eris",
+   "Магазин: Eris"
+  ],
+  [
+   "Ernesto's Pawn",
+   "Ломбард Ernesto's"
+  ],
+  [
+   "Escape from a Police Stop",
+   "Событие: Escape from a Police Stop"
+  ],
+  [
+   "Escaped Prisoners",
+   "Событие: Escaped Prisoners"
+  ],
+  [
+   "Euroform Automotive",
+   "Тюнинг-ателье: Euroform Automotive"
+  ],
+  [
+   "Even Death Can't Part Us & One Life, One Love",
+   "Тату-журнал: Even Death Can't Part Us & One Life, One Love"
+  ],
+  [
+   "Evergreen Mall",
+   "Гонка дронов: Evergreen Mall"
+  ],
+  [
+   "Exotic Animals Front",
+   "База банды: Exotic Animals Front"
+  ],
+  [
+   "Fabiolas Salon",
+   "Парикмахерская: Fabiolas Salon"
+  ],
+  [
+   "Fast Cash",
+   "Ломбард: Fast Cash"
+  ],
+  [
+   "Fate's Brew",
+   "Кафе: Fate's Brew"
+  ],
+  [
+   "Fatstaks Dubsta",
+   "Особый транспорт: Fatstaks Dubsta"
+  ],
+  [
+   "Femi-Nemesis - Bronze",
+   "Карточка: Femi-Nemesis, Bronze"
+  ],
+  [
+   "Femi-Nemesis - Gold",
+   "Карточка: Femi-Nemesis, Gold"
+  ],
+  [
+   "Femi-Nemesis - Silver",
+   "Карточка: Femi-Nemesis, Silver"
+  ],
+  [
+   "Fin & Farm Bar",
+   "Бар Fin & Farm"
+  ],
+  [
+   "Final Chapter: Biker Hideout",
+   "Точка банды: Final Chapter: Biker Hideout"
+  ],
+  [
+   "Final Chapter: Farm Fix Meth Lab",
+   "Точка банды: Final Chapter: Farm Fix Meth Lab"
+  ],
+  [
+   "Final Chapter: Hog Stars Garage",
+   "Точка банды: Final Chapter: Hog Stars Garage"
+  ],
+  [
+   "Final Chapter: Irons Building Supply",
+   "Точка банды: Final Chapter: Irons Building Supply"
+  ],
+  [
+   "Firebug Dominator",
+   "Особый транспорт: Firebug Dominator"
+  ],
+  [
+   "Flamer - Blue",
+   "Карточка: Flamer, Blue"
+  ],
+  [
+   "Flamer - Red",
+   "Карточка: Flamer, Red"
+  ],
+  [
+   "Flamer - White",
+   "Карточка: Flamer, White"
+  ],
+  [
+   "Flamingo Bobcat",
+   "Особый транспорт: Flamingo Bobcat"
+  ],
+  [
+   "Flavors Bar",
+   "Бар Flavors"
+  ],
+  [
+   "Flea Market BBQ Stand",
+   "Уличная еда: Flea Market BBQ Stand"
+  ],
+  [
+   "Flea Market Fruit Stalls",
+   "Уличная еда: Flea Market Fruit Stalls"
+  ],
+  [
+   "Fleeca - Downtown",
+   "Банк: Fleeca, Даунтаун"
+  ],
+  [
+   "Fleeca - Key Lento",
+   "Банк: Fleeca, Ки-Ленто"
+  ],
+  [
+   "Fleeca - Ocean Beach",
+   "Банк: Fleeca, Оушен-Бич"
+  ],
+  [
+   "Fleeca - Peacock Bay",
+   "Банк: Fleeca, Пикок-Бей"
+  ],
+  [
+   "Fleeca - Tequesta",
+   "Банк: Fleeca, Текеста"
+  ],
+  [
+   "Fleeca - VCIA",
+   "Банк: Fleeca, VCIA"
+  ],
+  [
+   "Fleeca - Washington Beach",
+   "Банк: Fleeca, Вашингтон-Бич"
+  ],
+  [
+   "Florence & Co.",
+   "Ломбард: Florence & Co."
+  ],
+  [
+   "Florida Gar",
+   "Рыбалка: Florida Gar"
+  ],
+  [
+   "Foiled (Grace Avenue)",
+   "Издание: Foiled (Grace Avenue)"
+  ],
+  [
+   "Foiled (Gullet Marsh)",
+   "Издание: Foiled (Gullet Marsh)"
+  ],
+  [
+   "Fornicator - Light Blue",
+   "Карточка: Fornicator, Light Blue"
+  ],
+  [
+   "Fornicator - Orange",
+   "Карточка: Fornicator, Orange"
+  ],
+  [
+   "Fornicator - Pink",
+   "Карточка: Fornicator, Pink"
+  ],
+  [
+   "Frank's Waffles",
+   "Закусочная: Frank's Waffles"
+  ],
+  [
+   "Franklin Turner - Bronze",
+   "Карточка: Franklin Turner, Bronze"
+  ],
+  [
+   "Franklin Turner - Gold",
+   "Карточка: Franklin Turner, Gold"
+  ],
+  [
+   "Franklin Turner - Silver",
+   "Карточка: Franklin Turner, Silver"
+  ],
+  [
+   "Freddie's Bunker: Freddie’s Compound",
+   "Пасхалка: Freddie's Bunker: Freddie’s Compound"
+  ],
+  [
+   "Freddie's Dubsta",
+   "Особый транспорт: Freddie's Dubsta"
+  ],
+  [
+   "Free Fire Range",
+   "Стрельбище Free Fire"
+  ],
+  [
+   "Freedom Tattoo",
+   "Тату-салон Freedom"
+  ],
+  [
+   "Freighter Wreck",
+   "Под водой: Freighter Wreck"
+  ],
+  [
+   "Fresco",
+   "Кафе: Fresco"
+  ],
+  [
+   "Frontier Mini Golf",
+   "Мини-гольф: Frontier Mini Golf"
+  ],
+  [
+   "Fruit Outlet Walton",
+   "Особый транспорт: Fruit Outlet Walton"
+  ],
+  [
+   "Full Plate Brasserie Bar",
+   "Бар Full Plate Brasserie"
+  ],
+  [
+   "Funny Bones - Light Blue",
+   "Карточка: Funny Bones, Light Blue"
+  ],
+  [
+   "Funny Bones - Orange",
+   "Карточка: Funny Bones, Orange"
+  ],
+  [
+   "Funny Bones - Pink",
+   "Карточка: Funny Bones, Pink"
+  ],
+  [
+   "Future Leonida Art Museum",
+   "Гонка дронов: Future Leonida Art Museum"
+  ],
+  [
+   "Future Leonida Art Museum Bar",
+   "Бар Future Leonida Art Museum"
+  ],
+  [
+   "Gabriel Wexler",
+   "Парикмахерская: Gabriel Wexler"
+  ],
+  [
+   "Gadget Jim's Wholesale Electronics",
+   "Электроника: Gadget Jim's Wholesale Electronics"
+  ],
+  [
+   "Galina Ballet Opera House Deli",
+   "Кафе: Galina Ballet Opera House Deli"
+  ],
+  [
+   "Game Horde",
+   "Магазин: Game Horde"
+  ],
+  [
+   "Gang Execution",
+   "Событие: Gang Execution"
+  ],
+  [
+   "Garth Buxton - Standard",
+   "Карточка: Garth Buxton, Standard"
+  ],
+  [
+   "Gas Station Meth Front",
+   "База банды: Gas Station Meth Front"
+  ],
+  [
+   "Gasoline Bath",
+   "Событие: Gasoline Bath"
+  ],
+  [
+   "Gator Shack",
+   "Кафе: Gator Shack"
+  ],
+  [
+   "Gator Shack Bison",
+   "Особый транспорт: Gator Shack Bison"
+  ],
+  [
+   "Gellhorn Outfitters",
+   "Оружейный магазин: Gellhorn Outfitters"
+  ],
+  [
+   "Gellhorn Raceway",
+   "Гонка: Gellhorn Raceway"
+  ],
+  [
+   "Gellhorn Raceway: Rallycross Loop",
+   "Гонка: Gellhorn Raceway: Rallycross Loop"
+  ],
+  [
+   "General Surgeon - Light Blue",
+   "Карточка: General Surgeon, Light Blue"
+  ],
+  [
+   "General Surgeon - Orange",
+   "Карточка: General Surgeon, Orange"
+  ],
+  [
+   "General Surgeon - Pink",
+   "Карточка: General Surgeon, Pink"
+  ],
+  [
+   "Gentrifier Comet",
+   "Особый транспорт: Gentrifier Comet"
+  ],
+  [
+   "Geographies of Trash - Armchairs",
+   "Стрит-арт Ahol: Geographies of Trash, Armchairs"
+  ],
+  [
+   "Geographies of Trash - Buckets",
+   "Стрит-арт Ahol: Geographies of Trash, Buckets"
+  ],
+  [
+   "Geographies of Trash - Chairs",
+   "Стрит-арт Ahol: Geographies of Trash, Chairs"
+  ],
+  [
+   "Geographies of Trash - Cones",
+   "Стрит-арт Ahol: Geographies of Trash, Cones"
+  ],
+  [
+   "Geographies of Trash - Containers",
+   "Стрит-арт Ahol: Geographies of Trash, Containers"
+  ],
+  [
+   "Geographies of Trash - Fridges",
+   "Стрит-арт Ahol: Geographies of Trash, Fridges"
+  ],
+  [
+   "Geographies of Trash - Mattresses",
+   "Стрит-арт Ahol: Geographies of Trash, Mattresses"
+  ],
+  [
+   "Geographies of Trash - Pallets",
+   "Стрит-арт Ahol: Geographies of Trash, Pallets"
+  ],
+  [
+   "Geographies of Trash - TVs",
+   "Стрит-арт Ahol: Geographies of Trash, TVs"
+  ],
+  [
+   "Geographies of Trash - Tires",
+   "Стрит-арт Ahol: Geographies of Trash, Tires"
+  ],
+  [
+   "Geographies of Trash - Wheels",
+   "Стрит-арт Ahol: Geographies of Trash, Wheels"
+  ],
+  [
+   "Georgia - Deep Red",
+   "Карточка: Georgia, Deep Red"
+  ],
+  [
+   "Georgia - Pink",
+   "Карточка: Georgia, Pink"
+  ],
+  [
+   "Georgia - Purple",
+   "Карточка: Georgia, Purple"
+  ],
+  [
+   "Georgie Macklerath - Bronze",
+   "Карточка: Georgie Macklerath, Bronze"
+  ],
+  [
+   "Georgie Macklerath - Gold",
+   "Карточка: Georgie Macklerath, Gold"
+  ],
+  [
+   "Georgie Macklerath - Silver",
+   "Карточка: Georgie Macklerath, Silver"
+  ],
+  [
+   "Gerry Northgate - Standard",
+   "Карточка: Gerry Northgate, Standard"
+  ],
+  [
+   "Ghosts Exposed Parkland",
+   "Особый транспорт: Ghosts Exposed Parkland"
+  ],
+  [
+   "Giant Crab: Boathouse",
+   "Пасхалка: Giant Crab: Boathouse"
+  ],
+  [
+   "Giant Crab: Research Station",
+   "Пасхалка: Giant Crab: Research Station"
+  ],
+  [
+   "Gino's Nitrogen Ice Cream",
+   "Кафе: Gino's Nitrogen Ice Cream"
+  ],
+  [
+   "Glamis Hotel Rooftop Bar",
+   "Бар Glamis Hotel, на крыше"
+  ],
+  [
+   "Glitterbomb APOC",
+   "Особый транспорт: Glitterbomb APOC"
+  ],
+  [
+   "Globe Oil Food Center - Crosstown",
+   "Магазин: Globe Oil Food Center, Кросстаун"
+  ],
+  [
+   "Globe Oil Food Center - Hamlet",
+   "Магазин: Globe Oil Food Center, Хэмлет"
+  ],
+  [
+   "Globe Oil Gas - Crosstown",
+   "Заправка: Globe Oil Gas, Кросстаун"
+  ],
+  [
+   "Globe Oil Gas - Grayson",
+   "Заправка: Globe Oil Gas, Грейсон"
+  ],
+  [
+   "Globe Oil Gas - Hamlet",
+   "Заправка: Globe Oil Gas, Хэмлет"
+  ],
+  [
+   "Globe Oil Gas - Watson Bay",
+   "Заправка: Globe Oil Gas, Уотсон-Бей"
+  ],
+  [
+   "Golden Sands Poolside Bar",
+   "Бар Golden Sands, у бассейна"
+  ],
+  [
+   "Gouwan Marcus - Standard",
+   "Карточка: Gouwan Marcus, Standard"
+  ],
+  [
+   "Grand Majestic Champagne Bar",
+   "Бар Grand Majestic Champagne"
+  ],
+  [
+   "Grand Majestic Gym",
+   "Спортзал Grand Majestic"
+  ],
+  [
+   "Grand Majestic Lobby Bar",
+   "Бар Grand Majestic, в лобби"
+  ],
+  [
+   "Granian Beach - Standard",
+   "Карточка: Granian Beach, Standard"
+  ],
+  [
+   "Grassrivers Cafe & Deli",
+   "Кафе: Grassrivers Cafe & Deli"
+  ],
+  [
+   "Grayson",
+   "Грейсон"
+  ],
+  [
+   "Grayson Ghost Cat: Ghost Cat - Ledford Motorcycles",
+   "Пасхалка: Grayson Ghost Cat: Ghost Cat, Ledford Motorcycles"
+  ],
+  [
+   "Grayson Ghost Cat: Ghost Cat - Marlin's Bait Shop",
+   "Пасхалка: Grayson Ghost Cat: Ghost Cat, Marlin's Bait Shop"
+  ],
+  [
+   "Great Barracuda",
+   "Рыбалка: Great Barracuda"
+  ],
+  [
+   "Great Uncle Sam - Blue",
+   "Карточка: Great Uncle Sam, Blue"
+  ],
+  [
+   "Great Uncle Sam - Red",
+   "Карточка: Great Uncle Sam, Red"
+  ],
+  [
+   "Great Uncle Sam - White",
+   "Карточка: Great Uncle Sam, White"
+  ],
+  [
+   "Greater Amberjack",
+   "Рыбалка: Greater Amberjack"
+  ],
+  [
+   "Green Moray Eel",
+   "Рыбалка: Green Moray Eel"
+  ],
+  [
+   "Griffin Range",
+   "Стрельбище Griffin"
+  ],
+  [
+   "Griffin Shooting Range",
+   "Стрельбище Griffin Shooting"
+  ],
+  [
+   "Grill Seekers Bar & Grill",
+   "Уличная еда: Grill Seekers Bar & Grill"
+  ],
+  [
+   "Grubbies",
+   "Кафе: Grubbies"
+  ],
+  [
+   "Gunrunner Kamacho",
+   "Особый транспорт: Gunrunner Kamacho"
+  ],
+  [
+   "Guns Aplenty!",
+   "Оружейный магазин: Guns Aplenty!"
+  ],
+  [
+   "Hair By Clair",
+   "Парикмахерская: Hair By Clair"
+  ],
+  [
+   "Hamilton Hotel Rooftop Bar",
+   "Бар Hamilton Hotel, на крыше"
+  ],
+  [
+   "Hamlet Pawn",
+   "Ломбард Хэмлет"
+  ],
+  [
+   "Hamlet Traders",
+   "Ломбард: Hamlet Traders"
+  ],
+  [
+   "Hank's Waffles",
+   "Закусочная: Hank's Waffles"
+  ],
+  [
+   "Hard Cell",
+   "Электроника: Hard Cell"
+  ],
+  [
+   "Harley - Standard",
+   "Карточка: Harley, Standard"
+  ],
+  [
+   "Harold Toye - Light Blue",
+   "Карточка: Harold Toye, Light Blue"
+  ],
+  [
+   "Harold Toye - Pink",
+   "Карточка: Harold Toye, Pink"
+  ],
+  [
+   "Harold Toye - Silver",
+   "Карточка: Harold Toye, Silver"
+  ],
+  [
+   "Harrison Harbor Rooftop Bar",
+   "Бар Harrison Harbor, на крыше"
+  ],
+  [
+   "Haunted Marbelle Hotel: Marbelle Hotel",
+   "Пасхалка: Haunted Marbelle Hotel: Marbelle Hotel"
+  ],
+  [
+   "Haunted Road",
+   "Событие: Haunted Road"
+  ],
+  [
+   "Haymarket Champagne Bar",
+   "Бар Haymarket Champagne"
+  ],
+  [
+   "Health, Self & Happiness",
+   "Кафе: Health, Self & Happiness"
+  ],
+  [
+   "Help Me Help You Help Me",
+   "Издание: Help Me Help You Help Me"
+  ],
+  [
+   "Hernandez Produce",
+   "Уличная еда: Hernandez Produce"
+  ],
+  [
+   "High Rollerz (Jack of Hearts)",
+   "Издание: High Rollerz (Jack of Hearts)"
+  ],
+  [
+   "High Rollerz (Lotus Two)",
+   "Издание: High Rollerz (Lotus Two)"
+  ],
+  [
+   "High Rollerz (Port Vice City)",
+   "Издание: High Rollerz (Port Vice City)"
+  ],
+  [
+   "High Tide Hotel Poolside Bar",
+   "Бар High Tide Hotel, у бассейна"
+  ],
+  [
+   "High Tide Hotel Restaurant",
+   "Бар: High Tide Hotel Restaurant"
+  ],
+  [
+   "High Tide Hotel Rooftop Bar",
+   "Бар High Tide Hotel, на крыше"
+  ],
+  [
+   "Hit 'n' Run VC: Airport Run",
+   "Гонка: Hit 'n' Run VC: Airport Run"
+  ],
+  [
+   "Hit 'n' Run VC: Beach Blast",
+   "Гонка: Hit 'n' Run VC: Beach Blast"
+  ],
+  [
+   "Hit 'n' Run VC: Freeway Run",
+   "Гонка: Hit 'n' Run VC: Freeway Run"
+  ],
+  [
+   "Hit 'n' Run VC: Little Cuba Run",
+   "Гонка: Hit 'n' Run VC: Little Cuba Run"
+  ],
+  [
+   "Hit 'n' Run VC: Mural Tour",
+   "Гонка: Hit 'n' Run VC: Mural Tour"
+  ],
+  [
+   "Hit 'n' Run VC: Port Cruise",
+   "Гонка: Hit 'n' Run VC: Port Cruise"
+  ],
+  [
+   "Hit 'n' Run VC: Rialto Run",
+   "Гонка: Hit 'n' Run VC: Rialto Run"
+  ],
+  [
+   "Hit 'n' Run VC: The Tunnel",
+   "Гонка: Hit 'n' Run VC: The Tunnel"
+  ],
+  [
+   "Hogfish",
+   "Рыбалка: Hogfish"
+  ],
+  [
+   "Hollow Earth Stall",
+   "Уличная еда: Hollow Earth Stall"
+  ],
+  [
+   "Home Grown Produce",
+   "Уличная еда: Home Grown Produce"
+  ],
+  [
+   "Homeslice - Ocean Beach",
+   "Кафе: Homeslice, Оушен-Бич"
+  ],
+  [
+   "Hook Range",
+   "Стрельбище Hook"
+  ],
+  [
+   "Hornet Growler",
+   "Особый транспорт: Hornet Growler"
+  ],
+  [
+   "Hot Skidz",
+   "Гонка дронов: Hot Skidz"
+  ],
+  [
+   "Hotel Bello Champagne Bar",
+   "Бар Hotel Bello Champagne"
+  ],
+  [
+   "Hotel Sapphire Lounge Bar",
+   "Бар Hotel Sapphire Lounge"
+  ],
+  [
+   "Hotel Sapphire Poolside Bar",
+   "Бар Hotel Sapphire, у бассейна"
+  ],
+  [
+   "Hotel Valetta Poolside Bar",
+   "Бар Hotel Valetta, у бассейна"
+  ],
+  [
+   "Huck's Pump N Go",
+   "Магазин: Huck's Pump N Go"
+  ],
+  [
+   "Hugo's Quick-Mart",
+   "Магазин: Hugo's Quick-Mart"
+  ],
+  [
+   "Humanatee & Seductive Mermaid",
+   "Тату-журнал: Humanatee & Seductive Mermaid"
+  ],
+  [
+   "Hunting Accident",
+   "Событие: Hunting Accident"
+  ],
+  [
+   "Hunting Range",
+   "Стрельбище Hunting"
+  ],
+  [
+   "Hyperink Tattoo",
+   "Тату-салон Hyperink"
+  ],
+  [
+   "ICEGEM Diamonds & Watches",
+   "Ювелирный: ICEGEM Diamonds & Watches"
+  ],
+  [
+   "Ian Harris - Dusty Pink",
+   "Карточка: Ian Harris, Dusty Pink"
+  ],
+  [
+   "Ian Harris - Gold",
+   "Карточка: Ian Harris, Gold"
+  ],
+  [
+   "Ian Harris - Silver",
+   "Карточка: Ian Harris, Silver"
+  ],
+  [
+   "Ice City Creamery",
+   "Уличная еда: Ice City Creamery"
+  ],
+  [
+   "Ichiro Yamada - Bronze",
+   "Карточка: Ichiro Yamada, Bronze"
+  ],
+  [
+   "Ichiro Yamada - Gold",
+   "Карточка: Ichiro Yamada, Gold"
+  ],
+  [
+   "Ichiro Yamada - Silver",
+   "Карточка: Ichiro Yamada, Silver"
+  ],
+  [
+   "Igigi Food & Wine",
+   "Бар: Igigi Food & Wine"
+  ],
+  [
+   "Illuminaughty - Blue",
+   "Карточка: Illuminaughty, Blue"
+  ],
+  [
+   "Illuminaughty - Maroon",
+   "Карточка: Illuminaughty, Maroon"
+  ],
+  [
+   "Illuminaughty - Purple",
+   "Карточка: Illuminaughty, Purple"
+  ],
+  [
+   "Immigrantasma - Blue",
+   "Карточка: Immigrantasma, Blue"
+  ],
+  [
+   "Immigrantasma - Red",
+   "Карточка: Immigrantasma, Red"
+  ],
+  [
+   "Immigrantasma - White",
+   "Карточка: Immigrantasma, White"
+  ],
+  [
+   "Independence Boomazoom",
+   "Особый транспорт: Independence Boomazoom"
+  ],
+  [
+   "Industrial Weed Grow",
+   "База банды: Industrial Weed Grow"
+  ],
+  [
+   "Influencer on the Antenna",
+   "Событие: Influencer on the Antenna"
+  ],
+  [
+   "Influencer on the Bridge",
+   "Событие: Influencer on the Bridge"
+  ],
+  [
+   "Influencers Looking for Trouble",
+   "Событие: Influencers Looking for Trouble"
+  ],
+  [
+   "Informal Target Practice",
+   "Событие: Informal Target Practice"
+  ],
+  [
+   "Inked Mermaid",
+   "Тату-салон: Inked Mermaid"
+  ],
+  [
+   "Inkomplete",
+   "Тату-салон: Inkomplete"
+  ],
+  [
+   "Interdimensional Youga",
+   "Особый транспорт: Interdimensional Youga"
+  ],
+  [
+   "Ironandoak",
+   "Оружейный магазин: Ironandoak"
+  ],
+  [
+   "Islanddreams Boatcharter",
+   "Магазин: Islanddreams Boatcharter"
+  ],
+  [
+   "Ivory Towers",
+   "Гонка дронов: Ivory Towers"
+  ],
+  [
+   "J'American Roots",
+   "Уличная еда: J'American Roots"
+  ],
+  [
+   "J.D. Wild - Standard",
+   "Карточка: J.D. Wild, Standard"
+  ],
+  [
+   "Jack of Hearts",
+   "Бар: Jack of Hearts"
+  ],
+  [
+   "Jackson Belton - Standard",
+   "Карточка: Jackson Belton, Standard"
+  ],
+  [
+   "Jackson Firearms",
+   "Оружейный магазин: Jackson Firearms"
+  ],
+  [
+   "Jackson's Tire Co.",
+   "Заправка: Jackson's Tire Co."
+  ],
+  [
+   "Jacob Schneeman - Standard",
+   "Карточка: Jacob Schneeman, Standard"
+  ],
+  [
+   "Jacob's Tavern",
+   "Бар: Jacob's Tavern"
+  ],
+  [
+   "Jada Watts - Bronze",
+   "Карточка: Jada Watts, Bronze"
+  ],
+  [
+   "Jada Watts - Gold",
+   "Карточка: Jada Watts, Gold"
+  ],
+  [
+   "Jada Watts - Silver",
+   "Карточка: Jada Watts, Silver"
+  ],
+  [
+   "Jagua Club Lounge",
+   "Бар: Jagua Club Lounge"
+  ],
+  [
+   "Jakob Markic - Purple",
+   "Карточка: Jakob Markic, Purple"
+  ],
+  [
+   "Jakob Markic - Silver",
+   "Карточка: Jakob Markic, Silver"
+  ],
+  [
+   "Jakob Markic - Yellow",
+   "Карточка: Jakob Markic, Yellow"
+  ],
+  [
+   "James Bowery - Deep Red",
+   "Карточка: James Bowery, Deep Red"
+  ],
+  [
+   "James Bowery - Navy Blue",
+   "Карточка: James Bowery, Navy Blue"
+  ],
+  [
+   "James Bowery - Silver",
+   "Карточка: James Bowery, Silver"
+  ],
+  [
+   "Janus Bar",
+   "Бар Janus"
+  ],
+  [
+   "Jeb's Snack Bar",
+   "Бар Jeb's Snack"
+  ],
+  [
+   "Jemila - Deep Red",
+   "Карточка: Jemila, Deep Red"
+  ],
+  [
+   "Jemila - Pink",
+   "Карточка: Jemila, Pink"
+  ],
+  [
+   "Jemila - Purple",
+   "Карточка: Jemila, Purple"
+  ],
+  [
+   "Jesenia - Bronze",
+   "Карточка: Jesenia, Bronze"
+  ],
+  [
+   "Jesenia - Gold",
+   "Карточка: Jesenia, Gold"
+  ],
+  [
+   "Jesenia - Silver",
+   "Карточка: Jesenia, Silver"
+  ],
+  [
+   "Jesus De Fuente - Standard",
+   "Карточка: Jesus De Fuente, Standard"
+  ],
+  [
+   "Jet Ski Dog Destination",
+   "Событие: Jet Ski Dog Destination"
+  ],
+  [
+   "Jim's Mini Mart",
+   "Магазин: Jim's Mini Mart"
+  ],
+  [
+   "John Morgan - Dusty Pink",
+   "Карточка: John Morgan, Dusty Pink"
+  ],
+  [
+   "John Morgan - Green",
+   "Карточка: John Morgan, Green"
+  ],
+  [
+   "John Morgan - Silver",
+   "Карточка: John Morgan, Silver"
+  ],
+  [
+   "Jonah Clemmons - Deep Red",
+   "Карточка: Jonah Clemmons, Deep Red"
+  ],
+  [
+   "Jonah Clemmons - Navy Blue",
+   "Карточка: Jonah Clemmons, Navy Blue"
+  ],
+  [
+   "Jonah Clemmons - Silver",
+   "Карточка: Jonah Clemmons, Silver"
+  ],
+  [
+   "Joyeria Empeños",
+   "Ломбард: Joyeria Empeños"
+  ],
+  [
+   "Juan Carlos Garcia - Standard",
+   "Карточка: Juan Carlos Garcia, Standard"
+  ],
+  [
+   "Judas Sterling - Standard",
+   "Карточка: Judas Sterling, Standard"
+  ],
+  [
+   "Jude Flores - Standard",
+   "Карточка: Jude Flores, Standard"
+  ],
+  [
+   "Juice Hut - Ocean Beach",
+   "Уличная еда: Juice Hut, Оушен-Бич"
+  ],
+  [
+   "Juice Hut - Washington Beach",
+   "Уличная еда: Juice Hut, Вашингтон-Бич"
+  ],
+  [
+   "Juice Stall",
+   "Уличная еда: Juice Stall"
+  ],
+  [
+   "Julia - Bronze",
+   "Карточка: Julia, Bronze"
+  ],
+  [
+   "Julia - Gold",
+   "Карточка: Julia, Gold"
+  ],
+  [
+   "Julia - Silver",
+   "Карточка: Julia, Silver"
+  ],
+  [
+   "Julian Cruz - Bronze",
+   "Карточка: Julian Cruz, Bronze"
+  ],
+  [
+   "Julian Cruz - Gold",
+   "Карточка: Julian Cruz, Gold"
+  ],
+  [
+   "Julian Cruz - Silver",
+   "Карточка: Julian Cruz, Silver"
+  ],
+  [
+   "Julian Hall - Standard",
+   "Карточка: Julian Hall, Standard"
+  ],
+  [
+   "Jutting Cliff Meditation",
+   "Медитация: Jutting Cliff Meditation"
+  ],
+  [
+   "Kadisha - Deep Red",
+   "Карточка: Kadisha, Deep Red"
+  ],
+  [
+   "Kadisha - Pink",
+   "Карточка: Kadisha, Pink"
+  ],
+  [
+   "Kadisha - Purple",
+   "Карточка: Kadisha, Purple"
+  ],
+  [
+   "Kalisha - Bronze",
+   "Карточка: Kalisha, Bronze"
+  ],
+  [
+   "Kalisha - Gold",
+   "Карточка: Kalisha, Gold"
+  ],
+  [
+   "Kalisha - Silver",
+   "Карточка: Kalisha, Silver"
+  ],
+  [
+   "Kalvyn - Standard",
+   "Карточка: Kalvyn, Standard"
+  ],
+  [
+   "Kandi - Standard",
+   "Карточка: Kandi, Standard"
+  ],
+  [
+   "Katie K - Standard",
+   "Карточка: Katie K, Standard"
+  ],
+  [
+   "Kelly - Deep Red",
+   "Карточка: Kelly, Deep Red"
+  ],
+  [
+   "Kelly - Pink",
+   "Карточка: Kelly, Pink"
+  ],
+  [
+   "Kelly - Purple",
+   "Карточка: Kelly, Purple"
+  ],
+  [
+   "Kenton",
+   "Контакт: Kenton"
+  ],
+  [
+   "Killtelligence Provisions",
+   "Контакт: Killtelligence Provisions"
+  ],
+  [
+   "Kinetic Dominator",
+   "Особый транспорт: Kinetic Dominator"
+  ],
+  [
+   "King Gator Adventure Golf",
+   "Мини-гольф King Gator"
+  ],
+  [
+   "Kingfishers: Fishing Shacks",
+   "Точка банды: Kingfishers: Fishing Shacks"
+  ],
+  [
+   "Kingfishers: Manatee Motel",
+   "Точка банды: Kingfishers: Manatee Motel"
+  ],
+  [
+   "Kingfishers: Sunrise RV Park",
+   "Точка банды: Kingfishers: Sunrise RV Park"
+  ],
+  [
+   "Kolt & Associates Ambush",
+   "Событие: Kolt & Associates Ambush"
+  ],
+  [
+   "Kolt & Associates: Brooks Boatworks",
+   "Точка банды: Kolt & Associates: Brooks Boatworks"
+  ],
+  [
+   "Kolt & Associates: June Warehouse",
+   "Точка банды: Kolt & Associates: June Warehouse"
+  ],
+  [
+   "Kolt & Associates: Kingpin Bowling",
+   "Точка банды: Kolt & Associates: Kingpin Bowling"
+  ],
+  [
+   "Kolt & Associates: La Cascara Motel",
+   "Точка банды: Kolt & Associates: La Cascara Motel"
+  ],
+  [
+   "Kolt & Associates: Stash House",
+   "Точка банды: Kolt & Associates: Stash House"
+  ],
+  [
+   "Kowaachobee Cafe & Bar",
+   "Бар Kowaachobee Cafe &"
+  ],
+  [
+   "Kowaachobee Village",
+   "Гонка дронов: Kowaachobee Village"
+  ],
+  [
+   "Kowalski",
+   "Ювелирный: Kowalski"
+  ],
+  [
+   "Kraken Sculpture",
+   "Под водой: Kraken Sculpture"
+  ],
+  [
+   "Kurts Barber",
+   "Парикмахерская: Kurts Barber"
+  ],
+  [
+   "Kyle Lewicki - Orange",
+   "Карточка: Kyle Lewicki, Orange"
+  ],
+  [
+   "Kyle Lewicki - Silver",
+   "Карточка: Kyle Lewicki, Silver"
+  ],
+  [
+   "Kyle Lewicki - Teal",
+   "Карточка: Kyle Lewicki, Teal"
+  ],
+  [
+   "L. S. Hair & Beauty",
+   "Парикмахерская: L. S. Hair & Beauty"
+  ],
+  [
+   "L.Heavy - Standard",
+   "Карточка: L.Heavy, Standard"
+  ],
+  [
+   "LTD Food Mart - Capri",
+   "Магазин: LTD Food Mart, Капри"
+  ],
+  [
+   "LTD Food Mart - Hamlet",
+   "Магазин: LTD Food Mart, Хэмлет"
+  ],
+  [
+   "LTD Food Mart - Ocean Beach",
+   "Магазин: LTD Food Mart, Оушен-Бич"
+  ],
+  [
+   "LTD Gas - Capri",
+   "Заправка: LTD Gas, Капри"
+  ],
+  [
+   "LTD Gas - Hamlet",
+   "Заправка: LTD Gas, Хэмлет"
+  ],
+  [
+   "LTD Gas - Ocean Beach",
+   "Заправка: LTD Gas, Оушен-Бич"
+  ],
+  [
+   "La Cabine",
+   "Бар: La Cabine"
+  ],
+  [
+   "La Costa Poolside Bar",
+   "Бар La Costa, у бассейна"
+  ],
+  [
+   "La Madre Cafeteria",
+   "Кафе: La Madre Cafeteria"
+  ],
+  [
+   "La Medusa",
+   "Бар: La Medusa"
+  ],
+  [
+   "La Parrilla Cubana",
+   "Уличная еда: La Parrilla Cubana"
+  ],
+  [
+   "La Polilla Negra: Palmer Fishing Warehouse",
+   "Точка банды: La Polilla Negra: Palmer Fishing Warehouse"
+  ],
+  [
+   "La Polilla Negra: Watson Bay Safehouse",
+   "Точка банды: La Polilla Negra: Watson Bay Safehouse"
+  ],
+  [
+   "La Sombrilla - Ocean Beach",
+   "Уличная еда: La Sombrilla, Оушен-Бич"
+  ],
+  [
+   "La Sombrilla - Washington Beach",
+   "Уличная еда: La Sombrilla, Вашингтон-Бич"
+  ],
+  [
+   "La Terraza Bar",
+   "Бар La Terraza"
+  ],
+  [
+   "La Vaca Sabrosa",
+   "Бар: La Vaca Sabrosa"
+  ],
+  [
+   "La Villette Poolside Bar",
+   "Бар La Villette, у бассейна"
+  ],
+  [
+   "La Villette Rooftop Bar",
+   "Бар La Villette, на крыше"
+  ],
+  [
+   "LaDonna's Soul Food",
+   "Уличная еда: LaDonna's Soul Food"
+  ],
+  [
+   "Lab Explosion",
+   "Событие: Lab Explosion"
+  ],
+  [
+   "Lake Chubsucker",
+   "Рыбалка: Lake Chubsucker"
+  ],
+  [
+   "Laki Maivia - Bronze",
+   "Карточка: Laki Maivia, Bronze"
+  ],
+  [
+   "Laki Maivia - Gold",
+   "Карточка: Laki Maivia, Gold"
+  ],
+  [
+   "Laki Maivia - Silver",
+   "Карточка: Laki Maivia, Silver"
+  ],
+  [
+   "Lalo Velasco - Bronze",
+   "Карточка: Lalo Velasco, Bronze"
+  ],
+  [
+   "Lalo Velasco - Gold",
+   "Карточка: Lalo Velasco, Gold"
+  ],
+  [
+   "Lalo Velasco - Silver",
+   "Карточка: Lalo Velasco, Silver"
+  ],
+  [
+   "Lamont Berry - Standard",
+   "Карточка: Lamont Berry, Standard"
+  ],
+  [
+   "Lance - Standard",
+   "Карточка: Lance, Standard"
+  ],
+  [
+   "Landmarks: Aqua Stadium",
+   "Стадион Landmarks: Aqua"
+  ],
+  [
+   "Landmarks: Badger R&D Tower",
+   "WAiNK, достопримечательность: Landmarks: Badger R&D Tower"
+  ],
+  [
+   "Landmarks: Belpoint Lighthouse",
+   "WAiNK, достопримечательность: Landmarks: Belpoint Lighthouse"
+  ],
+  [
+   "Landmarks: Bobcat Key Experimental Home",
+   "WAiNK, достопримечательность: Landmarks: Bobcat Key Experimental Home"
+  ],
+  [
+   "Landmarks: Bonanza Giant",
+   "WAiNK, достопримечательность: Landmarks: Bonanza Giant"
+  ],
+  [
+   "Landmarks: Courtland Park Stadium",
+   "Стадион Landmarks: Courtland Park"
+  ],
+  [
+   "Landmarks: Dock Ring",
+   "WAiNK, достопримечательность: Landmarks: Dock Ring"
+  ],
+  [
+   "Landmarks: Downtown Periscope",
+   "WAiNK, достопримечательность: Landmarks: Downtown Periscope"
+  ],
+  [
+   "Landmarks: Farmer Scrumpy's Apple Orchard",
+   "WAiNK, достопримечательность: Landmarks: Farmer Scrumpy's Apple Orchard"
+  ],
+  [
+   "Landmarks: Fleeca Field",
+   "WAiNK, достопримечательность: Landmarks: Fleeca Field"
+  ],
+  [
+   "Landmarks: Gellhorn Fun Fair",
+   "WAiNK, достопримечательность: Landmarks: Gellhorn Fun Fair"
+  ],
+  [
+   "Landmarks: Grayson Assembly",
+   "WAiNK, достопримечательность: Landmarks: Grayson Assembly"
+  ],
+  [
+   "Landmarks: Grayson Cairns",
+   "WAiNK, достопримечательность: Landmarks: Grayson Cairns"
+  ],
+  [
+   "Landmarks: Hoffman Observatory",
+   "WAiNK, достопримечательность: Landmarks: Hoffman Observatory"
+  ],
+  [
+   "Landmarks: Howe Dairy Farm's Big Udder",
+   "WAiNK, достопримечательность: Landmarks: Howe Dairy Farm's Big Udder"
+  ],
+  [
+   "Landmarks: IAA's Friends of Freedom",
+   "WAiNK, достопримечательность: Landmarks: IAA's Friends of Freedom"
+  ],
+  [
+   "Landmarks: Kalaga Lookout",
+   "WAiNK, достопримечательность: Landmarks: Kalaga Lookout"
+  ],
+  [
+   "Landmarks: Lawton Co. Paper Mill",
+   "WAiNK, достопримечательность: Landmarks: Lawton Co. Paper Mill"
+  ],
+  [
+   "Landmarks: Old Goliath",
+   "WAiNK, достопримечательность: Landmarks: Old Goliath"
+  ],
+  [
+   "Landmarks: Outlaw's Cabin",
+   "WAiNK, достопримечательность: Landmarks: Outlaw's Cabin"
+  ],
+  [
+   "Landmarks: Pelican Valley Observation Tower",
+   "WAiNK, достопримечательность: Landmarks: Pelican Valley Observation Tower"
+  ],
+  [
+   "Landmarks: Riquezas Keys Radome",
+   "WAiNK, достопримечательность: Landmarks: Riquezas Keys Radome"
+  ],
+  [
+   "Landmarks: Sahara Arena",
+   "WAiNK, достопримечательность: Landmarks: Sahara Arena"
+  ],
+  [
+   "Landmarks: Sky Ride",
+   "WAiNK, достопримечательность: Landmarks: Sky Ride"
+  ],
+  [
+   "Landmarks: St. Lucia Lighthouse",
+   "WAiNK, достопримечательность: Landmarks: St. Lucia Lighthouse"
+  ],
+  [
+   "Landmarks: Tallaloko Amphitheater",
+   "WAiNK, достопримечательность: Landmarks: Tallaloko Amphitheater"
+  ],
+  [
+   "Landmarks: Thicc Herbie",
+   "WAiNK, достопримечательность: Landmarks: Thicc Herbie"
+  ],
+  [
+   "Landmarks: Tucker's Citrus Farms Water Tower",
+   "WAiNK, достопримечательность: Landmarks: Tucker's Citrus Farms Water Tower"
+  ],
+  [
+   "Landmarks: Unidentified Building",
+   "WAiNK, достопримечательность: Landmarks: Unidentified Building"
+  ],
+  [
+   "Landmarks: Vice City Sign",
+   "WAiNK, достопримечательность: Landmarks: Vice City Sign"
+  ],
+  [
+   "Landmarks: Wild Hog Point Radar Base",
+   "WAiNK, достопримечательность: Landmarks: Wild Hog Point Radar Base"
+  ],
+  [
+   "Largemouth Bass",
+   "Рыбалка: Largemouth Bass"
+  ],
+  [
+   "Late-Night Unloading",
+   "Событие: Late-Night Unloading"
+  ],
+  [
+   "Lavinia - Deep Red",
+   "Карточка: Lavinia, Deep Red"
+  ],
+  [
+   "Lavinia - Pink",
+   "Карточка: Lavinia, Pink"
+  ],
+  [
+   "Lavinia - Purple",
+   "Карточка: Lavinia, Purple"
+  ],
+  [
+   "Law & Litigation In Leonida",
+   "Издание: Law & Litigation In Leonida"
+  ],
+  [
+   "Layin' Ink",
+   "Тату-салон: Layin' Ink"
+  ],
+  [
+   "Leaf Links",
+   "Лиф-Линкс"
+  ],
+  [
+   "Leaf Links Champagne Bar",
+   "Бар Leaf Links Champagne"
+  ],
+  [
+   "Leaf Links Golf Course",
+   "Гольф: Leaf Links Golf Course"
+  ],
+  [
+   "Learn to Meditate Together",
+   "Медитация: Learn to Meditate Together"
+  ],
+  [
+   "Ledford Motorcycles",
+   "Тюнинг-ателье: Ledford Motorcycles"
+  ],
+  [
+   "Legendary Custom Jewelry",
+   "Ювелирный: Legendary Custom Jewelry"
+  ],
+  [
+   "Lenora - Deep Red",
+   "Карточка: Lenora, Deep Red"
+  ],
+  [
+   "Lenora - Pink",
+   "Карточка: Lenora, Pink"
+  ],
+  [
+   "Lenora - Purple",
+   "Карточка: Lenora, Purple"
+  ],
+  [
+   "Leon Correo - Dusty Pink",
+   "Карточка: Leon Correo, Dusty Pink"
+  ],
+  [
+   "Leon Correo - Gold",
+   "Карточка: Leon Correo, Gold"
+  ],
+  [
+   "Leon Correo - Silver",
+   "Карточка: Leon Correo, Silver"
+  ],
+  [
+   "Leonida Bay Carcass",
+   "Под водой: Leonida Bay Carcass"
+  ],
+  [
+   "Leonida Carrier Warehouse",
+   "База банды: Leonida Carrier Warehouse"
+  ],
+  [
+   "Leonida Fruit Market",
+   "Уличная еда: Leonida Fruit Market"
+  ],
+  [
+   "Leonida Key Lento Mini Mart",
+   "Магазин: Leonida Key Lento Mini Mart"
+  ],
+  [
+   "Leonida Point Champagne Bar",
+   "Бар Leonida Point Champagne"
+  ],
+  [
+   "Leonida RC Raceway",
+   "Гонка дронов: Leonida RC Raceway"
+  ],
+  [
+   "Leonida Truck Stop",
+   "Магазин: Leonida Truck Stop"
+  ],
+  [
+   "Leroy Rook - Bronze",
+   "Карточка: Leroy Rook, Bronze"
+  ],
+  [
+   "Leroy Rook - Gold",
+   "Карточка: Leroy Rook, Gold"
+  ],
+  [
+   "Leroy Rook - Silver",
+   "Карточка: Leroy Rook, Silver"
+  ],
+  [
+   "Lethal By Design",
+   "Издание: Lethal By Design"
+  ],
+  [
+   "Lev Volkov - Bronze",
+   "Карточка: Lev Volkov, Bronze"
+  ],
+  [
+   "Lev Volkov - Gold",
+   "Карточка: Lev Volkov, Gold"
+  ],
+  [
+   "Lev Volkov - Silver",
+   "Карточка: Lev Volkov, Silver"
+  ],
+  [
+   "Lexi Campbell - Bronze",
+   "Карточка: Lexi Campbell, Bronze"
+  ],
+  [
+   "Lexi Campbell - Gold",
+   "Карточка: Lexi Campbell, Gold"
+  ],
+  [
+   "Lexi Campbell - Silver",
+   "Карточка: Lexi Campbell, Silver"
+  ],
+  [
+   "Lickety Split",
+   "Кафе: Lickety Split"
+  ],
+  [
+   "Lights, Camera, Affirmative Action",
+   "Издание: Lights, Camera, Affirmative Action"
+  ],
+  [
+   "Lionel Taber - Standard",
+   "Карточка: Lionel Taber, Standard"
+  ],
+  [
+   "Liquor Store",
+   "Алкомаркет: Liquor Store"
+  ],
+  [
+   "Littlehead Porgy",
+   "Рыбалка: Littlehead Porgy"
+  ],
+  [
+   "Lizzy's Glizzies",
+   "Уличная еда: Lizzy's Glizzies"
+  ],
+  [
+   "Lloyd Robinson - Standard",
+   "Карточка: Lloyd Robinson, Standard"
+  ],
+  [
+   "Lola's Cantina",
+   "Кафе: Lola's Cantina"
+  ],
+  [
+   "Lombank - Bayside",
+   "Банк: Lombank, Бейсайд"
+  ],
+  [
+   "Lombank - Downtown",
+   "Банк: Lombank, Даунтаун"
+  ],
+  [
+   "Lombank - Ocean Beach",
+   "Банк: Lombank, Оушен-Бич"
+  ],
+  [
+   "Lombank - Peacock Bay",
+   "Банк: Lombank, Пикок-Бей"
+  ],
+  [
+   "Loop Range",
+   "Стрельбище Loop"
+  ],
+  [
+   "Los Bollos - Peacock Bay",
+   "Кафе: Los Bollos, Пикок-Бей"
+  ],
+  [
+   "Los Bollos - Tequesta",
+   "Кафе: Los Bollos, Текеста"
+  ],
+  [
+   "Lot6",
+   "Бар: Lot6"
+  ],
+  [
+   "Louise - Bronze",
+   "Карточка: Louise, Bronze"
+  ],
+  [
+   "Louise - Gold",
+   "Карточка: Louise, Gold"
+  ],
+  [
+   "Louise - Silver",
+   "Карточка: Louise, Silver"
+  ],
+  [
+   "Lovemunch",
+   "Кафе: Lovemunch"
+  ],
+  [
+   "Lowballers Customs",
+   "Тюнинг-ателье: Lowballers Customs"
+  ],
+  [
+   "Lowrider Boomazoom",
+   "Особый транспорт: Lowrider Boomazoom"
+  ],
+  [
+   "Ltd Gunstore",
+   "Оружейный магазин: Ltd Gunstore"
+  ],
+  [
+   "Lucciano's",
+   "Бар: Lucciano's"
+  ],
+  [
+   "Lucky - Standard",
+   "Карточка: Lucky, Standard"
+  ],
+  [
+   "Lucky Longhorn",
+   "Уличная еда: Lucky Longhorn"
+  ],
+  [
+   "Luke X - Standard",
+   "Карточка: Luke X, Standard"
+  ],
+  [
+   "Lupin Juarez - Standard",
+   "Карточка: Lupin Juarez, Standard"
+  ],
+  [
+   "M7 Gang Initiation",
+   "Событие: M7 Gang Initiation"
+  ],
+  [
+   "M7: Nova Auto Junkyard",
+   "Точка банды: M7: Nova Auto Junkyard"
+  ],
+  [
+   "M7: Weed Grow",
+   "Точка банды: M7: Weed Grow"
+  ],
+  [
+   "MR.I - Light Blue",
+   "Карточка: MR.I, Light Blue"
+  ],
+  [
+   "MR.I - Orange",
+   "Карточка: MR.I, Orange"
+  ],
+  [
+   "MR.I - Pink",
+   "Карточка: MR.I, Pink"
+  ],
+  [
+   "Magazine 1 (Jason, Hair)",
+   "Журнал стиля: Magazine 1 (Jason, Hair)"
+  ],
+  [
+   "Magazine 1 (Lucia, Hair)",
+   "Журнал стиля: Magazine 1 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 10 (Jason)",
+   "Журнал стиля: Magazine 10 (Jason)"
+  ],
+  [
+   "Magazine 10 (Lucia)",
+   "Журнал стиля: Magazine 10 (Lucia)"
+  ],
+  [
+   "Magazine 11 (Jason)",
+   "Журнал стиля: Magazine 11 (Jason)"
+  ],
+  [
+   "Magazine 11 (Lucia)",
+   "Журнал стиля: Magazine 11 (Lucia)"
+  ],
+  [
+   "Magazine 12 (Jason)",
+   "Журнал стиля: Magazine 12 (Jason)"
+  ],
+  [
+   "Magazine 12 (Lucia)",
+   "Журнал стиля: Magazine 12 (Lucia)"
+  ],
+  [
+   "Magazine 13 (Jason)",
+   "Журнал стиля: Magazine 13 (Jason)"
+  ],
+  [
+   "Magazine 13 (Lucia)",
+   "Журнал стиля: Magazine 13 (Lucia)"
+  ],
+  [
+   "Magazine 14 (Lucia)",
+   "Журнал стиля: Magazine 14 (Lucia)"
+  ],
+  [
+   "Magazine 15 (Lucia)",
+   "Журнал стиля: Magazine 15 (Lucia)"
+  ],
+  [
+   "Magazine 2 (Jason, Hair)",
+   "Журнал стиля: Magazine 2 (Jason, Hair)"
+  ],
+  [
+   "Magazine 2 (Lucia, Hair)",
+   "Журнал стиля: Magazine 2 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 3 (Jason, Hair)",
+   "Журнал стиля: Magazine 3 (Jason, Hair)"
+  ],
+  [
+   "Magazine 3 (Lucia, Hair)",
+   "Журнал стиля: Magazine 3 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 4 (Jason, Hair)",
+   "Журнал стиля: Magazine 4 (Jason, Hair)"
+  ],
+  [
+   "Magazine 4 (Lucia, Hair)",
+   "Журнал стиля: Magazine 4 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 5 (Jason, Hair)",
+   "Журнал стиля: Magazine 5 (Jason, Hair)"
+  ],
+  [
+   "Magazine 5 (Lucia, Hair)",
+   "Журнал стиля: Magazine 5 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 6 (Jason, Hair)",
+   "Журнал стиля: Magazine 6 (Jason, Hair)"
+  ],
+  [
+   "Magazine 6 (Lucia, Hair)",
+   "Журнал стиля: Magazine 6 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 7 (Jason, Hair)",
+   "Журнал стиля: Magazine 7 (Jason, Hair)"
+  ],
+  [
+   "Magazine 7 (Lucia, Hair)",
+   "Журнал стиля: Magazine 7 (Lucia, Hair)"
+  ],
+  [
+   "Magazine 8 (Jason)",
+   "Журнал стиля: Magazine 8 (Jason)"
+  ],
+  [
+   "Magazine 8 (Lucia)",
+   "Журнал стиля: Magazine 8 (Lucia)"
+  ],
+  [
+   "Magazine 9 (Jason)",
+   "Журнал стиля: Magazine 9 (Jason)"
+  ],
+  [
+   "Magazine 9 (Lucia)",
+   "Журнал стиля: Magazine 9 (Lucia)"
+  ],
+  [
+   "Mahi-Mahi",
+   "Рыбалка: Mahi-Mahi"
+  ],
+  [
+   "Maison Estaque Champagne Bar",
+   "Бар Maison Estaque Champagne"
+  ],
+  [
+   "Maleek Rivers - Bronze",
+   "Карточка: Maleek Rivers, Bronze"
+  ],
+  [
+   "Maleek Rivers - Gold",
+   "Карточка: Maleek Rivers, Gold"
+  ],
+  [
+   "Maleek Rivers - Silver",
+   "Карточка: Maleek Rivers, Silver"
+  ],
+  [
+   "Malena - Deep Red",
+   "Карточка: Malena, Deep Red"
+  ],
+  [
+   "Malena - Pink",
+   "Карточка: Malena, Pink"
+  ],
+  [
+   "Malena - Purple",
+   "Карточка: Malena, Purple"
+  ],
+  [
+   "Malibu Zombie Bobber",
+   "Особый транспорт: Malibu Zombie Bobber"
+  ],
+  [
+   "Mamma B's Homemade Wine",
+   "Уличная еда: Mamma B's Homemade Wine"
+  ],
+  [
+   "Mamma Cita's Cafe - Downtown",
+   "Кафе Mamma Cita's, Даунтаун"
+  ],
+  [
+   "Mamma Cita's Cafe - Ocean Beach",
+   "Кафе Mamma Cita's, Оушен-Бич"
+  ],
+  [
+   "Mamma Cita's Cafe - Tequesta",
+   "Кафе Mamma Cita's, Текеста"
+  ],
+  [
+   "Manatee's Rest",
+   "Бар: Manatee's Rest"
+  ],
+  [
+   "Manatees Stadium",
+   "Стадион Manatees"
+  ],
+  [
+   "Manifest Canyon",
+   "Гонка дронов: Manifest Canyon"
+  ],
+  [
+   "Manly Gaze (Scrumpy's Red Apple Orchard)",
+   "Издание: Manly Gaze (Scrumpy's Red Apple Orchard)"
+  ],
+  [
+   "Manniken Stills - Standard",
+   "Карточка: Manniken Stills, Standard"
+  ],
+  [
+   "Marbles - Ambrosia",
+   "Закусочная: Marbles, Амброзия"
+  ],
+  [
+   "Marbles - Key Lento",
+   "Закусочная: Marbles, Ки-Ленто"
+  ],
+  [
+   "Marbles - Salton",
+   "Закусочная: Marbles, Солтон"
+  ],
+  [
+   "Marbles - West Vice-Dale County",
+   "Закусочная: Marbles, West Vice-Dale County"
+  ],
+  [
+   "Mariana's Caféteria",
+   "Кафе: Mariana's Caféteria"
+  ],
+  [
+   "Mario - Standard",
+   "Карточка: Mario, Standard"
+  ],
+  [
+   "Mario Rugama - Deep Red",
+   "Карточка: Mario Rugama, Deep Red"
+  ],
+  [
+   "Mario Rugama - Navy Blue",
+   "Карточка: Mario Rugama, Navy Blue"
+  ],
+  [
+   "Mario Rugama - Silver",
+   "Карточка: Mario Rugama, Silver"
+  ],
+  [
+   "Mariposa Bar",
+   "Бар Mariposa"
+  ],
+  [
+   "Market Range",
+   "Стрельбище Market"
+  ],
+  [
+   "Marquise Bernard - Standard",
+   "Карточка: Marquise Bernard, Standard"
+  ],
+  [
+   "Marshal's",
+   "Ювелирный: Marshal's"
+  ],
+  [
+   "Marshland Burger Shack",
+   "Уличная еда: Marshland Burger Shack"
+  ],
+  [
+   "Martez",
+   "Оружейный магазин: Martez"
+  ],
+  [
+   "Martez Empeños",
+   "Ломбард: Martez Empeños"
+  ],
+  [
+   "Marzoli Italian Cafe",
+   "Кафе Marzoli Italian"
+  ],
+  [
+   "Mateo Caballero - Bronze",
+   "Карточка: Mateo Caballero, Bronze"
+  ],
+  [
+   "Mateo Caballero - Gold",
+   "Карточка: Mateo Caballero, Gold"
+  ],
+  [
+   "Mateo Caballero - Silver",
+   "Карточка: Mateo Caballero, Silver"
+  ],
+  [
+   "Maximo Grill",
+   "Бар: Maximo Grill"
+  ],
+  [
+   "Maximus Goldbart - Deep Red",
+   "Карточка: Maximus Goldbart, Deep Red"
+  ],
+  [
+   "Maximus Goldbart - Silver",
+   "Карточка: Maximus Goldbart, Silver"
+  ],
+  [
+   "Maximus Goldbart - Yellow",
+   "Карточка: Maximus Goldbart, Yellow"
+  ],
+  [
+   "Maze Range",
+   "Стрельбище Maze"
+  ],
+  [
+   "McClane Garage",
+   "Гараж: McClane Garage"
+  ],
+  [
+   "Meditation (Jason's House)",
+   "Медитация: Meditation (Jason's House)"
+  ],
+  [
+   "Meghan - Bronze",
+   "Карточка: Meghan, Bronze"
+  ],
+  [
+   "Meghan - Gold",
+   "Карточка: Meghan, Gold"
+  ],
+  [
+   "Meghan - Silver",
+   "Карточка: Meghan, Silver"
+  ],
+  [
+   "Memorial Sanchez",
+   "Особый транспорт: Memorial Sanchez"
+  ],
+  [
+   "Men From Mars & Women From Venus",
+   "Тату-журнал: Men From Mars & Women From Venus"
+  ],
+  [
+   "Meteorite - Underwater Research",
+   "Метеорит: Meteorite, Underwater Research"
+  ],
+  [
+   "Meteorite Fragment (Pond)",
+   "Метеорит: Meteorite Fragment (Pond)"
+  ],
+  [
+   "Meteorite Fragment - Blue Shell Oyster Farms",
+   "Метеорит: Meteorite Fragment, Blue Shell Oyster Farms"
+  ],
+  [
+   "Meteorite Fragment - Goose Key",
+   "Метеорит: Meteorite Fragment, Goose Key"
+  ],
+  [
+   "Meteorite Fragment - Grace Avenue",
+   "Метеорит: Meteorite Fragment, Grace Avenue"
+  ],
+  [
+   "Meteorite Fragment - Mountain Campsite",
+   "Метеорит: Meteorite Fragment, Mountain Campsite"
+  ],
+  [
+   "Mezzasega Coffee",
+   "Кофейня Mezzasega"
+  ],
+  [
+   "Mezzasega Espresso - Capri",
+   "Кафе: Mezzasega Espresso, Капри"
+  ],
+  [
+   "Mezzasega Espresso - Decor District",
+   "Кафе: Mezzasega Espresso, Район Декор"
+  ],
+  [
+   "Mezzasega Espresso - Ocean Beach",
+   "Кафе: Mezzasega Espresso, Оушен-Бич"
+  ],
+  [
+   "Mezzasega Espresso - Tequesta",
+   "Кафе: Mezzasega Espresso, Текеста"
+  ],
+  [
+   "Mezzasega Espresso - Waning Sands",
+   "Кафе: Mezzasega Espresso, Уэйнинг-Сэндс"
+  ],
+  [
+   "Miguel Ayala - Standard",
+   "Карточка: Miguel Ayala, Standard"
+  ],
+  [
+   "Milk King - Downtown",
+   "Кафе: Milk King, Даунтаун"
+  ],
+  [
+   "Milk King - Ocean Beach",
+   "Кафе: Milk King, Оушен-Бич"
+  ],
+  [
+   "Milk King - Peacock Bay",
+   "Кафе: Milk King, Пикок-Бей"
+  ],
+  [
+   "Milk King - Waning Sands",
+   "Кафе: Milk King, Уэйнинг-Сэндс"
+  ],
+  [
+   "Mill Station Radar Base",
+   "База банды: Mill Station Radar Base"
+  ],
+  [
+   "Miller Designs",
+   "Уличная еда: Miller Designs"
+  ],
+  [
+   "Millport",
+   "Миллпорт"
+  ],
+  [
+   "Missing Wife",
+   "Событие: Missing Wife"
+  ],
+  [
+   "Mitchel Auto Center",
+   "Гараж: Mitchel Auto Center"
+  ],
+  [
+   "Mobility Scooter Race",
+   "Событие: Mobility Scooter Race"
+  ],
+  [
+   "Mobility Scooter Robber",
+   "Событие: Mobility Scooter Robber"
+  ],
+  [
+   "Mojito Mae's",
+   "Бар: Mojito Mae's"
+  ],
+  [
+   "Mojito Tempesta",
+   "Особый транспорт: Mojito Tempesta"
+  ],
+  [
+   "MonaLi$a - Bronze",
+   "Карточка: MonaLi$a, Bronze"
+  ],
+  [
+   "MonaLi$a - Gold",
+   "Карточка: MonaLi$a, Gold"
+  ],
+  [
+   "MonaLi$a - Silver",
+   "Карточка: MonaLi$a, Silver"
+  ],
+  [
+   "Monarch Avarus",
+   "Особый транспорт: Monarch Avarus"
+  ],
+  [
+   "Monezza Heights Deck Bar",
+   "Бар Monezza Heights Deck"
+  ],
+  [
+   "Moreau Mysteries: Abandoned Mine",
+   "Пасхалка: Moreau Mysteries: Abandoned Mine"
+  ],
+  [
+   "Moreau Mysteries: Moreau Watchtower",
+   "Пасхалка: Moreau Mysteries: Moreau Watchtower"
+  ],
+  [
+   "Moses",
+   "Контакт: Moses"
+  ],
+  [
+   "Moses Vehicle: '74 Declasse Vamos",
+   "Заказ на транспорт: Moses Vehicle: '74 Declasse Vamos"
+  ],
+  [
+   "Moses Vehicle: '77 BF Bandito",
+   "Заказ на транспорт: Moses Vehicle: '77 BF Bandito"
+  ],
+  [
+   "Moses Vehicle: '82 Canis Crawler",
+   "Заказ на транспорт: Moses Vehicle: '82 Canis Crawler"
+  ],
+  [
+   "Moses Vehicle: '85 Karin Futo",
+   "Заказ на транспорт: Moses Vehicle: '85 Karin Futo"
+  ],
+  [
+   "Moses Vehicle: Annis Hellion",
+   "Заказ на транспорт: Moses Vehicle: Annis Hellion"
+  ],
+  [
+   "Moses Vehicle: Declasse Yosemite 1500",
+   "Заказ на транспорт: Moses Vehicle: Declasse Yosemite 1500"
+  ],
+  [
+   "Moses Vehicle: Western Nightblade",
+   "Заказ на транспорт: Moses Vehicle: Western Nightblade"
+  ],
+  [
+   "Mount Hailes Golf Course",
+   "Гольф: Mount Hailes Golf Course"
+  ],
+  [
+   "Muscle Sands",
+   "Спортзал: Muscle Sands"
+  ],
+  [
+   "NE 15th Street Garage",
+   "Гараж: NE 15th Street Garage"
+  ],
+  [
+   "NINE1NINE",
+   "Бар: NINE1NINE"
+  ],
+  [
+   "NINE1NINE Bar",
+   "Бар NINE1NINE"
+  ],
+  [
+   "Nate's Bar",
+   "Бар Nate's"
+  ],
+  [
+   "Navitrak",
+   "Гонка дронов: Navitrak"
+  ],
+  [
+   "Neo Paloma Rooftop Bar",
+   "Бар Neo Paloma, на крыше"
+  ],
+  [
+   "Nevaeh - Standard",
+   "Карточка: Nevaeh, Standard"
+  ],
+  [
+   "Nicky McVee - Bronze",
+   "Карточка: Nicky McVee, Bronze"
+  ],
+  [
+   "Nicky McVee - Gold",
+   "Карточка: Nicky McVee, Gold"
+  ],
+  [
+   "Nicky McVee - Silver",
+   "Карточка: Nicky McVee, Silver"
+  ],
+  [
+   "Nicole - Standard",
+   "Карточка: Nicole, Standard"
+  ],
+  [
+   "Nightlight Schafter",
+   "Особый транспорт: Nightlight Schafter"
+  ],
+  [
+   "Nikkander Orlov - Purple",
+   "Карточка: Nikkander Orlov, Purple"
+  ],
+  [
+   "Nikkander Orlov - Silver",
+   "Карточка: Nikkander Orlov, Silver"
+  ],
+  [
+   "Nikkander Orlov - Yellow",
+   "Карточка: Nikkander Orlov, Yellow"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 1",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 1"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 10",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 10"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 2",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 2"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 3",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 3"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 4",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 4"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 5",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 5"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 6",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 6"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 7",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 7"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 8",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 8"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Ocean Beach 9",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Оушен-Бич 9"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Washington Beach 1",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Вашингтон-Бич 1"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Washington Beach 2",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Вашингтон-Бич 2"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Washington Beach 3",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Вашингтон-Бич 3"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Washington Beach 4",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Вашингтон-Бич 4"
+  ],
+  [
+   "No Flusher Tags: No Flusher Tag - Washington Beach 5",
+   "WAiNK, тег No Flusher: No Flusher Tags: No Flusher Tag, Вашингтон-Бич 5"
+  ],
+  [
+   "Noah Marcus - Bronze",
+   "Карточка: Noah Marcus, Bronze"
+  ],
+  [
+   "Noah Marcus - Gold",
+   "Карточка: Noah Marcus, Gold"
+  ],
+  [
+   "Noah Marcus - Silver",
+   "Карточка: Noah Marcus, Silver"
+  ],
+  [
+   "Novak - Little Cuba",
+   "Часы: Novak, Маленькая Куба"
+  ],
+  [
+   "Novak - Rockridge",
+   "Часы: Novak, Рокридж"
+  ],
+  [
+   "Novak Laurent Argonaut - Kamar Devon Community Center",
+   "Часы: Novak Laurent Argonaut, Kamar Devon Community Center"
+  ],
+  [
+   "Nuestra Señora Lujuriosa",
+   "Под водой: Nuestra Señora Lujuriosa"
+  ],
+  [
+   "Nuestra Señora de la Noche",
+   "Под водой: Nuestra Señora de la Noche"
+  ],
+  [
+   "Nuestra Señora de la Ética Laxa",
+   "Сокровище: Nuestra Señora de la Ética Laxa"
+  ],
+  [
+   "Nuestra Señora de las Ética Laxa",
+   "Под водой: Nuestra Señora de las Ética Laxa"
+  ],
+  [
+   "Nuestra Señora del Ocio",
+   "Под водой: Nuestra Señora del Ocio"
+  ],
+  [
+   "Ocean Beach Lab",
+   "База банды: Ocean Beach Lab"
+  ],
+  [
+   "Ocean Beach Liquor",
+   "Алкомаркет Ocean, на пляже"
+  ],
+  [
+   "Ocean Beach Marina",
+   "Трюковый прыжок: Ocean Beach Marina"
+  ],
+  [
+   "Ocean Beach Refreshments",
+   "Уличная еда: Ocean Beach Refreshments"
+  ],
+  [
+   "Ocean View Rooftop Bar",
+   "Бар Ocean View, на крыше"
+  ],
+  [
+   "Ocean West Poolside Bar",
+   "Бар Ocean West, у бассейна"
+  ],
+  [
+   "Ocelot Jugular",
+   "Особый транспорт: Ocelot Jugular"
+  ],
+  [
+   "Off the Hook",
+   "Издание: Off the Hook"
+  ],
+  [
+   "Off the Hook (Surfside Drive)",
+   "Издание: Off the Hook (Surfside Drive)"
+  ],
+  [
+   "Off the Hook (Washburn Avenue)",
+   "Издание: Off the Hook (Washburn Avenue)"
+  ],
+  [
+   "Officer XXX - Standard",
+   "Карточка: Officer XXX, Standard"
+  ],
+  [
+   "Old Glory Caracara",
+   "Особый транспорт: Old Glory Caracara"
+  ],
+  [
+   "Old Shipwreck",
+   "Под водой: Old Shipwreck"
+  ],
+  [
+   "Oluwa Mohammed - Standard",
+   "Карточка: Oluwa Mohammed, Standard"
+  ],
+  [
+   "One Eyed Willie's",
+   "Тюнинг-ателье: One Eyed Willie's"
+  ],
+  [
+   "One Stop Liquor - Key Lento",
+   "Алкомаркет One Stop, Ки-Ленто"
+  ],
+  [
+   "One Stop Liquor - Ocean Beach",
+   "Алкомаркет One Stop, Оушен-Бич"
+  ],
+  [
+   "Onyx Salon",
+   "Парикмахерская: Onyx Salon"
+  ],
+  [
+   "Oomph!",
+   "Парикмахерская: Oomph!"
+  ],
+  [
+   "Orange Juice Stall",
+   "Уличная еда: Orange Juice Stall"
+  ],
+  [
+   "Orca: A Whole Different Animal",
+   "Издание: Orca: A Whole Different Animal"
+  ],
+  [
+   "Oskar Wolff - Dusty Pink",
+   "Карточка: Oskar Wolff, Dusty Pink"
+  ],
+  [
+   "Oskar Wolff - Silver",
+   "Карточка: Oskar Wolff, Silver"
+  ],
+  [
+   "Oskar Wolff - Teal",
+   "Карточка: Oskar Wolff, Teal"
+  ],
+  [
+   "Otis Adams - Orange",
+   "Карточка: Otis Adams, Orange"
+  ],
+  [
+   "Otis Adams - Silver",
+   "Карточка: Otis Adams, Silver"
+  ],
+  [
+   "Otis Adams - Teal",
+   "Карточка: Otis Adams, Teal"
+  ],
+  [
+   "Overpass Vandals",
+   "Событие: Overpass Vandals"
+  ],
+  [
+   "Oyster Point Gas Stop",
+   "Заправка: Oyster Point Gas Stop"
+  ],
+  [
+   "PTT Youngin$: Illegal Goods Store",
+   "Точка банды: PTT Youngin$: Illegal Goods Store"
+  ],
+  [
+   "PTT Youngin$: Kamar Devon Community Center",
+   "Точка банды: PTT Youngin$: Kamar Devon Community Center"
+  ],
+  [
+   "PTT Youngin$: Southside Trap House",
+   "Точка банды: PTT Youngin$: Southside Trap House"
+  ],
+  [
+   "Package Delivery",
+   "Событие: Package Delivery"
+  ],
+  [
+   "Paleo Bro",
+   "Событие: Paleo Bro"
+  ],
+  [
+   "Palmis Liquor",
+   "Алкомаркет Palmis"
+  ],
+  [
+   "Paradise Garage",
+   "Гараж: Paradise Garage"
+  ],
+  [
+   "Paradise RV Park Bar",
+   "Бар Paradise RV Park"
+  ],
+  [
+   "Paradise Wines Vineyard Bar",
+   "Бар Paradise Wines Vineyard"
+  ],
+  [
+   "Park N Glow",
+   "Автомойка: Park N Glow"
+  ],
+  [
+   "Passion B.C.",
+   "Издание: Passion B.C."
+  ],
+  [
+   "Pawn & Gun - Crosstown",
+   "Ломбард: Pawn & Gun, Кросстаун"
+  ],
+  [
+   "Pawn & Gun - Port Gellhorn",
+   "Ломбард: Pawn & Gun, Порт-Геллхорн"
+  ],
+  [
+   "Pawn City",
+   "Ломбард: Pawn City"
+  ],
+  [
+   "Pawn Gun",
+   "Оружейный магазин: Pawn Gun"
+  ],
+  [
+   "Pawn Stash",
+   "Ломбард: Pawn Stash"
+  ],
+  [
+   "Pay 'n' Spray - Ambrosia",
+   "Покраска и регистрация: Pay 'n' Spray, Амброзия"
+  ],
+  [
+   "Pay 'n' Spray - Balsero",
+   "Покраска и регистрация: Pay 'n' Spray, Бальсеро"
+  ],
+  [
+   "Pay 'n' Spray - Downtown",
+   "Покраска и регистрация: Pay 'n' Spray, Даунтаун"
+  ],
+  [
+   "Pay 'n' Spray - Grassrivers",
+   "Покраска и регистрация: Pay 'n' Spray, Грассриверс"
+  ],
+  [
+   "Pay 'n' Spray - Grayson",
+   "Покраска и регистрация: Pay 'n' Spray, Грейсон"
+  ],
+  [
+   "Pay 'n' Spray - Hamlet",
+   "Покраска и регистрация: Pay 'n' Spray, Хэмлет"
+  ],
+  [
+   "Pay 'n' Spray - Key Lento",
+   "Покраска и регистрация: Pay 'n' Spray, Ки-Ленто"
+  ],
+  [
+   "Pay 'n' Spray - La Perle",
+   "Покраска и регистрация: Pay 'n' Spray, Ла-Перль"
+  ],
+  [
+   "Pay 'n' Spray - Millport",
+   "Покраска и регистрация: Pay 'n' Spray, Миллпорт"
+  ],
+  [
+   "Pay 'n' Spray - Ocean Beach",
+   "Покраска и регистрация: Pay 'n' Spray, Оушен-Бич"
+  ],
+  [
+   "Pay 'n' Spray - Port Gellhorn",
+   "Покраска и регистрация: Pay 'n' Spray, Порт-Геллхорн"
+  ],
+  [
+   "Pay 'n' Spray - Salton",
+   "Покраска и регистрация: Pay 'n' Spray, Солтон"
+  ],
+  [
+   "Pay 'n' Spray - Southwind",
+   "Покраска и регистрация: Pay 'n' Spray, Саутуинд"
+  ],
+  [
+   "Pay 'n' Spray - Stockyard",
+   "Покраска и регистрация: Pay 'n' Spray, Стокъярд"
+  ],
+  [
+   "Pay 'n' Spray - Waning Sands",
+   "Покраска и регистрация: Pay 'n' Spray, Уэйнинг-Сэндс"
+  ],
+  [
+   "Pay 'n' Spray - Washington Beach",
+   "Покраска и регистрация: Pay 'n' Spray, Вашингтон-Бич"
+  ],
+  [
+   "Pay 'n' Spray - Watson Bay",
+   "Покраска и регистрация: Pay 'n' Spray, Уотсон-Бей"
+  ],
+  [
+   "Pay 'n' Spray - Waxman Island",
+   "Покраска и регистрация: Pay 'n' Spray, Waxman Island"
+  ],
+  [
+   "Pay 'n' Spray - West Vice-Dale County",
+   "Покраска и регистрация: Pay 'n' Spray, West Vice-Dale County"
+  ],
+  [
+   "Payday Loans Store - Little Cuba",
+   "Микрозаймы: Payday Loans Store, Маленькая Куба"
+  ],
+  [
+   "Payday Loans Store - Rockridge",
+   "Микрозаймы: Payday Loans Store, Рокридж"
+  ],
+  [
+   "Payday Loans Store - Southside",
+   "Микрозаймы: Payday Loans Store, Саутсайд"
+  ],
+  [
+   "Payline Loans 247",
+   "Микрозаймы: Payline Loans 247"
+  ],
+  [
+   "Peacock",
+   "Ювелирный: Peacock"
+  ],
+  [
+   "Peacock Bay",
+   "Пикок-Бей"
+  ],
+  [
+   "Peacock Bay North Rooftop Bar",
+   "Бар Peacock Bay North, на крыше"
+  ],
+  [
+   "Peacock Bay South Tower Rooftop Bar",
+   "Бар Peacock Bay South Tower, на крыше"
+  ],
+  [
+   "Pearlhousesalon",
+   "Парикмахерская: Pearlhousesalon"
+  ],
+  [
+   "Peewees - Belville",
+   "Закусочная: Peewees, Белвилл"
+  ],
+  [
+   "Peewees - Rockridge",
+   "Закусочная: Peewees, Рокридж"
+  ],
+  [
+   "Peewees - Southside",
+   "Закусочная: Peewees, Саутсайд"
+  ],
+  [
+   "Peewees Billboards: Peewees Billboard - Leonard County",
+   "WAiNK, билборд Peewees: Peewees Billboards: Peewees Billboard, Округ Леонард"
+  ],
+  [
+   "Peewees Billboards: Peewees Billboard - Lummox County",
+   "WAiNK, билборд Peewees: Peewees Billboards: Peewees Billboard, Округ Ламмокс"
+  ],
+  [
+   "Peewees Billboards: Peewees Billboard - Mariana County",
+   "WAiNK, билборд Peewees: Peewees Billboards: Peewees Billboard, Округ Мариана"
+  ],
+  [
+   "Peewees Billboards: Peewees Billboard - Vice-Dale County",
+   "WAiNK, билборд Peewees: Peewees Billboards: Peewees Billboard, Округ Вайс-Дейл"
+  ],
+  [
+   "Pegassi Residences Garage",
+   "Гараж: Pegassi Residences Garage"
+  ],
+  [
+   "Penthouse Gym",
+   "Спортзал Penthouse"
+  ],
+  [
+   "Perkins Deli",
+   "Кафе: Perkins Deli"
+  ],
+  [
+   "Perla - Standard",
+   "Карточка: Perla, Standard"
+  ],
+  [
+   "Permit",
+   "Рыбалка: Permit"
+  ],
+  [
+   "Persistence Road Garage",
+   "Гараж: Persistence Road Garage"
+  ],
+  [
+   "Pete",
+   "Контакт: Pete"
+  ],
+  [
+   "Phil's Ammu-Nation",
+   "Оружейный магазин: Phil's Ammu-Nation"
+  ],
+  [
+   "Pink Deck Bar",
+   "Бар Pink Deck"
+  ],
+  [
+   "Pink Gin Tulip",
+   "Особый транспорт: Pink Gin Tulip"
+  ],
+  [
+   "Pip Slip",
+   "Уличная еда: Pip Slip"
+  ],
+  [
+   "Pith Heads",
+   "Кафе: Pith Heads"
+  ],
+  [
+   "Pizza Pete",
+   "Кафе: Pizza Pete"
+  ],
+  [
+   "Plantfaced Vegan Burgers",
+   "Уличная еда: Plantfaced Vegan Burgers"
+  ],
+  [
+   "Plush",
+   "Ювелирный: Plush"
+  ],
+  [
+   "Po' Co Po'Boys",
+   "Уличная еда: Po' Co Po'Boys"
+  ],
+  [
+   "Polar Bear Protest",
+   "Событие: Polar Bear Protest"
+  ],
+  [
+   "Police Drug Bust",
+   "Событие: Police Drug Bust"
+  ],
+  [
+   "Police Pursuit of the Fox",
+   "Событие: Police Pursuit of the Fox"
+  ],
+  [
+   "Police Raid",
+   "Событие: Police Raid"
+  ],
+  [
+   "Pollo Diablo - Hamlet",
+   "Закусочная: Pollo Diablo, Хэмлет"
+  ],
+  [
+   "Pollo Diablo - Millport",
+   "Закусочная: Pollo Diablo, Миллпорт"
+  ],
+  [
+   "Pollo Diablo - Ocean Beach",
+   "Закусочная: Pollo Diablo, Оушен-Бич"
+  ],
+  [
+   "Pollo Diablo - VCIA",
+   "Закусочная: Pollo Diablo, VCIA"
+  ],
+  [
+   "Pollo Diablo - Waning Sands",
+   "Закусочная: Pollo Diablo, Уэйнинг-Сэндс"
+  ],
+  [
+   "Pool - Delights",
+   "Бильярд: Pool, Delights"
+  ],
+  [
+   "Pool - Jacob's Tavern",
+   "Бильярд: Pool, Jacob's Tavern"
+  ],
+  [
+   "Pool - Pegassi Residences",
+   "Бильярд: Pool, Pegassi Residences"
+  ],
+  [
+   "Pool - Rusty Anchor",
+   "Бильярд: Pool, Rusty Anchor"
+  ],
+  [
+   "Pool - Sands Of Time",
+   "Бильярд: Pool, Sands Of Time"
+  ],
+  [
+   "Pop Art Cypher",
+   "Особый транспорт: Pop Art Cypher"
+  ],
+  [
+   "Poppers Convenience Store",
+   "Магазин: Poppers Convenience Store"
+  ],
+  [
+   "Poppin' Caps",
+   "Бар: Poppin' Caps"
+  ],
+  [
+   "Port Gellhorn",
+   "Порт-Геллхорн"
+  ],
+  [
+   "Port Gellhorn Station Garage",
+   "Гараж: Port Gellhorn Station Garage"
+  ],
+  [
+   "Positano Towers Champagne Bar",
+   "Бар Positano Towers Champagne"
+  ],
+  [
+   "Power Station North",
+   "Гонка дронов: Power Station North"
+  ],
+  [
+   "Power Station South",
+   "Гонка дронов: Power Station South"
+  ],
+  [
+   "President Blunt - Blue",
+   "Карточка: President Blunt, Blue"
+  ],
+  [
+   "President Blunt - Red",
+   "Карточка: President Blunt, Red"
+  ],
+  [
+   "President Blunt - White",
+   "Карточка: President Blunt, White"
+  ],
+  [
+   "President Quinn - Blue",
+   "Карточка: President Quinn, Blue"
+  ],
+  [
+   "President Quinn - Red",
+   "Карточка: President Quinn, Red"
+  ],
+  [
+   "President Quinn - White",
+   "Карточка: President Quinn, White"
+  ],
+  [
+   "Presidential Bunkers: Big Pine Bunker",
+   "Пасхалка: Presidential Bunkers: Big Pine Bunker"
+  ],
+  [
+   "Presidential Bunkers: Friends of Freedom Memorial",
+   "Пасхалка: Presidential Bunkers: Friends of Freedom Memorial"
+  ],
+  [
+   "Presidential Bunkers: Sharktooth Island Bunker",
+   "Пасхалка: Presidential Bunkers: Sharktooth Island Bunker"
+  ],
+  [
+   "Prestige Firearms",
+   "Оружейный магазин: Prestige Firearms"
+  ],
+  [
+   "Pricilla Pace - Bronze",
+   "Карточка: Pricilla Pace, Bronze"
+  ],
+  [
+   "Pricilla Pace - Gold",
+   "Карточка: Pricilla Pace, Gold"
+  ],
+  [
+   "Pricilla Pace - Silver",
+   "Карточка: Pricilla Pace, Silver"
+  ],
+  [
+   "Produce Stall",
+   "Уличная еда: Produce Stall"
+  ],
+  [
+   "Promenade Bistro",
+   "Кафе: Promenade Bistro"
+  ],
+  [
+   "Purple Drank Emerus",
+   "Особый транспорт: Purple Drank Emerus"
+  ],
+  [
+   "Pêche (Belville)",
+   "Издание: Pêche (Belville)"
+  ],
+  [
+   "Pêche (Cougar's Cave)",
+   "Издание: Pêche (Cougar's Cave)"
+  ],
+  [
+   "Pêche (Dolphin Drive)",
+   "Издание: Pêche (Dolphin Drive)"
+  ],
+  [
+   "Pêche (Peacock Estates)",
+   "Издание: Pêche (Peacock Estates)"
+  ],
+  [
+   "Queen Bee Paragon",
+   "Особый транспорт: Queen Bee Paragon"
+  ],
+  [
+   "Quick Buck - Hamlet",
+   "Микрозаймы: Quick Buck, Хэмлет"
+  ],
+  [
+   "Quick Buck - La Perle",
+   "Микрозаймы: Quick Buck, Ла-Перль"
+  ],
+  [
+   "Quick Picks Mini Mart",
+   "Магазин: Quick Picks Mini Mart"
+  ],
+  [
+   "Quickscope",
+   "Оружейный магазин: Quickscope"
+  ],
+  [
+   "Quinton Allen - Bronze",
+   "Карточка: Quinton Allen, Bronze"
+  ],
+  [
+   "Quinton Allen - Gold",
+   "Карточка: Quinton Allen, Gold"
+  ],
+  [
+   "Quinton Allen - Silver",
+   "Карточка: Quinton Allen, Silver"
+  ],
+  [
+   "RON Car Wash - Balsero",
+   "Автомойка RON, Бальсеро"
+  ],
+  [
+   "RON Car Wash - Bayside",
+   "Автомойка RON, Бейсайд"
+  ],
+  [
+   "RON Car Wash - Salton",
+   "Автомойка RON, Солтон"
+  ],
+  [
+   "RON Gas - Balsero",
+   "Заправка: RON Gas, Бальсеро"
+  ],
+  [
+   "RON Gas - Bayside",
+   "Заправка: RON Gas, Бейсайд"
+  ],
+  [
+   "RON Gas - Little Cuba",
+   "Заправка: RON Gas, Маленькая Куба"
+  ],
+  [
+   "RON Gas - Salton",
+   "Заправка: RON Gas, Солтон"
+  ],
+  [
+   "RON Gas - Southside",
+   "Заправка: RON Gas, Саутсайд"
+  ],
+  [
+   "RON Gas - Washington Beach",
+   "Заправка: RON Gas, Вашингтон-Бич"
+  ],
+  [
+   "RON Stop'N'Snack - Balsero",
+   "Магазин: RON Stop'N'Snack, Бальсеро"
+  ],
+  [
+   "RON Stop'N'Snack - Bayside",
+   "Кафе: RON Stop'N'Snack, Бейсайд"
+  ],
+  [
+   "RON Stop'N'Snack - Little Cuba",
+   "Магазин: RON Stop'N'Snack, Маленькая Куба"
+  ],
+  [
+   "RON Stop'N'Snack - Salton",
+   "Магазин: RON Stop'N'Snack, Солтон"
+  ],
+  [
+   "RON Stop'N'Snack - Southside",
+   "Магазин: RON Stop'N'Snack, Саутсайд"
+  ],
+  [
+   "RON Stop'N'Snack - Washington Beach",
+   "Магазин: RON Stop'N'Snack, Вашингтон-Бич"
+  ],
+  [
+   "RX-Men (Key Lento)",
+   "Издание: RX-Men (Key Lento)"
+  ],
+  [
+   "Racing Challenge: Ambrosia Raceway - Raceway Trial",
+   "Заезд на время: Racing Challenge: Ambrosia Raceway, Raceway Trial"
+  ],
+  [
+   "Racing Challenge: Boone Speedway - Speedway Trial",
+   "Заезд на время: Racing Challenge: Boone Speedway, Speedway Trial"
+  ],
+  [
+   "Racing Challenge: Gellhorn Raceway - Dragway Trial",
+   "Заезд на время: Racing Challenge: Gellhorn Raceway, Dragway Trial"
+  ],
+  [
+   "Racing Challenge: Gellhorn Raceway - Raceway Trial",
+   "Заезд на время: Racing Challenge: Gellhorn Raceway, Raceway Trial"
+  ],
+  [
+   "Racing Challenge: Hamlet - BMX Stunt Run",
+   "Заезд на время: Racing Challenge: Hamlet, BMX Stunt Run"
+  ],
+  [
+   "Racing Challenge: Mount Kalaga - Cycling Trial",
+   "Заезд на время: Racing Challenge: Mount Kalaga, Cycling Trial"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Air Time Stunt Run",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Air Time Stunt Run"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Dirt Track Trial",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Dirt Track Trial"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Drag Trial",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Drag Trial"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Hill Climb Trial",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Hill Climb Trial"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Oval Trial",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Oval Trial"
+  ],
+  [
+   "Racing Challenge: Thrillbilly Mud Club - Swamp Run Trial",
+   "Заезд на время: Racing Challenge: Thrillbilly Mud Club, Swamp Run Trial"
+  ],
+  [
+   "Racing Challenge: Waning Sands - Motocross Stunt Run",
+   "Заезд на время: Racing Challenge: Waning Sands, Motocross Stunt Run"
+  ],
+  [
+   "Racing Introduction: Raceway Introduction",
+   "Гонка: Racing Introduction: Raceway Introduction"
+  ],
+  [
+   "Ramon's Groceries",
+   "Магазин: Ramon's Groceries"
+  ],
+  [
+   "Ramon's Groceries Deli",
+   "Кафе: Ramon's Groceries Deli"
+  ],
+  [
+   "Randolph Topolski - Bronze",
+   "Карточка: Randolph Topolski, Bronze"
+  ],
+  [
+   "Randolph Topolski - Gold",
+   "Карточка: Randolph Topolski, Gold"
+  ],
+  [
+   "Randolph Topolski - Silver",
+   "Карточка: Randolph Topolski, Silver"
+  ],
+  [
+   "Randy",
+   "Контакт: Randy"
+  ],
+  [
+   "Randy Vehicle: '96 Pegassi Infernus",
+   "Заказ на транспорт: Randy Vehicle: '96 Pegassi Infernus"
+  ],
+  [
+   "Randy Vehicle: Ascot Paragon",
+   "Заказ на транспорт: Randy Vehicle: Ascot Paragon"
+  ],
+  [
+   "Randy Vehicle: Bravado Banshee",
+   "Заказ на транспорт: Randy Vehicle: Bravado Banshee"
+  ],
+  [
+   "Randy Vehicle: Bravado Gauntlet Hellfire",
+   "Заказ на транспорт: Randy Vehicle: Bravado Gauntlet Hellfire"
+  ],
+  [
+   "Randy Vehicle: Granforma Zorrusso",
+   "Заказ на транспорт: Randy Vehicle: Granforma Zorrusso"
+  ],
+  [
+   "Randy Vehicle: Invetero Coquette D10",
+   "Заказ на транспорт: Randy Vehicle: Invetero Coquette D10"
+  ],
+  [
+   "Randy Vehicle: Pegassi Tempesta",
+   "Заказ на транспорт: Randy Vehicle: Pegassi Tempesta"
+  ],
+  [
+   "Randy Vehicle: Pegassi Vitello",
+   "Заказ на транспорт: Randy Vehicle: Pegassi Vitello"
+  ],
+  [
+   "Randy Vehicle: Piccia Furia",
+   "Заказ на транспорт: Randy Vehicle: Piccia Furia"
+  ],
+  [
+   "Randy's Big Gas Mart",
+   "Магазин: Randy's Big Gas Mart"
+  ],
+  [
+   "Ratface (La Perle)",
+   "Издание: Ratface (La Perle)"
+  ],
+  [
+   "Ratface - Blue",
+   "Карточка: Ratface, Blue"
+  ],
+  [
+   "Ratface - Bronze",
+   "Карточка: Ratface, Bronze"
+  ],
+  [
+   "Ratface - Gold",
+   "Карточка: Ratface, Gold"
+  ],
+  [
+   "Ratface - Maroon",
+   "Карточка: Ratface, Maroon"
+  ],
+  [
+   "Ratface - Purple",
+   "Карточка: Ratface, Purple"
+  ],
+  [
+   "Ratface - Silver",
+   "Карточка: Ratface, Silver"
+  ],
+  [
+   "Raul's Tempesta",
+   "Особый транспорт: Raul's Tempesta"
+  ],
+  [
+   "Ravella Drive",
+   "Гонка дронов: Ravella Drive"
+  ],
+  [
+   "Re:Pear",
+   "Уличная еда: Re:Pear"
+  ],
+  [
+   "Red Apple Orchard",
+   "Гонка дронов: Red Apple Orchard"
+  ],
+  [
+   "Red Lionfish",
+   "Рыбалка: Red Lionfish"
+  ],
+  [
+   "Red Northern Snapper",
+   "Рыбалка: Red Northern Snapper"
+  ],
+  [
+   "Red Rocks Meditation",
+   "Медитация: Red Rocks Meditation"
+  ],
+  [
+   "Red White & Boom - Blue",
+   "Карточка: Red White & Boom, Blue"
+  ],
+  [
+   "Red White & Boom - Red",
+   "Карточка: Red White & Boom, Red"
+  ],
+  [
+   "Red White & Boom - White",
+   "Карточка: Red White & Boom, White"
+  ],
+  [
+   "Redbreast Sunfish",
+   "Рыбалка: Redbreast Sunfish"
+  ],
+  [
+   "Redfin Pickerel",
+   "Рыбалка: Redfin Pickerel"
+  ],
+  [
+   "Redshaw's Gasoline",
+   "Заправка: Redshaw's Gasoline"
+  ],
+  [
+   "Redshaw's General Store",
+   "Магазин: Redshaw's General Store"
+  ],
+  [
+   "Refreshments Stall",
+   "Уличная еда: Refreshments Stall"
+  ],
+  [
+   "Refreshments Stand",
+   "Уличная еда: Refreshments Stand"
+  ],
+  [
+   "Reggie Pierce - Standard",
+   "Карточка: Reggie Pierce, Standard"
+  ],
+  [
+   "Reggie's Family Soul Food",
+   "Кафе: Reggie's Family Soul Food"
+  ],
+  [
+   "Remote Strike",
+   "Издание: Remote Strike"
+  ],
+  [
+   "Remy Herbert - Bright Orange",
+   "Карточка: Remy Herbert, Bright Orange"
+  ],
+  [
+   "Remy Herbert - Navy Blue",
+   "Карточка: Remy Herbert, Navy Blue"
+  ],
+  [
+   "Remy Herbert - Silver",
+   "Карточка: Remy Herbert, Silver"
+  ],
+  [
+   "Renata Vasquez - Dusty Pink",
+   "Карточка: Renata Vasquez, Dusty Pink"
+  ],
+  [
+   "Renata Vasquez - Silver",
+   "Карточка: Renata Vasquez, Silver"
+  ],
+  [
+   "Renata Vasquez - Teal",
+   "Карточка: Renata Vasquez, Teal"
+  ],
+  [
+   "Revenant Gauntlet",
+   "Особый транспорт: Revenant Gauntlet"
+  ],
+  [
+   "Rib It Up",
+   "Уличная еда: Rib It Up"
+  ],
+  [
+   "Ricardo Zamudio - Standard",
+   "Карточка: Ricardo Zamudio, Standard"
+  ],
+  [
+   "Richardson Hunting",
+   "Оружейный магазин: Richardson Hunting"
+  ],
+  [
+   "Richardson Jewelry & Diamonds",
+   "Ювелирный: Richardson Jewelry & Diamonds"
+  ],
+  [
+   "Rico Huxley Hotels Poolside Bar",
+   "Бар Rico Huxley Hotels, у бассейна"
+  ],
+  [
+   "Rico Huxley Hotels Rooftop Bar",
+   "Бар Rico Huxley Hotels, на крыше"
+  ],
+  [
+   "Rico's Convenience Store",
+   "Магазин: Rico's Convenience Store"
+  ],
+  [
+   "Rideout Customs",
+   "Тюнинг-ателье: Rideout Customs"
+  ],
+  [
+   "Rider Butler - Bronze",
+   "Карточка: Rider Butler, Bronze"
+  ],
+  [
+   "Rider Butler - Gold",
+   "Карточка: Rider Butler, Gold"
+  ],
+  [
+   "Rider Butler - Silver",
+   "Карточка: Rider Butler, Silver"
+  ],
+  [
+   "Right Wing - Blue",
+   "Карточка: Right Wing, Blue"
+  ],
+  [
+   "Right Wing - Bronze",
+   "Карточка: Right Wing, Bronze"
+  ],
+  [
+   "Right Wing - Gold",
+   "Карточка: Right Wing, Gold"
+  ],
+  [
+   "Right Wing - Red",
+   "Карточка: Right Wing, Red"
+  ],
+  [
+   "Right Wing - Silver",
+   "Карточка: Right Wing, Silver"
+  ],
+  [
+   "Right Wing - White",
+   "Карточка: Right Wing, White"
+  ],
+  [
+   "Right Wing's Truck - Blue",
+   "Карточка: Right Wing's Truck, Blue"
+  ],
+  [
+   "Right Wing's Truck - Red",
+   "Карточка: Right Wing's Truck, Red"
+  ],
+  [
+   "Right Wing's Truck - White",
+   "Карточка: Right Wing's Truck, White"
+  ],
+  [
+   "Right vs. Left - Blue",
+   "Карточка: Right vs. Left, Blue"
+  ],
+  [
+   "Right vs. Left - Red",
+   "Карточка: Right vs. Left, Red"
+  ],
+  [
+   "Right vs. Left - White",
+   "Карточка: Right vs. Left, White"
+  ],
+  [
+   "Righto Cash & Carry",
+   "Магазин: Righto Cash & Carry"
+  ],
+  [
+   "Rion Yapa - Bright Orange",
+   "Карточка: Rion Yapa, Bright Orange"
+  ],
+  [
+   "Rion Yapa - Navy Blue",
+   "Карточка: Rion Yapa, Navy Blue"
+  ],
+  [
+   "Rion Yapa - Silver",
+   "Карточка: Rion Yapa, Silver"
+  ],
+  [
+   "Riverbank Waterside Bar",
+   "Бар Riverbank Waterside"
+  ],
+  [
+   "Roadside Arrest",
+   "Событие: Roadside Arrest"
+  ],
+  [
+   "Roadside Police Search",
+   "Событие: Roadside Police Search"
+  ],
+  [
+   "Robbie Stine - Bronze",
+   "Карточка: Robbie Stine, Bronze"
+  ],
+  [
+   "Robbie Stine - Gold",
+   "Карточка: Robbie Stine, Gold"
+  ],
+  [
+   "Robbie Stine - Silver",
+   "Карточка: Robbie Stine, Silver"
+  ],
+  [
+   "Robinsons Bakery",
+   "Кафе: Robinsons Bakery"
+  ],
+  [
+   "Robusta Coffee House",
+   "Кофейня Robusta"
+  ],
+  [
+   "Rococo Rich",
+   "Ювелирный: Rococo Rich"
+  ],
+  [
+   "Rodgers Ranch",
+   "Оружейный магазин: Rodgers Ranch"
+  ],
+  [
+   "Rodgers Ranch & Shooting Range",
+   "Стрельбище Rodgers Ranch & Shooting"
+  ],
+  [
+   "Romeo Cole Beachside Bar",
+   "Бар Romeo Cole Beachside"
+  ],
+  [
+   "Romeo Cole Cocktail Hut",
+   "Бар: Romeo Cole Cocktail Hut"
+  ],
+  [
+   "Romeo Cole Restaurant Bar",
+   "Бар Romeo Cole Restaurant"
+  ],
+  [
+   "Rosita's Cuban Cafe",
+   "Кафе Rosita's Cuban"
+  ],
+  [
+   "Roval Jewelry",
+   "Ювелирный: Roval Jewelry"
+  ],
+  [
+   "Royal Ruby Emerus",
+   "Особый транспорт: Royal Ruby Emerus"
+  ],
+  [
+   "Rushwood Logging",
+   "Гонка дронов: Rushwood Logging"
+  ],
+  [
+   "Rustywillis Hunting",
+   "Оружейный магазин: Rustywillis Hunting"
+  ],
+  [
+   "SND Data Center",
+   "Станция: SND Data Center"
+  ],
+  [
+   "Safia Restaurant",
+   "Кафе: Safia Restaurant"
+  ],
+  [
+   "Sailboat Wreck",
+   "Под водой: Sailboat Wreck"
+  ],
+  [
+   "Salon Belle",
+   "Парикмахерская: Salon Belle"
+  ],
+  [
+   "Salonparez",
+   "Парикмахерская: Salonparez"
+  ],
+  [
+   "Saloon Range",
+   "Стрельбище Saloon"
+  ],
+  [
+   "Salt Fish",
+   "Рыбалка: Salt Fish"
+  ],
+  [
+   "Sammy Woodsworth - Standard",
+   "Карточка: Sammy Woodsworth, Standard"
+  ],
+  [
+   "Samuel Buono - Deep Red",
+   "Карточка: Samuel Buono, Deep Red"
+  ],
+  [
+   "Samuel Buono - Navy Blue",
+   "Карточка: Samuel Buono, Navy Blue"
+  ],
+  [
+   "Samuel Buono - Silver",
+   "Карточка: Samuel Buono, Silver"
+  ],
+  [
+   "San4San: Illegal Sneaker Trade",
+   "Точка банды: San4San: Illegal Sneaker Trade"
+  ],
+  [
+   "San4San: Janjak's Garage",
+   "Точка банды: San4San: Janjak's Garage"
+  ],
+  [
+   "San4San: La Perle Trap House",
+   "Точка банды: San4San: La Perle Trap House"
+  ],
+  [
+   "San4San: Parlor Apartments",
+   "Точка банды: San4San: Parlor Apartments"
+  ],
+  [
+   "San4San: Sound4Sound Studio",
+   "Точка банды: San4San: Sound4Sound Studio"
+  ],
+  [
+   "Santiago Lopez - Standard",
+   "Карточка: Santiago Lopez, Standard"
+  ],
+  [
+   "Sapphire - Bronze",
+   "Карточка: Sapphire, Bronze"
+  ],
+  [
+   "Sapphire - Gold",
+   "Карточка: Sapphire, Gold"
+  ],
+  [
+   "Sapphire - Silver",
+   "Карточка: Sapphire, Silver"
+  ],
+  [
+   "Sara's Unisex Salon",
+   "Парикмахерская: Sara's Unisex Salon"
+  ],
+  [
+   "Sarena's Bargain Store",
+   "Магазин: Sarena's Bargain Store"
+  ],
+  [
+   "Sculptures: Blanco Memorial",
+   "WAiNK, скульптура: Sculptures: Blanco Memorial"
+  ],
+  [
+   "Sculptures: Buckskin Swamp Totem",
+   "WAiNK, скульптура: Sculptures: Buckskin Swamp Totem"
+  ],
+  [
+   "Sculptures: Catalan Blvd Garden",
+   "WAiNK, скульптура: Sculptures: Catalan Blvd Garden"
+  ],
+  [
+   "Sculptures: Chariot to Valhalla",
+   "WAiNK, скульптура: Sculptures: Chariot to Valhalla"
+  ],
+  [
+   "Sculptures: Colossus",
+   "WAiNK, скульптура: Sculptures: Colossus"
+  ],
+  [
+   "Sculptures: FLAM Gummies",
+   "WAiNK, скульптура: Sculptures: FLAM Gummies"
+  ],
+  [
+   "Sculptures: Fatal Incursion Plaque",
+   "WAiNK, скульптура: Sculptures: Fatal Incursion Plaque"
+  ],
+  [
+   "Sculptures: Gimme All Your Oil",
+   "WAiNK, скульптура: Sculptures: Gimme All Your Oil"
+  ],
+  [
+   "Sculptures: Grassrivers Visitor Center Statue",
+   "WAiNK, скульптура: Sculptures: Grassrivers Visitor Center Statue"
+  ],
+  [
+   "Sculptures: Junkyard T-Rex",
+   "WAiNK, скульптура: Sculptures: Junkyard T-Rex"
+  ],
+  [
+   "Sculptures: Large Lure",
+   "WAiNK, скульптура: Sculptures: Large Lure"
+  ],
+  [
+   "Sculptures: Leonida Snow",
+   "WAiNK, скульптура: Sculptures: Leonida Snow"
+  ],
+  [
+   "Sculptures: Monument Of Leonida",
+   "WAiNK, скульптура: Sculptures: Monument Of Leonida"
+  ],
+  [
+   "Sculptures: Monument of Leonidan Supremacy",
+   "WAiNK, скульптура: Sculptures: Monument of Leonidan Supremacy"
+  ],
+  [
+   "Sculptures: Mother Rushwood",
+   "WAiNK, скульптура: Sculptures: Mother Rushwood"
+  ],
+  [
+   "Sculptures: Neptune Rises",
+   "WAiNK, скульптура: Sculptures: Neptune Rises"
+  ],
+  [
+   "Sculptures: Pixel Fountain",
+   "WAiNK, скульптура: Sculptures: Pixel Fountain"
+  ],
+  [
+   "Sculptures: Princess Robot Bubblegum Statue",
+   "WAiNK, скульптура: Sculptures: Princess Robot Bubblegum Statue"
+  ],
+  [
+   "Sculptures: The Grand Turkey of Capri",
+   "WAiNK, скульптура: Sculptures: The Grand Turkey of Capri"
+  ],
+  [
+   "Sculptures: The Wonder Whale",
+   "WAiNK, скульптура: Sculptures: The Wonder Whale"
+  ],
+  [
+   "Sculptures: Thrillbilly Mascot",
+   "WAiNK, скульптура: Sculptures: Thrillbilly Mascot"
+  ],
+  [
+   "Sculptures: TriAngler Sculpture",
+   "WAiNK, скульптура: Sculptures: TriAngler Sculpture"
+  ],
+  [
+   "Sculptures: Vice Museum of Art Sculpture",
+   "WAiNK, скульптура: Sculptures: Vice Museum of Art Sculpture"
+  ],
+  [
+   "Scuttlebutt Drive Garage",
+   "Гараж: Scuttlebutt Drive Garage"
+  ],
+  [
+   "Sea Rock Bass",
+   "Рыбалка: Sea Rock Bass"
+  ],
+  [
+   "Seafoam Picador",
+   "Особый транспорт: Seafoam Picador"
+  ],
+  [
+   "Searing Zombie Bobber",
+   "Особый транспорт: Searing Zombie Bobber"
+  ],
+  [
+   "Seaside Meditation",
+   "Медитация: Seaside Meditation"
+  ],
+  [
+   "Selfie Circle",
+   "Под водой: Selfie Circle"
+  ],
+  [
+   "Seo-Jun Kim - Standard",
+   "Карточка: Seo-Jun Kim, Standard"
+  ],
+  [
+   "Serena - Bronze",
+   "Карточка: Serena, Bronze"
+  ],
+  [
+   "Serena - Gold",
+   "Карточка: Serena, Gold"
+  ],
+  [
+   "Serena - Silver",
+   "Карточка: Serena, Silver"
+  ],
+  [
+   "Señorita Co.",
+   "Уличная еда: Señorita Co."
+  ],
+  [
+   "Shining Sea Squalo",
+   "Особый транспорт: Shining Sea Squalo"
+  ],
+  [
+   "Shore Court Garage",
+   "Гараж: Shore Court Garage"
+  ],
+  [
+   "ShoreFront - Ambrosia",
+   "Банк: ShoreFront, Амброзия"
+  ],
+  [
+   "ShoreFront - Downtown",
+   "Банк: ShoreFront, Даунтаун"
+  ],
+  [
+   "ShoreFront - Ocean Beach",
+   "Банк: ShoreFront, Оушен-Бич"
+  ],
+  [
+   "ShoreFront - Rockridge",
+   "Банк: ShoreFront, Рокридж"
+  ],
+  [
+   "ShoreFront - Watson Bay",
+   "Банк: ShoreFront, Уотсон-Бей"
+  ],
+  [
+   "Shoreline Market",
+   "Гонка дронов: Shoreline Market"
+  ],
+  [
+   "Shoreline Park",
+   "Станция: Shoreline Park"
+  ],
+  [
+   "Shovel - Standard",
+   "Карточка: Shovel, Standard"
+  ],
+  [
+   "Shrimp & Save",
+   "Кафе: Shrimp & Save"
+  ],
+  [
+   "Si-Woo Choo - Standard",
+   "Карточка: Si-Woo Choo, Standard"
+  ],
+  [
+   "Side Effect - Light Blue",
+   "Карточка: Side Effect, Light Blue"
+  ],
+  [
+   "Side Effect - Orange",
+   "Карточка: Side Effect, Orange"
+  ],
+  [
+   "Side Effect - Pink",
+   "Карточка: Side Effect, Pink"
+  ],
+  [
+   "Silver Age Betrayal - Blue",
+   "Карточка: Silver Age Betrayal, Blue"
+  ],
+  [
+   "Silver Age Betrayal - Maroon",
+   "Карточка: Silver Age Betrayal, Maroon"
+  ],
+  [
+   "Silver Age Betrayal - Purple",
+   "Карточка: Silver Age Betrayal, Purple"
+  ],
+  [
+   "Simply Sound",
+   "Электроника: Simply Sound"
+  ],
+  [
+   "Sinfrontera National Bank",
+   "Банк: Sinfrontera National Bank"
+  ],
+  [
+   "Sione Apa - Deep Red",
+   "Карточка: Sione Apa, Deep Red"
+  ],
+  [
+   "Sione Apa - Silver",
+   "Карточка: Sione Apa, Silver"
+  ],
+  [
+   "Sione Apa - Yellow",
+   "Карточка: Sione Apa, Yellow"
+  ],
+  [
+   "Sipster",
+   "Кафе: Sipster"
+  ],
+  [
+   "Skala",
+   "Ювелирный: Skala"
+  ],
+  [
+   "Skeeter's",
+   "Бар: Skeeter's"
+  ],
+  [
+   "Skully's Pizza",
+   "Уличная еда: Skully's Pizza"
+  ],
+  [
+   "Skunk Ape Traces",
+   "Событие: Skunk Ape Traces"
+  ],
+  [
+   "Skunk Ape: Cottonmouth Lake Trail",
+   "Пасхалка: Skunk Ape: Cottonmouth Lake Trail"
+  ],
+  [
+   "Skunk Ape: Kirk's Flyer at Skeeter's",
+   "Пасхалка: Skunk Ape: Kirk's Flyer at Skeeter's"
+  ],
+  [
+   "Skyla - Standard",
+   "Карточка: Skyla, Standard"
+  ],
+  [
+   "Slator Towing Inc",
+   "База банды: Slator Towing Inc"
+  ],
+  [
+   "Slushsquatch",
+   "Уличная еда: Slushsquatch"
+  ],
+  [
+   "Smash and Grab",
+   "Событие: Smash and Grab"
+  ],
+  [
+   "Smooth Sand Meditation",
+   "Медитация: Smooth Sand Meditation"
+  ],
+  [
+   "Smuggler Caracara",
+   "Особый транспорт: Smuggler Caracara"
+  ],
+  [
+   "Smuggling Plane Crash",
+   "Событие: Smuggling Plane Crash"
+  ],
+  [
+   "Snappy's Meat Shack",
+   "Уличная еда: Snappy's Meat Shack"
+  ],
+  [
+   "Sobriety Test",
+   "Событие: Sobriety Test"
+  ],
+  [
+   "Southside Storage",
+   "Гараж: Southside Storage"
+  ],
+  [
+   "Soy Boy Gelato",
+   "Уличная еда: Soy Boy Gelato"
+  ],
+  [
+   "Spanish Mackerel",
+   "Рыбалка: Spanish Mackerel"
+  ],
+  [
+   "Spec Ops Boomazoom",
+   "Особый транспорт: Spec Ops Boomazoom"
+  ],
+  [
+   "Special Friends Force (La Perle)",
+   "Издание: Special Friends Force (La Perle)"
+  ],
+  [
+   "Spicy Mermaid Outdoor Bar",
+   "Бар Spicy Mermaid, на улице"
+  ],
+  [
+   "Spin-Itch! - Downtown",
+   "Кафе: Spin-Itch!, Даунтаун"
+  ],
+  [
+   "Spin-Itch! - Tequesta",
+   "Кафе: Spin-Itch!, Текеста"
+  ],
+  [
+   "Spotted Moray Eel",
+   "Рыбалка: Spotted Moray Eel"
+  ],
+  [
+   "Springtime Sungrazer",
+   "Особый транспорт: Springtime Sungrazer"
+  ],
+  [
+   "St. Vitus Medical Center",
+   "Медицинский центр St. Vitus"
+  ],
+  [
+   "Steven Kendricks - Standard",
+   "Карточка: Steven Kendricks, Standard"
+  ],
+  [
+   "Stockyard Speedshop",
+   "Тюнинг-ателье: Stockyard Speedshop"
+  ],
+  [
+   "Stockyard Speedshop Rentals",
+   "Особый транспорт: Stockyard Speedshop Rentals"
+  ],
+  [
+   "Stoplight Parrotfish",
+   "Рыбалка: Stoplight Parrotfish"
+  ],
+  [
+   "Store Holdup",
+   "Событие: Store Holdup"
+  ],
+  [
+   "Store Hostage Rescue",
+   "Событие: Store Hostage Rescue"
+  ],
+  [
+   "Store n' Bolt",
+   "Гараж: Store n' Bolt"
+  ],
+  [
+   "Street Ambush",
+   "Событие: Street Ambush"
+  ],
+  [
+   "Striped Bass",
+   "Рыбалка: Striped Bass"
+  ],
+  [
+   "Submerged Fishing Boat",
+   "Под водой: Submerged Fishing Boat"
+  ],
+  [
+   "Sue Prettyman - Standard",
+   "Карточка: Sue Prettyman, Standard"
+  ],
+  [
+   "Sugar Hook'd",
+   "Уличная еда: Sugar Hook'd"
+  ],
+  [
+   "Sugar Shack",
+   "Кафе: Sugar Shack"
+  ],
+  [
+   "Sunken Fighter Plane",
+   "Под водой: Sunken Fighter Plane"
+  ],
+  [
+   "Sunken Fishing Vessel",
+   "Под водой: Sunken Fishing Vessel"
+  ],
+  [
+   "Sunken Helicopter",
+   "Под водой: Sunken Helicopter"
+  ],
+  [
+   "Sunken Passenger Jet",
+   "Под водой: Sunken Passenger Jet"
+  ],
+  [
+   "Sunken Yacht",
+   "Под водой: Sunken Yacht"
+  ],
+  [
+   "Sunrise Emperor",
+   "Особый транспорт: Sunrise Emperor"
+  ],
+  [
+   "Super Friki Inc.",
+   "Электроника: Super Friki Inc."
+  ],
+  [
+   "Suspicious Abandoned Car",
+   "Событие: Suspicious Abandoned Car"
+  ],
+  [
+   "Swallow - Blue",
+   "Карточка: Swallow, Blue"
+  ],
+  [
+   "Swallow - Maroon",
+   "Карточка: Swallow, Maroon"
+  ],
+  [
+   "Swallow - Purple",
+   "Карточка: Swallow, Purple"
+  ],
+  [
+   "Swamp Meditation",
+   "Медитация: Swamp Meditation"
+  ],
+  [
+   "Swamp Witch",
+   "Событие: Swamp Witch"
+  ],
+  [
+   "Swampy Sal's Safari Park",
+   "Гонка дронов: Swampy Sal's Safari Park"
+  ],
+  [
+   "Taco Bomb - Belville",
+   "Закусочная: Taco Bomb, Белвилл"
+  ],
+  [
+   "Taco Bomb - Gellhorn",
+   "Закусочная: Taco Bomb, Gellhorn"
+  ],
+  [
+   "Taco Bomb - Waning Sands",
+   "Закусочная: Taco Bomb, Уэйнинг-Сэндс"
+  ],
+  [
+   "Taco Bomb - West Kalaga",
+   "Закусочная: Taco Bomb, West Kalaga"
+  ],
+  [
+   "Taco Jonudo",
+   "Кафе: Taco Jonudo"
+  ],
+  [
+   "Tactical Outlet Guns",
+   "Оружейный магазин: Tactical Outlet Guns"
+  ],
+  [
+   "Tallaloko Lakeside Resort",
+   "Гонка дронов: Tallaloko Lakeside Resort"
+  ],
+  [
+   "Tamarro - Ocean Beach",
+   "Уличная еда: Tamarro, Оушен-Бич"
+  ],
+  [
+   "Tamarro - Washington Beach",
+   "Уличная еда: Tamarro, Вашингтон-Бич"
+  ],
+  [
+   "Tamarro Bar",
+   "Бар Tamarro"
+  ],
+  [
+   "Tasty Temaki - Ocean Beach",
+   "Кафе: Tasty Temaki, Оушен-Бич"
+  ],
+  [
+   "Tasty Temaki - Tequesta",
+   "Кафе: Tasty Temaki, Текеста"
+  ],
+  [
+   "Tasty Temaki - Waning Sands",
+   "Кафе: Tasty Temaki, Уэйнинг-Сэндс"
+  ],
+  [
+   "Tattoo Magazine - Frogswater",
+   "Тату-журнал: Tattoo Magazine, Frogswater"
+  ],
+  [
+   "Tattoo Magazine - Gellhorn",
+   "Тату-журнал: Tattoo Magazine, Gellhorn"
+  ],
+  [
+   "Tattoo Magazine - Grayson",
+   "Тату-журнал: Tattoo Magazine, Грейсон"
+  ],
+  [
+   "Tattoo Magazine - Kelly River",
+   "Тату-журнал: Tattoo Magazine, Kelly River"
+  ],
+  [
+   "Tattoo Magazine - Mount Kalaga National Park",
+   "Тату-журнал: Tattoo Magazine, Национальный парк Маунт-Калага"
+  ],
+  [
+   "Tattoo Magazine - Okchiloha Bay",
+   "Тату-журнал: Tattoo Magazine, Okchiloha Bay"
+  ],
+  [
+   "Tattoo Magazine - Permit Keys",
+   "Тату-журнал: Tattoo Magazine, Permit Keys"
+  ],
+  [
+   "Tattoo Magazine - Port Gellhorn",
+   "Тату-журнал: Tattoo Magazine, Порт-Геллхорн"
+  ],
+  [
+   "Tattoo Magazine - Sandbars",
+   "Тату-журнал: Tattoo Magazine, Sandbars"
+  ],
+  [
+   "Tattoo Magazine - South West Lummox County",
+   "Тату-журнал: Tattoo Magazine, South West Lummox County"
+  ],
+  [
+   "Tattoo Magazine - Washington Beach",
+   "Тату-журнал: Tattoo Magazine, Вашингтон-Бич"
+  ],
+  [
+   "Taylor Blanc - Standard",
+   "Карточка: Taylor Blanc, Standard"
+  ],
+  [
+   "Tayson Briggs - Standard",
+   "Карточка: Tayson Briggs, Standard"
+  ],
+  [
+   "Tech Point - Ocean Beach",
+   "Электроника: Tech Point, Оушен-Бич"
+  ],
+  [
+   "Tech Point - Tequesta",
+   "Электроника: Tech Point, Текеста"
+  ],
+  [
+   "Teniente Manana",
+   "Особый транспорт: Teniente Manana"
+  ],
+  [
+   "Tequesta",
+   "Текеста"
+  ],
+  [
+   "Tequesta East Bar",
+   "Бар Tequesta East"
+  ],
+  [
+   "Tequesta Guns",
+   "Оружейный магазин: Tequesta Guns"
+  ],
+  [
+   "Tequesta North",
+   "Станция: Tequesta North"
+  ],
+  [
+   "Tequesta Tides Champagne Bar",
+   "Бар Tequesta Tides Champagne"
+  ],
+  [
+   "Terrance Ericks - Bronze",
+   "Карточка: Terrance Ericks, Bronze"
+  ],
+  [
+   "Terrance Ericks - Gold",
+   "Карточка: Terrance Ericks, Gold"
+  ],
+  [
+   "Terrance Ericks - Silver",
+   "Карточка: Terrance Ericks, Silver"
+  ],
+  [
+   "Terrence Jackson - Deep Red",
+   "Карточка: Terrence Jackson, Deep Red"
+  ],
+  [
+   "Terrence Jackson - Navy Blue",
+   "Карточка: Terrence Jackson, Navy Blue"
+  ],
+  [
+   "Terrence Jackson - Silver",
+   "Карточка: Terrence Jackson, Silver"
+  ],
+  [
+   "The Atoll",
+   "Бар: The Atoll"
+  ],
+  [
+   "The Baker's Rack",
+   "Кафе: The Baker's Rack"
+  ],
+  [
+   "The Banana Hole",
+   "Бар: The Banana Hole"
+  ],
+  [
+   "The Banana Hole Main Bar",
+   "Бар The Banana Hole Main"
+  ],
+  [
+   "The Best Burgers",
+   "Уличная еда: The Best Burgers"
+  ],
+  [
+   "The Cheeky Mutineer",
+   "Бар: The Cheeky Mutineer"
+  ],
+  [
+   "The Cherry Popper",
+   "Кафе: The Cherry Popper"
+  ],
+  [
+   "The Chomp Stop",
+   "Кафе: The Chomp Stop"
+  ],
+  [
+   "The Cowboy's Prayer Is To Die Young",
+   "Издание: The Cowboy's Prayer Is To Die Young"
+  ],
+  [
+   "The Educated Woman - Blue",
+   "Карточка: The Educated Woman, Blue"
+  ],
+  [
+   "The Educated Woman - Red",
+   "Карточка: The Educated Woman, Red"
+  ],
+  [
+   "The Educated Woman - White",
+   "Карточка: The Educated Woman, White"
+  ],
+  [
+   "The Emerald Rooftop Bar",
+   "Бар The Emerald, на крыше"
+  ],
+  [
+   "The Fitz-Gerald",
+   "Бар: The Fitz-Gerald"
+  ],
+  [
+   "The Fitz-Gerald Rooftop Bar",
+   "Бар The Fitz-Gerald, на крыше"
+  ],
+  [
+   "The Guardia Brothers: Casa Guardia",
+   "Точка банды: The Guardia Brothers: Casa Guardia"
+  ],
+  [
+   "The Guardia Brothers: Saber Shipping Facility",
+   "Точка банды: The Guardia Brothers: Saber Shipping Facility"
+  ],
+  [
+   "The Guardia Brothers: Saber Shipping Yard",
+   "Точка банды: The Guardia Brothers: Saber Shipping Yard"
+  ],
+  [
+   "The Hog House",
+   "Трюковый прыжок: The Hog House"
+  ],
+  [
+   "The Hog House Bar",
+   "Бар The Hog House"
+  ],
+  [
+   "The Jamaica",
+   "Гонка дронов: The Jamaica"
+  ],
+  [
+   "The Jewelry Place",
+   "Ювелирный: The Jewelry Place"
+  ],
+  [
+   "The Johnsons (Gellhorn)",
+   "Издание: The Johnsons (Gellhorn)"
+  ],
+  [
+   "The Lock Box",
+   "Уличная еда: The Lock Box"
+  ],
+  [
+   "The Pier Hotel Poolside Bar",
+   "Бар The Pier Hotel, у бассейна"
+  ],
+  [
+   "The Ratster - Blue",
+   "Карточка: The Ratster, Blue"
+  ],
+  [
+   "The Ratster - Maroon",
+   "Карточка: The Ratster, Maroon"
+  ],
+  [
+   "The Ratster - Purple",
+   "Карточка: The Ratster, Purple"
+  ],
+  [
+   "The Ripe Guys",
+   "Кафе: The Ripe Guys"
+  ],
+  [
+   "The Rusty Anchor",
+   "Бар: The Rusty Anchor"
+  ],
+  [
+   "The Rusty Anchor Outdoor Bar",
+   "Бар The Rusty Anchor, на улице"
+  ],
+  [
+   "The Salty Nut Shack",
+   "Уличная еда: The Salty Nut Shack"
+  ],
+  [
+   "The Savannah Restaurant & Bar",
+   "Бар The Savannah Restaurant &"
+  ],
+  [
+   "The Shores Poolside Bar",
+   "Бар The Shores, у бассейна"
+  ],
+  [
+   "The Siren's Chest",
+   "Ювелирный: The Siren's Chest"
+  ],
+  [
+   "The Steel Drop",
+   "Бар: The Steel Drop"
+  ],
+  [
+   "The Sumerian Lobby Bar",
+   "Бар The Sumerian, в лобби"
+  ],
+  [
+   "The Sumerian Poolside Bar",
+   "Бар The Sumerian, у бассейна"
+  ],
+  [
+   "The Sweetie Pie Cafe",
+   "Кафе The Sweetie Pie"
+  ],
+  [
+   "The Thirsty Wolf",
+   "Бар: The Thirsty Wolf"
+  ],
+  [
+   "The Toss Spot - Capri",
+   "Уличная еда: The Toss Spot, Капри"
+  ],
+  [
+   "The Toss Spot - Decor District",
+   "Уличная еда: The Toss Spot, Район Декор"
+  ],
+  [
+   "The Tower Tarot & The High Priestess Tarot",
+   "Тату-журнал: The Tower Tarot & The High Priestess Tarot"
+  ],
+  [
+   "The Vault",
+   "Бар: The Vault"
+  ],
+  [
+   "The Vault Bar",
+   "Бар The Vault"
+  ],
+  [
+   "The Wonder Whale Picnic Area",
+   "Бар: The Wonder Whale Picnic Area"
+  ],
+  [
+   "Thelma - Standard",
+   "Карточка: Thelma, Standard"
+  ],
+  [
+   "They - Blue",
+   "Карточка: They, Blue"
+  ],
+  [
+   "They - Red",
+   "Карточка: They, Red"
+  ],
+  [
+   "They - White",
+   "Карточка: They, White"
+  ],
+  [
+   "Thien Trinh - Bronze",
+   "Карточка: Thien Trinh, Bronze"
+  ],
+  [
+   "Thien Trinh - Gold",
+   "Карточка: Thien Trinh, Gold"
+  ],
+  [
+   "Thien Trinh - Silver",
+   "Карточка: Thien Trinh, Silver"
+  ],
+  [
+   "Thompson Court Garage",
+   "Гараж: Thompson Court Garage"
+  ],
+  [
+   "Three Sheets Liquor",
+   "Алкомаркет Three Sheets"
+  ],
+  [
+   "Thrillbilly Mud Club",
+   "Гонка: Thrillbilly Mud Club"
+  ],
+  [
+   "Thrillbilly Mud Club BBQ Tent",
+   "Уличная еда: Thrillbilly Mud Club BBQ Tent"
+  ],
+  [
+   "Thrillbilly Mud Club Bar",
+   "Бар Thrillbilly Mud Club"
+  ],
+  [
+   "Thrillbilly Mud Club Drinks Tent",
+   "Бар: Thrillbilly Mud Club Drinks Tent"
+  ],
+  [
+   "Thrillbilly Mud Club Rentals",
+   "Особый транспорт: Thrillbilly Mud Club Rentals"
+  ],
+  [
+   "Thrillbilly Mud Club: Big Mud",
+   "Гонка: Thrillbilly Mud Club: Big Mud"
+  ],
+  [
+   "Thrillbilly Mud Club: Figure 8 Blitz",
+   "Гонка: Thrillbilly Mud Club: Figure 8 Blitz"
+  ],
+  [
+   "Thrillbilly Mud Club: Hog Hustle",
+   "Гонка: Thrillbilly Mud Club: Hog Hustle"
+  ],
+  [
+   "Thrillbilly Mud Club: Muck Scramble",
+   "Гонка: Thrillbilly Mud Club: Muck Scramble"
+  ],
+  [
+   "Thrillbilly Mud Club: Skid Loop",
+   "Гонка: Thrillbilly Mud Club: Skid Loop"
+  ],
+  [
+   "Thrillbilly Mud Club: Trash Dash",
+   "Гонка: Thrillbilly Mud Club: Trash Dash"
+  ],
+  [
+   "Thunder Lee - Standard",
+   "Карточка: Thunder Lee, Standard"
+  ],
+  [
+   "Thundergolf",
+   "Гонка дронов: Thundergolf"
+  ],
+  [
+   "Tides Bar",
+   "Бар Tides"
+  ],
+  [
+   "Tiger Grouper",
+   "Рыбалка: Tiger Grouper"
+  ],
+  [
+   "Timeless Peculiars",
+   "Ломбард: Timeless Peculiars"
+  ],
+  [
+   "Tipsy Palms Beach Bar",
+   "Бар Tipsy Palms, на пляже"
+  ],
+  [
+   "Tisha-Wocka Flea Market",
+   "Гонка дронов: Tisha-Wocka Flea Market"
+  ],
+  [
+   "Tisha-Wocka Soul Food",
+   "Уличная еда: Tisha-Wocka Soul Food"
+  ],
+  [
+   "Todd Lang - Blue",
+   "Карточка: Todd Lang, Blue"
+  ],
+  [
+   "Todd Lang - Maroon",
+   "Карточка: Todd Lang, Maroon"
+  ],
+  [
+   "Todd Lang - Purple",
+   "Карточка: Todd Lang, Purple"
+  ],
+  [
+   "Top Fun Drones (Moreau)",
+   "Гонка дронов: Top Fun Drones (Moreau)"
+  ],
+  [
+   "Torreri Bread - Downtown",
+   "Кафе: Torreri Bread, Даунтаун"
+  ],
+  [
+   "Torreri Bread - Ocean Beach",
+   "Кафе: Torreri Bread, Оушен-Бич"
+  ],
+  [
+   "Tow Truck Scuffle",
+   "Событие: Tow Truck Scuffle"
+  ],
+  [
+   "Towels & Refreshments",
+   "Уличная еда: Towels & Refreshments"
+  ],
+  [
+   "Tracy - Standard",
+   "Карточка: Tracy, Standard"
+  ],
+  [
+   "Trigger Happy (Gellhorn Avenue)",
+   "Издание: Trigger Happy (Gellhorn Avenue)"
+  ],
+  [
+   "Trigger Happy (Millport)",
+   "Издание: Trigger Happy (Millport)"
+  ],
+  [
+   "Trigger Happy (Sunset Drive)",
+   "Издание: Trigger Happy (Sunset Drive)"
+  ],
+  [
+   "Trippin' Picador",
+   "Особый транспорт: Trippin' Picador"
+  ],
+  [
+   "Trolley Car Reefs",
+   "Под водой: Trolley Car Reefs"
+  ],
+  [
+   "Tropical Juice Stand",
+   "Уличная еда: Tropical Juice Stand"
+  ],
+  [
+   "Tropik Haze",
+   "Магазин: Tropik Haze"
+  ],
+  [
+   "Trotman's Supermarket",
+   "Магазин: Trotman's Supermarket"
+  ],
+  [
+   "Trouble & Strife",
+   "Бар: Trouble & Strife"
+  ],
+  [
+   "Truth & Justice Caracara",
+   "Особый транспорт: Truth & Justice Caracara"
+  ],
+  [
+   "Tucker's Citrus Farms",
+   "Магазин: Tucker's Citrus Farms"
+  ],
+  [
+   "Tucker's Citrus Farms Cafe",
+   "Кафе Tucker's Citrus Farms"
+  ],
+  [
+   "Tusi Taufua - Dusty Pink",
+   "Карточка: Tusi Taufua, Dusty Pink"
+  ],
+  [
+   "Tusi Taufua - Green",
+   "Карточка: Tusi Taufua, Green"
+  ],
+  [
+   "Tusi Taufua - Silver",
+   "Карточка: Tusi Taufua, Silver"
+  ],
+  [
+   "Twaponya",
+   "Тату-салон: Twaponya"
+  ],
+  [
+   "Two Pricks In The Bush",
+   "Издание: Two Pricks In The Bush"
+  ],
+  [
+   "Two Wheel Fury Motorsports",
+   "Тюнинг-ателье: Two Wheel Fury Motorsports"
+  ],
+  [
+   "Tyrone",
+   "Контакт: Tyrone"
+  ],
+  [
+   "Tyson Brooks - Standard",
+   "Карточка: Tyson Brooks, Standard"
+  ],
+  [
+   "UFO Abduction: Abandoned Car",
+   "Пасхалка: UFO Abduction: Abandoned Car"
+  ],
+  [
+   "UFO Abduction: Abandoned Car (South Gellhorn)",
+   "Пасхалка: UFO Abduction: Abandoned Car (South Gellhorn)"
+  ],
+  [
+   "Ulysses Whitlock - Bronze",
+   "Карточка: Ulysses Whitlock, Bronze"
+  ],
+  [
+   "Ulysses Whitlock - Gold",
+   "Карточка: Ulysses Whitlock, Gold"
+  ],
+  [
+   "Ulysses Whitlock - Silver",
+   "Карточка: Ulysses Whitlock, Silver"
+  ],
+  [
+   "Uncle Jack's Liquor - Bayside",
+   "Алкомаркет Uncle Jack's, Бейсайд"
+  ],
+  [
+   "Uncle Jack's Liquor - Port Gellhorn",
+   "Алкомаркет Uncle Jack's, Порт-Геллхорн"
+  ],
+  [
+   "Uncle Jack's Liquor - Tequesta",
+   "Алкомаркет Uncle Jack's, Текеста"
+  ],
+  [
+   "Underwater Hotel",
+   "Под водой: Underwater Hotel"
+  ],
+  [
+   "Urban Edge Food Counter",
+   "Кафе: Urban Edge Food Counter"
+  ],
+  [
+   "Urca de Cinco Torres",
+   "Под водой: Urca de Cinco Torres"
+  ],
+  [
+   "Urca de Santa Sierra",
+   "Под водой: Urca de Santa Sierra"
+  ],
+  [
+   "VCIA North Central Gate",
+   "Трюковый прыжок: VCIA North Central Gate"
+  ],
+  [
+   "VIVI'S Vegan Deli & Bakery",
+   "Кафе: VIVI'S Vegan Deli & Bakery"
+  ],
+  [
+   "VR Gamer",
+   "Событие: VR Gamer"
+  ],
+  [
+   "VYB Bar",
+   "Бар VYB"
+  ],
+  [
+   "Vaccerine - Light Blue",
+   "Карточка: Vaccerine, Light Blue"
+  ],
+  [
+   "Vaccerine - Orange",
+   "Карточка: Vaccerine, Orange"
+  ],
+  [
+   "Vaccerine - Pink",
+   "Карточка: Vaccerine, Pink"
+  ],
+  [
+   "Valentín's Cuban Cuisine",
+   "Кафе: Valentín's Cuban Cuisine"
+  ],
+  [
+   "Van Cargo Robbery",
+   "Событие: Van Cargo Robbery"
+  ],
+  [
+   "Van Stuck in the Mud",
+   "Событие: Van Stuck in the Mud"
+  ],
+  [
+   "Vanessa - Bronze",
+   "Карточка: Vanessa, Bronze"
+  ],
+  [
+   "Vanessa - Gold",
+   "Карточка: Vanessa, Gold"
+  ],
+  [
+   "Vanessa - Silver",
+   "Карточка: Vanessa, Silver"
+  ],
+  [
+   "Vargo's Gas",
+   "Заправка: Vargo's Gas"
+  ],
+  [
+   "Vela Rota Drive Garage",
+   "Гараж: Vela Rota Drive Garage"
+  ],
+  [
+   "Venus Fitness",
+   "Фитнес-клуб Venus"
+  ],
+  [
+   "Verdant Buccaneer",
+   "Особый транспорт: Verdant Buccaneer"
+  ],
+  [
+   "Vesper Rooftop Bar",
+   "Бар Vesper, на крыше"
+  ],
+  [
+   "Vespucci Mansion",
+   "База банды: Vespucci Mansion"
+  ],
+  [
+   "Vetiver Minimarket",
+   "Магазин: Vetiver Minimarket"
+  ],
+  [
+   "Vetiver Minimarket Deli",
+   "Кафе: Vetiver Minimarket Deli"
+  ],
+  [
+   "Vice Auto Customs",
+   "Тюнинг-ателье: Vice Auto Customs"
+  ],
+  [
+   "Vice City Airport Central",
+   "Станция: Vice City Airport Central"
+  ],
+  [
+   "Vice City Airport Terminal",
+   "Станция: Vice City Airport Terminal"
+  ],
+  [
+   "Vice City Airport Village",
+   "Станция: Vice City Airport Village"
+  ],
+  [
+   "Vice City Arts Center",
+   "Станция: Vice City Arts Center"
+  ],
+  [
+   "Vice City Central",
+   "Станция: Vice City Central"
+  ],
+  [
+   "Vice City Firearms",
+   "Оружейный магазин: Vice City Firearms"
+  ],
+  [
+   "Vice City Gun & Pawn",
+   "Ломбард Vice City Gun &"
+  ],
+  [
+   "Vice City Pawn",
+   "Ломбард Вайс-Сити"
+  ],
+  [
+   "Vice City Portal (Badger R&D Tower)",
+   "Пасхалка: Vice City Portal (Badger R&D Tower)"
+  ],
+  [
+   "Vice City Portal (Reactor 2)",
+   "Пасхалка: Vice City Portal (Reactor 2)"
+  ],
+  [
+   "Vice City Portal: 01. LPL Substation (L)",
+   "Пасхалка: Vice City Portal: 01. LPL Substation (L)"
+  ],
+  [
+   "Vice City Portal: 02. LPL Substation (iF)",
+   "Пасхалка: Vice City Portal: 02. LPL Substation (iF)"
+  ],
+  [
+   "Vice City Portal: 03. LPL Substation (Ei)",
+   "Пасхалка: Vice City Portal: 03. LPL Substation (Ei)"
+  ],
+  [
+   "Vice City Portal: 04. LPL Substation (S)",
+   "Пасхалка: Vice City Portal: 04. LPL Substation (S)"
+  ],
+  [
+   "Vice City Portal: 05. LPL Substation (P)",
+   "Пасхалка: Vice City Portal: 05. LPL Substation (P)"
+  ],
+  [
+   "Vice City Portal: 06. LPL Substation (A)",
+   "Пасхалка: Vice City Portal: 06. LPL Substation (A)"
+  ],
+  [
+   "Vice City Portal: 07. LPL Substation (Ss)",
+   "Пасхалка: Vice City Portal: 07. LPL Substation (Ss)"
+  ],
+  [
+   "Vice City Portal: 08. LPL Substation (iN)",
+   "Пасхалка: Vice City Portal: 08. LPL Substation (iN)"
+  ],
+  [
+   "Vice City Portal: 09. LPL Substation (G)",
+   "Пасхалка: Vice City Portal: 09. LPL Substation (G)"
+  ],
+  [
+   "Vice City Portal: 10. LPL Substation (Me)",
+   "Пасхалка: Vice City Portal: 10. LPL Substation (Me)"
+  ],
+  [
+   "Vice City Portal: 11. LPL Substation (B)",
+   "Пасхалка: Vice City Portal: 11. LPL Substation (B)"
+  ],
+  [
+   "Vice City Portal: 12. LPL Substation (Y)",
+   "Пасхалка: Vice City Portal: 12. LPL Substation (Y)"
+  ],
+  [
+   "Vice City Wireless",
+   "Электроника: Vice City Wireless"
+  ],
+  [
+   "Vice Civic Center",
+   "Станция: Vice Civic Center"
+  ],
+  [
+   "Vice Regal Hotel",
+   "Гонка дронов: Vice Regal Hotel"
+  ],
+  [
+   "Vice Rowing Club Bar",
+   "Бар Vice Rowing Club"
+  ],
+  [
+   "Vice Seven Condominiums Bar",
+   "Бар Vice Seven Condominiums"
+  ],
+  [
+   "Vice Seven Condominiums Gym",
+   "Спортзал Vice Seven Condominiums"
+  ],
+  [
+   "Vice Vinyl",
+   "Тюнинг-ателье: Vice Vinyl"
+  ],
+  [
+   "Vicki - Standard",
+   "Карточка: Vicki, Standard"
+  ],
+  [
+   "Victor Maravilla - Standard",
+   "Карточка: Victor Maravilla, Standard"
+  ],
+  [
+   "Victoria Lee Jeweler",
+   "Ювелирный: Victoria Lee Jeweler"
+  ],
+  [
+   "Villa Range",
+   "Стрельбище Villa"
+  ],
+  [
+   "Volcano Coffee Co. - Capri",
+   "Кафе: Volcano Coffee Co., Капри"
+  ],
+  [
+   "Volcano Coffee Co. - Downtown",
+   "Кафе: Volcano Coffee Co., Даунтаун"
+  ],
+  [
+   "Volcano Coffee Co. - Salton",
+   "Уличная еда: Volcano Coffee Co., Солтон"
+  ],
+  [
+   "Voodoo Tiki",
+   "Бар: Voodoo Tiki"
+  ],
+  [
+   "Vortex & Percy's General Store",
+   "Заправка: Vortex & Percy's General Store"
+  ],
+  [
+   "Walker Farm",
+   "База банды: Walker Farm"
+  ],
+  [
+   "Wandering Cowboy & Wandering Cowgirl",
+   "Тату-журнал: Wandering Cowboy & Wandering Cowgirl"
+  ],
+  [
+   "Waning Sands",
+   "Уэйнинг-Сэндс"
+  ],
+  [
+   "Waste Transfer Services",
+   "Гонка дронов: Waste Transfer Services"
+  ],
+  [
+   "Wasteland Off-Road",
+   "Тюнинг-ателье: Wasteland Off-Road"
+  ],
+  [
+   "Water Wheel Meditation",
+   "Медитация: Water Wheel Meditation"
+  ],
+  [
+   "Waterfall Meditation",
+   "Медитация: Waterfall Meditation"
+  ],
+  [
+   "Watering Hole Coffee",
+   "Кофейня Watering Hole"
+  ],
+  [
+   "Watson Bay",
+   "Уотсон-Бей"
+  ],
+  [
+   "Waxman Island",
+   "Паром: Waxman Island"
+  ],
+  [
+   "Wells Rosa",
+   "Магазин: Wells Rosa"
+  ],
+  [
+   "Wenyen Deng - Standard",
+   "Карточка: Wenyen Deng, Standard"
+  ],
+  [
+   "Whisler Motorsport",
+   "Тюнинг-ателье: Whisler Motorsport"
+  ],
+  [
+   "White Sand Jewelry Pawn",
+   "Ломбард White Sand Jewelry"
+  ],
+  [
+   "Wildland Zoo",
+   "Гонка дронов: Wildland Zoo"
+  ],
+  [
+   "Wildland Zoo Beach Bar",
+   "Бар Wildland Zoo, на пляже"
+  ],
+  [
+   "Wine Stall",
+   "Уличная еда: Wine Stall"
+  ],
+  [
+   "Wine Stand",
+   "Уличная еда: Wine Stand"
+  ],
+  [
+   "Wokester - Blue",
+   "Карточка: Wokester, Blue"
+  ],
+  [
+   "Wokester - Maroon",
+   "Карточка: Wokester, Maroon"
+  ],
+  [
+   "Wokester - Purple",
+   "Карточка: Wokester, Purple"
+  ],
+  [
+   "Woodhatch",
+   "Оружейный магазин: Woodhatch"
+  ],
+  [
+   "Worn Stone Meditation",
+   "Медитация: Worn Stone Meditation"
+  ],
+  [
+   "Wrecked Galleon",
+   "Под водой: Wrecked Galleon"
+  ],
+  [
+   "Wrecked Sailing Ship",
+   "Под водой: Wrecked Sailing Ship"
+  ],
+  [
+   "Wrecked Submarine",
+   "Под водой: Wrecked Submarine"
+  ],
+  [
+   "Wyatt Motors",
+   "Гараж: Wyatt Motors"
+  ],
+  [
+   "Wyman's Cars: Wyman's Scrapyard",
+   "Заказ на транспорт: Wyman's Cars: Wyman's Scrapyard"
+  ],
+  [
+   "X Hotel Champagne Bar",
+   "Бар X Hotel Champagne"
+  ],
+  [
+   "XYZ Market",
+   "Магазин: XYZ Market"
+  ],
+  [
+   "Xavier Gomez - Standard",
+   "Карточка: Xavier Gomez, Standard"
+  ],
+  [
+   "Xero Car Wash - La Perle",
+   "Автомойка Xero, Ла-Перль"
+  ],
+  [
+   "Xero Car Wash - Southside",
+   "Автомойка Xero, Саутсайд"
+  ],
+  [
+   "Xero Deli - Big Pine",
+   "Кафе: Xero Deli, Big Pine"
+  ],
+  [
+   "Xero Deli - Buckskin Swamp",
+   "Кафе: Xero Deli, Buckskin Swamp"
+  ],
+  [
+   "Xero Deli - Hamlet",
+   "Кафе: Xero Deli, Хэмлет"
+  ],
+  [
+   "Xero Deli - Rockridge",
+   "Кафе: Xero Deli, Рокридж"
+  ],
+  [
+   "Xero Food Mart - Ambrosia",
+   "Магазин: Xero Food Mart, Амброзия"
+  ],
+  [
+   "Xero Food Mart - Belville",
+   "Магазин: Xero Food Mart, Белвилл"
+  ],
+  [
+   "Xero Food Mart - Buckskin Swamp",
+   "Магазин: Xero Food Mart, Buckskin Swamp"
+  ],
+  [
+   "Xero Food Mart - Capri",
+   "Магазин: Xero Food Mart, Капри"
+  ],
+  [
+   "Xero Food Mart - Crosstown",
+   "Магазин: Xero Food Mart, Кросстаун"
+  ],
+  [
+   "Xero Food Mart - Grassrivers",
+   "Магазин: Xero Food Mart, Грассриверс"
+  ],
+  [
+   "Xero Food Mart - La Perle",
+   "Магазин: Xero Food Mart, Ла-Перль"
+  ],
+  [
+   "Xero Food Mart - Millport",
+   "Магазин: Xero Food Mart, Миллпорт"
+  ],
+  [
+   "Xero Food Mart - Rockridge",
+   "Магазин: Xero Food Mart, Рокридж"
+  ],
+  [
+   "Xero Food Mart - Salton",
+   "Магазин: Xero Food Mart, Солтон"
+  ],
+  [
+   "Xero Food Mart - South Kelly County",
+   "Магазин: Xero Food Mart, South Kelly County"
+  ],
+  [
+   "Xero Food Mart - Southside",
+   "Магазин: Xero Food Mart, Саутсайд"
+  ],
+  [
+   "Xero Food Mart - Southwind",
+   "Магазин: Xero Food Mart, Саутуинд"
+  ],
+  [
+   "Xero Food Mart - Tequesta",
+   "Магазин: Xero Food Mart, Текеста"
+  ],
+  [
+   "Xero Food Mart - Waning Sands",
+   "Магазин: Xero Food Mart, Уэйнинг-Сэндс"
+  ],
+  [
+   "Xero Gas - Ambrosia",
+   "Заправка: Xero Gas, Амброзия"
+  ],
+  [
+   "Xero Gas - Belville",
+   "Заправка: Xero Gas, Белвилл"
+  ],
+  [
+   "Xero Gas - Buckskin Swamp",
+   "Заправка: Xero Gas, Buckskin Swamp"
+  ],
+  [
+   "Xero Gas - Capri",
+   "Заправка: Xero Gas, Капри"
+  ],
+  [
+   "Xero Gas - Crosstown",
+   "Заправка: Xero Gas, Кросстаун"
+  ],
+  [
+   "Xero Gas - Grassrivers",
+   "Заправка: Xero Gas, Грассриверс"
+  ],
+  [
+   "Xero Gas - Hamlet",
+   "Заправка: Xero Gas, Хэмлет"
+  ],
+  [
+   "Xero Gas - La Perle",
+   "Заправка: Xero Gas, Ла-Перль"
+  ],
+  [
+   "Xero Gas - Millport",
+   "Заправка: Xero Gas, Миллпорт"
+  ],
+  [
+   "Xero Gas - Rockridge",
+   "Заправка: Xero Gas, Рокридж"
+  ],
+  [
+   "Xero Gas - Salton",
+   "Заправка: Xero Gas, Солтон"
+  ],
+  [
+   "Xero Gas - South Kelly County",
+   "Заправка: Xero Gas, South Kelly County"
+  ],
+  [
+   "Xero Gas - Southside",
+   "Заправка: Xero Gas, Саутсайд"
+  ],
+  [
+   "Xero Gas - Southwind",
+   "Заправка: Xero Gas, Саутуинд"
+  ],
+  [
+   "Xero Gas - Tequesta",
+   "Заправка: Xero Gas, Текеста"
+  ],
+  [
+   "Xero Gas - Waning Sands",
+   "Заправка: Xero Gas, Уэйнинг-Сэндс"
+  ],
+  [
+   "Xero Gas - Washington Beach",
+   "Заправка: Xero Gas, Вашингтон-Бич"
+  ],
+  [
+   "Y Hotel Beach Bar",
+   "Бар Y Hotel, на пляже"
+  ],
+  [
+   "Y Hotel Fitness Club",
+   "Спортзал: Y Hotel Fitness Club"
+  ],
+  [
+   "Y Hotel Indoor Bar",
+   "Бар Y Hotel, в зале"
+  ],
+  [
+   "Y Hotel Outdoor Bar",
+   "Бар Y Hotel, на улице"
+  ],
+  [
+   "Yasmani",
+   "Контакт: Yasmani"
+  ],
+  [
+   "Yellowfin Tuna",
+   "Рыбалка: Yellowfin Tuna"
+  ],
+  [
+   "Yellowtail Snapper",
+   "Рыбалка: Yellowtail Snapper"
+  ],
+  [
+   "Yesteryear Boomazoom",
+   "Особый транспорт: Yesteryear Boomazoom"
+  ],
+  [
+   "Yuma Taco",
+   "Кафе: Yuma Taco"
+  ],
+  [
+   "Zaffre Poolside Bar",
+   "Бар Zaffre, у бассейна"
+  ],
+  [
+   "Zak's Liquor",
+   "Алкомаркет Zak's"
+  ],
+  [
+   "Zander Paton - Standard",
+   "Карточка: Zander Paton, Standard"
+  ],
+  [
+   "Zaria \"RI RI\" Luckett - Bronze",
+   "Карточка: Zaria \"RI RI\" Luckett, Bronze"
+  ],
+  [
+   "Zaria \"RI RI\" Luckett - Gold",
+   "Карточка: Zaria \"RI RI\" Luckett, Gold"
+  ],
+  [
+   "Zaria \"RI RI\" Luckett - Silver",
+   "Карточка: Zaria \"RI RI\" Luckett, Silver"
+  ],
+  [
+   "Zekes Gadgets",
+   "Электроника: Zekes Gadgets"
+  ],
+  [
+   "Zenith",
+   "Спортзал: Zenith"
+  ],
+  [
+   "Zenith at the Y Hotel",
+   "Кафе: Zenith at the Y Hotel"
+  ],
+  [
+   "Zenon's Pawn Shop",
+   "Ломбард Zenon's"
+  ],
+  [
+   "Zenons Pawn",
+   "Ломбард Zenons"
+  ],
+  [
+   "Zombie Range",
+   "Стрельбище Zombie"
+  ],
+  [
+   "Zotico's",
+   "Бар: Zotico's"
+  ],
+  [
+   "iFred - Blue",
+   "Карточка: iFred, Blue"
+  ],
+  [
+   "iFred - Maroon",
+   "Карточка: iFred, Maroon"
+  ],
+  [
+   "iFred - Purple",
+   "Карточка: iFred, Purple"
+  ],
+  [
+   "¡Bombazo! (Caledonia Boulevard)",
+   "Издание: ¡Bombazo! (Caledonia Boulevard)"
+  ],
+  [
+   "¡Bombazo! (Hamlet)",
+   "Издание: ¡Bombazo! (Hamlet)"
+  ],
+  [
+   "¡Bombazo! (Little Cuba)",
+   "Издание: ¡Bombazo! (Little Cuba)"
+  ],
+  [
+   "¡Superprecios! Market",
+   "Магазин: ¡Superprecios! Market"
+  ]
+ ]
+}

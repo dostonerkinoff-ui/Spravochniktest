@@ -80,6 +80,8 @@ const ROWS: Row[] = [
   ['kitty-litter-lab', 'robbery', 'Лаборатории Kitty Litter', 'Kitty Litter labs', 'flask', { track: true, spoiler: true, syn: ['лаборатория', 'нарколаборатория', 'lab'] }],
   ['scoop-container', 'robbery', 'Контейнеры SCOOP', 'SCOOP containers', 'container', { track: true, syn: ['контейнер', 'scoop', 'резак'] }],
   ['fence', 'robbery', 'Скупщики краденого', 'Fences', 'coins', { syn: ['скупщик', 'ломбард', 'продать', 'pawn', 'сбыт'] }],
+  ['pawn-shop', 'robbery', 'Ломбарды', 'Pawn shops', 'coins', { syn: ['ломбард', 'продать', 'pawn'] }],
+  ['jewelry-store', 'robbery', 'Ювелирные магазины', 'Jewelry stores', 'device-watch', { syn: ['ювелирный', 'украшения', 'jewelry'] }],
 
   // Activities
   ['random-event', 'activity', 'Случайные события', 'Random events', 'dice-5', { track: true, spoiler: true, syn: ['случайная встреча', 'событие', 'незнакомец', 'random encounter'] }],
@@ -100,6 +102,7 @@ const ROWS: Row[] = [
   ['pool', 'activity', 'Бассейны и курорты', 'Pools & resorts', 'pool', { syn: ['бассейн', 'курорт'] }],
   ['shooting-range', 'activity', 'Тиры', 'Shooting ranges', 'target-arrow', { syn: ['тир', 'стрельбище', 'стрельба'] }],
   ['arcade', 'activity', 'Аркадные автоматы', 'Arcades', 'device-gamepad-2', { syn: ['аркада', 'игровой автомат', 'arcade'] }],
+  ['pool-table', 'activity', 'Бильярд', 'Pool tables', 'device-gamepad-2', { syn: ['бильярд', 'пул', 'pool'] }],
   ['meditation', 'activity', 'Медитации', 'Meditation spots', 'yoga', { track: true, spoiler: true, syn: ['медитация', 'йога'] }],
   ['car-meet', 'activity', 'Автовстречи', 'Car meets', 'steering-wheel', { syn: ['автовстреча', 'тусовка', 'car meet'] }],
 
@@ -109,6 +112,7 @@ const ROWS: Row[] = [
   ['cocaine-flamingo', 'collectible', 'Кокаиновые фламинго', 'Cocaine flamingos', 'leo:flamingo', { track: true, syn: ['фламинго', 'кокаин', 'flamingo'] }],
   ['meteorite', 'collectible', 'Метеориты', 'Meteorites', 'meteor', { track: true, syn: ['метеорит', 'осколок', 'meteorite'] }],
   ['treasure', 'collectible', 'Сокровища', 'Treasures', 'treasure-chest', { track: true, spoiler: true, syn: ['сокровище', 'клад', 'дублон', 'металлоискатель', 'treasure'] }],
+  ['doubloon', 'collectible', 'Дублоны', 'Doubloons', 'coins', { track: true, syn: ['дублон', 'монета', 'doubloon'] }],
   ['luxury-watch', 'collectible', 'Люксовые часы', 'Luxury watches', 'device-watch', { track: true, syn: ['часы', 'watch'] }],
   ['message-bottle', 'collectible', 'Послания в бутылке', 'Messages in a bottle', 'bottle', { track: true, syn: ['бутылка', 'послание', 'записка'] }],
   ['mural', 'collectible', 'Муралы', 'Murals', 'brush', { track: true, syn: ['мурал', 'граффити', 'роспись'] }],
@@ -119,6 +123,8 @@ const ROWS: Row[] = [
   ['waink-noflusher', 'collectible', 'WAiNK: теги No Flusher', 'WAiNK No Flusher tags', 'sticker', { track: true, syn: ['waink', 'no flusher', 'тег', 'наклейка'] }],
   ['waink-peewee', 'collectible', 'WAiNK: билборды Peewees', 'WAiNK Peewees billboards', 'ad', { track: true, syn: ['waink', 'peewees', 'билборд', 'реклама'] }],
   ['magazine', 'collectible', 'Журналы', 'Magazines', 'book-2', { track: true, syn: ['журнал', 'magazine'] }],
+  ['reading', 'collectible', 'Журналы, книги и комиксы', 'Magazines, books and comics', 'book-2', { track: true, syn: ['журнал', 'книга', 'комикс', 'reading'] }],
+  ['tattoo-magazine', 'collectible', 'Тату-журналы', 'Tattoo magazines', 'book-2', { track: true, syn: ['тату', 'журнал', 'tattoo magazine'] }],
   ['style-magazine', 'collectible', 'Журналы стиля', 'Style magazines', 'news', { track: true, syn: ['журнал', 'тату журнал', 'причёски', 'стиль'] }],
   ['comics', 'collectible', 'Комиксы', 'Comics', 'book', { track: true, spoiler: true, syn: ['комикс', 'comic'] }],
   ['book-swap', 'collectible', 'Книгообмен', 'Book swaps', 'books', { track: true, syn: ['книги', 'книжный обмен', 'book swap'] }],
@@ -151,6 +157,7 @@ const ROWS: Row[] = [
   ['unique-weapon', 'weapon', 'Уникальное оружие', 'Unique weapons', 'leo:pistol-star', { track: true, syn: ['редкое оружие', 'особое оружие', 'уникальный ствол', 'rare weapon', 'пушка'] }],
   ['weapon-spawn', 'weapon', 'Оружие на карте', 'Weapon pickups', 'leo:pistol', { syn: ['оружие', 'ствол', 'пушка', 'винтовка', 'пистолет', 'weapon', 'gun'] }],
   ['ammu-nation', 'weapon', 'Ammu-Nation', 'Ammu-Nation', 'target', { syn: ['оружейный магазин', 'аммунация', 'амму-нейшн', 'патроны', 'gun store'] }],
+  ['gun-store', 'weapon', 'Оружейные магазины', 'Gun stores', 'target', { syn: ['оружейный магазин', 'патроны', 'gun store'] }],
 
   // Vehicles
   ['standout-vehicle', 'vehicle', 'Особый транспорт', 'Standout vehicles', 'car-turbine', { track: true, syn: ['редкая машина', 'уникальный автомобиль', 'особая тачка', 'rare car'] }],
@@ -196,6 +203,7 @@ const ROWS: Row[] = [
   ['city-town', 'place', 'Города и посёлки', 'Cities & towns', 'building-skyscraper', { syn: ['город', 'поселок', 'район', 'city', 'town'] }],
   ['landmark', 'place', 'Достопримечательности', 'Landmarks', 'map-pin-star', { syn: ['достопримечательность', 'интересное место', 'landmark'] }],
   ['atm', 'place', 'Банкоматы', 'ATMs', 'cash-banknote', { syn: ['банкомат', 'снять деньги', 'наличные', 'atm'] }],
+  ['contact', 'place', 'Контакты', 'Contacts', 'map-pin-star', { spoiler: true, syn: ['контакт', 'заказчик', 'contact'] }],
   ['hospital', 'place', 'Больницы', 'Hospitals', 'building-hospital', { syn: ['больница', 'госпиталь', 'медцентр', 'hospital'] }],
   ['police-station', 'place', 'Полицейские участки', 'Police stations', 'shield-half', { syn: ['полиция', 'участок', 'копы', 'police'] }],
   ['fire-station', 'place', 'Пожарные части', 'Fire stations', 'firetruck', { syn: ['пожарная', 'пожарные', 'fire'] }],

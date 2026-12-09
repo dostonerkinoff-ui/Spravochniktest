@@ -1,7 +1,10 @@
-// Validates the owner's own list of places and writes the normalized point base.
+// Validates the lists of places and writes the normalized point base.
 // Usage: node scripts/import-leonida-points.mjs [--allow-removal] [--date=YYYY-MM-DD]
-// Input: data/sources/own-base/points.json, an array of { id, name, category, x, y, description }.
-// Only places the owner collected, or has permission to use, belong in that file.
+// Input, each an array of { id, name, category, x, y, description }:
+//   data/sources/gtavimap/points.json  places of GTAVIMap, taken through the GTA6Help list
+//                                      (scripts/convert-gta6help-places.mjs writes it);
+//   data/sources/own-base/points.json  places the owner collected himself; may be absent.
+// Only places the owner collected, or has permission to use, belong in those files.
 // Nothing is invented here: every stored field is copied from the source record as-is.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -9,8 +12,11 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE_FILE = 'data/sources/own-base/points.json';
-const sourcePath = join(root, SOURCE_FILE);
+/** Every list that may feed the base, in the order its places are stored. A missing file is skipped. */
+export const SOURCE_FILES = [
+  { id: 'gtavimap', file: 'data/sources/gtavimap/points.json' },
+  { id: 'own-base', file: 'data/sources/own-base/points.json' },
+];
 const outDir = join(root, 'public/data/leonida');
 const outPath = join(outDir, 'points.v1.json');
 const reportPath = join(outDir, 'import-report.json');
@@ -63,7 +69,7 @@ export function validatePoints(records) {
   return { errors, unknownFields: Object.fromEntries(unknownFields) };
 }
 
-export function buildReport(records, sha256, importedAt) {
+export function buildReport(records, sha256, importedAt, files = SOURCE_FILES.map((source) => source.file)) {
   const count = (items) => {
     const result = new Map();
     for (const item of items) result.set(item, (result.get(item) ?? 0) + 1);
@@ -82,7 +88,7 @@ export function buildReport(records, sha256, importedAt) {
   const ys = records.map((record) => record.y);
   return {
     importedAt,
-    source: { file: SOURCE_FILE, sha256 },
+    source: { files, sha256 },
     records: records.length,
     uniqueIds: new Set(records.map((record) => record.id)).size,
     categories: categories.size,
@@ -102,15 +108,27 @@ export function buildReport(records, sha256, importedAt) {
 }
 
 async function main() {
-  let bytes;
-  try {
-    bytes = await readFile(sourcePath);
-  } catch {
-    console.log(`No ${SOURCE_FILE}: the app has no point base of its own yet, nothing to import.`);
+  const used = [];
+  const hash = createHash('sha256');
+  const records = [];
+  for (const source of SOURCE_FILES) {
+    let bytes;
+    try {
+      bytes = await readFile(join(root, source.file));
+    } catch {
+      continue;
+    }
+    hash.update(bytes);
+    const list = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+    if (!Array.isArray(list)) throw new Error(`${source.file} must be a JSON array of records.`);
+    used.push({ ...source, records: list.length });
+    records.push(...list);
+  }
+  if (!used.length) {
+    console.log('No list of places under data/sources: the app has no point base, nothing to import.');
     return;
   }
-  const sha256 = createHash('sha256').update(bytes).digest('hex');
-  const records = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+  const sha256 = hash.digest('hex');
   const { errors, unknownFields } = validatePoints(records);
   if (errors.length) {
     console.error(errors.slice(0, 40).join('\n'));
@@ -148,9 +166,9 @@ async function main() {
     version: 1,
     importedAt,
     source: {
-      id: 'own-base',
-      title: 'points.json',
-      note: 'The companion\'s own point base. Fields are stored exactly as received; the map uses the raw X/Y values.',
+      id: used.map((source) => source.id).join('+'),
+      title: used.map((source) => `${source.file} (${source.records})`).join(', '),
+      note: 'Fields are stored exactly as received; the map uses the raw X/Y values. Ids that start with "game:" are places of GTAVIMap taken through the GTA6Help list; any other id is a place the owner collected.',
       sha256,
       records: records.length,
     },
@@ -167,7 +185,11 @@ async function main() {
   };
   await mkdir(outDir, { recursive: true });
   await writeFile(outPath, `${JSON.stringify(output)}\n`);
-  const report = { ...buildReport(records, sha256, importedAt), unknownFields, removedSincePreviousImport: removed };
+  const report = {
+    ...buildReport(records, sha256, importedAt, used.map((source) => source.file)),
+    unknownFields,
+    removedSincePreviousImport: removed,
+  };
   await writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`);
   console.log(
     `Imported ${report.records} points, ${report.categories} categories, ${report.uniqueIds} unique ids → public/data/leonida/points.v1.json`,

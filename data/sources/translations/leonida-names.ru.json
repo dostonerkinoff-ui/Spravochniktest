@@ -1,0 +1,25 @@
+{
+ "schema": "leonida-name-translations",
+ "pairs": [
+  ["Bus stops", "Автобусная остановка"],
+  ["Safe", "Сейф"],
+  ["Meteorite Fragment", "Осколок метеорита"],
+  ["ATMs", "Банкомат"],
+  ["Under the Bridge", "Пролёт под мостом"],
+  ["Scoop Crate", "Ящик SCOOP"],
+  ["Scoop Containers", "Контейнер SCOOP"],
+  ["ATM (Towable)", "Банкомат, который можно утащить"],
+  ["Stunt jump", "Трюковый прыжок"],
+  ["Electric chargers", "Зарядка для электромобилей"],
+  ["Cocaine Flamingo", "Кокаиновый фламинго"],
+  ["Basketball hoops", "Баскетбольное кольцо"],
+  ["Doubloons", "Дублоны"],
+  ["Knife Flight", "Полёт «на ребре»"],
+  ["Pool tables", "Бильярдный стол"],
+  ["Arcade machines", "Аркадный автомат"],
+  ["Base jump", "Бейс-прыжок"],
+  ["Book Swaps", "Книгообмен"],
+  ["Unique Playlists", "Уникальный плейлист"],
+  ["1010 Murals", "Мурал 1010"]
+ ]
+}
