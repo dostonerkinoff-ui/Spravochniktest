@@ -54,6 +54,40 @@ export const SOURCES: SourceEntry[] = [
     checked: '2026-12-09',
   },
   {
+    id: 'gtavimap',
+    name: 'GTAVIMap by Jean Ropke',
+    url: 'https://jeanropke.github.io/GTAVIMap/',
+    kindRu: 'Независимая карта Леониды: коллекционное, сейфы, банкоматы, остановки, трюки, события',
+    kindEn: 'An independent map of Leonida: collectibles, safes, ATMs, bus stops, stunts, events',
+    useRu: 'База мест: 5 112 точек в 86 категориях, получены через набор GTA6Help (снимок от 9 декабря 2026 года)',
+    useEn: 'The point base: 5,112 places in 86 categories, received through the GTA6Help list (snapshot of 9 December 2026)',
+    license: 'Отдельной лицензии нет; на сайте автора сказано, что собранные данные можно использовать повторно',
+    termsRu:
+      'На сайте GTAVIMap написано, что данные, собранные GTAVIMap, можно использовать повторно, с оговоркой о правах владельцев игры; фраза прочитана 9 декабря 2026 года. Что мы изменили: категории переименованы в категории приложения, названия получили русскую строку рядом с оригиналом; положение мест не менялось. Из заметок оставлены только коды сейфов.',
+    termsEn:
+      'The GTAVIMap site says that the data GTAVIMap collected may be reused, subject to the rights of the owners of the game; the sentence was read on 9 December 2026. What we changed: categories were renamed to the categories of this app, names got a Russian line next to the original; positions were not changed. Of the notes only safe codes were kept.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-12-09',
+  },
+  {
+    id: 'gta6help',
+    name: 'GTA6Help map data',
+    url: 'https://github.com/clientswebynite-blip/gta6-leonida-data',
+    kindRu: 'Открытый набор мест карты: сборка GTAVIMap, GTADB и собственных отметок',
+    kindEn: 'An open list of map places: GTAVIMap, GTADB and marks of its own, put together',
+    useRu: 'Из него взяты только строки GTAVIMap: идентификаторы, названия, координаты и деление на категории',
+    useEn: 'Only its GTAVIMap rows are taken: identifiers, names, coordinates and the split into categories',
+    license: 'CC BY 4.0 на собственную часть набора',
+    termsRu:
+      'Нужно указывать авторство GTA6Help и исходные источники. Текст лицензии: https://creativecommons.org/licenses/by/4.0/. Собственные отметки GTA6Help (98 мест, положение приблизительное) и его фотографии не взяты.',
+    termsEn:
+      'Attribution to GTA6Help and to the original sources is required. Licence text: https://creativecommons.org/licenses/by/4.0/. The marks of GTA6Help itself (98 places placed by eye) and its photos are not taken.',
+    automated: 'allowed',
+    status: 'in-use',
+    checked: '2026-12-09',
+  },
+  {
     id: 'gtadb-tiles',
     name: 'GTA VI Map Tiles (CC BY 4.0) — map.gtadb.org',
     url: 'https://github.com/rolux/gtadb.org/tree/main/maps/tiles',

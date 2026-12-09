@@ -56,6 +56,17 @@ function nearestTown(x: number, y: number, towns: readonly { name: string; x: nu
   return best;
 }
 
+/**
+ * Whose place a record is. Ids that start with "game:" are places of GTAVIMap, taken through the
+ * GTA6Help list; any other id is a place the owner collected himself.
+ */
+export const GTAVIMAP_SOURCE = { title: 'GTAVIMap (jeanropke) / GTA6Help', url: 'https://jeanropke.github.io/GTAVIMap/' };
+const OWN_SOURCE = { title: 'Companion point base', url: '' };
+
+export function sourceOfPoint(id: string): { title: string; url: string } {
+  return id.startsWith('game:') ? GTAVIMAP_SOURCE : OWN_SOURCE;
+}
+
 /** Parses a point base. IDs, names, categories, X/Y and descriptions stay as supplied. */
 export function pointsToPlaces(input: unknown): Place[] {
   const file = input as Partial<LeonidaPointsFile> | null;
@@ -98,7 +109,7 @@ export function pointsToPlaces(input: unknown): Place[] {
       tags: [kind, category.group],
       // Nearest named town: an orientation aid, not an administrative border.
       region: nearestTown(x, y, towns),
-      source: { title: 'Companion point base', url: '' },
+      source: sourceOfPoint(id),
       evidence: 'approximate',
     });
   }

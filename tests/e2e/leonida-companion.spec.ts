@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * The app has no point base of its own at the moment. These scenarios cover what works without
- * one; scenarios for map points belong here again once the app has its own base.
+ * The app carries the point base of GTAVIMap. The first scenario covers that base; the second
+ * takes the base file away, to keep what the app says and shows without one.
  */
 const tab = (page: Page, name: string) => page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name, exact: true });
 
@@ -13,9 +13,37 @@ async function open(page: Page, path = '/'): Promise<void> {
   await expect(page.getByText('Загружаю карту…')).toHaveCount(0);
 }
 
-test('opens on a phone without a base of its own: six sections, community places on the map, honest notices', async ({ page }) => {
+test('the point base is loaded, counted and credited to where it comes from', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  await open(page);
+  await expect(page.getByText(/Своя база мест для карты ещё собирается/)).toHaveCount(0);
+  // The map shows the base, not the community places.
+  await tab(page, 'Карта').click();
+  await expect(page.locator('.atlas-map-caption')).toContainText(/5\s112 объект/);
+  // Safes come with the codes the source gives; a safe without one is not given a code.
+  await tab(page, 'База').click();
+  await page.getByRole('button', { name: /Коды и сейфы/ }).click();
+  await expect(page.getByText(/Своей базы мест у справочника пока нет/)).toHaveCount(0);
+  await expect(page.getByText('Moonstone Boutique')).toBeVisible();
+  // Both the map that collected the places and the list they were taken through are credited.
+  await tab(page, 'Моя игра').click();
+  await page.getByRole('button', { name: /Источники и авторы/ }).click();
+  await expect(page.getByText('GTAVIMap by Jean Ropke')).toBeVisible();
+  await expect(page.getByText('GTA6Help map data')).toBeVisible();
+  await expect(page.getByText(/положение мест не менялось/).first()).toBeVisible();
+  await tab(page, 'Моя игра').click();
+  await page.getByRole('button', { name: /База объектов/ }).click();
+  await expect(page.getByText('Встроенная база')).toBeVisible();
+  await expect(page.getByText(/^5\s112$/)).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('opens on a phone without a point base: six sections, community places on the map, honest notices', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  // The same build with the base file missing, as on a fork that ships none.
+  await page.route('**/data/leonida/points.v1.json', (route) => route.fulfill({ status: 404, body: '' }));
   await open(page);
   for (const name of ['Главная', 'Миссии', 'Карта', 'База', 'Инструменты', 'Моя игра']) await expect(tab(page, name)).toBeVisible();
   // No prompt to load a file: the home screen says the base is still being collected.

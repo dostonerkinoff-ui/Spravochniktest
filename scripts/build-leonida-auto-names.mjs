@@ -31,6 +31,21 @@ const outPath = join(root, 'data/sources/translations/leonida-names.auto.ru.json
 
 /** The kind of object, in front of a name that has no translatable part. */
 const KIND = {
+  'ahol-street-art': 'Стрит-арт Ahol',
+  'stunt-jump': 'Трюковый прыжок',
+  'gun-store': 'Оружейный магазин',
+  'jewelry-store': 'Ювелирный',
+  'pawn-shop': 'Ломбард',
+  'tattoo-magazine': 'Тату-журнал',
+  reading: 'Издание',
+  contact: 'Контакт',
+  treasure: 'Сокровище',
+  meteorite: 'Метеорит',
+  'waink-noflusher': 'WAiNK, тег No Flusher',
+  'waink-peewee': 'WAiNK, билборд Peewees',
+  fishing: 'Рыбалка',
+  meditation: 'Медитация',
+  'pool-table': 'Бильярд',
   'bus-stop': 'Остановка',
   'standout-vehicle': 'Особый транспорт',
   'vehicle-spawn': 'Транспорт',
@@ -202,7 +217,8 @@ function rename(title, kind) {
       return `${russian} ${name}${where.length ? `, ${where.join(' ')}` : ''}${note}${tail}`;
     }
   }
-  const noun = KIND[kind];
+  // Every card set is named the same way: the set is the category, the name is the card.
+  const noun = KIND[kind] ?? (kind.startsWith('card-') ? 'Карточка' : undefined);
   if (!noun) return null;
   return `${noun}: ${core}${note}${tail}`;
 }

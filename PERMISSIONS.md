@@ -115,7 +115,25 @@ The base of points an earlier version carried had no licence. Its rights holder 
 permission in November 2026 and answered on 9 December 2026: the data may not be reused in
 other sites or apps, free or paid. The base, the Russian translation made from it, the notes
 retold from its descriptions and the codes attached to its points were removed from the app and
-from the repository's current tree the same day. The app has no point base now; the owner is
-collecting his own. Only places the owner found himself, or has permission to use, may be added.
+from the repository's current tree the same day. Only places the owner found himself, or has
+permission to use, may be added.
+
+### The point base from GTAVIMap (10 December 2026)
+
+The app now carries 5,112 places collected by GTAVIMap (Jean Ropke,
+https://jeanropke.github.io/GTAVIMap/). The permission is a public statement on that site, read
+on 9 December 2026: the data GTAVIMap collected may be reused, subject to the rights of the owners
+of the game. It is one sentence, not a licence: it names no condition, does not mention paid apps
+either way, and can be changed by its author. The owner of this fork decided on 10 December 2026
+to use the places on that basis, without writing to the author first.
+
+The GTAVIMap repository is not public, so the places were taken from the GTA6Help list
+(https://github.com/clientswebynite-blip/gta6-leonida-data, commit `ed1b8df`), which republishes
+them and puts only its own work under CC BY 4.0. Both are credited in the app ("My game → Sources
+and credits"), in `THIRD_PARTY_LICENSES.md` and in `data/sources/gtavimap/README.md`, which also
+says what was taken, what was left out and what was changed.
+
+Before a paid or ad-supported App Store build, asking the author of GTAVIMap for a plain yes is
+still the safer course.
 
 This file is a record, not legal advice.

@@ -37,6 +37,21 @@ Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attrib
 - Both are taken with `git` from the repository, as its readme asks, not from the live site:
   `scripts/sync-leonida-gtadb.mjs`.
 
+## GTAVIMap places, through the GTA6Help list
+
+- Places: GTAVIMap by Jean Ropke, https://jeanropke.github.io/GTAVIMap/. No separate licence; the
+  site states that the data GTAVIMap collected may be reused, subject to the rights of the owners
+  of the game (read on 9 December 2026).
+  Credit line: `Location data: GTAVIMap by jeanropke (https://jeanropke.github.io/GTAVIMap/)`.
+- Carrier: GTA6Help map data, https://github.com/clientswebynite-blip/gta6-leonida-data, commit
+  `ed1b8df860bed5a3e3e9824f7b48ff8253969fba`. Its own work (keys, categories, documentation) is
+  under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+  Credit line: `Map data: GTA6Help (https://gta6help.com/map/data/), CC BY 4.0`.
+- In this repository: `data/sources/gtavimap/points.json` and, built from it,
+  `public/data/leonida/points.v1.json` (5,112 places, ids that start with `game:`).
+- Changes: categories renamed to this app's categories, WAiNK scans split into five kinds by name,
+  Russian lines added next to the original names. Positions were not changed.
+
 ## GTADB code
 
 If code is copied directly from `gtadb.org`, it remains subject to that project's MIT license and copyright notices. This release is structured to keep direct third-party code notices here when applicable.
