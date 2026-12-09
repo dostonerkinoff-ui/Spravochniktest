@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { communityFromSnapshot } from '../../src/companion/data/community';
-import { pointsToPlaces } from '../../src/companion/data/points';
 import { NAMES_RU, STATE, buildMapNames, mapLabels } from '../../src/companion/geo/map-names';
 import { HELP } from '../../src/companion/ui/Help';
 import { padTokens } from '../../src/companion/ui/Pad';
@@ -9,10 +8,8 @@ import { ICONS } from '../../src/companion/icons/icons.generated';
 import { MAX_ZOOM, MIN_ZOOM } from '../../src/features/map/coordinates';
 import { LABEL_ZOOM, allMarkerSize } from '../../src/features/map/map-labels';
 
-const places = [
-  ...pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8'))),
-  ...communityFromSnapshot(JSON.parse(readFileSync('public/data/leonida/gtadb-landmarks.v1.json', 'utf8'))),
-];
+// The app has no point base of its own at the moment: names come from the community places alone.
+const places = communityFromSnapshot(JSON.parse(readFileSync('public/data/leonida/gtadb-landmarks.v1.json', 'utf8')));
 
 describe('names on the map', () => {
   const names = buildMapNames(places);

@@ -7,9 +7,6 @@ import { SOURCES } from '../../src/companion/data/sources';
 import { GAME_MAP } from '../../src/companion/gamemap';
 import { OWN_MAP, OWN_MAP_FROM_GAME, OWN_MAP_SOURCE, ownTileExists } from '../../src/companion/ownmap';
 
-const base = JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')) as {
-  points: [string, string, number, number, number, string | null][];
-};
 const file = (level: number, x: number, y: number) => `public/assets/own-map/tiles/${level}/${level},${y},${x}.webp`;
 const sea = [38, 94, 112];
 /** Open sea and its shore glow: a teal between the deep colour and the shore colour. */
@@ -142,35 +139,4 @@ describe('own basemap', () => {
     expect(isWater(await pixelAt(640, 5200))).toBe(true);
     for (const [x, y] of [[-260, 715], [-1200, 7600], [-3600, -300]]) expect(isWater(await pixelAt(x!, y!)), `${x},${y}`).toBe(false);
   });
-
-  it('puts no point of the base on water where the game map has land', async () => {
-    const gameTiles = new Map<string, Buffer | null>();
-    async function gamePixel(x: number, y: number): Promise<number[]> {
-      const px = Math.floor(x + 16384);
-      const py = Math.floor(16384 - y);
-      const tx = Math.floor(px / 256);
-      const ty = Math.floor(py / 256);
-      const key = `public/assets/gtadb-map/day/5/5,${ty},${tx}.jpg`;
-      if (!gameTiles.has(key)) gameTiles.set(key, existsSync(key) ? await sharp(key).removeAlpha().raw().toBuffer() : null);
-      const data = gameTiles.get(key);
-      if (!data) return [46, 146, 178];
-      const offset = ((py - ty * 256) * 256 + (px - tx * 256)) * 3;
-      return [data[offset]!, data[offset + 1]!, data[offset + 2]!];
-    }
-    const gameWater = ([r, g, b]: number[]) => b! - r! > 40 && b! > g! - 6 && g! - r! > 26;
-    let wet = 0;
-    let wetOnlyHere = 0;
-    for (const point of base.points) {
-      if (!isWater(await pixelAt(point[3], point[4]))) continue;
-      wet += 1;
-      if (!gameWater(await gamePixel(point[3], point[4]))) wetOnlyHere += 1;
-    }
-    // Points on water are boats, reefs and wrecks, as on the game map. The earlier version of this
-    // basemap, drawn from the community map, had about 120 points on water where the game has land.
-    expect(wetOnlyHere).toBe(0);
-    expect(wet).toBeGreaterThan(250);
-    expect(wet / base.points.length).toBeLessThan(0.08);
-    const south = Math.min(...base.points.map((point) => point[4]));
-    expect(south).toBeGreaterThan(OWN_MAP!.bounds.south + 4 * 256);
-  }, 180_000);
 });

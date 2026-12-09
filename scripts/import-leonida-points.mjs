@@ -1,5 +1,7 @@
-// Validates the public-catalogue coordinate export and writes the normalized point base.
+// Validates the owner's own list of places and writes the normalized point base.
 // Usage: node scripts/import-leonida-points.mjs [--allow-removal] [--date=YYYY-MM-DD]
+// Input: data/sources/own-base/points.json, an array of { id, name, category, x, y, description }.
+// Only places the owner collected, or has permission to use, belong in that file.
 // Nothing is invented here: every stored field is copied from the source record as-is.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -7,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sourcePath = join(root, 'data/sources/public-base/gta6_leonida_all_coordinates.json');
+const SOURCE_FILE = 'data/sources/own-base/points.json';
+const sourcePath = join(root, SOURCE_FILE);
 const outDir = join(root, 'public/data/leonida');
 const outPath = join(outDir, 'points.v1.json');
 const reportPath = join(outDir, 'import-report.json');
@@ -17,7 +20,7 @@ const dateArg = [...args].find((value) => value.startsWith('--date='))?.slice(7)
 /** Raw game X/Y accepted by the map. Wider than the Atlas raster so southern sea points stay visible. */
 export const DATA_BOUNDS = { west: -16000, east: 4500, south: -10000, north: 12000 };
 const KNOWN_FIELDS = ['id', 'name', 'category', 'x', 'y', 'description'];
-const OPTIONAL_FIELDS = ['url', 'image', 'image_small', 'approved_at', 'submitted_by', 'added_by', 'k', 'vc', 'vid'];
+const OPTIONAL_FIELDS = ['url', 'image', 'source', 'found_by'];
 
 export function validatePoints(records) {
   if (!Array.isArray(records)) throw new Error('The source file must be a JSON array of records.');
@@ -79,7 +82,7 @@ export function buildReport(records, sha256, importedAt) {
   const ys = records.map((record) => record.y);
   return {
     importedAt,
-    source: { file: 'data/sources/public-base/gta6_leonida_all_coordinates.json', sha256 },
+    source: { file: SOURCE_FILE, sha256 },
     records: records.length,
     uniqueIds: new Set(records.map((record) => record.id)).size,
     categories: categories.size,
@@ -99,7 +102,13 @@ export function buildReport(records, sha256, importedAt) {
 }
 
 async function main() {
-  const bytes = await readFile(sourcePath);
+  let bytes;
+  try {
+    bytes = await readFile(sourcePath);
+  } catch {
+    console.log(`No ${SOURCE_FILE}: the app has no point base of its own yet, nothing to import.`);
+    return;
+  }
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const records = JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
   const { errors, unknownFields } = validatePoints(records);
@@ -139,9 +148,9 @@ async function main() {
     version: 1,
     importedAt,
     source: {
-      id: 'public-base',
-      title: 'gta6_leonida_all_coordinates.json',
-      note: 'Publicly available point base. Fields are stored exactly as received; the map uses the raw X/Y values.',
+      id: 'own-base',
+      title: 'points.json',
+      note: 'The companion\'s own point base. Fields are stored exactly as received; the map uses the raw X/Y values.',
       sha256,
       records: records.length,
     },

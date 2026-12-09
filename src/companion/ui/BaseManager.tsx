@@ -12,7 +12,7 @@ import {
   type SourceRecord,
 } from '../data/user-base';
 import { formatNumber, useL } from '../i18n';
-import { toast, useCompanion } from '../store';
+import { toast } from '../store';
 import { IS_PREVIEW } from './actions';
 import { Icon } from './Icon';
 import { Note } from './primitives';
@@ -59,7 +59,6 @@ export function BaseManager({ first }: { first?: boolean }) {
     if (!pending) return;
     const file = recordsToFile(pending.records, pending.sha256, pending.name);
     installBase(file, 'file');
-    useCompanion.setState({ needsBase: false });
     const kept = await storeCustomBase(file);
     setPending(null);
     toast(
@@ -75,7 +74,7 @@ export function BaseManager({ first }: { first?: boolean }) {
         <div className="lz-panel is-pad">
           <dl className="lz-facts num">
             <dt>{L('Сейчас используется', 'In use now')}</dt>
-            <dd>{baseOrigin === 'file' ? L('База из вашего файла', 'The base from your file') : L('Встроенная база', 'The bundled base')}</dd>
+            <dd>{baseOrigin === 'file' ? L('База из вашего файла', 'The base from your file') : meta?.records ? L('Встроенная база', 'The bundled base') : L('Базы пока нет', 'No base yet')}</dd>
             <dt>{L('Объектов', 'Places')}</dt>
             <dd>{formatNumber(meta?.records ?? 0)}</dd>
             <dt>{L('Категорий', 'Categories')}</dt>
@@ -102,8 +101,8 @@ export function BaseManager({ first }: { first?: boolean }) {
       </button>
       <p className="lz-meta">
         {L(
-          'Подходит ваш файл gta6_leonida_all_coordinates.json и любой файл той же формы: массив записей с полями id, name, category, x, y и необязательным description. Файл остаётся на устройстве.',
-          'Your gta6_leonida_all_coordinates.json works, as does any file of the same shape: an array of records with id, name, category, x, y and an optional description. The file stays on this device.',
+          'Для собственной базы мест. Нужен JSON-файл: массив записей с полями id, name, category, x, y и необязательным description. Загружайте только места, которые собрали сами или на которые у вас есть разрешение. Файл остаётся на устройстве.',
+          'For a base of your own. A JSON file is needed: an array of records with id, name, category, x, y and an optional description. Load only places you collected yourself or have permission to use. The file stays on this device.',
         )}
       </p>
       {error ? (

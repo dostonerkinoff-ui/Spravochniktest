@@ -70,8 +70,8 @@ Acquired on 6 September 2026 through the public asset API. Exact download URLs, 
   icons, bundled as generated SVG paths in `src/companion/icons/icons.generated.ts`. Three glyphs
   (`leo:pistol`, `leo:pistol-star`, `leo:flamingo`) and the app icon are original to this fork.
 - **Golos Text** via Fontsource, SIL Open Font License 1.1.
-- **Publicly available point base** (`data/sources/public-base/gta6_leonida_all_coordinates.json`): no
-  licence stated. Its contents match the interactive map of GTABase (the file itself came from the catalogue at gta-vi.duckdns.org, which publishes no licence or terms; permission was requested from GTABase in November 2026, no answer yet). Not covered by this repository's licences; removed on the catalogue author's request.
+- **Point base**: none. The base an earlier version carried was removed on 9 December 2026 at
+  its rights holder's request, together with the Russian translation made from it.
 - **Map poster**: not included. The Rockstar Games poster image was removed from the repository's
   current tree on 30 November 2026 because it carries no redistribution licence. A reader can load
   their own copy in the app; it stays on their device.

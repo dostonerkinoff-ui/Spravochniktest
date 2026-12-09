@@ -1,15 +1,20 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fitSize, isPhotoKey } from '../../src/companion/data/photos';
-import { pointsToPlaces } from '../../src/companion/data/points';
 import { buildGuideDocs } from '../../src/companion/guide';
 import { guideSource } from '../../src/companion/guide/sources';
 import { buildCarPlaces, carWords, placeOfFastCar, standoutSet } from '../../src/companion/guide/vehicle-places';
 import { CAR_BY_ID, CAR_CLASSES, CAR_RANKS, CAR_STATS, eraRu, rankCars, shopRu, styleRu } from '../../src/companion/guide/vehicle-stats';
 import { FASTEST, VEHICLE_CLASSES } from '../../src/companion/guide/vehicles';
 import { buildIndex, search } from '../../src/companion/search/engine';
+import { samplePlaces } from '../fixtures/sample-base';
 
-const base = pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')));
+// Invented points that carry car names of the stat table.
+const base = samplePlaces([
+  { id: 'vehicle-spawn-001', name: 'Progen Emerus', category: 'vehicle-spawn', x: 10, y: 10, description: '' },
+  { id: 'vehicle-spawn-002', name: 'Vapid Dominator GT', category: 'vehicle-spawn', x: 20, y: 20, description: '' },
+  { id: 'standout-vehicle-001', name: 'Progen Sample Stripe Emerus', category: 'standout-vehicle', x: 30, y: 30, description: 'Set: Sample Set; a made-up finish.' },
+  { id: 'vehicle-request-001', name: "Canis '82 Crawler (sample request)", category: 'vehicle-request', x: 40, y: 40, description: '' },
+]);
 const rank = (id: string) => CAR_RANKS.find((item) => item.id === id)!;
 
 describe('car stat table', () => {
@@ -85,23 +90,18 @@ describe('car stat table', () => {
 describe('where a car is on the map', () => {
   const places = buildCarPlaces(base);
 
-  it('finds the stock spawn and the standout cars that carry the model name', () => {
+  it('finds the stock spawn, the standout cars that carry the model name and a request for it', () => {
     const emerus = places.get('progen-emerus')!;
     expect(emerus.spawns.map((place) => place.title)).toEqual(['Progen Emerus']);
-    expect(emerus.standouts.map((place) => place.title).sort()).toEqual(
-      ['Progen Black Widow Emerus', 'Progen Honeycomb Emerus', 'Progen Purple Drank Emerus', 'Progen Royal Ruby Emerus', 'Progen Seaspray Emerus'].sort(),
-    );
-    expect(places.get('canis-82-crawler')!.requests.map((place) => place.title)).toEqual(["Canis '82 Crawler (Moses' request)"]);
-    expect(places.get('mer-can-outlaw')!.spawns.map((place) => place.title)).toEqual(['Mer-Can Outlaw UTV (Purple)']);
+    expect(emerus.standouts.map((place) => place.title)).toEqual(['Progen Sample Stripe Emerus']);
+    expect(standoutSet(emerus.standouts[0]!)).toBe('Sample Set');
+    expect(places.get('canis-82-crawler')!.requests.map((place) => place.title)).toEqual(["Canis '82 Crawler (sample request)"]);
   });
 
   it('never files one model under another with a longer or shorter name', () => {
     const titles = (id: string) => [...places.get(id)!.spawns, ...places.get(id)!.standouts].map((place) => place.title);
-    expect(titles('vapid-dominator').some((title) => /ASP|GT\b/.test(title))).toBe(false);
+    expect(titles('vapid-dominator')).toEqual([]);
     expect(titles('vapid-dominator-gt')).toEqual(['Vapid Dominator GT']);
-    expect(titles('pfister-88-comet').some((title) => title.includes('S2'))).toBe(false);
-    // A year in the title sends the car to that model year.
-    expect(places.get('vapid-67-dominator-buggy')!.standouts.map((place) => place.title)).toEqual(["Vapid Wyman's '67 Dominator Buggy"]);
     // Every place is used at most once.
     const used = [...places.values()].flatMap((entry) => [...entry.spawns, ...entry.standouts, ...entry.requests].map((place) => place.id));
     expect(new Set(used).size).toBe(used.length);
@@ -111,12 +111,9 @@ describe('where a car is on the map', () => {
     }
   });
 
-  it('gives every car of the fastest list its point, with the set the list names', () => {
-    for (const car of FASTEST) {
-      const place = placeOfFastCar(car, base);
-      expect(place, car.name).toBeTruthy();
-      if (car.set) expect(standoutSet(place!), car.name).toBe(car.set);
-    }
+  it('gives no car a map link when the app has no base', () => {
+    for (const entry of buildCarPlaces([]).values()) expect(entry).toEqual({ spawns: [], standouts: [], requests: [] });
+    for (const car of FASTEST) expect(placeOfFastCar(car, []), car.name).toBeFalsy();
   });
 
   it('compares names by whole words, without years in brackets or apostrophes', () => {

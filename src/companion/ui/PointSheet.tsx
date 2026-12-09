@@ -372,7 +372,7 @@ export function PointSheet() {
                     <dt>{L('Источник', 'Source')}</dt>
                     <dd>
                       {dataset === 'leonida'
-                        ? L('Общедоступная база объектов', 'Publicly available point base')
+                        ? L('База справочника', 'Companion point base')
                         : dataset === 'gtadb'
                           ? L('Открытая база сообщества', 'Open community base')
                           : L('Сохранено на этом устройстве', 'Stored on this device')}

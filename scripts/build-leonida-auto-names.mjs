@@ -10,12 +10,20 @@
 //   3. a district after a dash is written in Russian ("247 - Bayside" → "…, Бейсайд").
 // Brands, car models and weapon names stay in Latin letters, as the game shows them.
 // The result is data/sources/translations/leonida-names.auto.ru.json; hand-made pairs win.
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = async (path) => JSON.parse(await readFile(join(root, path), 'utf8'));
+// The app has no point base of its own yet; without it and a hand-made list there is nothing to name.
+for (const path of ['public/data/leonida/points.v1.json', 'data/sources/translations/leonida-names.ru.json']) {
+  if (!existsSync(join(root, path))) {
+    console.log(`No ${path}: nothing to build.`);
+    process.exit(0);
+  }
+}
 const points = await read('public/data/leonida/points.v1.json');
 const manual = await read('data/sources/translations/leonida-names.ru.json');
 const PLACES = await read('src/companion/geo/names-ru.json');

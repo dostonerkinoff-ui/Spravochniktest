@@ -82,8 +82,8 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
                   'The companion’s own map: roads, buildings, the shore and the railway stand where they do in the game, and everything is drawn afresh in the app’s palette. Motorways and main roads are amber, streets dark, lanes and car parks lighter. An amber road has an edge line, so you can see where a ramp passes over another road. A bridge over water has a pale outline.',
                 )
               : L(
-                  'Своя карта: рисунок сообщества, перекрашенный в цвета справочника, чёткий на любом масштабе. Жёлтым показаны главные дороги, серо-синим улицы. Это реконструкция, сделанная до выхода игры: местами улицы и берег не совпадают с игрой. Около 120 значков из 6 512 стоят на воде там, где в игре суша.',
-                  'The companion’s own map: the community drawing recoloured in the app’s palette, sharp at every zoom. Main roads are amber, streets slate. It is a reconstruction made before release: streets and the shore differ from the game in places. About 120 of the 6,512 markers sit on water where the game has land.',
+                  'Своя карта: рисунок сообщества, перекрашенный в цвета справочника, чёткий на любом масштабе. Жёлтым показаны главные дороги, серо-синим улицы. Это реконструкция, сделанная до выхода игры: местами улицы и берег не совпадают с игрой.',
+                  'The companion’s own map: the community drawing recoloured in the app’s palette, sharp at every zoom. Main roads are amber, streets slate. It is a reconstruction made before release: streets and the shore differ from the game in places.',
                 )
           : basemap === 'game'
             ? L(
@@ -156,7 +156,14 @@ export function LayersSheet({ onClose }: { onClose: () => void }) {
             onChange={(showLabels) => savePreference({ showLabels })}
             label={L('Подписи при приближении', 'Labels when zoomed in')}
           />
-          {IS_PREVIEW ? null : (
+          {IS_PREVIEW ? null : data.stats.total === 0 ? (
+            <p className="lz-meta">
+              {L(
+                'Своей базы мест у справочника пока нет, поэтому на карте показаны места сообщества GTADB; их положение приблизительное.',
+                'The companion has no base of places of its own yet, so the map shows GTADB community places; their positions are approximate.',
+              )}
+            </p>
+          ) : (
           <Switch
             checked={settings.communityLayer}
             onChange={(communityLayer) => updateSettings({ communityLayer })}

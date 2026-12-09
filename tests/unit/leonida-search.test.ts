@@ -1,13 +1,12 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { computeTowns } from '../../src/companion/context';
-import { pointsToPlaces } from '../../src/companion/data/points';
 import { buildDocs } from '../../src/companion/search/docs';
 import { buildIndex, search } from '../../src/companion/search/engine';
 import { detectActions } from '../../src/companion/search/intent';
 import { editDistance, stem, swapKeyboardLayout, tokenize, transliterate } from '../../src/companion/search/text';
+import { samplePlaces } from '../fixtures/sample-base';
 
-const places = pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')));
+const places = samplePlaces();
 const index = buildIndex(buildDocs(places, new Map([['atm-001', 'мой тайник с наличкой']])));
 const towns = computeTowns(places);
 const top = (query: string, count = 8) => search(index, query, count).map((hit) => `${hit.doc.kind}:${hit.doc.ref}`);
@@ -27,23 +26,19 @@ describe('search text helpers', () => {
 
 describe('global search', () => {
   it('finds places by English name, with prefix and small typos', () => {
-    expect(titles('Starlet Motel')[0]).toBe('Starlet Motel');
-    expect(titles('starl mot')[0]).toBe('Starlet Motel');
-    expect(titles('Starlte Motel')).toContain('Starlet Motel');
-    expect(titles('ocean veiw hotel')).toContain('Ocean View Hotel');
+    expect(titles('Sample Lighthouse')[0]).toBe('Sample Lighthouse');
+    expect(titles('sampl lighth')[0]).toBe('Sample Lighthouse');
+    expect(titles('Sample Lihgthouse')).toContain('Sample Lighthouse');
   });
 
   it('answers Russian queries about English-named data', () => {
     expect(top('банкоматы')[0]).toBe('category:atm');
-    expect(top('уникальное оружие')[0]).toBe('category:unique-weapon');
-    expect(top('редкое оружие').slice(0, 3)).toContain('category:unique-weapon');
-    expect(titles('мотель старлет')).toContain('Starlet Motel');
+    expect(top('сейфы')[0]).toBe('category:safe');
     expect(titles('маяк').some((title) => /lighthouse/i.test(title))).toBe(true);
-    expect(top('вайс сити').some((ref) => ref === 'point:city-town-001')).toBe(true);
   });
 
   it('understands the wrong keyboard layout and original ids', () => {
-    expect(titles('ыефкдуе ьщеуд')).toContain('Starlet Motel');
+    expect(titles('ыфьзду дшпрергыу')).toContain('Sample Lighthouse');
     expect(top('atm-001')[0]).toBe('point:atm-001');
   });
 
@@ -52,15 +47,13 @@ describe('global search', () => {
     expect(top('заработок')).toContain('tool:money');
     expect(top('моя игра')[0]).toBe('section:me');
     expect(top('тайник с наличкой')).toContain('point:atm-001');
-    // The gang appears among map points, in the weapons reference and in mission goals.
-    expect(search(index, 'Kingfishers', 30).every((hit) => ['point', 'guide', 'mission'].includes(hit.doc.kind))).toBe(true);
-    expect(search(index, 'Kingfishers', 30).some((hit) => hit.doc.kind === 'point')).toBe(true);
+    expect(search(index, 'made-up cape', 30).some((hit) => hit.doc.kind === 'point' && hit.doc.ref === 'landmark-001')).toBe(true);
   });
 
   it('can be limited to one result type', () => {
     const only = search(index, 'card', 20, new Set(['category']));
-    expect(only.length).toBeGreaterThan(5);
-    expect(only.every((hit) => hit.doc.kind === 'category')).toBe(true);
+    expect(only.map((hit) => hit.doc.ref)).toEqual(['card-ed-comics']);
+    expect(search(index, 'card', 20).some((hit) => hit.doc.kind === 'point')).toBe(true);
   });
 });
 
@@ -75,13 +68,10 @@ describe('question parser', () => {
   });
 
   it('turns questions into category and town filters', () => {
-    const rare = detectActions('Где найти редкое оружие?', places, towns).find((action) => action.type === 'browse');
-    expect(rare).toMatchObject({ kinds: ['unique-weapon'], region: null, count: 117 });
-    const inCity = detectActions('Все коллекционные предметы в Vice City', places, towns).find((action) => action.type === 'browse');
-    expect(inCity).toMatchObject({ groups: ['collectible'], region: 'Vice City' });
-    expect((inCity as { count: number }).count).toBeGreaterThan(50);
-    const russianTown = detectActions('банкоматы в Вайс-Сити', places, towns).find((action) => action.type === 'browse');
-    expect(russianTown).toMatchObject({ kinds: ['atm'], region: 'Vice City' });
+    const atms = detectActions('Где банкоматы?', places, towns).find((action) => action.type === 'browse');
+    expect(atms).toMatchObject({ kinds: ['atm'], region: null, count: 2 });
+    const inTown = detectActions('банкоматы в Testville', places, towns).find((action) => action.type === 'browse');
+    expect(inTown).toMatchObject({ kinds: ['atm'], region: 'Testville', count: 1 });
   });
 
   it('points money questions to the money tool', () => {

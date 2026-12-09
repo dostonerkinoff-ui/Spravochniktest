@@ -1,20 +1,19 @@
 import 'fake-indexeddb/auto';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { kindOf, pointsToPlaces } from '../../src/companion/data/points';
 import { diffBase, recordsToFile, validateSourceRecords } from '../../src/companion/data/user-base';
+import { SAMPLE_RECORDS, samplePlaces } from '../fixtures/sample-base';
 
-const source = JSON.parse(readFileSync('data/sources/public-base/gta6_leonida_all_coordinates.json', 'utf8')) as unknown[];
-const bundled = pointsToPlaces(JSON.parse(readFileSync('public/data/leonida/points.v1.json', 'utf8')));
+const source: unknown[] = SAMPLE_RECORDS.map((record) => ({ ...record }));
+const current = samplePlaces();
 
 describe('loading the point base from a file on the device', () => {
-  it("accepts the source file and produces the same base as the build-time import", () => {
+  it('accepts a clean file and produces the same base as the import', () => {
     const { records, errors } = validateSourceRecords(source);
     expect(errors).toEqual([]);
-    expect(records).toHaveLength(6512);
-    const places = pointsToPlaces(recordsToFile(records, 'hash', 'gta6_leonida_all_coordinates.json'));
-    expect(places).toHaveLength(6512);
-    const byId = new Map(bundled.map((place) => [place.id, place]));
+    expect(records).toHaveLength(SAMPLE_RECORDS.length);
+    const places = pointsToPlaces(recordsToFile(records, 'hash', 'my-base.json'));
+    const byId = new Map(current.map((place) => [place.id, place]));
     for (const place of places) {
       const other = byId.get(place.id)!;
       expect(place.title).toBe(other.title);
@@ -23,7 +22,8 @@ describe('loading the point base from a file on the device', () => {
       expect(kindOf(place)).toBe(kindOf(other));
       expect(place.region).toBe(other.region);
     }
-    expect(diffBase(bundled, records)).toEqual({ total: 6512, categories: 115, added: 0, removed: 0, moved: 0, renamed: 0 });
+    const categories = new Set(SAMPLE_RECORDS.map((record) => record.category)).size;
+    expect(diffBase(current, records)).toEqual({ total: SAMPLE_RECORDS.length, categories, added: 0, removed: 0, moved: 0, renamed: 0 });
   });
 
   it('reports what an updated file would change, by original id', () => {
@@ -31,8 +31,9 @@ describe('loading the point base from a file on the device', () => {
     const next = records.slice(2).map((record) => ({ ...record }));
     next[0]!.x += 5;
     next[1]!.name = 'Renamed';
-    next.push({ id: 'brand-new-001', name: 'Fresh', category: 'brand-new-thing', x: 1, y: 2, description: '' });
-    expect(diffBase(bundled, next)).toEqual({ total: 6511, categories: 116, added: 1, removed: 2, moved: 1, renamed: 1 });
+    next.push({ id: 'another-thing-001', name: 'Fresh', category: 'another-thing', x: 1, y: 2, description: '' });
+    const categories = new Set(next.map((record) => record.category)).size;
+    expect(diffBase(current, next)).toEqual({ total: SAMPLE_RECORDS.length - 1, categories, added: 1, removed: 2, moved: 1, renamed: 1 });
   });
 
   it('rejects anything that is not a clean point list and keeps the base unchanged', () => {

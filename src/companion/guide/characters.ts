@@ -102,7 +102,7 @@ const PEOPLE: Character[] = [
   who('Joey', 'keys', 'Michael S. King', 'Работает в автосервисе Coastal Auto Care, где Jason чинит свой Ganado в миссии Just a Scratch.', { in: ['Just a Scratch'], ru: 'Джоуи', find: ['Joey'] }),
   who('Mandy', 'keys', 'Lexie Shoaibi', 'Снимает жильё у Brian на Keys и неравнодушна к Jason. В миссии Pipework у неё засорилась раковина.', { in: ['Pipework'], ru: 'Мэнди', find: ['Mandy'] }),
   who('Kenton Rees', 'keys', 'Machel Montano', 'Держит дайв-туры Island Dreams на Key Lento и ищет сокровища: зовёт Jason на подводные поиски.', { in: ['Island Dreams'], ru: 'Кентон Риз', side: 'kenton', find: ['Kenton'] }),
-  who('Shirley Baker', 'keys', 'Carolee Carmello', 'Соседка Jason на Key Lento. В первой главе просит о двух одолжениях; позже они недоступны.', { ru: 'Ширли', side: 'shirley', event: 'shirley', find: ['Shirley'] }),
+  who('Shirley Baker', 'keys', 'Carolee Carmello', 'Соседка Jason на Key Lento. В первой главе просит о двух одолжениях; позже они недоступны.', { ru: 'Ширли', side: 'shirley', find: ['Shirley'] }),
 
   // ----- Port Gellhorn and Kelly County -----
   who('Vicki', 'gellhorn', 'Taryn Manning', 'Соседка Lucia по мотелю Starlet (номер 10), танцовщица в клубе Delights в Port Gellhorn. Знакомит Lucia с местными дельцами; в миссии Girls’ Trip просит достать обезболивающее.', { in: ['Girls’ Trip'], ru: 'Вики', find: ['Vicki'] }),
@@ -171,9 +171,9 @@ const PEOPLE: Character[] = [
   who('Kirk', 'strangers', 'Jim Burke', 'Чудаковатый охотник с изуродованным лицом, одержим поисками Skunk Ape.', { ru: 'Кирк', side: 'kirk', event: 'skunk-ape-quest', conf: 'single', src: ['gtabase-chars'], find: ['Kirk'] }),
   who('Mister Mangrove', 'strangers', undefined, 'Так Kirk называет Skunk Ape, за которым охотится.', { aka: 'Mr. Mangrove, Skunk Ape', ru: 'мистер Мангров скунсовая обезьяна', event: 'skunk-ape-sighting', conf: 'single', src: ['gtabase-chars'], find: ['Mangrove'] }),
   who('Alvan West', 'strangers', 'David Beach', 'Его голос отвечает на горячей линии округа Kelly County, указанной в объявлениях о пропавших.', { ru: 'Алван Уэст', side: 'alvan', event: 'missing-tourists', conf: 'single', src: ['gtabase-chars'], find: ['Alvan'] }),
-  who('Kyle McKittrick', 'strangers', 'Jared Canfield', 'Пилот-опылитель с фермы McKittrick Farm рядом с мотелем Starlet.', { aka: 'Kyle', ru: 'Кайл Маккиттрик', side: 'kyle', event: 'kyle-returns', conf: 'single', src: ['gtabase-chars'], not: ['Kyle Lewicki'], find: ['Kyle'] }),
+  who('Kyle McKittrick', 'strangers', 'Jared Canfield', 'Пилот-опылитель с фермы McKittrick Farm рядом с мотелем Starlet.', { aka: 'Kyle', ru: 'Кайл Маккиттрик', side: 'kyle', conf: 'single', src: ['gtabase-chars'], not: ['Kyle Lewicki'], find: ['Kyle'] }),
   who('Freddie', 'strangers', 'Freddie Gibbs', 'Выживальщик и подкастер: живёт в укреплённом лагере на севере Leonard County и ведёт подкаст The Safe Trap.', { ru: 'Фредди', side: 'freddie', station: 'The Safe Trap', find: ['Freddie'] }),
-  who('Mother Dodo Yvonne', 'strangers', 'Kit Flanagan', 'Глава движения защитников животных Dodos Rising: за ней стоят протесты, с которыми сталкиваются герои.', { aka: 'Yvonne, Dodos Rising', ru: 'Ивонн мать Додо', side: 'dodos', event: 'polar-bear', conf: 'single', src: ['gtabase-chars'], find: ['Yvonne'] }),
+  who('Mother Dodo Yvonne', 'strangers', 'Kit Flanagan', 'Глава движения защитников животных Dodos Rising: за ней стоят протесты, с которыми сталкиваются герои.', { aka: 'Yvonne, Dodos Rising', ru: 'Ивонн мать Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Yvonne'] }),
   who('Dodo Noah', 'strangers', 'Zane Pais', 'Активист Dodos Rising, ведёт демонстрацию в защиту животных.', { aka: 'Noah, Dodos Rising', ru: 'Ной Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], not: ['Noah Marcus'], find: ['Noah'] }),
   who('Dodo Rosebud', 'strangers', 'Alexandra Zellerbach', 'Активистка Dodos Rising, защищает морских животных.', { aka: 'Rosebud, Dodos Rising', ru: 'Роузбад Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Rosebud'] }),
   who('Dodo Tyler', 'strangers', 'Niguel Quinn', 'Активист Dodos Rising, выступает против добычи газа гидроразрывом; действует вместе со Steve.', { aka: 'Tyler, Dodos Rising', ru: 'Тайлер Додо', side: 'dodos', conf: 'single', src: ['gtabase-chars'], find: ['Tyler'] }),
@@ -185,16 +185,16 @@ const PEOPLE: Character[] = [
 
   // ----- random encounters -----
   who('Chase', 'encounter', undefined, 'Человек в костюме лиса, которого ночью окружает полиция в районе Crosstown.', { ru: 'Чейз лис фурри', side: 'chase', event: 'no-paws-clause', src: ['gtabase-paws', 'gfin-paws'] }),
-  who('Bud', 'encounter', undefined, 'Стоит на крыше пикапа и кричит в небо: ждёт пришельцев.', { ru: 'Бад охотник за пришельцами', event: 'bud', conf: 'community', src: ['scoop-enc'] }),
-  who('Sal', 'encounter', undefined, 'Раненый мужчина из Port Gellhorn: просит подвезти и помочь в одном деле.', { ru: 'Сэл', event: 'sal-revenge', conf: 'single', src: ['scoop-enc'] }),
-  who('Harper', 'encounter', undefined, 'Девушка, которая прячется в вашей машине: за ней следят.', { ru: 'Харпер', event: 'harper', conf: 'single', src: ['scoop-enc'] }),
-  who('Gene', 'encounter', undefined, 'Голый мужчина у дороги, который просит его подвезти.', { ru: 'Джин голый', event: 'gene', conf: 'single', src: ['scoop-enc'] }),
-  who('Caleb', 'encounter', undefined, 'Пьяный тракторист: просит сесть за руль вместо него.', { ru: 'Калеб тракторист', event: 'caleb-tractor', conf: 'single', src: ['scoop-enc'] }),
-  who('Beefslap', 'encounter', undefined, 'Стоит на крыше сломанной машины и просит подбросить до трассы.', { ru: 'Бифслэп', event: 'beefslap', conf: 'single', src: ['scoop-enc'] }),
-  who('Zeke and Pimple', 'encounter', undefined, 'Двое подвыпивших деревенских парней, которые стреляют по мишеням в глуши.', { aka: 'Zeke, Pimple', ru: 'Зик и Пимпл', event: 'zeke-pimple', conf: 'single', src: ['scoop-enc'] }),
-  who('Jimmy, the sea captain', 'encounter', undefined, 'Пьяный моряк с гарпунным ружьём: пристаёт к посетителям бара на Key Lento.', { aka: 'Jimmy', ru: 'Джимми капитан моряк', event: 'jimmy-speargun', conf: 'single', src: ['scoop-enc'] }),
-  who('Alan Coleman', 'encounter', undefined, 'После аварии не может найти жену Janet.', { aka: 'Alan, Janet Coleman', ru: 'Алан Коулман Джанет', event: 'alan-wife', conf: 'single', src: ['scoop-enc'] }),
-  who('Dumpster Lawyer', 'encounter', undefined, 'Человек в костюме и бабочке, который высовывается из мусорного бака и называет себя юристом.', { aka: 'Dumpster Man', ru: 'юрист из мусорного бака', event: 'dumpster-lawyer', src: ['ppx-lawyer', 'scoop-enc'] }),
+  who('Bud', 'encounter', undefined, 'Стоит на крыше пикапа и кричит в небо: ждёт пришельцев.', { ru: 'Бад охотник за пришельцами', conf: 'community', src: ['scoop-enc'] }),
+  who('Sal', 'encounter', undefined, 'Раненый мужчина из Port Gellhorn: просит подвезти и помочь в одном деле.', { ru: 'Сэл', conf: 'single', src: ['scoop-enc'] }),
+  who('Harper', 'encounter', undefined, 'Девушка, которая прячется в вашей машине: за ней следят.', { ru: 'Харпер', conf: 'single', src: ['scoop-enc'] }),
+  who('Gene', 'encounter', undefined, 'Голый мужчина у дороги, который просит его подвезти.', { ru: 'Джин голый', conf: 'single', src: ['scoop-enc'] }),
+  who('Caleb', 'encounter', undefined, 'Пьяный тракторист: просит сесть за руль вместо него.', { ru: 'Калеб тракторист', conf: 'single', src: ['scoop-enc'] }),
+  who('Beefslap', 'encounter', undefined, 'Стоит на крыше сломанной машины и просит подбросить до трассы.', { ru: 'Бифслэп', conf: 'single', src: ['scoop-enc'] }),
+  who('Zeke and Pimple', 'encounter', undefined, 'Двое подвыпивших деревенских парней, которые стреляют по мишеням в глуши.', { aka: 'Zeke, Pimple', ru: 'Зик и Пимпл', conf: 'single', src: ['scoop-enc'] }),
+  who('Jimmy, the sea captain', 'encounter', undefined, 'Пьяный моряк с гарпунным ружьём: пристаёт к посетителям бара на Key Lento.', { aka: 'Jimmy', ru: 'Джимми капитан моряк', conf: 'single', src: ['scoop-enc'] }),
+  who('Alan Coleman', 'encounter', undefined, 'После аварии не может найти жену Janet.', { aka: 'Alan, Janet Coleman', ru: 'Алан Коулман Джанет', conf: 'single', src: ['scoop-enc'] }),
+  who('Dumpster Lawyer', 'encounter', undefined, 'Человек в костюме и бабочке, который высовывается из мусорного бака и называет себя юристом.', { aka: 'Dumpster Man', ru: 'юрист из мусорного бака', src: ['ppx-lawyer', 'scoop-enc'] }),
   who('Beelzebub and Dave', 'encounter', undefined, 'Двое металлистов из гаража на севере Port Gellhorn.', { aka: 'Beelzebub, Dave, Circles of Hell', ru: 'Вельзевул и Дэйв металлисты', event: 'satan', src: ['keen-satan', 'gtabase-satan'] }),
 
   // ----- guests and returning characters -----

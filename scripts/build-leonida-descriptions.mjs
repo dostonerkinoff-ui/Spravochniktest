@@ -4,6 +4,7 @@
 // (English → Russian pairs).
 // Nothing is rewritten here. The script only checks the pairs against the point base and
 // re-keys them, so a description with a wrong number or a missing translation stops the build.
+import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -34,6 +35,13 @@ export function textKey(text) {
 /** Every run of digits, sorted: safe codes, sums and counts must survive translation unchanged. */
 export const digitRuns = (text) => (text.match(/\d+/g) ?? []).sort().join(' ');
 
+// The app has no point base of its own yet; without it and the translation pairs there is nothing to build.
+for (const path of [pointsPath, pairsPath, namesPath]) {
+  if (!existsSync(path)) {
+    console.log(`No ${path.slice(root.length + 1)}: nothing to build.`);
+    process.exit(0);
+  }
+}
 const points = JSON.parse(await readFile(pointsPath, 'utf8'));
 const source = JSON.parse(await readFile(pairsPath, 'utf8'));
 if (source.schema !== 'leonida-description-translations' || !Array.isArray(source.pairs))

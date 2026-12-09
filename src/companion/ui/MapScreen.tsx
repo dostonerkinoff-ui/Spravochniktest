@@ -118,12 +118,14 @@ export function MapScreen() {
     };
   }, [onMap, ready]);
 
+  // Without a base of its own the map would be empty, so the community places are shown then.
+  const communityLayer = settings.communityLayer || data.stats.total === 0;
   const mapFilters = useMemo(
     () =>
-      settings.communityLayer && !filters.datasets.includes('gtadb') && !filters.groups.length && !filters.categories.length
+      communityLayer && !filters.datasets.includes('gtadb') && !filters.groups.length && !filters.categories.length
         ? { ...filters, datasets: [...filters.datasets, 'gtadb' as const] }
         : filters,
-    [filters, settings.communityLayer],
+    [filters, communityLayer],
   );
   const filtered = useMemo(() => applyFilters(data.all, mapFilters, data.context), [data.all, data.context, mapFilters]);
   const russianNames = useDescriptions((state) => state.names);

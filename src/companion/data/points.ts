@@ -1,7 +1,7 @@
 import type { Category, LayerDefinition, Place } from '../../domain/types';
 import { categoryDef, groupDef, type GroupId } from './categories';
 
-/** Layer ids of the public point base: one independent layer per source category. */
+/** Layer ids of the companion's point base: one independent layer per source category. */
 export const LEONIDA_LAYER_PREFIX = 'leo:';
 export const LEONIDA_SOURCE_ID = 'leonida-points';
 
@@ -56,7 +56,7 @@ function nearestTown(x: number, y: number, towns: readonly { name: string; x: nu
   return best;
 }
 
-/** Parses the published base. IDs, names, categories, X/Y and descriptions stay as supplied. */
+/** Parses a point base. IDs, names, categories, X/Y and descriptions stay as supplied. */
 export function pointsToPlaces(input: unknown): Place[] {
   const file = input as Partial<LeonidaPointsFile> | null;
   if (
@@ -98,7 +98,7 @@ export function pointsToPlaces(input: unknown): Place[] {
       tags: [kind, category.group],
       // Nearest named town: an orientation aid, not an administrative border.
       region: nearestTown(x, y, towns),
-      source: { title: 'Point base (matches the GTABase map)', url: '' },
+      source: { title: 'Companion point base', url: '' },
       evidence: 'approximate',
     });
   }
@@ -119,7 +119,10 @@ export class MissingBaseError extends Error {
 }
 
 let request: Promise<Place[]> | undefined;
-/** Fetches the base bundled with the app. A build without one reports MissingBaseError. */
+/**
+ * Fetches the base bundled with the app. A build without one reports MissingBaseError: the
+ * current build has none, and the app then runs on the community catalogue alone.
+ */
 export function loadLeonidaPoints(): Promise<Place[]> {
   if (!request) {
     const base = import.meta.env.BASE_URL ?? '/';
@@ -167,7 +170,7 @@ export function leonidaLayers(categories: readonly string[]): LayerDefinition[] 
       category: category.group,
       visible: true,
       order: 25,
-      source: 'LEONIDA point base (publicly available)',
+      source: 'Companion point base',
       style: { color: category.color, radius: 8 },
       icon: category.icon,
       interactive: true,

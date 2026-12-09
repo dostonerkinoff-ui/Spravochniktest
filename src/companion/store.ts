@@ -109,8 +109,6 @@ interface CompanionState {
   page: 'sources' | 'backup' | 'settings' | 'about' | 'poster' | 'base' | null;
   /** Set when the credits page was opened from a record: its sources come first, Back returns there. */
   sourceFocus: { ids: string[]; back: { section: Section; page: CompanionState['page']; placeId: string | null } } | null;
-  /** True in a build that ships without a point base until the owner loads their file. */
-  needsBase: boolean;
   searchOpen: boolean;
   searchSeed: string;
   sheet: 'filters' | 'layers' | 'help' | null;
@@ -154,7 +152,6 @@ export const useCompanion = create<CompanionState>(() => ({
   origin: null,
   page: null,
   sourceFocus: null,
-  needsBase: false,
   searchOpen: false,
   searchSeed: '',
   sheet: null,

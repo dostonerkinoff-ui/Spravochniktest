@@ -1,10 +1,8 @@
-import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
-// The companion suite checks the real 6,512 records, which the public repository does not
-// carry. Without them a smaller suite covers what works before a base is loaded.
-const hasOwnerData = existsSync('public/data/leonida/points.v1.json');
-const companionSpec = hasOwnerData ? 'leonida-companion.spec.ts' : 'leonida-public.spec.ts';
+// The app has no point base of its own at the moment: the companion suite covers what works
+// without one. Scenarios for map points belong here again once the app has its own base.
+const companionSpec = 'leonida-companion.spec.ts';
 
 const baseURL = process.env.E2E_BASE_URL ?? 'http://127.0.0.1:4330';
 /** Set E2E_CHANNEL=chrome to use an installed Chrome instead of Playwright's bundled Chromium. */
