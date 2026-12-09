@@ -7,6 +7,10 @@
 //     /maps/tiles/6/day/0/ /maps/tiles/6/day/1/ /maps/tiles/6/day/2/ /maps/tiles/6/day/3/ /maps/tiles/6/day/4/ /maps/tiles/6/day/5/
 //   node scripts/sync-leonida-gtadb.mjs path/to/gtadb.org
 //
+// To refresh the landmark data alone and leave the tiles as they are (the checkout then needs
+// only /LICENSE-DATA and /map/data/6/):
+//   node scripts/sync-leonida-gtadb.mjs path/to/gtadb.org --landmarks-only
+//
 // Data and tiles are CC BY 4.0 (LICENSE-DATA in that repository). Nothing is re-encoded:
 // tiles are copied byte for byte, landmarks keep every field the app reads.
 import { execFileSync } from 'node:child_process';
@@ -15,7 +19,9 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const checkout = path.resolve(process.argv[2] ?? '../../rolux/gtadb.org');
+const args = process.argv.slice(2);
+const landmarksOnly = args.includes('--landmarks-only');
+const checkout = path.resolve(args.find((value) => !value.startsWith('--')) ?? '../../rolux/gtadb.org');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const LEVELS = [0, 1, 2, 3, 4, 5];
 const TILE = 256;
@@ -27,10 +33,10 @@ const committed = execFileSync('git', ['-C', checkout, 'log', '-1', '--format=%c
 
 // ---- tiles ----
 const tilesOut = path.join(root, 'public/assets/gtadb-map/day');
-await rm(tilesOut, { recursive: true, force: true });
+if (!landmarksOnly) await rm(tilesOut, { recursive: true, force: true });
 const levels = [];
 let bytes = 0;
-for (const level of LEVELS) {
+for (const level of landmarksOnly ? [] : LEVELS) {
   const from = path.join(checkout, 'maps/tiles/6/day', String(level));
   const names = (await readdir(from)).filter((name) => /^\d+,\d+,\d+\.jpg$/.test(name));
   await mkdir(path.join(tilesOut, String(level)), { recursive: true });
@@ -106,6 +112,10 @@ await writeFile(
     landmarks,
   })}\n`,
 );
+if (landmarksOnly) {
+  console.log(`GTADB ${revision.slice(0, 7)} (${committed}): ${landmarks.length} landmarks; tiles left as they are`);
+  process.exit(0);
+}
 await writeFile(
   path.join(root, 'public/assets/gtadb-map/metadata.json'),
   `${JSON.stringify(

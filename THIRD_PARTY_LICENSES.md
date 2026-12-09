@@ -26,8 +26,8 @@ Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attrib
 ### Added in this fork
 
 - Landmark data for the companion's community layer: `public/data/leonida/gtadb-landmarks.v1.json`,
-  from `map/data/6/landmarks.json` at revision `b1dcf103283475a78c4eabff15eb7718c4d3e0bc`
-  (29 November 2026). Preferred attribution: "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org".
+  from `map/data/6/landmarks.json` at revision `12a297d7fabe492437eb124c4fb9388a9ca7b432`
+  (9 December 2026). Preferred attribution: "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org".
   Changes: the nine source fields are kept under field names; nothing is filtered.
 - Game map tiles: `public/assets/gtadb-map/day/`, tileset `day`, levels 0 to 5, from `maps/tiles/6/day`
   at the same revision. Preferred attribution: "GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org".
