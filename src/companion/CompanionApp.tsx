@@ -16,6 +16,7 @@ import {
 import type { Place } from '../domain/types';
 import { registerLeonida } from './bootstrap';
 import { CompanionDataProvider, computeStats, computeTowns, splitLeonida, type CompanionData } from './context';
+import { withAreas } from './geo/areas';
 import { sortKinds } from './data/categories';
 import { APP_TITLE } from './brand';
 import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
@@ -85,7 +86,8 @@ function loadEverything() {
       catalogue = undefined;
       throw new Error('point base unavailable');
     }
-    return { places, missingBase };
+    // The point base names no towns: each of its places gets the area the community addresses around it name.
+    return { places: withAreas(places), missingBase };
   });
   return catalogue;
 }

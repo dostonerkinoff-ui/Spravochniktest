@@ -11,6 +11,7 @@ import {
   type LeonidaPointsFile,
 } from './data/points';
 import { readCustomBase } from './data/user-base';
+import { withAreas } from './geo/areas';
 
 function registerLayers(categories: readonly string[]): void {
   const layers = leonidaLayers(categories);
@@ -57,5 +58,5 @@ export function installBase(file: LeonidaPointsFile, origin: 'bundled' | 'file')
   baseOrigin = origin;
   registerLayers(leonidaMeta()?.categories ?? []);
   const others = useDomainStore.getState().places.filter((place) => datasetOf(place) !== 'leonida');
-  useDomainStore.getState().setPlaces([...others, ...places]);
+  useDomainStore.getState().setPlaces(withAreas([...others, ...places]));
 }

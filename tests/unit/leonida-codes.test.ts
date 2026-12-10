@@ -53,6 +53,19 @@ describe('reading codes out of the wording of a base', () => {
     expect(read('It needs a code that is set in the game: look for it nearby.').find).toBe(true);
     expect(read('No code needed.').none).toBe(true);
   });
+
+  it('reads the wordings of the GTAVIMap list', () => {
+    // A code typed on a keypad is a code even when the sentence does not use the word.
+    expect(readCodes('Frampton Island Bunker', 'Enter 3612 on the keypad beside the metal door set into the hillside.', 'easter-egg').values).toEqual([{ value: '3612', kind: 'door', reported: false }]);
+    expect(readCodes('Stone Hills - Firewatch Logbook', 'Moreau Mysteries. Try code 69185 at the shed below the tower.', 'easter-egg').values).toEqual([{ value: '69185', kind: 'door', reported: false }]);
+    // A safe whose code the game sets has a lock to find, not an unknown one; a safe without a lock says so.
+    const set = readCodes('Safe', 'Code set by the game. This safe has a code reference, but no static code in the extracted configuration. Obtain the active code in the game.', 'safe');
+    expect(set).toMatchObject({ find: true, none: false });
+    expect(set.values).toEqual([]);
+    expect(readCodes('Safe without a code', 'No code is configured in the build. Other opening requirements may depend on game conditions.', 'safe')).toMatchObject({ none: true, find: false });
+    // A keypad that is only mentioned brings no code.
+    expect(readCodes('Keypad door', '', 'keypad-door').values).toEqual([]);
+  });
 });
 
 describe('codes of the map points', () => {

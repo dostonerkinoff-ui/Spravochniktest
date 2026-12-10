@@ -73,18 +73,42 @@ export function computeStats(leonida: readonly Place[], found: ReadonlySet<strin
   return { byKind, byGroup, total, found: foundTotal, trackTotal, trackFound };
 }
 
+const median = (values: number[]): number => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[middle]! : (sorted[middle - 1]! + sorted[middle]!) / 2;
+};
+
+/**
+ * The towns the tools and filters offer. A base that marks its towns itself is taken at its
+ * word. The current base marks none: its places get the area they stand in from the community
+ * addresses around them (see geo/areas.ts), and a town is then every area that has places, set at
+ * the middle of them.
+ */
 export function computeTowns(leonida: readonly Place[]): CompanionData['towns'] {
   const counts = new Map<string, number>();
   for (const place of leonida) counts.set(place.region, (counts.get(place.region) ?? 0) + 1);
-  return leonida
-    .filter((place) => kindOf(place) === 'city-town' && place.position)
-    .map((place) => ({
-      name: place.title,
-      total: counts.get(place.title) ?? 0,
-      x: place.position!.x,
-      y: place.position!.y,
-    }))
-    .sort((a, b) => b.total - a.total);
+  const marked = leonida.filter((place) => kindOf(place) === 'city-town' && place.position);
+  if (marked.length)
+    return marked
+      .map((place) => ({
+        name: place.title,
+        total: counts.get(place.title) ?? 0,
+        x: place.position!.x,
+        y: place.position!.y,
+      }))
+      .sort((a, b) => b.total - a.total);
+  const members = new Map<string, { xs: number[]; ys: number[] }>();
+  for (const place of leonida) {
+    if (!place.region || !place.position) continue;
+    const entry = members.get(place.region) ?? { xs: [], ys: [] };
+    entry.xs.push(place.position.x);
+    entry.ys.push(place.position.y);
+    members.set(place.region, entry);
+  }
+  return [...members]
+    .map(([name, entry]) => ({ name, total: entry.xs.length, x: Math.round(median(entry.xs)), y: Math.round(median(entry.ys)) }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name));
 }
 
 export function splitLeonida(all: readonly Place[]): Place[] {

@@ -478,3 +478,29 @@ test('the bugs page says what the last two updates fixed, and advice stands befo
   await expect(page.getByRole('button', { name: /Перед этой миссией есть советы/ })).toHaveCount(7);
 
 });
+
+test('tools know the towns again, and an easter egg card carries its guide', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, '/#tools');
+  // The earnings list needs sums the base does not state: no tile that opens an empty screen.
+  await expect(page.getByRole('button', { name: /^Заработок/ })).toHaveCount(0);
+  // Towns come from the community addresses around each place, named in Russian.
+  await page.getByRole('button', { name: /^План на сессию/ }).click();
+  await expect(page.getByRole('button', { name: 'Вайс-Сити', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Порт-Геллхорн', exact: true })).toBeVisible();
+  await expect(page.getByText(/всё найдено/)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Назад' }).click();
+  await page.getByRole('button', { name: /^Сравнение городов/ }).click();
+  await expect(page.getByRole('button', { name: /Вайс-Бич.*осталось/ })).toBeVisible();
+
+  // A guide written earlier is attached to its place in the new base.
+  await tab(page, 'Главная').click();
+  await page.getByRole('button', { name: /Найти место/ }).click();
+  await page.getByRole('searchbox').first().fill('Bluegrass Radio Mast');
+  await page.getByRole('button', { name: /Bluegrass Radio Mast/ }).first().click();
+  const card = page.getByRole('dialog').last();
+  await expect(card.getByText(/ближайший город: Блюграсс/)).toBeVisible();
+  await expect(card.getByRole('button', { name: /Показать, что делать/ })).toBeVisible();
+  expect(errors).toEqual([]);
+});

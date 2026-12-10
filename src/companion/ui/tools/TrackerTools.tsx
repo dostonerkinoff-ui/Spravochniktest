@@ -159,7 +159,7 @@ export function SecretsTool() {
         <div className="lz-chips is-wrap">
           {data.towns.map((town) => (
             <Chip key={town.name} active={regions.includes(town.name)} onClick={() => setRegions(toggleValue(regions, town.name))}>
-              {town.name}
+              {L(placeRu(town.name), town.name)}
             </Chip>
           ))}
         </div>
@@ -236,7 +236,7 @@ export function CompareAreasTool() {
           >
             <Icon name={pair.includes(row.name) ? 'square-check' : 'square'} size={22} />
             <span className="body">
-              <span className="title">{row.name}</span>
+              <span className="title">{L(placeRu(row.name), row.name)}</span>
               <Bar value={row.found} total={row.track} />
             </span>
             <span className="trail num">
@@ -248,15 +248,15 @@ export function CompareAreasTool() {
       {chosen.length === 2 ? (
         <>
           <h2 className="lz-h2">
-            {chosen[0]!.name} {L('и', 'and')} {chosen[1]!.name}
+            {L(placeRu(chosen[0]!.name), chosen[0]!.name)} {L('и', 'and')} {L(placeRu(chosen[1]!.name), chosen[1]!.name)}
           </h2>
           <div className="lz-panel is-pad">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
               <thead>
                 <tr style={{ color: 'var(--dim)', textAlign: 'right' }}>
                   <th style={{ textAlign: 'left', fontWeight: 400, padding: '4px 0' }}>{L('Осталось найти', 'Left to find')}</th>
-                  <th style={{ fontWeight: 400 }}>{chosen[0]!.name}</th>
-                  <th style={{ fontWeight: 400 }}>{chosen[1]!.name}</th>
+                  <th style={{ fontWeight: 400 }}>{L(placeRu(chosen[0]!.name), chosen[0]!.name)}</th>
+                  <th style={{ fontWeight: 400 }}>{L(placeRu(chosen[1]!.name), chosen[1]!.name)}</th>
                 </tr>
               </thead>
               <tbody className="num">

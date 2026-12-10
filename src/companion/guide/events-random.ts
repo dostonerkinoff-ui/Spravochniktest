@@ -34,7 +34,7 @@ export const RANDOM_GUIDES: EventGuide[] = [
       tips: ['Издание помечает это как слух из одного руководства. Возможно, речь о цепочке Dodos Rising.'],
       conf: 'community',
       src: SCOOP,
-      points: [],
+      points: ['game:random-events-44def5b6'],
     },
   ),
 ];
