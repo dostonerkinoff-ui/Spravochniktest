@@ -52,6 +52,32 @@ Data originating from `gtadb.org` remains under CC BY 4.0 and must retain attrib
 - Changes: categories renamed to this app's categories, WAiNK scans split into five kinds by name,
   Russian lines added next to the original names. Positions were not changed.
 
+## More GTAVIMap places, through the Leonida Atlas dataset of phall1
+
+- Places: GTAVIMap by Jean Ropke, on the terms named above (read again on 11 December 2026).
+- Carrier: Leonida Atlas by phall1, https://github.com/phall1/leonida-atlas, `data/atlas.json`
+  built on 8 December 2026. Code: MIT. Data: each source's own terms (`DATA-LICENSE.md` there).
+  This is not Leonida Atlas by Emanuel De Almeida, on which this app is built.
+- In this repository: `data/sources/gtavimap-full/points.json` (1,005 places, ids that start with
+  `gvm:`), written by `scripts/convert-leonida-atlas-places.mjs`.
+- Changes: categories renamed to this app's categories; where several source categories share one
+  category here, the source category's name is put in front of the description; cross-link marks
+  removed from descriptions; coordinates rounded to two decimals; descriptions translated into
+  Russian next to the original. Positions were not changed. Places already in the base, ordinary
+  vehicle spawn points, fuel pumps and ordinary wildlife are left out.
+
+## GTA6Help's own places
+
+- Source: GTA6Help map data, https://github.com/clientswebynite-blip/gta6-leonida-data, commit
+  `ed1b8df860bed5a3e3e9824f7b48ff8253969fba`, rows whose `source` is `gta6help`.
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Copyright 2026 GTA6Help.
+  Credit line: `Map data: GTA6Help (https://gta6help.com/map/data/), CC BY 4.0`.
+- In this repository: `data/sources/gta6help/points.json` (12 places, ids that start with `g6h:`),
+  written by `scripts/convert-gta6help-places.mjs`.
+- Changes: categories renamed; the list's `verification` field and note are written out as a
+  sentence on the card; names got a Russian line. Positions were not changed. 84 shops and 2 places
+  that GTAVIMap marks more exactly are left out. Photos are not taken.
+
 ## GTADB code
 
 If code is copied directly from `gtadb.org`, it remains subject to that project's MIT license and copyright notices. This release is structured to keep direct third-party code notices here when applicable.

@@ -24,8 +24,8 @@
 Taken: rows whose `source` is `gtavimap` — key, name, category, X and Y, and the code of a safe
 where the list gives one.
 
-Not taken: the list's GTADB rows (the app has GTADB's own, newer data), the 98 places GTA6Help
-marked itself by eye, the notes other than safe codes, links to photos.
+Not taken here: the list's GTADB rows (the app has GTADB's own, newer data), the notes other than
+safe codes, links to photos. Of the 98 places GTA6Help marked itself, 12 go to `../gta6help/`.
 
 ## What was changed
 

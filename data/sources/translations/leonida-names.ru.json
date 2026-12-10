@@ -1,25 +1,133 @@
 {
  "schema": "leonida-name-translations",
  "pairs": [
-  ["Bus stops", "Автобусная остановка"],
-  ["Safe", "Сейф"],
-  ["Meteorite Fragment", "Осколок метеорита"],
-  ["ATMs", "Банкомат"],
-  ["Under the Bridge", "Пролёт под мостом"],
-  ["Scoop Crate", "Ящик SCOOP"],
-  ["Scoop Containers", "Контейнер SCOOP"],
-  ["ATM (Towable)", "Банкомат, который можно утащить"],
-  ["Stunt jump", "Трюковый прыжок"],
-  ["Electric chargers", "Зарядка для электромобилей"],
-  ["Cocaine Flamingo", "Кокаиновый фламинго"],
-  ["Basketball hoops", "Баскетбольное кольцо"],
-  ["Doubloons", "Дублоны"],
-  ["Knife Flight", "Полёт «на ребре»"],
-  ["Pool tables", "Бильярдный стол"],
-  ["Arcade machines", "Аркадный автомат"],
-  ["Base jump", "Бейс-прыжок"],
-  ["Book Swaps", "Книгообмен"],
-  ["Unique Playlists", "Уникальный плейлист"],
-  ["1010 Murals", "Мурал 1010"]
+  [
+   "Bus stops",
+   "Автобусная остановка"
+  ],
+  [
+   "Safe",
+   "Сейф"
+  ],
+  [
+   "Meteorite Fragment",
+   "Осколок метеорита"
+  ],
+  [
+   "ATMs",
+   "Банкомат"
+  ],
+  [
+   "Under the Bridge",
+   "Пролёт под мостом"
+  ],
+  [
+   "Scoop Crate",
+   "Ящик SCOOP"
+  ],
+  [
+   "Scoop Containers",
+   "Контейнер SCOOP"
+  ],
+  [
+   "ATM (Towable)",
+   "Банкомат, который можно утащить"
+  ],
+  [
+   "Stunt jump",
+   "Трюковый прыжок"
+  ],
+  [
+   "Electric chargers",
+   "Зарядка для электромобилей"
+  ],
+  [
+   "Cocaine Flamingo",
+   "Кокаиновый фламинго"
+  ],
+  [
+   "Basketball hoops",
+   "Баскетбольное кольцо"
+  ],
+  [
+   "Doubloons",
+   "Дублоны"
+  ],
+  [
+   "Knife Flight",
+   "Полёт «на ребре»"
+  ],
+  [
+   "Pool tables",
+   "Бильярдный стол"
+  ],
+  [
+   "Arcade machines",
+   "Аркадный автомат"
+  ],
+  [
+   "Base jump",
+   "Бейс-прыжок"
+  ],
+  [
+   "Book Swaps",
+   "Книгообмен"
+  ],
+  [
+   "Unique Playlists",
+   "Уникальный плейлист"
+  ],
+  [
+   "1010 Murals",
+   "Мурал 1010"
+  ],
+  [
+   "Safe without a code",
+   "Сейф без кода"
+  ],
+  [
+   "ATM",
+   "Банкомат"
+  ],
+  [
+   "Keypad door",
+   "Дверь с кодом"
+  ],
+  [
+   "Wyman's Scrapyard",
+   "Свалка Уаймана"
+  ],
+  [
+   "Hit 'n' Run meet: Salton",
+   "Встреча Hit 'n' Run: Salton"
+  ],
+  [
+   "Hit 'n' Run meet: La Perle",
+   "Встреча Hit 'n' Run: La Perle"
+  ],
+  [
+   "Hit 'n' Run meet: Ocean Beach",
+   "Встреча Hit 'n' Run: Ocean Beach"
+  ],
+  [
+   "Hit 'n' Run meet: Gloriana Key",
+   "Встреча Hit 'n' Run: Gloriana Key"
+  ],
+  [
+   "Car meet: Janjak's Garage",
+   "Автовстреча: Janjak's Garage"
+  ],
+  [
+   "Car meet: Sneaker Trade",
+   "Автовстреча: Sneaker Trade"
+  ],
+  [
+   "Car meet: Capri",
+   "Автовстреча: Capri"
+  ],
+  [
+   "Ghost Ship: boat with scuba gear",
+   "Корабль-призрак: лодка с аквалангом"
+  ]
  ]
 }

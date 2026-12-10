@@ -1,0 +1,98 @@
+[
+ {
+  "id": "g6h:salton",
+  "name": "Hit 'n' Run meet: Salton",
+  "category": "car-meet",
+  "x": -1500,
+  "y": 150,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:la-perle-hit-n-run",
+  "name": "Hit 'n' Run meet: La Perle",
+  "category": "car-meet",
+  "x": -648,
+  "y": 1914,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:ocean-beach",
+  "name": "Hit 'n' Run meet: Ocean Beach",
+  "category": "car-meet",
+  "x": 1453,
+  "y": 1224,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:gloriana-key",
+  "name": "Hit 'n' Run meet: Gloriana Key",
+  "category": "car-meet",
+  "x": 599,
+  "y": -1836,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:la-perle-garage",
+  "name": "Car meet: Janjak's Garage",
+  "category": "car-meet",
+  "x": -1268,
+  "y": 1150,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:la-perle-sneakers",
+  "name": "Car meet: Sneaker Trade",
+  "category": "car-meet",
+  "x": -995,
+  "y": 1560,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:capri",
+  "name": "Car meet: Capri",
+  "category": "car-meet",
+  "x": -6600,
+  "y": -150,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:ghost-ship-boat",
+  "name": "Ghost Ship: boat with scuba gear",
+  "category": "easter-egg",
+  "x": 546,
+  "y": 6398,
+  "description": "Placed from a written description. Approximate position."
+ },
+ {
+  "id": "g6h:green-penumbra-ff",
+  "name": "'97 Penumbra FF",
+  "category": "standout-vehicle",
+  "x": 534,
+  "y": 1302,
+  "description": "Placed from the in-game map shown in published guides."
+ },
+ {
+  "id": "g6h:smuggler-gorse-425",
+  "name": "Smuggler Gorse 425",
+  "category": "unique-weapon",
+  "x": -6120,
+  "y": -5906,
+  "description": "Placed from the in-game map shown in published guides."
+ },
+ {
+  "id": "g6h:redneck-w-22",
+  "name": "Redneck W-22",
+  "category": "unique-weapon",
+  "x": -3824,
+  "y": 7464,
+  "description": "Placed from the in-game map shown in published guides."
+ },
+ {
+  "id": "g6h:albino-american-alligator",
+  "name": "Albino American Alligator",
+  "category": "rare-animal",
+  "x": -4068,
+  "y": 1492,
+  "description": "Placed from the in-game map shown in published guides. Search area, the animal moves around."
+ }
+]
