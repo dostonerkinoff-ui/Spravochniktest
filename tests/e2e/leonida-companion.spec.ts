@@ -20,7 +20,7 @@ test('the point base is loaded, counted and credited to where it comes from', as
   await expect(page.getByText(/Своя база мест для карты ещё собирается/)).toHaveCount(0);
   // The map shows the base, not the community places.
   await tab(page, 'Карта').click();
-  await expect(page.locator('.atlas-map-caption')).toContainText(/5\s112 объект/);
+  await expect(page.locator('.atlas-map-caption')).toContainText(/6\s129 объект/);
   // Safes come with the codes the source gives; a safe without one is not given a code.
   await tab(page, 'База').click();
   await page.getByRole('button', { name: /Коды и сейфы/ }).click();
@@ -31,11 +31,12 @@ test('the point base is loaded, counted and credited to where it comes from', as
   await page.getByRole('button', { name: /Источники и авторы/ }).click();
   await expect(page.getByText('GTAVIMap by Jean Ropke')).toBeVisible();
   await expect(page.getByText('GTA6Help map data')).toBeVisible();
+  await expect(page.getByText('Leonida Atlas dataset by phall1 (gta.phall.io)')).toBeVisible();
   await expect(page.getByText(/положение мест не менялось/).first()).toBeVisible();
   await tab(page, 'Моя игра').click();
   await page.getByRole('button', { name: /База объектов/ }).click();
   await expect(page.getByText('Встроенная база')).toBeVisible();
-  await expect(page.getByText(/^5\s112$/)).toBeVisible();
+  await expect(page.getByText(/^6\s129$/)).toBeVisible();
   expect(errors).toEqual([]);
 });
 

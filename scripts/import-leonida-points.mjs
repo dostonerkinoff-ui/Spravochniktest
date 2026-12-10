@@ -3,6 +3,10 @@
 // Input, each an array of { id, name, category, x, y, description }:
 //   data/sources/gtavimap/points.json  places of GTAVIMap, taken through the GTA6Help list
 //                                      (scripts/convert-gta6help-places.mjs writes it);
+//   data/sources/gtavimap-full/points.json  the rest of GTAVIMap, taken through the Leonida Atlas
+//                                      dataset of phall1 (scripts/convert-leonida-atlas-places.mjs);
+//   data/sources/gta6help/points.json  the few places GTA6Help placed itself, CC BY 4.0
+//                                      (scripts/convert-gta6help-places.mjs writes it);
 //   data/sources/own-base/points.json  places the owner collected himself; may be absent.
 // Only places the owner collected, or has permission to use, belong in those files.
 // Nothing is invented here: every stored field is copied from the source record as-is.
@@ -15,6 +19,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Every list that may feed the base, in the order its places are stored. A missing file is skipped. */
 export const SOURCE_FILES = [
   { id: 'gtavimap', file: 'data/sources/gtavimap/points.json' },
+  { id: 'gtavimap-full', file: 'data/sources/gtavimap-full/points.json' },
+  { id: 'gta6help', file: 'data/sources/gta6help/points.json' },
   { id: 'own-base', file: 'data/sources/own-base/points.json' },
 ];
 const outDir = join(root, 'public/data/leonida');
@@ -168,7 +174,7 @@ async function main() {
     source: {
       id: used.map((source) => source.id).join('+'),
       title: used.map((source) => `${source.file} (${source.records})`).join(', '),
-      note: 'Fields are stored exactly as received; the map uses the raw X/Y values. Ids that start with "game:" are places of GTAVIMap taken through the GTA6Help list; any other id is a place the owner collected.',
+      note: 'Fields are stored exactly as received; the map uses the raw X/Y values. Ids that start with "game:" are places of GTAVIMap taken through the GTA6Help list; "gvm:" are places of GTAVIMap taken through the Leonida Atlas dataset of phall1; "g6h:" are places GTA6Help placed itself (CC BY 4.0; each says how it was placed); any other id is a place the owner collected.',
       sha256,
       records: records.length,
     },

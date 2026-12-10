@@ -63,8 +63,16 @@ function nearestTown(x: number, y: number, towns: readonly { name: string; x: nu
 export const GTAVIMAP_SOURCE = { title: 'GTAVIMap (jeanropke) / GTA6Help', url: 'https://jeanropke.github.io/GTAVIMap/' };
 const OWN_SOURCE = { title: 'Companion point base', url: '' };
 
+/** The rest of GTAVIMap, received through the Leonida Atlas dataset of phall1 (ids "gvm:"). */
+export const GTAVIMAP_FULL_SOURCE = { title: 'GTAVIMap (jeanropke) / Leonida Atlas dataset (phall1)', url: 'https://jeanropke.github.io/GTAVIMap/' };
+/** Places GTA6Help placed itself from guides' maps or written descriptions: CC BY 4.0 (ids "g6h:"). */
+export const GTA6HELP_SOURCE = { title: 'GTA6Help (CC BY 4.0)', url: 'https://gta6help.com/map/data/' };
+
 export function sourceOfPoint(id: string): { title: string; url: string } {
-  return id.startsWith('game:') ? GTAVIMAP_SOURCE : OWN_SOURCE;
+  if (id.startsWith('game:')) return GTAVIMAP_SOURCE;
+  if (id.startsWith('gvm:')) return GTAVIMAP_FULL_SOURCE;
+  if (id.startsWith('g6h:')) return GTA6HELP_SOURCE;
+  return OWN_SOURCE;
 }
 
 /** Parses a point base. IDs, names, categories, X/Y and descriptions stay as supplied. */

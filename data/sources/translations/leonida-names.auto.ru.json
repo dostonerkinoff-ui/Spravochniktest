@@ -7,12 +7,176 @@
  "note": "Russian lines for proper names the hand-made list leaves unchanged. A known ending is translated and moved to the front; otherwise the kind of object is put in front. Brands, car models and weapon names stay in Latin letters. Regenerate with the script; do not edit by hand.",
  "pairs": [
   [
+   "'32 Vapid Hustler",
+   "Транспорт: '32 Vapid Hustler"
+  ],
+  [
+   "'56 Vapid Slamvan",
+   "Транспорт: '56 Vapid Slamvan"
+  ],
+  [
+   "'59 Albany Devanity",
+   "Транспорт: '59 Albany Devanity"
+  ],
+  [
+   "'61 Sirius Sungrazer",
+   "Транспорт: '61 Sirius Sungrazer"
+  ],
+  [
+   "'64 Declasse Mamba GT - 1/4",
+   "Машина Уаймана: '64 Declasse Mamba GT, 1/4"
+  ],
+  [
+   "'64 Declasse Mamba GT - 2/4",
+   "Машина Уаймана: '64 Declasse Mamba GT, 2/4"
+  ],
+  [
+   "'64 Declasse Mamba GT - 3/4",
+   "Машина Уаймана: '64 Declasse Mamba GT, 3/4"
+  ],
+  [
+   "'64 Declasse Mamba GT - 4/4",
+   "Машина Уаймана: '64 Declasse Mamba GT, 4/4"
+  ],
+  [
+   "'64 Invetero Coquette",
+   "Транспорт: '64 Invetero Coquette"
+  ],
+  [
+   "'65 Albany Buccaneer",
+   "Транспорт: '65 Albany Buccaneer"
+  ],
+  [
+   "'65 Dundreary Chino",
+   "Транспорт: '65 Dundreary Chino"
+  ],
+  [
+   "'65 Vapid Dominator",
+   "Транспорт: '65 Vapid Dominator"
+  ],
+  [
+   "'67 Declasse Yosemite",
+   "Транспорт: '67 Declasse Yosemite"
+  ],
+  [
+   "'67 Sirius Transgressor - 1/3",
+   "Машина Уаймана: '67 Sirius Transgressor, 1/3"
+  ],
+  [
+   "'67 Sirius Transgressor - 2/3",
+   "Машина Уаймана: '67 Sirius Transgressor, 2/3"
+  ],
+  [
+   "'67 Sirius Transgressor - 3/3",
+   "Машина Уаймана: '67 Sirius Transgressor, 3/3"
+  ],
+  [
+   "'68 Classique Stallion",
+   "Транспорт: '68 Classique Stallion"
+  ],
+  [
+   "'69 Bravado Gauntlet Custom",
+   "Транспорт: '69 Bravado Gauntlet Custom"
+  ],
+  [
+   "'70 Vapid Riata - 1/3",
+   "Машина Уаймана: '70 Vapid Riata, 1/3"
+  ],
+  [
+   "'70 Vapid Riata - 2/3",
+   "Машина Уаймана: '70 Vapid Riata, 2/3"
+  ],
+  [
+   "'70 Vapid Riata - 3/3",
+   "Машина Уаймана: '70 Vapid Riata, 3/3"
+  ],
+  [
+   "'71 Declasse Parkland",
+   "Транспорт: '71 Declasse Parkland"
+  ],
+  [
+   "'72 Declasse Tulip",
+   "Транспорт: '72 Declasse Tulip"
+  ],
+  [
+   "'74 Declasse Vamos",
+   "Транспорт: '74 Declasse Vamos"
+  ],
+  [
+   "'77 Albany Manana",
+   "Транспорт: '77 Albany Manana"
+  ],
+  [
+   "'77 Imponte Phoenix",
+   "Транспорт: '77 Imponte Phoenix"
+  ],
+  [
+   "'78 Declasse Tulip M-100",
+   "Транспорт: '78 Declasse Tulip M-100"
+  ],
+  [
+   "'82 Imponte Ruiner",
+   "Транспорт: '82 Imponte Ruiner"
+  ],
+  [
+   "'85 Schyster Woodland",
+   "Транспорт: '85 Schyster Woodland"
+  ],
+  [
+   "'85 Übermacht Sentinel",
+   "Транспорт: '85 Übermacht Sentinel"
+  ],
+  [
+   "'88 Pfister Comet",
+   "Транспорт: '88 Pfister Comet"
+  ],
+  [
+   "'90 Annis Elegy",
+   "Транспорт: '90 Annis Elegy"
+  ],
+  [
+   "'90 Willard Lasso",
+   "Транспорт: '90 Willard Lasso"
+  ],
+  [
+   "'95 Grotti Cheetah",
+   "Транспорт: '95 Grotti Cheetah"
+  ],
+  [
+   "'96 Pegassi Infernus",
+   "Транспорт: '96 Pegassi Infernus"
+  ],
+  [
+   "'97 Penumbra FF",
+   "Особый транспорт: '97 Penumbra FF"
+  ],
+  [
+   "1. Circles of Hell House",
+   "Пасхалка: 1. Circles of Hell House"
+  ],
+  [
+   "1. St. Lucia Lighthouse",
+   "Пасхалка: 1. St. Lucia Lighthouse"
+  ],
+  [
    "11:59 (Dawson Dam)",
    "Издание: 11:59 (Dawson Dam)"
   ],
   [
    "11:59 (Peacock Estates)",
    "Издание: 11:59 (Peacock Estates)"
+  ],
+  [
+   "1776 Phantom",
+   "Транспорт: 1776 Phantom"
+  ],
+  [
+   "2. Circles of Hell Campsite",
+   "Пасхалка: 2. Circles of Hell Campsite"
+  ],
+  [
+   "2. House with the Journal",
+   "Пасхалка: 2. House with the Journal"
   ],
   [
    "247",
@@ -99,6 +263,10 @@
    "Стрельбище 3-Point"
   ],
   [
+   "3. Wreck - Cursed Knife",
+   "Пасхалка: 3. Wreck, Cursed Knife"
+  ],
+  [
    "7th Avenue Garage",
    "Гараж: 7th Avenue Garage"
   ],
@@ -123,6 +291,10 @@
    "Гонка дронов: Abandoned Mining Pit"
   ],
   [
+   "Abandoned Narco Sub",
+   "Пасхалка: Abandoned Narco Sub"
+  ],
+  [
    "Acai Dreams Balcony VIP Bar",
    "Бар Acai Dreams Balcony VIP"
   ],
@@ -141,6 +313,10 @@
   [
    "Acai Dreams VIP Bar",
    "Бар Acai Dreams VIP"
+  ],
+  [
+   "Acid Youga",
+   "Транспорт: Acid Youga"
   ],
   [
    "Adventure Golf Desk Deli",
@@ -191,6 +367,18 @@
    "Бар Albany Hotel, у бассейна"
   ],
   [
+   "Albino American Alligator",
+   "Редкое животное: Albino American Alligator"
+  ],
+  [
+   "Albino American Alligator habitat",
+   "Редкое животное: Albino American Alligator habitat"
+  ],
+  [
+   "Albino Spectacled Caiman habitat",
+   "Редкое животное: Albino Spectacled Caiman habitat"
+  ],
+  [
    "Alderney Joe's - Bayside",
    "Кафе: Alderney Joe's, Бейсайд"
   ],
@@ -231,6 +419,10 @@
    "Стрельбище Alien"
   ],
   [
+   "Alines Thrift",
+   "Секонд-хенд: Alines Thrift"
+  ],
+  [
    "All That Glitters",
    "Ювелирный: All That Glitters"
   ],
@@ -253,6 +445,10 @@
   [
    "Alpha Gas - Gellhorn",
    "Заправка: Alpha Gas, Gellhorn"
+  ],
+  [
+   "Alphasports",
+   "Спортивная одежда: Alphasports"
   ],
   [
    "Alvin Orlowski - Standard",
@@ -297,6 +493,10 @@
   [
    "Anakala Sam's",
    "Бар: Anakala Sam's"
+  ],
+  [
+   "Anarchist Dominator",
+   "Транспорт: Anarchist Dominator"
   ],
   [
    "Andre Stevenson - Standard",
@@ -427,6 +627,10 @@
    "Карточка: Aoi Watanabe, Standard"
   ],
   [
+   "Apocalypse Stallion",
+   "Транспорт: Apocalypse Stallion"
+  ],
+  [
    "Apollo Aggregates",
    "Гонка дронов: Apollo Aggregates"
   ],
@@ -437,6 +641,10 @@
   [
    "Arcade Machine (The Rusty Anchor)",
    "Игровой автомат: Arcade Machine (The Rusty Anchor)"
+  ],
+  [
+   "Arcade machine",
+   "Игровой автомат: Arcade machine"
   ],
   [
    "Arcadian Bar",
@@ -483,6 +691,10 @@
    "Медитация: Ascent Meditation"
   ],
   [
+   "Ascot Paragon",
+   "Транспорт: Ascot Paragon"
+  ],
+  [
    "Asher Rodriguez - Standard",
    "Карточка: Asher Rodriguez, Standard"
   ],
@@ -505,6 +717,14 @@
   [
    "Atlantic Spadefish",
    "Рыбалка: Atlantic Spadefish"
+  ],
+  [
+   "Atlantic Tarpon",
+   "Рыбалка: Atlantic Tarpon"
+  ],
+  [
+   "Atlantic Volatus",
+   "Транспорт: Atlantic Volatus"
   ],
   [
    "Atonga Alaalatoa - Standard",
@@ -551,6 +771,10 @@
    "Карточка: Ayokunumi Kasimu, Standard"
   ],
   [
+   "Azalea Street Blazer",
+   "Транспорт: Azalea Street Blazer"
+  ],
+  [
    "B&G Ark Royal Ashore - Capri Sound",
    "Часы: B&G Ark Royal Ashore, Capri Sound"
   ],
@@ -559,8 +783,56 @@
    "Часы: B&G Ark Royal Ashore, Saber Shipping Facility"
   ],
   [
+   "B&G Ark Royal Ashore - Silver",
+   "Часы: B&G Ark Royal Ashore, Silver"
+  ],
+  [
    "B&G Ark Royal Ashore - Southside Trap House",
    "Часы: B&G Ark Royal Ashore, Southside Trap House"
+  ],
+  [
+   "B&G Ark Royal Ashore Charlie - Ocean Fog",
+   "Часы: B&G Ark Royal Ashore Charlie, Ocean Fog"
+  ],
+  [
+   "B&G Ark Royal Ashore Chronograph - Navy",
+   "Часы: B&G Ark Royal Ashore Chronograph, Navy"
+  ],
+  [
+   "B&G Ark Royal Ashore Chronograph - Rose",
+   "Часы: B&G Ark Royal Ashore Chronograph, Rose"
+  ],
+  [
+   "B&G Ark Royal Ashore Commodore - Battleship",
+   "Часы: B&G Ark Royal Ashore Commodore, Battleship"
+  ],
+  [
+   "B&G Ark Royal Ashore Croc-O-Dial - Seafoam",
+   "Часы: B&G Ark Royal Ashore Croc-O-Dial, Seafoam"
+  ],
+  [
+   "B&G Ark Royal Ashore Titanic - Black Rose",
+   "Часы: B&G Ark Royal Ashore Titanic, Black Rose"
+  ],
+  [
+   "B&G Ark Royal Quantum - Navy",
+   "Часы: B&G Ark Royal Quantum, Navy"
+  ],
+  [
+   "B&G Ark Royal Quantum - Red - Ambrosia",
+   "Часы: B&G Ark Royal Quantum, Red, Амброзия"
+  ],
+  [
+   "B&G Ark Royal Quantum - Red - Capri",
+   "Часы: B&G Ark Royal Quantum, Red, Капри"
+  ],
+  [
+   "B&G Ark Royal Quantum - Red - Key Lento",
+   "Часы: B&G Ark Royal Quantum, Red, Ки-Ленто"
+  ],
+  [
+   "B&G Ark Royal Quantum - Red - West Capri",
+   "Часы: B&G Ark Royal Quantum, Red, West Capri"
   ],
   [
    "B&G Ark Royal Quantum - Watson Bay Safehouse",
@@ -623,6 +895,14 @@
    "База банды: Barbershop Weed Front"
   ],
   [
+   "Bareback Cypher",
+   "Транспорт: Bareback Cypher"
+  ],
+  [
+   "Bargain World",
+   "Секонд-хенд: Bargain World"
+  ],
+  [
    "Barnacle Beauties",
    "Парикмахерская: Barnacle Beauties"
   ],
@@ -643,8 +923,20 @@
    "Уличная еда: Basic Beach, Вашингтон-Бич"
   ],
   [
+   "Battler Picador",
+   "Транспорт: Battler Picador"
+  ],
+  [
+   "Bay Viewing Scope",
+   "Пасхалка: Bay Viewing Scope"
+  ],
+  [
    "Beach Club Cafe",
    "Кафе Beach Club"
+  ],
+  [
+   "Beach Please",
+   "Сувениры: Beach Please"
   ],
   [
    "Beach Rose Apartments Poolside Bar",
@@ -667,6 +959,10 @@
    "Карточка: Beck R. Heffer, Teal"
   ],
   [
+   "Beer Buggy Bandito",
+   "Транспорт: Beer Buggy Bandito"
+  ],
+  [
    "Beer Nuts Yosemite",
    "Особый транспорт: Beer Nuts Yosemite"
   ],
@@ -679,12 +975,28 @@
    "Сокровище: Belpoint Strait"
   ],
   [
+   "Belville Mystery House",
+   "Пасхалка: Belville Mystery House"
+  ],
+  [
    "Bembe's Kitchen",
    "Уличная еда: Bembe's Kitchen"
   ],
   [
+   "Benefactor Schafter S",
+   "Транспорт: Benefactor Schafter S"
+  ],
+  [
    "Benjamin Quintana - Standard",
    "Карточка: Benjamin Quintana, Standard"
+  ],
+  [
+   "Benson Rentals",
+   "Пасхалка: Benson Rentals"
+  ],
+  [
+   "Berserker Sanchez",
+   "Транспорт: Berserker Sanchez"
   ],
   [
    "Best Priced Electrical Supplies",
@@ -731,12 +1043,24 @@
    "Уличная еда: Big City Coconuts, Waxman Island"
   ],
   [
+   "Big Game Airboat",
+   "Транспорт: Big Game Airboat"
+  ],
+  [
+   "Big Shot Baller-STD",
+   "Транспорт: Big Shot Baller-STD"
+  ],
+  [
    "Big Shots",
    "Магазин: Big Shots"
   ],
   [
    "Bill Norton - Standard",
    "Карточка: Bill Norton, Standard"
+  ],
+  [
+   "Billes Keylentogift",
+   "Сувениры: Billes Keylentogift"
   ],
   [
    "Bimyou",
@@ -747,8 +1071,16 @@
    "Карточка: Bingo Johnson, Standard"
   ],
   [
+   "Bird Shrine - Riquezas Keys",
+   "Пасхалка: Bird Shrine, Riquezas Keys"
+  ],
+  [
    "Black Bear Cafe",
    "Кафе Black Bear"
+  ],
+  [
+   "Black Dragon Maverick",
+   "Транспорт: Black Dragon Maverick"
   ],
   [
    "Black Drum",
@@ -757,6 +1089,10 @@
   [
    "Black Eagle",
    "Оружейный магазин: Black Eagle"
+  ],
+  [
+   "Black Fox habitat",
+   "Редкое животное: Black Fox habitat"
   ],
   [
    "Black Grouper",
@@ -791,12 +1127,20 @@
    "Уличная еда: Blazed Burgers"
   ],
   [
+   "Blazing Mallard",
+   "Транспорт: Blazing Mallard"
+  ],
+  [
    "Blend Coffee House",
    "Кофейня Blend"
   ],
   [
    "Blessed Food Market",
    "Магазин: Blessed Food Market"
+  ],
+  [
+   "Blood Fever Sovereign",
+   "Транспорт: Blood Fever Sovereign"
   ],
   [
    "Blood Smith - Standard",
@@ -815,12 +1159,28 @@
    "Особый транспорт: Bloodless Jugular"
   ],
   [
+   "Blue Axanthic Iguana habitat",
+   "Редкое животное: Blue Axanthic Iguana habitat"
+  ],
+  [
+   "Blue Drake Penumbra",
+   "Транспорт: Blue Drake Penumbra"
+  ],
+  [
+   "Blue Silk Walton",
+   "Транспорт: Blue Silk Walton"
+  ],
+  [
    "Blue Striped Grunt",
    "Рыбалка: Blue Striped Grunt"
   ],
   [
    "Bluegill",
    "Рыбалка: Bluegill"
+  ],
+  [
+   "Bluegrass Radio Mast",
+   "Пасхалка: Bluegrass Radio Mast"
   ],
   [
    "Bobcat Dive Site",
@@ -863,6 +1223,14 @@
    "Гонка: Boone Speedway"
   ],
   [
+   "Booty Bang Cavalcade",
+   "Транспорт: Booty Bang Cavalcade"
+  ],
+  [
+   "Booty FCR 1000",
+   "Транспорт: Booty FCR 1000"
+  ],
+  [
    "Boris - Bronze",
    "Карточка: Boris, Bronze"
   ],
@@ -877,6 +1245,18 @@
   [
    "Botched Robbery",
    "Событие: Botched Robbery"
+  ],
+  [
+   "Bottcher 015A",
+   "Транспорт: Bottcher 015A"
+  ],
+  [
+   "Bottcher Buzzard",
+   "Транспорт: Bottcher Buzzard"
+  ],
+  [
+   "Bottcher Duster",
+   "Транспорт: Bottcher Duster"
   ],
   [
    "Bourbon Windsor",
@@ -901,6 +1281,14 @@
   [
    "Branko Roncevic - Standard",
    "Карточка: Branko Roncevic, Standard"
+  ],
+  [
+   "Bravado Banshee",
+   "Транспорт: Bravado Banshee"
+  ],
+  [
+   "Bravado Gauntlet Hellfire",
+   "Транспорт: Bravado Gauntlet Hellfire"
   ],
   [
    "Brewtiful Coffee Co. - Capri",
@@ -947,6 +1335,10 @@
    "Бар Brodies Snack, Уэйнинг-Сэндс"
   ],
   [
+   "Broken Oak Bobcat",
+   "Транспорт: Broken Oak Bobcat"
+  ],
+  [
    "Broken-Down Car",
    "Событие: Broken-Down Car"
   ],
@@ -959,6 +1351,10 @@
    "Карточка: Bryson Powers, Standard"
   ],
   [
+   "Bubblegum Growler",
+   "Транспорт: Bubblegum Growler"
+  ],
+  [
    "Buck Creek Country Store",
    "Заправка: Buck Creek Country Store"
   ],
@@ -969,6 +1365,38 @@
   [
    "Buck's Jewelry & Pawn",
    "Ломбард Buck's Jewelry &"
+  ],
+  [
+   "Buckingham Jubilee",
+   "Транспорт: Buckingham Jubilee"
+  ],
+  [
+   "Buckingham Maverick",
+   "Транспорт: Buckingham Maverick"
+  ],
+  [
+   "Buckingham Police Maverick",
+   "Транспорт: Buckingham Police Maverick"
+  ],
+  [
+   "Buckingham Shamal",
+   "Транспорт: Buckingham Shamal"
+  ],
+  [
+   "Buckingham Swift",
+   "Транспорт: Buckingham Swift"
+  ],
+  [
+   "Buckingham Valkyrie",
+   "Транспорт: Buckingham Valkyrie"
+  ],
+  [
+   "Buckingham Volatus",
+   "Транспорт: Buckingham Volatus"
+  ],
+  [
+   "Buckingham Windsor Drop",
+   "Транспорт: Buckingham Windsor Drop"
   ],
   [
    "Bud the Alien Hunter",
@@ -1027,6 +1455,14 @@
    "Карточка: Burning Desire, White"
   ],
   [
+   "Burnished Alvino",
+   "Транспорт: Burnished Alvino"
+  ],
+  [
+   "Bus stop",
+   "Остановка: Bus stop"
+  ],
+  [
    "Buttermilk Comet Retro",
    "Особый транспорт: Buttermilk Comet Retro"
   ],
@@ -1051,8 +1487,16 @@
    "Бар Calique, на крыше у бассейна"
   ],
   [
+   "Callus",
+   "Обувь: Callus"
+  ],
+  [
    "Calypso's Crab House",
    "Кафе: Calypso's Crab House"
+  ],
+  [
+   "Camo Caddy",
+   "Транспорт: Camo Caddy"
   ],
   [
    "Camp Moonflower",
@@ -1061,6 +1505,10 @@
   [
    "Candy Fish",
    "Рыбалка: Candy Fish"
+  ],
+  [
+   "Candyman Scorcher",
+   "Транспорт: Candyman Scorcher"
   ],
   [
    "Cane Grocery",
@@ -1089,6 +1537,10 @@
   [
    "Capri Train Station",
    "Вокзал Капри"
+  ],
+  [
+   "Capri’s Fountain of Youth",
+   "Пасхалка: Capri’s Fountain of Youth"
   ],
   [
    "Capsule - Light Blue",
@@ -1171,8 +1623,20 @@
    "Уличная еда: Cash's Crawfish"
   ],
   [
+   "Cat Farmhouse",
+   "Пасхалка: Cat Farmhouse"
+  ],
+  [
+   "Celebration Caddy",
+   "Транспорт: Celebration Caddy"
+  ],
+  [
    "Cell Phone Zone",
    "Электроника: Cell Phone Zone"
+  ],
+  [
+   "Cellerica Shamal",
+   "Транспорт: Cellerica Shamal"
   ],
   [
    "Chacey's - Ocean Beach",
@@ -1225,6 +1689,10 @@
   [
    "Cherry Popper Boxville",
    "Особый транспорт: Cherry Popper Boxville"
+  ],
+  [
+   "Cheshire Rebel",
+   "Транспорт: Cheshire Rebel"
   ],
   [
    "Chez Lovelie Restaurant",
@@ -1395,6 +1863,10 @@
    "Карточка: Clarissa, Silver"
   ],
   [
+   "Classic GTA Keyboard Demos",
+   "Пасхалка: Classic GTA Keyboard Demos"
+  ],
+  [
    "Claws N' All",
    "Уличная еда: Claws N' All"
   ],
@@ -1411,6 +1883,10 @@
    "Тюнинг-ателье: Coastal Auto Care"
   ],
   [
+   "Coastal Souvenirs",
+   "Сувениры Coastal"
+  ],
+  [
    "Cobia",
    "Рыбалка: Cobia"
   ],
@@ -1425,6 +1901,14 @@
   [
    "Coffee Stall",
    "Уличная еда: Coffee Stall"
+  ],
+  [
+   "Coil Raiden",
+   "Транспорт: Coil Raiden"
+  ],
+  [
+   "Cold Case L35P",
+   "Транспорт: Cold Case L35P"
   ],
   [
    "Common Snook",
@@ -1445,6 +1929,10 @@
   [
    "Cops & Robbers Range",
    "Стрельбище Cops & Robbers"
+  ],
+  [
+   "Coquina Box",
+   "Сувениры: Coquina Box"
   ],
   [
    "Coral Farm",
@@ -1519,6 +2007,22 @@
    "Часы: Crowex Ambassador, Casa Guardia"
   ],
   [
+   "Crowex Ambassador - Diamonds & Gold",
+   "Часы: Crowex Ambassador, Diamonds & Gold"
+  ],
+  [
+   "Crowex Ambassador - Diamonds & Platinum",
+   "Часы: Crowex Ambassador, Diamonds & Platinum"
+  ],
+  [
+   "Crowex Ambassador - Rose Gold",
+   "Часы: Crowex Ambassador, Rose Gold"
+  ],
+  [
+   "Crowex Ambassador Sprunk - Platinum",
+   "Часы: Crowex Ambassador Sprunk, Platinum"
+  ],
+  [
    "Crowex Octane 'Midas' - Leonida Carrier Warehouse",
    "Часы: Crowex Octane 'Midas', Leonida Carrier Warehouse"
   ],
@@ -1527,12 +2031,36 @@
    "Часы: Crowex Octane 'Orca', Kingpin Bowling"
   ],
   [
+   "Crowex Octane Bobby Ambrose",
+   "Часы: Crowex Octane Bobby Ambrose"
+  ],
+  [
    "Crowex Octane Elite - Palmer Fishing Warehouse",
    "Часы: Crowex Octane Elite, Palmer Fishing Warehouse"
   ],
   [
+   "Crowex Octane Kaleidoscope - Sapphires & Gold",
+   "Часы: Crowex Octane Kaleidoscope, Sapphires & Gold"
+  ],
+  [
+   "Crowex Octane Plutus - Platinum",
+   "Часы: Crowex Octane Plutus, Platinum"
+  ],
+  [
+   "Crowex Submerge - Yellow Gold & Green",
+   "Часы: Crowex Submerge, Yellow Gold & Green"
+  ],
+  [
+   "Crowex Submerge Ratface - Steel & Black",
+   "Часы: Crowex Submerge Ratface, Steel & Black"
+  ],
+  [
    "Crown Jewels",
    "Ювелирный: Crown Jewels"
+  ],
+  [
+   "Crushed Velvet Double-T",
+   "Транспорт: Crushed Velvet Double-T"
   ],
   [
    "Crust Fund - Downtown",
@@ -1557,6 +2085,10 @@
   [
    "Cuban Food Counter",
    "Кафе: Cuban Food Counter"
+  ],
+  [
+   "Cultist Nightblade",
+   "Транспорт: Cultist Nightblade"
   ],
   [
    "Cultivator Sandking",
@@ -1755,8 +2287,20 @@
    "Карточка: Danny McLean, Standard"
   ],
   [
+   "Dante's Vitello",
+   "Транспорт: Dante's Vitello"
+  ],
+  [
+   "Darkling Dominator",
+   "Транспорт: Darkling Dominator"
+  ],
+  [
    "Dartanyon Pearson - Standard",
    "Карточка: Dartanyon Pearson, Standard"
+  ],
+  [
+   "De'Luge Swimwear",
+   "Спортивная одежда: De'Luge Swimwear"
   ],
   [
    "Death of Swallow - Blue",
@@ -1769,6 +2313,10 @@
   [
    "Death of Swallow - Purple",
    "Карточка: Death of Swallow, Purple"
+  ],
+  [
+   "Declasse Vigero ZX Convertible",
+   "Транспорт: Declasse Vigero ZX Convertible"
   ],
   [
    "Deep Roots",
@@ -1809,6 +2357,10 @@
   [
    "Devil's Rope Gauntlet",
    "Особый транспорт: Devil's Rope Gauntlet"
+  ],
+  [
+   "Dexter’s Garage",
+   "Пасхалка: Dexter’s Garage"
   ],
   [
    "Diablo Roofing",
@@ -1867,6 +2419,10 @@
    "Тюнинг-ателье: Dirt Merchants"
   ],
   [
+   "Dirt Rocket Zombie Bobber",
+   "Транспорт: Dirt Rocket Zombie Bobber"
+  ],
+  [
    "Disastrous Duo - Blue",
    "Карточка: Disastrous Duo, Blue"
   ],
@@ -1883,12 +2439,28 @@
    "Алкомаркет Discount"
   ],
   [
+   "Dock Ring Souvenirs",
+   "Сувениры Dock Ring"
+  ],
+  [
    "Doigt d'Or Champagne Bar",
    "Бар Doigt d'Or Champagne"
   ],
   [
+   "Dolce Vita RSX",
+   "Транспорт: Dolce Vita RSX"
+  ],
+  [
+   "Dollar Domain",
+   "Сувениры: Dollar Domain"
+  ],
+  [
    "Domestic Timbers",
    "Гараж: Domestic Timbers"
+  ],
+  [
+   "Domestobot",
+   "Пасхалка: Domestobot"
   ],
   [
    "Dominic Brizzolato - Bronze",
@@ -1907,6 +2479,14 @@
    "Тату-салон: Dominion Ink"
   ],
   [
+   "Donk Boomazoom",
+   "Транспорт: Donk Boomazoom"
+  ],
+  [
+   "Donk Caddy",
+   "Транспорт: Donk Caddy"
+  ],
+  [
    "Donnie's Trailer",
    "Контакт: Donnie's Trailer"
   ],
@@ -1917,6 +2497,10 @@
   [
    "Dorado Pawn Shop",
    "Ломбард Dorado"
+  ],
+  [
+   "Dot Matrix Dibnah",
+   "Транспорт: Dot Matrix Dibnah"
   ],
   [
    "Down Time Café",
@@ -1939,6 +2523,10 @@
    "Станция: Downtown North"
   ],
   [
+   "Dr Froogal",
+   "Секонд-хенд: Dr Froogal"
+  ],
+  [
    "Dr. Placebo - Light Blue",
    "Карточка: Dr. Placebo, Light Blue"
   ],
@@ -1953,6 +2541,10 @@
   [
    "Dragon Gate Furia",
    "Особый транспорт: Dragon Gate Furia"
+  ],
+  [
+   "Dragonfly Volatus",
+   "Транспорт: Dragonfly Volatus"
   ],
   [
    "Drake - Bronze",
@@ -1991,6 +2583,14 @@
    "Карточка: Dravy Mease, Yellow"
   ],
   [
+   "Drifter Elegy",
+   "Транспорт: Drifter Elegy"
+  ],
+  [
+   "Drip Drops",
+   "Обувь: Drip Drops"
+  ],
+  [
    "Drive Shaft (Belville)",
    "Издание: Drive Shaft (Belville)"
   ],
@@ -2015,8 +2615,24 @@
    "Издание: DriveShaft (Neptune Circle)"
   ],
   [
+   "DriveShaft Banshee",
+   "Транспорт: DriveShaft Banshee"
+  ],
+  [
    "DriveShaft Gauntlet",
    "Особый транспорт: DriveShaft Gauntlet"
+  ],
+  [
+   "DriveShaft Journey",
+   "Транспорт: DriveShaft Journey"
+  ],
+  [
+   "DriveShaft Marshall",
+   "Транспорт: DriveShaft Marshall"
+  ],
+  [
+   "DriveShaft Sovereign",
+   "Транспорт: DriveShaft Sovereign"
   ],
   [
    "DriveShaft Youga",
@@ -2091,6 +2707,42 @@
    "Бар: Eden Grove"
   ],
   [
+   "Effigy 01",
+   "Пасхалка: Effigy 01"
+  ],
+  [
+   "Effigy 02",
+   "Пасхалка: Effigy 02"
+  ],
+  [
+   "Effigy 03",
+   "Пасхалка: Effigy 03"
+  ],
+  [
+   "Effigy 04",
+   "Пасхалка: Effigy 04"
+  ],
+  [
+   "Effigy 05",
+   "Пасхалка: Effigy 05"
+  ],
+  [
+   "Effigy 06",
+   "Пасхалка: Effigy 06"
+  ],
+  [
+   "Effigy 07",
+   "Пасхалка: Effigy 07"
+  ],
+  [
+   "Effigy 08",
+   "Пасхалка: Effigy 08"
+  ],
+  [
+   "Effigy 09",
+   "Пасхалка: Effigy 09"
+  ],
+  [
    "Effluvia",
    "Бар: Effluvia"
   ],
@@ -2155,12 +2807,20 @@
    "Заправка: Emerald Springs Country Store Gas"
   ],
   [
+   "Emerald Zombie Bobber",
+   "Транспорт: Emerald Zombie Bobber"
+  ],
+  [
    "Emilio's Auto Center Food Store",
    "Магазин: Emilio's Auto Center Food Store"
   ],
   [
    "Emilio's Auto Center Gas",
    "Заправка: Emilio's Auto Center Gas"
+  ],
+  [
+   "Emilio's Lectro",
+   "Транспорт: Emilio's Lectro"
   ],
   [
    "Emma Croydon - Dusty Pink",
@@ -2191,12 +2851,20 @@
    "Издание: Endowed (Waning Sands)"
   ],
   [
+   "Endzone",
+   "Спортивная одежда: Endzone"
+  ],
+  [
    "Eris",
    "Магазин: Eris"
   ],
   [
    "Ernesto's Pawn",
    "Ломбард Ernesto's"
+  ],
+  [
+   "Erotic Journey",
+   "Транспорт: Erotic Journey"
   ],
   [
    "Escape from a Police Stop",
@@ -2221,6 +2889,10 @@
   [
    "Exotic Animals Front",
    "База банды: Exotic Animals Front"
+  ],
+  [
+   "Exploding Beached Whale",
+   "Пасхалка: Exploding Beached Whale"
   ],
   [
    "Fabiolas Salon",
@@ -2251,8 +2923,28 @@
    "Карточка: Femi-Nemesis, Silver"
   ],
   [
+   "Ferruccio Tucci - Capri",
+   "Нарядная одежда: Ferruccio Tucci, Капри"
+  ],
+  [
+   "Ferruccio Tucci - Decor District",
+   "Нарядная одежда: Ferruccio Tucci, Район Декор"
+  ],
+  [
+   "Ferruccio Tucci - Ocean Beach",
+   "Нарядная одежда: Ferruccio Tucci, Оушен-Бич"
+  ],
+  [
+   "Ferruccio Tucci - Waning Sands",
+   "Нарядная одежда: Ferruccio Tucci, Уэйнинг-Сэндс"
+  ],
+  [
    "Fin & Farm Bar",
    "Бар Fin & Farm"
+  ],
+  [
+   "Final Chapter Avarus",
+   "Транспорт: Final Chapter Avarus"
   ],
   [
    "Final Chapter: Biker Hideout",
@@ -2289,6 +2981,10 @@
   [
    "Flamingo Bobcat",
    "Особый транспорт: Flamingo Bobcat"
+  ],
+  [
+   "Flamingo Garage",
+   "Пасхалка: Flamingo Garage"
   ],
   [
    "Flavors Bar",
@@ -2331,6 +3027,10 @@
    "Банк: Fleeca, Вашингтон-Бич"
   ],
   [
+   "Flip Flop House",
+   "Обувь: Flip Flop House"
+  ],
+  [
    "Florence & Co.",
    "Ломбард: Florence & Co."
   ],
@@ -2357,6 +3057,10 @@
   [
    "Fornicator - Pink",
    "Карточка: Fornicator, Pink"
+  ],
+  [
+   "Frampton Island Bunker",
+   "Пасхалка: Frampton Island Bunker"
   ],
   [
    "Frank's Waffles",
@@ -2429,6 +3133,10 @@
   [
    "Future Leonida Art Museum Bar",
    "Бар Future Leonida Art Museum"
+  ],
+  [
+   "GTA Themes in the Garage",
+   "Пасхалка: GTA Themes in the Garage"
   ],
   [
    "Gabriel Wexler",
@@ -2571,6 +3279,10 @@
    "Карточка: Gerry Northgate, Standard"
   ],
   [
+   "Getaway Grouse",
+   "Транспорт: Getaway Grouse"
+  ],
+  [
    "Ghosts Exposed Parkland",
    "Особый транспорт: Ghosts Exposed Parkland"
   ],
@@ -2583,8 +3295,20 @@
    "Пасхалка: Giant Crab: Research Station"
   ],
   [
+   "Gifts A GoGo",
+   "Сувениры: Gifts A GoGo"
+  ],
+  [
+   "Gilded Dubsta",
+   "Транспорт: Gilded Dubsta"
+  ],
+  [
    "Gino's Nitrogen Ice Cream",
    "Кафе: Gino's Nitrogen Ice Cream"
+  ],
+  [
+   "Glacier Erode",
+   "Транспорт: Glacier Erode"
   ],
   [
    "Glamis Hotel Rooftop Bar",
@@ -2619,6 +3343,18 @@
    "Заправка: Globe Oil Gas, Уотсон-Бей"
   ],
   [
+   "Gold Rush Tempesta",
+   "Транспорт: Gold Rush Tempesta"
+  ],
+  [
+   "Gold Scarab Windsor",
+   "Транспорт: Gold Scarab Windsor"
+  ],
+  [
+   "Golden Fox habitat",
+   "Редкое животное: Golden Fox habitat"
+  ],
+  [
    "Golden Sands Poolside Bar",
    "Бар Golden Sands, у бассейна"
   ],
@@ -2639,12 +3375,20 @@
    "Бар Grand Majestic, в лобби"
   ],
   [
+   "Granforma Zorrusso",
+   "Транспорт: Granforma Zorrusso"
+  ],
+  [
    "Granian Beach - Standard",
    "Карточка: Granian Beach, Standard"
   ],
   [
    "Grassrivers Cafe & Deli",
    "Кафе: Grassrivers Cafe & Deli"
+  ],
+  [
+   "Gravekeeper Walton",
+   "Транспорт: Gravekeeper Walton"
   ],
   [
    "Grayson",
@@ -2695,8 +3439,20 @@
    "Уличная еда: Grill Seekers Bar & Grill"
   ],
   [
+   "Grotti Carbonizzare",
+   "Транспорт: Grotti Carbonizzare"
+  ],
+  [
+   "Grotti Itali RSX",
+   "Транспорт: Grotti Itali RSX"
+  ],
+  [
    "Grubbies",
    "Кафе: Grubbies"
+  ],
+  [
+   "Gulf Coast Box Turtle habitat",
+   "Редкое животное: Gulf Coast Box Turtle habitat"
   ],
   [
    "Gunrunner Kamacho",
@@ -2715,8 +3471,16 @@
    "Бар Hamilton Hotel, на крыше"
   ],
   [
+   "Hamlet Bunker - Dream Clue",
+   "Пасхалка: Hamlet Bunker, Dream Clue"
+  ],
+  [
    "Hamlet Pawn",
    "Ломбард Хэмлет"
+  ],
+  [
+   "Hamlet Thrift",
+   "Секонд-хенд: Hamlet Thrift"
   ],
   [
    "Hamlet Traders",
@@ -2751,6 +3515,14 @@
    "Бар Harrison Harbor, на крыше"
   ],
   [
+   "Hauners Cargobob",
+   "Транспорт: Hauners Cargobob"
+  ],
+  [
+   "Hauners P-996 LAZER",
+   "Транспорт: Hauners P-996 LAZER"
+  ],
+  [
    "Haunted Marbelle Hotel: Marbelle Hotel",
    "Пасхалка: Haunted Marbelle Hotel: Marbelle Hotel"
   ],
@@ -2767,12 +3539,24 @@
    "Кафе: Health, Self & Happiness"
   ],
   [
+   "Hellraiser Avarus",
+   "Транспорт: Hellraiser Avarus"
+  ],
+  [
    "Help Me Help You Help Me",
    "Издание: Help Me Help You Help Me"
   ],
   [
+   "Henshaw Rhode",
+   "Транспорт: Henshaw Rhode"
+  ],
+  [
    "Hernandez Produce",
    "Уличная еда: Hernandez Produce"
+  ],
+  [
+   "Hidden Party Cave",
+   "Пасхалка: Hidden Party Cave"
   ],
   [
    "High Rollerz (Jack of Hearts)",
@@ -2847,6 +3631,10 @@
    "Кафе: Homeslice, Оушен-Бич"
   ],
   [
+   "Honeycomb Emerus",
+   "Транспорт: Honeycomb Emerus"
+  ],
+  [
    "Hook Range",
    "Стрельбище Hook"
   ],
@@ -2885,6 +3673,10 @@
   [
    "Humanatee & Seductive Mermaid",
    "Тату-журнал: Humanatee & Seductive Mermaid"
+  ],
+  [
+   "Hunter’s Camper",
+   "Пасхалка: Hunter’s Camper"
   ],
   [
    "Hunting Accident",
@@ -2995,8 +3787,20 @@
    "Особый транспорт: Interdimensional Youga"
   ],
   [
+   "Invetero Coquette",
+   "Транспорт: Invetero Coquette"
+  ],
+  [
+   "Invetero Coquette D10",
+   "Транспорт: Invetero Coquette D10"
+  ],
+  [
    "Ironandoak",
    "Оружейный магазин: Ironandoak"
+  ],
+  [
+   "Island Gifts",
+   "Сувениры: Island Gifts"
   ],
   [
    "Islanddreams Boatcharter",
@@ -3017,6 +3821,14 @@
   [
    "Jack of Hearts",
    "Бар: Jack of Hearts"
+  ],
+  [
+   "Jackals Caracara",
+   "Транспорт: Jackals Caracara"
+  ],
+  [
+   "Jackals Sanchez",
+   "Транспорт: Jackals Sanchez"
   ],
   [
    "Jackson Belton - Standard",
@@ -3239,6 +4051,10 @@
    "Карточка: Kandi, Standard"
   ],
   [
+   "Karkinos habitat",
+   "Редкое животное: Karkinos habitat"
+  ],
+  [
    "Katie K - Standard",
    "Карточка: Katie K, Standard"
   ],
@@ -3257,6 +4073,10 @@
   [
    "Kenton",
    "Контакт: Kenton"
+  ],
+  [
+   "Key Lento Kahuna",
+   "Сувениры: Key Lento Kahuna"
   ],
   [
    "Killtelligence Provisions",
@@ -3283,6 +4103,10 @@
    "Точка банды: Kingfishers: Sunrise RV Park"
   ],
   [
+   "Knick Knack Paddle Shack",
+   "Сувениры: Knick Knack Paddle Shack"
+  ],
+  [
    "Kolt & Associates Ambush",
    "Событие: Kolt & Associates Ambush"
   ],
@@ -3305,6 +4129,10 @@
   [
    "Kolt & Associates: Stash House",
    "Точка банды: Kolt & Associates: Stash House"
+  ],
+  [
+   "Kowaachobee Airboat",
+   "Транспорт: Kowaachobee Airboat"
   ],
   [
    "Kowaachobee Cafe & Bar",
@@ -3337,6 +4165,10 @@
   [
    "Kyle Lewicki - Teal",
    "Карточка: Kyle Lewicki, Teal"
+  ],
+  [
+   "Kyle's Mallard",
+   "Транспорт: Kyle's Mallard"
   ],
   [
    "L. S. Hair & Beauty",
@@ -3413,6 +4245,10 @@
   [
    "La Vaca Sabrosa",
    "Бар: La Vaca Sabrosa"
+  ],
+  [
+   "La Vieja Garage",
+   "Дверь с кодом: La Vieja Garage"
   ],
   [
    "La Villette Poolside Bar",
@@ -3591,8 +4427,28 @@
    "WAiNK, достопримечательность: Landmarks: Wild Hog Point Radar Base"
   ],
   [
+   "Lapwing Mallard",
+   "Транспорт: Lapwing Mallard"
+  ],
+  [
+   "Lapwing Mammatus",
+   "Транспорт: Lapwing Mammatus"
+  ],
+  [
+   "Lapwing Nimbus",
+   "Транспорт: Lapwing Nimbus"
+  ],
+  [
+   "Lapwing Streamer 216-C",
+   "Транспорт: Lapwing Streamer 216-C"
+  ],
+  [
    "Largemouth Bass",
    "Рыбалка: Largemouth Bass"
+  ],
+  [
+   "Larry's Lagoon",
+   "Сувениры: Larry's Lagoon"
   ],
   [
    "Late-Night Unloading",
@@ -3671,6 +4527,14 @@
    "Под водой: Leonida Bay Carcass"
   ],
   [
+   "Leonida Black Bobcat habitat",
+   "Редкое животное: Leonida Black Bobcat habitat"
+  ],
+  [
+   "Leonida Black Panther habitat",
+   "Редкое животное: Leonida Black Panther habitat"
+  ],
+  [
    "Leonida Carrier Warehouse",
    "База банды: Leonida Carrier Warehouse"
   ],
@@ -3695,6 +4559,10 @@
    "Магазин: Leonida Truck Stop"
   ],
   [
+   "Leonida Wild White Tom habitat",
+   "Редкое животное: Leonida Wild White Tom habitat"
+  ],
+  [
    "Leroy Rook - Bronze",
    "Карточка: Leroy Rook, Bronze"
   ],
@@ -3705,6 +4573,10 @@
   [
    "Leroy Rook - Silver",
    "Карточка: Leroy Rook, Silver"
+  ],
+  [
+   "Leroy's",
+   "Сувениры: Leroy's"
   ],
   [
    "Lethal By Design",
@@ -3747,8 +4619,16 @@
    "Карточка: Lionel Taber, Standard"
   ],
   [
+   "Lipgloss Vitello",
+   "Транспорт: Lipgloss Vitello"
+  ],
+  [
    "Liquor Store",
    "Алкомаркет: Liquor Store"
+  ],
+  [
+   "Littlecubasouvenir",
+   "Сувениры: Littlecubasouvenir"
   ],
   [
    "Littlehead Porgy",
@@ -3795,6 +4675,14 @@
    "Кафе: Los Bollos, Текеста"
   ],
   [
+   "Los Santos on the GPS",
+   "Пасхалка: Los Santos on the GPS"
+  ],
+  [
+   "Lostmines Souvenirstore",
+   "Сувениры: Lostmines Souvenirstore"
+  ],
+  [
    "Lot6",
    "Бар: Lot6"
   ],
@@ -3811,6 +4699,18 @@
    "Карточка: Louise, Silver"
   ],
   [
+   "Love Buggy Outlaw",
+   "Транспорт: Love Buggy Outlaw"
+  ],
+  [
+   "Love Fist Shamal",
+   "Транспорт: Love Fist Shamal"
+  ],
+  [
+   "Love Fist Youga",
+   "Транспорт: Love Fist Youga"
+  ],
+  [
    "Lovemunch",
    "Кафе: Lovemunch"
   ],
@@ -3821,6 +4721,10 @@
   [
    "Lowrider Boomazoom",
    "Особый транспорт: Lowrider Boomazoom"
+  ],
+  [
+   "Lowrider Caddy",
+   "Транспорт: Lowrider Caddy"
   ],
   [
    "Ltd Gunstore",
@@ -4035,12 +4939,20 @@
    "Кафе Mamma Cita's, Текеста"
   ],
   [
+   "Mammoth Dodo",
+   "Транспорт: Mammoth Dodo"
+  ],
+  [
    "Manatee's Rest",
    "Бар: Manatee's Rest"
   ],
   [
    "Manatees Stadium",
    "Стадион Manatees"
+  ],
+  [
+   "Manhunt - Hyde Island",
+   "Пасхалка: Manhunt, Hyde Island"
   ],
   [
    "Manifest Canyon",
@@ -4077,6 +4989,10 @@
   [
    "Mario - Standard",
    "Карточка: Mario, Standard"
+  ],
+  [
+   "Mario Block - Lawton Paper Mill",
+   "Пасхалка: Mario Block, Lawton Paper Mill"
   ],
   [
    "Mario Rugama - Deep Red",
@@ -4183,6 +5099,10 @@
    "Тату-журнал: Men From Mars & Women From Venus"
   ],
   [
+   "Meteor Duster",
+   "Транспорт: Meteor Duster"
+  ],
+  [
    "Meteorite - Underwater Research",
    "Метеорит: Meteorite, Underwater Research"
   ],
@@ -4231,6 +5151,10 @@
    "Кафе: Mezzasega Espresso, Уэйнинг-Сэндс"
   ],
   [
+   "Mid",
+   "Одежда: Mid"
+  ],
+  [
    "Miguel Ayala - Standard",
    "Карточка: Miguel Ayala, Standard"
   ],
@@ -4257,6 +5181,10 @@
   [
    "Miller Designs",
    "Уличная еда: Miller Designs"
+  ],
+  [
+   "Millionaire BMX",
+   "Транспорт: Millionaire BMX"
   ],
   [
    "Millport",
@@ -4315,6 +5243,10 @@
    "Пасхалка: Moreau Mysteries: Moreau Watchtower"
   ],
   [
+   "Mosaic Dibnah",
+   "Транспорт: Mosaic Dibnah"
+  ],
+  [
    "Moses",
    "Контакт: Moses"
   ],
@@ -4351,8 +5283,32 @@
    "Гольф: Mount Hailes Golf Course"
   ],
   [
+   "Mud Crasher Rancher",
+   "Транспорт: Mud Crasher Rancher"
+  ],
+  [
+   "Murica Dominator",
+   "Транспорт: Murica Dominator"
+  ],
+  [
    "Muscle Sands",
    "Спортзал: Muscle Sands"
+  ],
+  [
+   "Mutated American Crocodile habitat",
+   "Редкое животное: Mutated American Crocodile habitat"
+  ],
+  [
+   "Mutated American Herring Gull habitat",
+   "Редкое животное: Mutated American Herring Gull habitat"
+  ],
+  [
+   "Mutated Eastern Brown Pelican habitat",
+   "Редкое животное: Mutated Eastern Brown Pelican habitat"
+  ],
+  [
+   "Mutated Mottled Duck habitat",
+   "Редкое животное: Mutated Mottled Duck habitat"
   ],
   [
    "NE 15th Street Garage",
@@ -4365,6 +5321,18 @@
   [
    "NINE1NINE Bar",
    "Бар NINE1NINE"
+  ],
+  [
+   "Nagasaki Sea Sparrow",
+   "Транспорт: Nagasaki Sea Sparrow"
+  ],
+  [
+   "Nancy's Garage",
+   "Дверь с кодом: Nancy's Garage"
+  ],
+  [
+   "Narcos Cavalcade",
+   "Транспорт: Narcos Cavalcade"
   ],
   [
    "Nate's Bar",
@@ -4397,6 +5365,10 @@
   [
    "Nicole - Standard",
    "Карточка: Nicole, Standard"
+  ],
+  [
+   "Niftythreads",
+   "Секонд-хенд: Niftythreads"
   ],
   [
    "Nightlight Schafter",
@@ -4487,6 +5459,34 @@
    "Карточка: Noah Marcus, Silver"
   ],
   [
+   "Nola - Capri",
+   "Нарядная одежда: Nola, Капри"
+  ],
+  [
+   "Nola - Decor District",
+   "Нарядная одежда: Nola, Район Декор"
+  ],
+  [
+   "Nola - Ocean Beach",
+   "Нарядная одежда: Nola, Оушен-Бич"
+  ],
+  [
+   "Nola - Peacock Bay",
+   "Нарядная одежда: Nola, Пикок-Бей"
+  ],
+  [
+   "Northern Albino Raccoon habitat",
+   "Редкое животное: Northern Albino Raccoon habitat"
+  ],
+  [
+   "Northern Black Coyote habitat",
+   "Редкое животное: Northern Black Coyote habitat"
+  ],
+  [
+   "Northern Silver Coyote habitat",
+   "Редкое животное: Northern Silver Coyote habitat"
+  ],
+  [
    "Novak - Little Cuba",
    "Часы: Novak, Маленькая Куба"
   ],
@@ -4495,8 +5495,32 @@
    "Часы: Novak, Рокридж"
   ],
   [
+   "Novak Laurent Alcazar - Steel & Opaline Salmon",
+   "Часы: Novak Laurent Alcazar, Steel & Opaline Salmon"
+  ],
+  [
+   "Novak Laurent Argonaut - Haute Fantaisie",
+   "Часы: Novak Laurent Argonaut, Haute Fantaisie"
+  ],
+  [
    "Novak Laurent Argonaut - Kamar Devon Community Center",
    "Часы: Novak Laurent Argonaut, Kamar Devon Community Center"
+  ],
+  [
+   "Novak Laurent Argonaut - Steel",
+   "Часы: Novak Laurent Argonaut, Steel"
+  ],
+  [
+   "Novak Laurent Haute Grandeur - Platinum & Lacquered Blue",
+   "Часы: Novak Laurent Haute Grandeur, Platinum & Lacquered Blue"
+  ],
+  [
+   "Novak Laurent Haute Grandeur - Platinum & Lacquered Green",
+   "Часы: Novak Laurent Haute Grandeur, Platinum & Lacquered Green"
+  ],
+  [
+   "Novak Laurent Haute Grandeur - Platinum & Lacquered Red",
+   "Часы: Novak Laurent Haute Grandeur, Platinum & Lacquered Red"
   ],
   [
    "Nuestra Señora Lujuriosa",
@@ -4519,6 +5543,10 @@
    "Под водой: Nuestra Señora del Ocio"
   ],
   [
+   "Nugget Boomazoom",
+   "Транспорт: Nugget Boomazoom"
+  ],
+  [
    "Ocean Beach Lab",
    "База банды: Ocean Beach Lab"
   ],
@@ -4533,6 +5561,10 @@
   [
    "Ocean Beach Refreshments",
    "Уличная еда: Ocean Beach Refreshments"
+  ],
+  [
+   "Ocean Pearl CB69",
+   "Транспорт: Ocean Pearl CB69"
   ],
   [
    "Ocean View Rooftop Bar",
@@ -4631,6 +5663,10 @@
    "Событие: Overpass Vandals"
   ],
   [
+   "Oxygen Zombie Bobber",
+   "Транспорт: Oxygen Zombie Bobber"
+  ],
+  [
    "Oyster Point Gas Stop",
    "Заправка: Oyster Point Gas Stop"
   ],
@@ -4645,6 +5681,10 @@
   [
    "PTT Youngin$: Southside Trap House",
    "Точка банды: PTT Youngin$: Southside Trap House"
+  ],
+  [
+   "Pacific Manchez",
+   "Транспорт: Pacific Manchez"
   ],
   [
    "Package Delivery",
@@ -4673,6 +5713,14 @@
   [
    "Park N Glow",
    "Автомойка: Park N Glow"
+  ],
+  [
+   "Party Girl Penumbra",
+   "Транспорт: Party Girl Penumbra"
+  ],
+  [
+   "Partytime Caddy",
+   "Транспорт: Partytime Caddy"
   ],
   [
    "Passion B.C.",
@@ -4807,6 +5855,10 @@
    "Бар Peacock Bay South Tower, на крыше"
   ],
   [
+   "Peacock Sovereign",
+   "Транспорт: Peacock Sovereign"
+  ],
+  [
    "Pearlhousesalon",
    "Парикмахерская: Pearlhousesalon"
   ],
@@ -4843,8 +5895,20 @@
    "Гараж: Pegassi Residences Garage"
   ],
   [
+   "Pegassi Tempesta",
+   "Транспорт: Pegassi Tempesta"
+  ],
+  [
+   "Pegassi Vitello",
+   "Транспорт: Pegassi Vitello"
+  ],
+  [
    "Penthouse Gym",
    "Спортзал Penthouse"
+  ],
+  [
+   "Peppermint Stanier",
+   "Транспорт: Peppermint Stanier"
   ],
   [
    "Perkins Deli",
@@ -4867,8 +5931,36 @@
    "Контакт: Pete"
   ],
   [
+   "Pfister Comet S2",
+   "Транспорт: Pfister Comet S2"
+  ],
+  [
+   "Pfister Growler",
+   "Транспорт: Pfister Growler"
+  ],
+  [
+   "Pfister Neon",
+   "Транспорт: Pfister Neon"
+  ],
+  [
+   "Pharaoh Sanchez",
+   "Транспорт: Pharaoh Sanchez"
+  ],
+  [
    "Phil's Ammu-Nation",
    "Оружейный магазин: Phil's Ammu-Nation"
+  ],
+  [
+   "Piccia Furia",
+   "Транспорт: Piccia Furia"
+  ],
+  [
+   "Piebald Whitetail Buck habitat",
+   "Редкое животное: Piebald Whitetail Buck habitat"
+  ],
+  [
+   "Pink Champagne Caddy",
+   "Транспорт: Pink Champagne Caddy"
   ],
   [
    "Pink Deck Bar",
@@ -4877,6 +5969,14 @@
   [
    "Pink Gin Tulip",
    "Особый транспорт: Pink Gin Tulip"
+  ],
+  [
+   "Pink Licorice Astron",
+   "Транспорт: Pink Licorice Astron"
+  ],
+  [
+   "Pink Sunset Baller",
+   "Транспорт: Pink Sunset Baller"
   ],
   [
    "Pip Slip",
@@ -4901,6 +6001,10 @@
   [
    "Po' Co Po'Boys",
    "Уличная еда: Po' Co Po'Boys"
+  ],
+  [
+   "Podiumsports",
+   "Обувь: Podiumsports"
   ],
   [
    "Polar Bear Protest",
@@ -4939,16 +6043,36 @@
    "Закусочная: Pollo Diablo, Уэйнинг-Сэндс"
   ],
   [
+   "Pool - Dalton Island",
+   "Бильярд: Pool, Остров Далтон"
+  ],
+  [
    "Pool - Delights",
    "Бильярд: Pool, Delights"
+  ],
+  [
+   "Pool - Grand Majestic",
+   "Бильярд: Pool, Grand Majestic"
+  ],
+  [
+   "Pool - Isla Tropical",
+   "Бильярд: Pool, Isla Tropical"
   ],
   [
    "Pool - Jacob's Tavern",
    "Бильярд: Pool, Jacob's Tavern"
   ],
   [
+   "Pool - Kowaachobee",
+   "Бильярд: Pool, Kowaachobee"
+  ],
+  [
    "Pool - Pegassi Residences",
    "Бильярд: Pool, Pegassi Residences"
+  ],
+  [
+   "Pool - Riquezas Keys",
+   "Бильярд: Pool, Riquezas Keys"
   ],
   [
    "Pool - Rusty Anchor",
@@ -4957,6 +6081,38 @@
   [
    "Pool - Sands Of Time",
    "Бильярд: Pool, Sands Of Time"
+  ],
+  [
+   "Pool - Skeeter's Bar",
+   "Бильярд: Pool, Skeeter's Bar"
+  ],
+  [
+   "Pool - The Sumerian Hotel",
+   "Бильярд: Pool, The Sumerian Hotel"
+  ],
+  [
+   "Pool - The Thirsty Wolf",
+   "Бильярд: Pool, The Thirsty Wolf"
+  ],
+  [
+   "Pool - The White Clam",
+   "Бильярд: Pool, The White Clam"
+  ],
+  [
+   "Pool - Tiki Touchdown",
+   "Бильярд: Pool, Tiki Touchdown"
+  ],
+  [
+   "Pool - Tisha-Wocka Flea Market",
+   "Бильярд: Pool, Tisha-Wocka Flea Market"
+  ],
+  [
+   "Pool - Zotico's",
+   "Бильярд: Pool, Zotico's"
+  ],
+  [
+   "Pool table",
+   "Бильярд: Pool table"
   ],
   [
    "Pop Art Cypher",
@@ -4989,6 +6145,10 @@
   [
    "Power Station South",
    "Гонка дронов: Power Station South"
+  ],
+  [
+   "Preacher's Moocher",
+   "Транспорт: Preacher's Moocher"
   ],
   [
    "President Blunt - Blue",
@@ -5043,16 +6203,44 @@
    "Карточка: Pricilla Pace, Silver"
   ],
   [
+   "Princess Jubilee",
+   "Транспорт: Princess Jubilee"
+  ],
+  [
+   "Prison Contraband",
+   "Точка банды: Prison Contraband"
+  ],
+  [
+   "Pro Shop Pill Front",
+   "Точка банды: Pro Shop Pill Front"
+  ],
+  [
    "Produce Stall",
    "Уличная еда: Produce Stall"
+  ],
+  [
+   "Progen Emerus",
+   "Транспорт: Progen Emerus"
   ],
   [
    "Promenade Bistro",
    "Кафе: Promenade Bistro"
   ],
   [
+   "Prosthetic Leg",
+   "Пасхалка: Prosthetic Leg"
+  ],
+  [
+   "Punk Putter Caddy",
+   "Транспорт: Punk Putter Caddy"
+  ],
+  [
    "Purple Drank Emerus",
    "Особый транспорт: Purple Drank Emerus"
+  ],
+  [
+   "Pussycat Mammatus",
+   "Транспорт: Pussycat Mammatus"
   ],
   [
    "Pêche (Belville)",
@@ -5231,6 +6419,10 @@
    "Кафе: Ramon's Groceries Deli"
   ],
   [
+   "Rampant Stallion",
+   "Транспорт: Rampant Stallion"
+  ],
+  [
    "Randolph Topolski - Bronze",
    "Карточка: Randolph Topolski, Bronze"
   ],
@@ -5363,6 +6555,10 @@
    "Рыбалка: Redfin Pickerel"
   ],
   [
+   "Redneck W-22",
+   "Уникальное оружие: Redneck W-22"
+  ],
+  [
    "Redshaw's Gasoline",
    "Заправка: Redshaw's Gasoline"
   ],
@@ -5417,6 +6613,26 @@
   [
    "Revenant Gauntlet",
    "Особый транспорт: Revenant Gauntlet"
+  ],
+  [
+   "Reynolds Kit Car - 1/5",
+   "Машина Уаймана: Reynolds Kit Car, 1/5"
+  ],
+  [
+   "Reynolds Kit Car - 2/5",
+   "Машина Уаймана: Reynolds Kit Car, 2/5"
+  ],
+  [
+   "Reynolds Kit Car - 3/5",
+   "Машина Уаймана: Reynolds Kit Car, 3/5"
+  ],
+  [
+   "Reynolds Kit Car - 4/5",
+   "Машина Уаймана: Reynolds Kit Car, 4/5"
+  ],
+  [
+   "Reynolds Kit Car - 5/5",
+   "Машина Уаймана: Reynolds Kit Car, 5/5"
   ],
   [
    "Rib It Up",
@@ -5559,6 +6775,10 @@
    "Кофейня Robusta"
   ],
   [
+   "Rocket Slamvan",
+   "Транспорт: Rocket Slamvan"
+  ],
+  [
    "Rococo Rich",
    "Ювелирный: Rococo Rich"
   ],
@@ -5607,12 +6827,20 @@
    "Станция: SND Data Center"
   ],
   [
+   "SOS Beach",
+   "Пасхалка: SOS Beach"
+  ],
+  [
    "Safia Restaurant",
    "Кафе: Safia Restaurant"
   ],
   [
    "Sailboat Wreck",
    "Под водой: Sailboat Wreck"
+  ],
+  [
+   "Sal's Chino",
+   "Транспорт: Sal's Chino"
   ],
   [
    "Salon Belle",
@@ -5689,6 +6917,10 @@
   [
    "Sarena's Bargain Store",
    "Магазин: Sarena's Bargain Store"
+  ],
+  [
+   "Scarface - Sunlite Motel",
+   "Пасхалка: Scarface, Sunlite Motel"
   ],
   [
    "Sculptures: Blanco Memorial",
@@ -5791,6 +7023,10 @@
    "Рыбалка: Sea Rock Bass"
   ],
   [
+   "Sea Swell Gifts",
+   "Сувениры: Sea Swell Gifts"
+  ],
+  [
    "Seafoam Picador",
    "Особый транспорт: Seafoam Picador"
   ],
@@ -5799,8 +7035,16 @@
    "Особый транспорт: Searing Zombie Bobber"
   ],
   [
+   "Seashell Boomazoom",
+   "Транспорт: Seashell Boomazoom"
+  ],
+  [
    "Seaside Meditation",
    "Медитация: Seaside Meditation"
+  ],
+  [
+   "Seaspray Emerus",
+   "Транспорт: Seaspray Emerus"
   ],
   [
    "Selfie Circle",
@@ -5825,6 +7069,10 @@
   [
    "Señorita Co.",
    "Уличная еда: Señorita Co."
+  ],
+  [
+   "She's All That Blista",
+   "Транспорт: She's All That Blista"
   ],
   [
    "Shining Sea Squalo",
@@ -5899,6 +7147,10 @@
    "Карточка: Silver Age Betrayal, Purple"
   ],
   [
+   "Silver Bullet Mallard",
+   "Транспорт: Silver Bullet Mallard"
+  ],
+  [
    "Simply Sound",
    "Электроника: Simply Sound"
   ],
@@ -5955,6 +7207,14 @@
    "База банды: Slator Towing Inc"
   ],
   [
+   "Slinger",
+   "Одежда: Slinger"
+  ],
+  [
+   "Slinger - Tequesta",
+   "Одежда: Slinger, Текеста"
+  ],
+  [
    "Slushsquatch",
    "Уличная еда: Slushsquatch"
   ],
@@ -5971,6 +7231,10 @@
    "Особый транспорт: Smuggler Caracara"
   ],
   [
+   "Smuggler Gorse 425",
+   "Уникальное оружие: Smuggler Gorse 425"
+  ],
+  [
    "Smuggling Plane Crash",
    "Событие: Smuggling Plane Crash"
   ],
@@ -5979,8 +7243,16 @@
    "Уличная еда: Snappy's Meat Shack"
   ],
   [
+   "Soaring Phoenix",
+   "Транспорт: Soaring Phoenix"
+  ],
+  [
    "Sobriety Test",
    "Событие: Sobriety Test"
+  ],
+  [
+   "Soot-Spotted Cottontail Rabbit habitat",
+   "Редкое животное: Soot-Spotted Cottontail Rabbit habitat"
   ],
   [
    "Southside Storage",
@@ -6019,6 +7291,10 @@
    "Рыбалка: Spotted Moray Eel"
   ],
   [
+   "Spotted Wild Boar habitat",
+   "Редкое животное: Spotted Wild Boar habitat"
+  ],
+  [
    "Springtime Sungrazer",
    "Особый транспорт: Springtime Sungrazer"
   ],
@@ -6027,8 +7303,16 @@
    "Медицинский центр St. Vitus"
   ],
   [
+   "Starboard Souvenirs",
+   "Сувениры Starboard"
+  ],
+  [
    "Steven Kendricks - Standard",
    "Карточка: Steven Kendricks, Standard"
+  ],
+  [
+   "Stock 305",
+   "Одежда: Stock 305"
   ],
   [
    "Stockyard Speedshop",
@@ -6037,6 +7321,10 @@
   [
    "Stockyard Speedshop Rentals",
    "Особый транспорт: Stockyard Speedshop Rentals"
+  ],
+  [
+   "Stone Hills - Firewatch Logbook",
+   "Пасхалка: Stone Hills, Firewatch Logbook"
   ],
   [
    "Stoplight Parrotfish",
@@ -6065,6 +7353,10 @@
   [
    "Submerged Fishing Boat",
    "Под водой: Submerged Fishing Boat"
+  ],
+  [
+   "Suburban",
+   "Одежда: Suburban"
   ],
   [
    "Sue Prettyman - Standard",
@@ -6103,6 +7395,14 @@
    "Особый транспорт: Sunrise Emperor"
   ],
   [
+   "Sunset Sanchez",
+   "Транспорт: Sunset Sanchez"
+  ],
+  [
+   "Sunshine Sally's",
+   "Сувениры: Sunshine Sally's"
+  ],
+  [
    "Super Friki Inc.",
    "Электроника: Super Friki Inc."
   ],
@@ -6131,8 +7431,96 @@
    "Событие: Swamp Witch"
   ],
   [
+   "Swampy Sal's Caddy",
+   "Транспорт: Swampy Sal's Caddy"
+  ],
+  [
    "Swampy Sal's Safari Park",
    "Гонка дронов: Swampy Sal's Safari Park"
+  ],
+  [
+   "Sweet Land Caddy",
+   "Транспорт: Sweet Land Caddy"
+  ],
+  [
+   "Synthetics Lab - Balsero 1",
+   "Лаборатория: Synthetics Lab, Бальсеро 1"
+  ],
+  [
+   "Synthetics Lab - Balsero 2",
+   "Лаборатория: Synthetics Lab, Бальсеро 2"
+  ],
+  [
+   "Synthetics Lab - Balsero 3",
+   "Лаборатория: Synthetics Lab, Бальсеро 3"
+  ],
+  [
+   "Synthetics Lab - Crosstown 1",
+   "Лаборатория: Synthetics Lab, Кросстаун 1"
+  ],
+  [
+   "Synthetics Lab - Crosstown 2",
+   "Лаборатория: Synthetics Lab, Кросстаун 2"
+  ],
+  [
+   "Synthetics Lab - Crosstown 3",
+   "Лаборатория: Synthetics Lab, Кросстаун 3"
+  ],
+  [
+   "Synthetics Lab - Crosstown 4",
+   "Лаборатория: Synthetics Lab, Кросстаун 4"
+  ],
+  [
+   "Synthetics Lab - Crosstown 5",
+   "Лаборатория: Synthetics Lab, Кросстаун 5"
+  ],
+  [
+   "Synthetics Lab - Decor District",
+   "Лаборатория: Synthetics Lab, Район Декор"
+  ],
+  [
+   "Synthetics Lab - La Perle 1",
+   "Лаборатория: Synthetics Lab, Ла-Перль 1"
+  ],
+  [
+   "Synthetics Lab - La Perle 2",
+   "Лаборатория: Synthetics Lab, Ла-Перль 2"
+  ],
+  [
+   "Synthetics Lab - Little Cuba",
+   "Лаборатория: Synthetics Lab, Маленькая Куба"
+  ],
+  [
+   "Synthetics Lab - Rockridge 1",
+   "Лаборатория: Synthetics Lab, Рокридж 1"
+  ],
+  [
+   "Synthetics Lab - Rockridge 2",
+   "Лаборатория: Synthetics Lab, Рокридж 2"
+  ],
+  [
+   "Synthetics Lab - Rockridge 3",
+   "Лаборатория: Synthetics Lab, Рокридж 3"
+  ],
+  [
+   "Synthetics Lab - Rockridge 4",
+   "Лаборатория: Synthetics Lab, Рокридж 4"
+  ],
+  [
+   "Synthetics Lab - Salton 1",
+   "Лаборатория: Synthetics Lab, Солтон 1"
+  ],
+  [
+   "Synthetics Lab - Salton 2",
+   "Лаборатория: Synthetics Lab, Солтон 2"
+  ],
+  [
+   "Synthetics Lab - Tequesta",
+   "Лаборатория: Synthetics Lab, Текеста"
+  ],
+  [
+   "Synthetics Lab - VCIA",
+   "Лаборатория: Synthetics Lab, VCIA"
   ],
   [
    "Taco Bomb - Belville",
@@ -6173,6 +7561,10 @@
   [
    "Tamarro Bar",
    "Бар Tamarro"
+  ],
+  [
+   "Tap-Tap Walton",
+   "Транспорт: Tap-Tap Walton"
   ],
   [
    "Tasty Temaki - Ocean Beach",
@@ -6245,6 +7637,10 @@
   [
    "Tech Point - Tequesta",
    "Электроника: Tech Point, Текеста"
+  ],
+  [
+   "Telegraphe",
+   "Сувениры: Telegraphe"
   ],
   [
    "Teniente Manana",
@@ -6495,6 +7891,10 @@
    "Карточка: They, White"
   ],
   [
+   "Thicc Esskey",
+   "Транспорт: Thicc Esskey"
+  ],
+  [
    "Thien Trinh - Bronze",
    "Карточка: Thien Trinh, Bronze"
   ],
@@ -6505,6 +7905,14 @@
   [
    "Thien Trinh - Silver",
    "Карточка: Thien Trinh, Silver"
+  ],
+  [
+   "Thirsty Grouse",
+   "Транспорт: Thirsty Grouse"
+  ],
+  [
+   "Thisthat",
+   "Одежда: Thisthat"
   ],
   [
    "Thompson Court Garage",
@@ -6627,6 +8035,10 @@
    "Карточка: Tracy, Standard"
   ],
   [
+   "Trash Rebel",
+   "Транспорт: Trash Rebel"
+  ],
+  [
    "Trigger Happy (Gellhorn Avenue)",
    "Издание: Trigger Happy (Gellhorn Avenue)"
   ],
@@ -6637,6 +8049,10 @@
   [
    "Trigger Happy (Sunset Drive)",
    "Издание: Trigger Happy (Sunset Drive)"
+  ],
+  [
+   "Trinity Apartments - Rooftop",
+   "Пасхалка: Trinity Apartments, Rooftop"
   ],
   [
    "Trippin' Picador",
@@ -6661,6 +8077,10 @@
   [
    "Trouble & Strife",
    "Бар: Trouble & Strife"
+  ],
+  [
+   "Truffade Thrax",
+   "Транспорт: Truffade Thrax"
   ],
   [
    "Truth & Justice Caracara",
@@ -6715,6 +8135,10 @@
    "Пасхалка: UFO Abduction: Abandoned Car (South Gellhorn)"
   ],
   [
+   "UFO Sighting - Spaceship House",
+   "Пасхалка: UFO Sighting, Spaceship House"
+  ],
+  [
    "Ulysses Whitlock - Bronze",
    "Карточка: Ulysses Whitlock, Bronze"
   ],
@@ -6743,8 +8167,48 @@
    "Под водой: Underwater Hotel"
   ],
   [
+   "Unique Black Bear habitat",
+   "Легендарное животное: Unique Black Bear habitat"
+  ],
+  [
+   "Unique Buck habitat",
+   "Легендарное животное: Unique Buck habitat"
+  ],
+  [
+   "Unique Coyote habitat",
+   "Легендарное животное: Unique Coyote habitat"
+  ],
+  [
+   "Unique Crocodile habitat",
+   "Легендарное животное: Unique Crocodile habitat"
+  ],
+  [
+   "Unique Golf Course Alligator habitat",
+   "Легендарное животное: Unique Golf Course Alligator habitat"
+  ],
+  [
+   "Unique Panther habitat",
+   "Легендарное животное: Unique Panther habitat"
+  ],
+  [
+   "Unique Swamp Alligator habitat",
+   "Легендарное животное: Unique Swamp Alligator habitat"
+  ],
+  [
+   "Unique White Fox habitat",
+   "Легендарное животное: Unique White Fox habitat"
+  ],
+  [
+   "Unique Wild Boar habitat",
+   "Легендарное животное: Unique Wild Boar habitat"
+  ],
+  [
    "Urban Edge Food Counter",
    "Кафе: Urban Edge Food Counter"
+  ],
+  [
+   "Urban Legendz",
+   "Одежда: Urban Legendz"
   ],
   [
    "Urca de Cinco Torres",
@@ -6807,6 +8271,14 @@
    "Карточка: Vanessa, Silver"
   ],
   [
+   "Vapid Dominator",
+   "Транспорт: Vapid Dominator"
+  ],
+  [
+   "Vapid Dominator GT",
+   "Транспорт: Vapid Dominator GT"
+  ],
+  [
    "Vargo's Gas",
    "Заправка: Vargo's Gas"
   ],
@@ -6815,8 +8287,16 @@
    "Гараж: Vela Rota Drive Garage"
   ],
   [
+   "Venomous Marshall",
+   "Транспорт: Venomous Marshall"
+  ],
+  [
    "Venus Fitness",
    "Фитнес-клуб Venus"
+  ],
+  [
+   "Vercetti Gnome",
+   "Пасхалка: Vercetti Gnome"
   ],
   [
    "Verdant Buccaneer",
@@ -6955,8 +8435,16 @@
    "Спортзал Vice Seven Condominiums"
   ],
   [
+   "Vice Style",
+   "Сувениры: Vice Style"
+  ],
+  [
    "Vice Vinyl",
    "Тюнинг-ателье: Vice Vinyl"
+  ],
+  [
+   "Vice Vinyl Coquette",
+   "Транспорт: Vice Vinyl Coquette"
   ],
   [
    "Vicki - Standard",
@@ -7007,6 +8495,10 @@
    "Уэйнинг-Сэндс"
   ],
   [
+   "Washedsouvenirs",
+   "Сувениры: Washedsouvenirs"
+  ],
+  [
    "Waste Transfer Services",
    "Гонка дронов: Waste Transfer Services"
   ],
@@ -7031,8 +8523,16 @@
    "Уотсон-Бей"
   ],
   [
+   "Waves",
+   "Сувениры: Waves"
+  ],
+  [
    "Waxman Island",
    "Паром: Waxman Island"
+  ],
+  [
+   "Wehaveshoes",
+   "Обувь: Wehaveshoes"
   ],
   [
    "Wells Rosa",
@@ -7047,6 +8547,10 @@
    "Тюнинг-ателье: Whisler Motorsport"
   ],
   [
+   "White River Otter habitat",
+   "Редкое животное: White River Otter habitat"
+  ],
+  [
    "White Sand Jewelry Pawn",
    "Ломбард White Sand Jewelry"
   ],
@@ -7057,6 +8561,10 @@
   [
    "Wildland Zoo Beach Bar",
    "Бар Wildland Zoo, на пляже"
+  ],
+  [
+   "Will O' The Wisp Airboat",
+   "Транспорт: Will O' The Wisp Airboat"
   ],
   [
    "Wine Stall",
@@ -7077,6 +8585,10 @@
   [
    "Wokester - Purple",
    "Карточка: Wokester, Purple"
+  ],
+  [
+   "Wonderwhale",
+   "Сувениры: Wonderwhale"
   ],
   [
    "Woodhatch",
@@ -7385,6 +8897,10 @@
   [
    "¡Superprecios! Market",
    "Магазин: ¡Superprecios! Market"
+  ],
+  [
+   "Übermacht APOC",
+   "Транспорт: Übermacht APOC"
   ]
  ]
 }

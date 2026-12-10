@@ -1,17 +1,23 @@
-// Turns the GTAVIMap rows of the GTA6Help place list into this app's source format.
+// Turns the GTA6Help place list into this app's source format.
 // Usage: node scripts/convert-gta6help-places.mjs <path to places.csv of gta6-leonida-data>
-// Output: data/sources/gtavimap/points.json and the Russian pairs for safe codes.
+// Output: data/sources/gtavimap/points.json  rows the list marks as coming from GTAVIMap
+//         data/sources/gta6help/points.json  the few places GTA6Help placed itself (CC BY 4.0)
+//         and the Russian pairs for safe codes, added to the pairs already written.
 //
-// Only rows the list marks as coming from GTAVIMap are taken (source "gtavimap"): GTADB rows are
-// already in the app from GTADB itself, and the list's own rows are placed by eye, to about a block.
+// GTADB rows are not taken: they are already in the app from GTADB itself.
 // Nothing is moved or rewritten: id, name and X/Y are copied; the category is renamed to this app's
-// slug; of the notes only a safe's code is kept, as the list writes it.
+// slug; of the notes of GTAVIMap rows only a safe's code is kept, as the list writes it.
+//
+// Of GTA6Help's own 98 places only those the base does not already hold are taken. Its 84 clothing
+// and shoe shops are the same shops GTAVIMap lists at their exact spots (the list itself says its
+// own positions are good "to about a city block"), so taking both would draw every shop twice.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data/sources/gtavimap');
+const ownDir = join(root, 'data/sources/gta6help');
 const pairsPath = join(root, 'data/sources/translations/leonida-descriptions.ru.json');
 
 /** GTA6Help category → this app's category. A category missing here stops the run. */
@@ -142,6 +148,55 @@ export function parseCsv(text) {
   return body.map((cells) => Object.fromEntries(header.map((name, index) => [name, cells[index] ?? ''])));
 }
 
+/** GTA6Help's own category → this app's category. Its shop categories are left out on purpose. */
+export const OWN_CATEGORY = {
+  'car-meets': 'car-meet',
+  'easter-eggs': 'easter-egg',
+  'unique-weapons': 'unique-weapon',
+  'standout-vehicles': 'standout-vehicle',
+  'rare-animals': 'rare-animal',
+};
+
+/** Own rows GTAVIMap already covers with a measured spot, and why each is left out. */
+export const OWN_COVERED = {
+  'gta6help:cursed-knife-wreck': 'GTAVIMap marks the wreck itself ("3. Wreck - Cursed Knife").',
+  'gta6help:unique-swamp-alligator': 'GTAVIMap records where the animal appears ("Unique Swamp Alligator habitat").',
+};
+
+/** How the list says a place was put on the map, said once on its card. */
+const PLACED = {
+  screenshot_derived: 'Placed from the in-game map shown in published guides.',
+  description_derived: 'Placed from a written description.',
+};
+
+export function convertOwn(rows) {
+  const records = [];
+  let shops = 0;
+  let covered = 0;
+  for (const row of rows) {
+    if (row.source !== 'gta6help') continue;
+    if (row.group === 'Clothing and shoe stores') {
+      shops += 1;
+      continue;
+    }
+    if (OWN_COVERED[row.key]) {
+      covered += 1;
+      continue;
+    }
+    const category = OWN_CATEGORY[row.category];
+    if (!category) throw new Error(`No category for GTA6Help's own "${row.category}" (${row.key}: ${row.name}).`);
+    const x = Number(row.x);
+    const y = Number(row.y);
+    if (!row.key || !row.name || !Number.isFinite(x) || !Number.isFinite(y)) throw new Error(`Broken row: ${row.key}`);
+    const placed = PLACED[row.verification];
+    if (!placed) throw new Error(`Unknown way of placing "${row.verification}" (${row.key}).`);
+    const note = row.note ? `${row.note.replace(/\.$/, '')}.` : '';
+    const id = `g6h:${row.key.replace(/^[a-z0-9-]+:/, '').replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    records.push({ id, name: row.name, category, x, y, description: [placed, note].filter(Boolean).join(' ') });
+  }
+  return { records, shops, covered };
+}
+
 export function convert(rows) {
   const records = [];
   for (const row of rows) {
@@ -165,14 +220,27 @@ async function main() {
   if (!input) throw new Error('Give the path to places.csv of the GTA6Help data.');
   const text = await readFile(input, 'utf8');
   // A byte order mark at the start is not part of the first column's name.
-  const records = convert(parseCsv(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text));
+  const rows = parseCsv(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
+  const records = convert(rows);
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, 'points.json'), `${JSON.stringify(records, null, 1)}\n`);
+  const own = convertOwn(rows);
+  await mkdir(ownDir, { recursive: true });
+  await writeFile(join(ownDir, 'points.json'), `${JSON.stringify(own.records, null, 1)}\n`);
+  // Safe codes are added to the Russian pairs already written; other pairs are made by hand and stay.
   const codes = [...new Set(records.map((record) => record.description).filter(Boolean))].sort();
-  const pairs = codes.map((text) => [text, text.replace(/^Code /, 'Код: ')]);
+  let pairs = [];
+  try {
+    pairs = JSON.parse(await readFile(pairsPath, 'utf8')).pairs ?? [];
+  } catch {
+    // No pairs yet: the file is written below.
+  }
+  const known = new Set(pairs.map(([english]) => english));
+  for (const code of codes) if (!known.has(code)) pairs.push([code, code.replace(/^Code /, 'Код: ')]);
   await mkdir(dirname(pairsPath), { recursive: true });
   await writeFile(pairsPath, `${JSON.stringify({ schema: 'leonida-description-translations', pairs }, null, 1)}\n`);
   console.log(`Converted ${records.length} places, ${new Set(records.map((record) => record.category)).size} categories, ${codes.length} safe codes.`);
+  console.log(`GTA6Help's own: ${own.records.length} places taken (${own.shops} shops and ${own.covered} places are already in the base from GTAVIMap).`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

@@ -136,4 +136,27 @@ says what was taken, what was left out and what was changed.
 Before a paid or ad-supported App Store build, asking the author of GTAVIMap for a plain yes is
 still the safer course.
 
+### More places from open sources (11 December 2026)
+
+The owner asked for more data from sources that may be used without asking. Three were found and
+their terms read on 11 December 2026:
+
+- **GTAVIMap**: the same sentence as above, read again on its site. Another 1,005 of its places were
+  added (rare and unique vehicle spawns, rare and legendary animals, clothing and shoe shops,
+  watches, easter eggs, keypad doors and others). They were received through the open dataset of
+  Leonida Atlas by phall1 (https://github.com/phall1/leonida-atlas, code MIT, data under each
+  source's own terms; built on 8 December 2026), because the GTAVIMap site cannot be read from the
+  build machine. About 18 thousand spawn points of ordinary traffic and ordinary wildlife were left
+  out on purpose. The remark above about a paid or ad-supported build applies to these places too.
+- **GTA6Help** (https://gta6help.com/map/data/): CC BY 4.0 for the places GTA6Help placed itself.
+  Twelve were taken straight from its list: seven car meets, two unique weapons, one car, one rare
+  animal, one easter egg. Each card says how the place was put on the map. Its 84 shops were not
+  taken: they are the shops GTAVIMap marks at their exact spots.
+- **GTA Atlas** (https://atlasgta.com/data/index.json): CC BY-SA 4.0. Nothing is taken from it yet.
+  Share-alike means that anything adapted from it must be passed on under the same licence; that
+  has to be decided before its tables (cheats, trophies, vehicles, weapons) are used.
+
+Not used, although open on GitHub under a code licence: repositories whose data has no stated
+origin. A licence on a repository does not make data copied from somewhere else free to use.
+
 This file is a record, not legal advice.

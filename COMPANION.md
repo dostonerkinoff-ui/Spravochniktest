@@ -627,3 +627,38 @@ screen reads them from the description, as it did before.
 
 New categories for what the list holds and the app had no slug for: `pawn-shop`, `jewelry-store`,
 `pool-table`, `doubloon`, `reading`, `tattoo-magazine`, `gun-store`, `contact`.
+
+## More places from open sources (11 December 2026)
+
+The base holds 6,129 places in 103 categories, from three lists read by
+`scripts/import-leonida-points.mjs`:
+
+| List | Places | Ids | Written by |
+| --- | --- | --- | --- |
+| `data/sources/gtavimap/points.json` | 5,112 | `game:` | `scripts/convert-gta6help-places.mjs` |
+| `data/sources/gtavimap-full/points.json` | 1,005 | `gvm:` | `scripts/convert-leonida-atlas-places.mjs` |
+| `data/sources/gta6help/points.json` | 12 | `g6h:` | `scripts/convert-gta6help-places.mjs` |
+
+To refresh: check out `clientswebynite-blip/gta6-leonida-data` and `phall1/leonida-atlas`, then
+
+```
+node scripts/convert-gta6help-places.mjs <gta6help checkout>/data/map/places.csv
+node scripts/convert-leonida-atlas-places.mjs <phall1 checkout>/data/atlas.json
+pnpm data:import -- --date=YYYY-MM-DD
+pnpm data:descriptions
+```
+
+The second converter skips a GTAVIMap place that already stands in the first list (same kind within
+1.5 game units), so the order matters. `pnpm data:descriptions` stops when a description or a name
+has no Russian line: descriptions are paired by hand in
+`data/sources/translations/leonida-descriptions.ru.json`, names by rule
+(`scripts/build-leonida-auto-names.mjs`) or by hand (`leonida-names.ru.json`).
+
+Why GTA6Help's 84 shops are not taken: GTAVIMap lists the same shops (85) at measured spots, and
+GTA6Help says its own are good to about a city block. Both together drew each shop twice, 40 to
+130 game units apart. `sourceOfPoint` credits a place by the prefix of its id.
+
+New categories: `rare-animal`, `legendary-animal`, `keypad-door`, `shop`. Categories that were
+already named and now have places: `vehicle-spawn`, `vehicle-rental`, `clothing` and its kinds,
+`footwear`, `luxury-watch`, `wyman-car`, `kitty-litter-lab`, `nightclub`, `car-meet`,
+`unique-weapon`.

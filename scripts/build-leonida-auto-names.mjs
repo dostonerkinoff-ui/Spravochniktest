@@ -31,6 +31,11 @@ const outPath = join(root, 'data/sources/translations/leonida-names.auto.ru.json
 
 /** The kind of object, in front of a name that has no translatable part. */
 const KIND = {
+  'rare-animal': 'Редкое животное',
+  'legendary-animal': 'Легендарное животное',
+  'kitty-litter-lab': 'Лаборатория',
+  'wyman-car': 'Машина Уаймана',
+  'keypad-door': 'Дверь с кодом',
   'ahol-street-art': 'Стрит-арт Ahol',
   'stunt-jump': 'Трюковый прыжок',
   'gun-store': 'Оружейный магазин',
