@@ -21,6 +21,7 @@ describe('guides for random events and easter eggs', () => {
     expect(EVENT_GUIDE_COUNTS.points).toBe(owners.size);
     expect(owners.size).toBe(43);
     expect(EVENT_GUIDES.filter((item) => item.points.length)).toHaveLength(14);
+    expect(EVENT_GUIDES).toHaveLength(24);
     // A point's own name says it is the same thing the guide is about.
     const name = (id: string) => byId.get(id)![1];
     expect(eventGuideFor('gvm:easter_egg_hyde_island_manhunt')?.id).toBe('hyde-island');

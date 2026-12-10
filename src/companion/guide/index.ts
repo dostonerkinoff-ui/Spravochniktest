@@ -3,6 +3,7 @@ import type { SearchDoc } from '../search/engine';
 import { CHARACTERS, CHARACTER_GROUPS } from './characters';
 import { EXTRA_CODES } from './codes';
 import { CHEATS } from './cheats';
+import { EVENT_GUIDES } from './events';
 import { GLITCHES } from './glitches';
 import { CHAPTERS, MISSIONS } from './missions';
 import { SIDE_LINES } from './side';
@@ -36,6 +37,7 @@ export const GUIDE_COUNTS = {
   glitches: GLITCHES.length,
   characters: CHARACTERS.length,
   tips: TIPS.length,
+  secrets: EVENT_GUIDES.length,
 };
 
 const PAGE_DOCS: SearchDoc[] = [
@@ -47,6 +49,7 @@ const PAGE_DOCS: SearchDoc[] = [
   { ref: 'page:trophies', kind: 'guide', title: 'Трофеи', fields: [[4, 'Трофеи достижения платина Trophies achievements platinum ачивки']], boost: 34 },
   { ref: 'page:cheats', kind: 'guide', title: 'Чит-коды', fields: [[4, 'Чит-коды читы коды Cheats cheat codes PS5 Xbox']], boost: 34 },
   { ref: 'page:glitches', kind: 'guide', title: 'Баги и глитчи', fields: [[4, 'Баги глитчи эксплойты ошибки патч обновление исправления Bugs glitches exploits patch денежный глитч']], boost: 34 },
+  { ref: 'page:secrets', kind: 'guide', title: 'Секреты и тайные задания', fields: [[4, 'Секреты тайные задания пасхалки скрытые миссии встречи что делать Secrets hidden missions easter eggs encounters backrooms']], boost: 34 },
   { ref: 'page:side', kind: 'guide', title: 'Побочные задания', fields: [[4, 'Побочные задания незнакомцы необязательные миссии Side missions Strangers and Freaks optional']], boost: 34 },
   { ref: 'page:endings', kind: 'guide', title: 'Концовки', fields: [[4, 'Концовки финал лучшая концовка Endings best ending отношения криминальный профиль сбережения']], boost: 34 },
 ];
@@ -80,6 +83,8 @@ export function buildGuideDocs(): SearchDoc[] {
   for (const item of UNIQUE_WEAPONS) docs.push({ ref: `unique:${item.name}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `уникальное оружие unique weapon ${item.how}`]], boost: 14 });
   for (const item of TROPHIES) docs.push({ ref: `trophy:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `трофей достижение trophy achievement ${item.hidden ? '' : item.how}`]], boost: 14 });
   for (const item of CHEATS) docs.push({ ref: `cheat:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `чит код cheat ${item.effect}`], [1, item.unlock]], boost: 14 });
+  // Only the name and the spoiler-free line of a secret are searchable, never its steps or outcome.
+  for (const item of EVENT_GUIDES) docs.push({ ref: `secret:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1, `секрет пасхалка тайное задание secret easter egg hidden mission ${item.intro}`]], boost: 13 });
   for (const item of GLITCHES) docs.push({ ref: `glitch:${item.id}`, kind: 'guide', title: item.name, fields: [[3.5, item.name], [1.5, `баг глитч bug glitch ${item.what}`]], boost: 14 });
   for (const tip of TIPS)
     docs.push({

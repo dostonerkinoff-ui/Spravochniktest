@@ -10,7 +10,7 @@ import { DEFAULT_COMPANION_FILTERS, withMainBase, withoutMainBase, type Companio
 export type Section = 'home' | 'missions' | 'map' | 'db' | 'tools' | 'me';
 export const SECTIONS: Section[] = ['home', 'missions', 'map', 'db', 'tools', 'me'];
 /** Reference pages that open inside Missions (endings) or the Database (everything else). */
-export type GuideId = 'endings' | 'side' | 'characters' | 'codes' | 'weapons' | 'vehicles' | 'trophies' | 'cheats' | 'glitches' | 'tips';
+export type GuideId = 'endings' | 'side' | 'characters' | 'codes' | 'weapons' | 'vehicles' | 'trophies' | 'cheats' | 'glitches' | 'tips' | 'secrets';
 export type ToolId =
   | 'nearby'
   | 'route'

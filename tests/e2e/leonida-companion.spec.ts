@@ -504,3 +504,31 @@ test('tools know the towns again, and an easter egg card carries its guide', asy
   await expect(card.getByRole('button', { name: /Показать, что делать/ })).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the secrets page lists every guide, keeps steps closed, and links a guide to its place', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page, '/#db');
+  await page.getByRole('button', { name: /^Секреты и тайные задания/ }).click();
+  await expect(page.getByRole('heading', { name: 'Секреты', exact: true })).toBeVisible();
+  // A guide whose place nobody has marked is still reachable here.
+  const trip = page.locator('details', { hasText: 'Mushroom Trip (Backrooms)' });
+  await expect(trip.getByText('На карте не отмечено')).toBeVisible();
+  await trip.locator('summary').click();
+  await expect(trip.getByText(/озера Lake Tallaloko/)).toBeVisible();
+  // Steps and the reward stay closed until asked for.
+  await expect(trip.getByText(/Постоянная прибавка к максимальной выносливости/)).toHaveCount(0);
+  await trip.getByRole('button', { name: /Показать, что делать/ }).click();
+  await expect(trip.getByText(/Постоянная прибавка к максимальной выносливости/)).toBeVisible();
+  await expect(trip.getByText('Несколько источников')).toBeVisible();
+  // A guide with places opens them on the map.
+  const ship = page.locator('details', { hasText: 'Ghost Ship' });
+  await expect(ship.getByText('На карте: 4')).toBeVisible();
+  // Search reaches a secret by its name.
+  await page.getByRole('button', { name: 'Поиск' }).click();
+  await page.getByRole('searchbox', { name: 'Поиск по всей базе' }).fill('Killer Karen');
+  await page.getByRole('button', { name: /Killer Karen.*Секрет или тайное задание/ }).click();
+  await expect(page.locator('details[open]', { hasText: 'Killer Karen (Lake Bonner)' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});

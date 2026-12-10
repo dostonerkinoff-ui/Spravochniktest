@@ -165,7 +165,7 @@ const ROWS: Row[] = [
   ['standout-vehicle', 'vehicle', 'Особый транспорт', 'Standout vehicles', 'car-turbine', { track: true, syn: ['редкая машина', 'уникальный автомобиль', 'особая тачка', 'rare car'] }],
   ['vehicle-spawn', 'vehicle', 'Где появляется транспорт', 'Vehicle spawns', 'car', { syn: ['машина', 'тачка', 'автомобиль', 'самолет', 'лодка', 'vehicle', 'car'] }],
   ['vehicle-request', 'vehicle', 'Заказы на транспорт', 'Vehicle requests', 'clipboard-list', { track: true, spoiler: true, syn: ['заказ', 'угон на заказ', 'request'] }],
-  ['wyman-car', 'vehicle', 'Детали машин Уаймена', 'Wyman car parts', 'engine', { track: true, spoiler: true, syn: ['деталь', 'запчасть', 'wyman', 'transgressor'] }],
+  ['wyman-car', 'vehicle', 'Детали машин Уаймана', 'Wyman car parts', 'engine', { track: true, spoiler: true, syn: ['деталь', 'запчасть', 'wyman', 'transgressor'] }],
   ['vehicle-mod-shop', 'vehicle', 'Тюнинг-ателье', 'Mod shops', 'tool', { syn: ['тюнинг', 'мастерская', 'кастом', 'mod shop'] }],
   ['pay-n-spray', 'vehicle', "Pay 'n' Spray", "Pay 'n' Spray", 'bucket-droplet', { syn: ['перекраска', 'покраска', 'ремонт', 'пей эн спрей', 'сбить розыск'] }],
   ['car-wash', 'vehicle', 'Автомойки', 'Car washes', 'droplets', { syn: ['мойка', 'автомойка', 'car wash'] }],
