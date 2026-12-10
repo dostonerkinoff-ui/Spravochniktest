@@ -17,6 +17,7 @@ import { CharactersPage } from './Characters';
 import { CodesPage, useCodeEntries } from './Codes';
 import { Check, Conf, ConfLegend, DPad, GuideHead, Reveal, SourceLinks, Steps, Tips, statWidth, useGuideFocus } from './parts';
 import { PlaceLink } from './PlaceLink';
+import { SecretsPage } from './Secrets';
 import { TipsPage } from './TipsPage';
 import { VehiclesPage } from './Vehicles';
 
@@ -345,7 +346,7 @@ function WeaponsPage() {
         </>
       ) : null}
       <div style={{ marginTop: 22 }}>
-        <SourceLinks ids={['ever-weap', 'mob-weap', 'keen-weap', 's4g-weap']} />
+        <SourceLinks ids={['ever-weap', 'mob-weap', 'keen-weap', 's4g-weap', 'g6h-weap']} />
       </div>
     </div>
   );
@@ -574,6 +575,7 @@ function GlitchesPage() {
     'new:fixed': PATCH_LATEST_EFFECT.fixed,
     'new:likely': PATCH_LATEST_EFFECT.likely,
     'new:closed': PATCH_LATEST_EFFECT.closed,
+    'new:after': PATCH_LATEST_EFFECT.after,
     'old:fixed': PATCH_EFFECT.fixed,
     'old:likely': PATCH_EFFECT.likely,
     'old:still': PATCH_EFFECT.still,
@@ -583,6 +585,7 @@ function GlitchesPage() {
     ['new:fixed', 'Исправлено', 'Fixed'],
     ['new:likely', 'Возможно, исправлено', 'Possibly fixed'],
     ['new:closed', 'Пишут, что закрыт', 'Reported closed'],
+    ['new:after', 'Работает после него', 'Works after it'],
   ];
   const effects: [string, string, string][] = [
     ['old:fixed', 'Исправлено', 'Fixed'],
@@ -614,8 +617,8 @@ function GlitchesPage() {
         </p>
         <p className="lz-sub">
           {L(
-            `Rockstar перечислила ${PATCH_LATEST.fixes} исправлений: три застрявшие миссии, автосохранение, розыск и мелочи. Глитча с сумкой в списке нет, но после этого обновления он перестал работать: так пишут издания, которые проверили сами. Размер: ${PATCH_LATEST.size}.`,
-            `Rockstar listed ${PATCH_LATEST.fixes} fixes: three stuck missions, autosaves, wanted levels and small things. The stash bag glitch is not in the list, yet it stopped working after this update, say outlets that tested it. Size: ${PATCH_LATEST.size}.`,
+            `Rockstar перечислила ${PATCH_LATEST.fixes} исправлений: три застрявшие миссии, автосохранение, розыск и мелочи. Глитча с сумкой в списке нет, но после этого обновления он перестал работать: так пишут издания, которые проверили сами. Через день игроки нашли другой способ с сумкой: он в списке ниже с пометкой «Работает». Размер: ${PATCH_LATEST.size}.`,
+            `Rockstar listed ${PATCH_LATEST.fixes} fixes: three stuck missions, autosaves, wanted levels and small things. The stash bag glitch is not in the list, yet it stopped working after this update, say outlets that tested it. A day later players found another stash bag method: it is in the list below, marked "Works". Size: ${PATCH_LATEST.size}.`,
           )}
         </p>
         <div>
@@ -712,6 +715,7 @@ const PAGES: { id: Exclude<GuideId, 'endings' | 'side'>; icon: IconName; color: 
   { id: 'vehicles', icon: 'car-turbine', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicles', subRu: 'Рейтинги, где достать машину, каталог по классам', subEn: 'Ratings, where to get a car, catalogue by class', count: GUIDE_COUNTS.vehicles },
   { id: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофеи', en: 'Trophies', subRu: 'Все условия и отметки о получении', subEn: 'Every condition, with a tracker', count: GUIDE_COUNTS.trophies },
   { id: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-коды', en: 'Cheat codes', subRu: 'PS5 и Xbox, как открыть каждый', subEn: 'PS5 and Xbox, how to unlock each', count: GUIDE_COUNTS.cheats },
+  { id: 'secrets', icon: 'spy', color: '#c9a9ef', ru: 'Секреты и тайные задания', en: 'Secrets and hidden missions', subRu: 'Что делать у пасхалок и скрытых встреч, шаг за шагом', subEn: 'What to do at easter eggs and hidden encounters, step by step', count: GUIDE_COUNTS.secrets },
   { id: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баги и глитчи', en: 'Bugs and glitches', subRu: 'Что исправлено, что работает, как обойти', subEn: 'What is fixed, what works, workarounds', count: GUIDE_COUNTS.glitches },
 ];
 
@@ -749,5 +753,6 @@ export function ReferencePage({ id }: { id: Exclude<GuideId, 'endings' | 'side'>
   if (id === 'vehicles') return <VehiclesPage />;
   if (id === 'trophies') return <TrophiesPage />;
   if (id === 'cheats') return <CheatsPage />;
+  if (id === 'secrets') return <SecretsPage />;
   return <GlitchesPage />;
 }

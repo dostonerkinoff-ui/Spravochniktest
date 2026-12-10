@@ -4,7 +4,8 @@ import type { EventGuide } from './types';
 /**
  * Secret missions and multi-step easter eggs. Written for this app from the publications
  * named in `src`; where they disagree, both versions are kept in the text. A guide is attached
- * to points of the app's own base through `points`; the list is empty until that base has them.
+ * to points of the base through `points`, and only where the point's own name says it is the
+ * same thing; a guide without a point stays unattached rather than being put on a likely one.
  */
 export const SECRET_GUIDES: EventGuide[] = [
   guide(
@@ -39,7 +40,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       ],
       conf: 'multi',
       src: ['ppx-hyde', 'gtabase-hyde', 'scoop-enc'],
-      points: [],
+      points: ['gvm:easter_egg_hyde_island_manhunt'],
     },
   ),
   guide(
@@ -150,7 +151,22 @@ export const SECRET_GUIDES: EventGuide[] = [
       ],
       conf: 'multi',
       src: ['keen-portal', 'vice-portal', 'house-portal'],
-      points: [],
+      points: [
+        'game:easter-eggs-0c7fd4fe',
+        'game:easter-eggs-47419b11',
+        'game:easter-eggs-5eab418c',
+        'game:easter-eggs-66f0de98',
+        'game:easter-eggs-7625c44e',
+        'game:easter-eggs-81499360',
+        'game:easter-eggs-8744715d',
+        'game:easter-eggs-8beff17b',
+        'game:easter-eggs-8f65627c',
+        'game:easter-eggs-96df8b0d',
+        'game:easter-eggs-9c5da29c',
+        'game:easter-eggs-a341c0fa',
+        'game:easter-eggs-c20dd7ed',
+        'game:easter-eggs-ed487161',
+      ],
     },
   ),
   guide(
@@ -169,7 +185,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       reward: 'Скрытый трофей The Truth Is Out There.',
       conf: 'multi',
       src: ['keen-alien', 'gs-alien', 'wiki-eggs'],
-      points: [],
+      points: ['game:easter-eggs-dc3f6f73', 'game:easter-eggs-18e5d2cb'],
     },
   ),
   guide(
@@ -195,7 +211,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       ],
       conf: 'multi',
       src: ['keen-alien', 'gs-alien', 'beebom-alien'],
-      points: [],
+      points: ['gvm:ufo_abduction_hamlet_bunker'],
     },
   ),
   guide(
@@ -217,7 +233,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       tips: ['Дробовик не выдают автоматически: он стоит у трона, подберите его до ухода.'],
       conf: 'multi',
       src: ['keen-satan', 'gtabase-satan', 'dot-satan'],
-      points: [],
+      points: ['gvm:easter_egg_hellhouse', 'gvm:easter_egg_circles_of_hell_camp'],
     },
   ),
   guide(
@@ -238,7 +254,12 @@ export const SECRET_GUIDES: EventGuide[] = [
       tips: ['Одно издание пишет, что для поиска на дне нужен ещё и металлоискатель: остальные обходятся без него.'],
       conf: 'multi',
       src: ['vgc-ghost', 'dex-ghost'],
-      points: [],
+      points: [
+        'gvm:easter_egg_ghost_ship_lighthouse',
+        'gvm:easter_egg_ghost_ship_journal',
+        'gvm:easter_egg_ghost_ship_wreck',
+        'g6h:ghost-ship-boat',
+      ],
     },
   ),
   guide(
@@ -259,7 +280,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       tips: ['Издания упоминают редкую сцену, в которой на героя нападает огромный краб.'],
       conf: 'multi',
       src: ['gamer-crab', 'boom-crab'],
-      points: [],
+      points: ['game:easter-eggs-81b8a7c0', 'game:easter-eggs-231d61bb'],
     },
   ),
   guide(
@@ -282,7 +303,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       ],
       conf: 'multi',
       src: ['dex-marbelle', 'vgc-marbelle'],
-      points: [],
+      points: ['game:easter-eggs-77983c57'],
     },
   ),
   guide(
@@ -334,7 +355,7 @@ export const SECRET_GUIDES: EventGuide[] = [
     {
       conf: 'multi',
       src: ['wiki-eggs', 'scoop-enc'],
-      points: [],
+      points: ['game:easter-eggs-77798138'],
     },
   ),
   guide(
@@ -352,7 +373,19 @@ export const SECRET_GUIDES: EventGuide[] = [
       reward: 'Цепочка Kirk идёт в зачёт трофея Strangers & Freaks.',
       conf: 'single',
       src: ['scoop-enc', 'ppx'],
-      points: [],
+      points: [
+        'game:easter-eggs-c0d9c677',
+        'gvm:easter_egg_skunk_ape_camper',
+        'gvm:kirk_effigy_01',
+        'gvm:kirk_effigy_02',
+        'gvm:kirk_effigy_03',
+        'gvm:kirk_effigy_04',
+        'gvm:kirk_effigy_05',
+        'gvm:kirk_effigy_06',
+        'gvm:kirk_effigy_07',
+        'gvm:kirk_effigy_08',
+        'gvm:kirk_effigy_09',
+      ],
     },
   ),
   guide(
@@ -384,7 +417,7 @@ export const SECRET_GUIDES: EventGuide[] = [
       reward: 'Кепки в стиле Марио и Луиджи: с буквой J для Jason и L для Lucia.',
       conf: 'single',
       src: ['wiki-eggs'],
-      points: [],
+      points: ['gvm:easter_egg_lawton_mario_block'],
     },
   ),
   guide(
@@ -394,7 +427,7 @@ export const SECRET_GUIDES: EventGuide[] = [
     'На маленьком острове лежит телефон.',
     'Островок в заливе западнее Watson Bay.',
     ['Подберите телефон и посмотрите запись на нём.'],
-    { conf: 'single', src: ['wiki-eggs'], points: [] },
+    { conf: 'single', src: ['wiki-eggs'], points: ['gvm:easter_egg_sos_island'] },
   ),
   guide(
     'qr-seized',
@@ -410,14 +443,14 @@ export const SECRET_GUIDES: EventGuide[] = [
     'Пасхальное яйцо на вышке',
     'egg',
     'На верхушке вышки связи лежит гнездо с раскрашенными яйцами. Если бросить одно вниз, игра показывает короткий ролик: яйцо попадает в лобовое стекло машины, которая едет внизу.',
-    'Вышка связи где-то в Леониде. Какая именно, издание не называет: всё известно по видео одного игрока от 18 ноября 2026 года.',
+    'Издание вышку не называет: всё известно по видео одного игрока от 18 ноября 2026 года. Карта GTAVIMap отмечает такое гнездо на вышке Bluegrass Radio Mast, район Bluegrass.',
     ['Поднимитесь по лестнице на самый верх вышки: по словам издания, подъём занимает около семи минут.', 'Возьмите яйцо из гнезда и бросьте его вниз.'],
     {
       reward: 'Ничего, кроме ролика.',
-      tips: ['Rockstar находку не подтверждала. Место вышки мы не проверяли и на карте не отмечаем.'],
+      tips: ['Rockstar находку не подтверждала. Место на карте взято из GTAVIMap; сами мы его в игре не проверяли.'],
       conf: 'single',
       src: ['ibt-egg'],
-      points: [],
+      points: ['gvm:easter_egg_bluegrass_radio_mast'],
     },
   ),
   guide(
@@ -431,6 +464,60 @@ export const SECRET_GUIDES: EventGuide[] = [
       tips: ['Находку 29 ноября 2026 года показал Synth Potato. Издание не пишет, открыт ли гараж сразу и нужна ли для него миссия; само издание называет изображение то росписью на стене, то картиной на мольберте.'],
       conf: 'single',
       src: ['keen-undead'],
+      points: [],
+    },
+  ),
+  guide(
+    'mushroom-trip',
+    'Mushroom Trip (Backrooms)',
+    'secret',
+    'В открытом оранжевом контейнере на рабочем столе стоит коробка с нарисованным глазом.',
+    'Юго-восточный берег озера Lake Tallaloko, восток Lummox County, чуть севернее Millport: площадка с контейнерами. Метки на карте нет, задание ни к чему не привязано. Jason или Lucia.',
+    [
+      'Сначала решите, кому нужна прибавка: её получает только тот герой, который съест содержимое коробки.',
+      'Зайдите в оранжевый контейнер и возьмите коробку со стола (треугольник на PlayStation, Y на Xbox).',
+      'Вы окажетесь в лабиринте из контейнеров. Идите по коридору до стены с рубильником и переключите его: обстановка изменится.',
+      'Вернитесь и идите через тёмные комнаты и цветные коридоры в зал с висящими в воздухе контейнерами.',
+      'По контейнерам и платформам доберитесь до красной вывески EXIT и съезжайте вниз, в воду.',
+      'Ныряйте (R1 на PlayStation, RB на Xbox) и плывите за светящимися медузами. Воздух под водой не кончается. Всплывайте крестом (A на Xbox).',
+      'Пройдите последние коридоры, уворачиваясь от летающих решёток гриля.',
+      'В конце дождитесь, пока ваш двойник внизу раскинет руки, и прыгайте к нему: видение закончится.',
+    ],
+    {
+      reward: 'Постоянная прибавка к максимальной выносливости для героя, который проходил лабиринт, и рисунок татуировки Mind Maze Left Leg Award: его ещё нужно купить в тату-салоне. Трофея за это нет.',
+      tips: [
+        'Пункт Give Up («Сдаться») сразу выводит из лабиринта, но награды тогда не будет.',
+        'Одно издание проходило лабиринт по разу каждым героем. Можно ли пройти его повторно тем же героем, издания не пишут.',
+      ],
+      conf: 'multi',
+      src: ['beebom-trip', 'boom-trip'],
+      points: [],
+    },
+  ),
+  guide(
+    'killer-karen',
+    'Killer Karen (Lake Bonner)',
+    'secret',
+    'В тихом посёлке вокруг озера по ночам появляются странные сцены с записками.',
+    'Lake Bonner: кольцо домов вокруг озера на юге Waning Sands, Leonard County. Только ночью, после полуночи: днём там пусто. Метки на карте нет. Для последней находки нужен инструмент Cut-Off Tool: по одному руководству, он появляется в третьей главе.',
+    [
+      'Приезжайте после полуночи и обходите посёлок: рядом с находкой звучит сигнал. У каждой прочитайте записку.',
+      'White Wash: южный край посёлка, за домом, у стены.',
+      'Garden Waste: северная часть, гараж. Поднимите ворота или зайдите через боковую дверь.',
+      'Filthy Fornicator: юго-западная часть, участок с бассейном.',
+      'Noise Pollution: контейнер SCOOP на стройплощадке к юго-западу от посёлка, рядом со строительной машиной. Появляется после первых трёх; замок срезается инструментом Cut-Off Tool.',
+      'Дом Karen стоит в северо-западной части, в конце улицы. Парадная дверь заперта, боковая открыта.',
+      'Осмотрите доску объявлений. Прежде чем брать тетрадь с правилами посёлка, возьмите в руки оружие.',
+    ],
+    {
+      reward: 'По одному руководству, $400 в коробке в гараже Karen и мотоцикл, на котором можно уехать. Второе руководство о награде не пишет.',
+      tips: [
+        'Что будет после тетради: Karen нападает с перцовым баллончиком, а затем с ножом. Отойдите на расстояние и отбивайтесь.',
+        'В каком порядке находить первые три сцены, руководства не уточняют: одно из них само не уверено, что White Wash первая.',
+        'В игре есть и другая подобная история: «Gellhorn’s Missing Tourists» в этом же списке.',
+      ],
+      conf: 'multi',
+      src: ['vgc-karen', 'htr-karen'],
       points: [],
     },
   ),

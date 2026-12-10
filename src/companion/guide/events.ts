@@ -4,9 +4,8 @@ import type { EventGuide } from './types';
 
 /**
  * "What to do" guides for random events, easter eggs and secret missions on the map.
- * A guide is attached to points of the app's own base by id; a point without a guide shows
- * the description only, and the app says so instead of inventing steps. No guide is attached
- * to a point at the moment: the app has no base of its own yet.
+ * A guide is attached to points of the base by id; a point without a guide shows the
+ * description only, and the app says so instead of inventing steps.
  */
 export const EVENT_GUIDES: EventGuide[] = [...SECRET_GUIDES, ...RANDOM_GUIDES];
 

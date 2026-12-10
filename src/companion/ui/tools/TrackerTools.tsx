@@ -6,7 +6,10 @@ import { usePlaceName } from '../../data/descriptions';
 import { placeRu } from '../../geo/map-names';
 import { DEFAULT_COMPANION_FILTERS, toggleValue, type CompanionFilters } from '../../filters';
 import { formatNumber, useL } from '../../i18n';
-import { go } from '../../store';
+import { CHEATS, cheatKey } from '../../guide/cheats';
+import { MISSIONS, missionKey } from '../../guide/missions';
+import { TROPHIES, trophyKey } from '../../guide/trophies';
+import { go, useCompanion } from '../../store';
 import { openPlace } from '../actions';
 import { Icon } from '../Icon';
 import { Bar, Chip, Empty, Glyph, Note, PlaceGlyph, Switch } from '../primitives';
@@ -22,6 +25,16 @@ export function ProgressTool() {
   const { stats } = data;
   const total = everything ? stats.total : stats.trackTotal;
   const found = everything ? stats.found : stats.trackFound;
+  // Story, trophies and cheats are ticked off in their own sections; one screen shows all of it.
+  const marks = useCompanion((state) => state.found);
+  const guideRows = useMemo(() => {
+    const count = (keys: string[]) => keys.filter((key) => marks[key]).length;
+    return [
+      { id: 'missions', ru: 'Сюжетные миссии', en: 'Story missions', icon: 'list-check' as const, color: '#ffc04d', total: MISSIONS.length, done: count(MISSIONS.map((item) => missionKey(item.id))), open: () => go('missions') },
+      { id: 'trophies', ru: 'Трофеи', en: 'Trophies', icon: 'trophy' as const, color: '#ffd76a', total: TROPHIES.length, done: count(TROPHIES.map((item) => trophyKey(item.id))), open: () => go('db', { guide: 'trophies' }) },
+      { id: 'cheats', ru: 'Открытые читы', en: 'Cheats unlocked', icon: 'device-gamepad' as const, color: '#c9a9ef', total: CHEATS.length, done: count(CHEATS.map((item) => cheatKey(item.id))), open: () => go('db', { guide: 'cheats' }) },
+    ];
+  }, [marks]);
   return (
     <>
       <div className="lz-panel is-pad">
@@ -39,10 +52,25 @@ export function ProgressTool() {
                 'The companion has no base of places of its own yet, so there is nothing to count. The counter starts working once it has one; missions and trophies are ticked off in their own sections.',
               )
             : L(
-                'Это счётчик по базе объектов, а не игровой процент: миссии и достижения добавятся, когда появятся проверенные данные.',
-                'This counts the point base, not the in-game percentage: missions and achievements join once verified data exists.',
+                'Это счётчик по местам на карте, а не игровой процент. Сюжет, трофеи и читы считаются отдельно, строками ниже.',
+                'This counts places on the map, not the in-game percentage. Story, trophies and cheats are counted separately, in the rows below.',
               )}
         </p>
+      </div>
+      <h2 className="lz-h2">{L('Сюжет и достижения', 'Story and achievements')}</h2>
+      <div className="lz-panel">
+        {guideRows.map((row) => (
+          <button key={row.id} className="lz-row" onClick={row.open}>
+            <Glyph icon={row.icon} color={row.color} />
+            <span className="body">
+              <span className="title">{L(row.ru, row.en)}</span>
+              <Bar value={row.done} total={row.total} color={row.color} />
+            </span>
+            <span className="trail num">
+              {row.done} / {row.total}
+            </span>
+          </button>
+        ))}
       </div>
       <div className="lz-panel" style={{ padding: '0 14px', marginTop: 12 }}>
         <Switch
@@ -159,7 +187,7 @@ export function SecretsTool() {
         <div className="lz-chips is-wrap">
           {data.towns.map((town) => (
             <Chip key={town.name} active={regions.includes(town.name)} onClick={() => setRegions(toggleValue(regions, town.name))}>
-              {town.name}
+              {L(placeRu(town.name), town.name)}
             </Chip>
           ))}
         </div>
@@ -236,7 +264,7 @@ export function CompareAreasTool() {
           >
             <Icon name={pair.includes(row.name) ? 'square-check' : 'square'} size={22} />
             <span className="body">
-              <span className="title">{row.name}</span>
+              <span className="title">{L(placeRu(row.name), row.name)}</span>
               <Bar value={row.found} total={row.track} />
             </span>
             <span className="trail num">
@@ -248,15 +276,15 @@ export function CompareAreasTool() {
       {chosen.length === 2 ? (
         <>
           <h2 className="lz-h2">
-            {chosen[0]!.name} {L('и', 'and')} {chosen[1]!.name}
+            {L(placeRu(chosen[0]!.name), chosen[0]!.name)} {L('и', 'and')} {L(placeRu(chosen[1]!.name), chosen[1]!.name)}
           </h2>
           <div className="lz-panel is-pad">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
               <thead>
                 <tr style={{ color: 'var(--dim)', textAlign: 'right' }}>
                   <th style={{ textAlign: 'left', fontWeight: 400, padding: '4px 0' }}>{L('Осталось найти', 'Left to find')}</th>
-                  <th style={{ fontWeight: 400 }}>{chosen[0]!.name}</th>
-                  <th style={{ fontWeight: 400 }}>{chosen[1]!.name}</th>
+                  <th style={{ fontWeight: 400 }}>{L(placeRu(chosen[0]!.name), chosen[0]!.name)}</th>
+                  <th style={{ fontWeight: 400 }}>{L(placeRu(chosen[1]!.name), chosen[1]!.name)}</th>
                 </tr>
               </thead>
               <tbody className="num">

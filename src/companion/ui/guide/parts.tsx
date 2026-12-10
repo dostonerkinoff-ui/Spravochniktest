@@ -133,8 +133,16 @@ export function Tips({ items, icon = 'bulb' }: { items: readonly string[]; icon?
 /** Guide texts are written in Russian; say so once when the interface is in English. */
 export function RussianOnlyNote() {
   const lang = useLangStore((state) => state.lang);
-  if (lang !== 'en') return null;
-  return <Note info>Guide texts are in Russian for now. Names of missions, weapons, vehicles and trophies are the original English ones.</Note>;
+  const L = useL();
+  if (lang === 'ru') return null;
+  return (
+    <Note info>
+      {L(
+        'Тексты руководств пока есть только на русском. Названия миссий, оружия, транспорта и трофеев оставлены как в игре, на английском.',
+        'Guide texts are in Russian for now. Names of missions, weapons, vehicles and trophies are the original English ones.',
+      )}
+    </Note>
+  );
 }
 
 /** A decision with its options; where each option leads stays closed until asked. */

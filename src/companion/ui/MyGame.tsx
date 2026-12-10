@@ -18,7 +18,7 @@ import {
   type CompanionBackup,
 } from '../db/backup';
 import { DEFAULT_COMPANION_FILTERS } from '../filters';
-import { formatNumber, useL, useLangStore } from '../i18n';
+import { localeOf, formatNumber, useL, useLangStore } from '../i18n';
 import { closeSources, go, openSources, setFoundMany, toast, updateSettings, useCompanion } from '../store';
 import { OTHER_LANGUAGES, translatedUrl } from '../translate';
 import { IS_PREVIEW, copyText } from './actions';
@@ -63,6 +63,7 @@ function SettingsPage() {
           options={[
             { value: 'ru', label: 'Русский' },
             { value: 'en', label: 'English' },
+            { value: 'uz', label: 'Oʻzbekcha' },
           ]}
         />
         <p className="lz-meta" style={{ marginTop: 6 }}>
@@ -82,7 +83,7 @@ function SettingsPage() {
           </div>
           <div className="lz-langs">
             {OTHER_LANGUAGES.map((item) => (
-              <a key={item.code} className="lz-chip notranslate" translate="no" lang={item.code} href={translatedUrl(location.href, settings.lang, item.code)} target="_blank" rel="noopener noreferrer">
+              <a key={item.code} className="lz-chip notranslate" translate="no" lang={item.code} href={translatedUrl(location.href, settings.lang === 'en' ? 'en' : 'ru', item.code)} target="_blank" rel="noopener noreferrer">
                 {item.name}
               </a>
             ))}
@@ -296,7 +297,7 @@ function BackupPage() {
       {summary ? (
         <div className="lz-panel is-pad" style={{ marginTop: 14, display: 'grid', gap: 12 }}>
           <b style={{ fontWeight: 500 }}>
-            {L('Копия от', 'Backup from')} {new Date(summary.exportedAt).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}
+            {L('Копия от', 'Backup from')} {new Date(summary.exportedAt).toLocaleString(localeOf(lang))}
           </b>
           <dl className="lz-facts num">
             <dt>{L('Отметок «найдено»', 'Found marks')}</dt>

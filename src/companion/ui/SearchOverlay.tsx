@@ -32,6 +32,7 @@ const GUIDE_HITS: Record<string, { page: GuideId; icon: IconName; color: string;
   trophy: { page: 'trophies', icon: 'trophy', color: '#ffd76a', ru: 'Трофей', en: 'Trophy' },
   cheat: { page: 'cheats', icon: 'device-gamepad', color: '#c9a9ef', ru: 'Чит-код', en: 'Cheat code' },
   glitch: { page: 'glitches', icon: 'bug', color: '#ff6fae', ru: 'Баг или глитч', en: 'Bug or glitch' },
+  secret: { page: 'secrets', icon: 'spy', color: '#c9a9ef', ru: 'Секрет или тайное задание', en: 'Secret or hidden mission' },
   vehicle: { page: 'vehicles', icon: 'car', color: '#7fc8ff', ru: 'Транспорт', en: 'Vehicle' },
   car: { page: 'vehicles', icon: 'gauge', color: '#7fc8ff', ru: 'Машина: характеристики и где достать', en: 'Car: stats and where to get it' },
   side: { page: 'side', icon: 'heart-handshake', color: '#ffc04d', ru: 'Побочные задания', en: 'Side missions' },

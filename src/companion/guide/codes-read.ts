@@ -28,7 +28,7 @@ export interface ReadCodes {
   none: boolean;
 }
 
-const TALKS = /\b(?:codes?|keycode|combo|combination|pin|password|members?)\b/i;
+const TALKS = /\b(?:codes?|keycode|keypad|combo|combination|pin|password|members?)\b/i;
 const NUMBER = /(?<![\w$#.,-])(\d{2}-\d{2}-\d{2}|\d{4,8})(?![\w-]|[.,]\d)/g;
 const PASSWORD = /password[^.;]*?(?::\s*|\bis\s+)["“]?([A-Z][A-Za-z0-9]{3,})["”]?/;
 const REPORT = /\b(?:members?|reports?|reported|another|had)\b/i;
@@ -41,7 +41,7 @@ const SAFE = /\bsafe code\b[^.\d]{0,24}$|\bsafe\b[^.]{0,30}\(code\b[^.\d]{0,3}$/
 const VARIES =
   /changes every game|new code every game|code changes|codes? (?:can|may) (?:differ|change)|may differ|differ between players|\(it varies|a variation of/i;
 const FIND =
-  /needs? a code|need a code|not known yet|pin is also in|code is (?:on|in|right|next|shown|marked|circled|also)\b|code hangs|combo is|safe code is in|safe code found on|code \(?\w*\)? ?is on\b/i;
+  /needs? a code|need a code|not known yet|code set by the game|obtain the active code|pin is also in|code is (?:on|in|right|next|shown|marked|circled|also)\b|code hangs|combo is|safe code is in|safe code found on|code \(?\w*\)? ?is on\b/i;
 const NONE = /\bno code(?: needed)?\b|\bno keypad\b/i;
 const POOL = /is one of:/i;
 

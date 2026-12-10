@@ -12,7 +12,7 @@ import { EVENT_CATEGORIES, eventGuideFor } from '../guide/events';
 import { formatCoordinate, formatDistance } from '../geo/coordinates';
 import { placeRu } from '../geo/map-names';
 import { nearest } from '../geo/nearby';
-import { useL, useLangStore } from '../i18n';
+import { localeOf, readsRussian, useL, useLangStore } from '../i18n';
 import { openSources, reveal, showMap, toggleFound, toggleRouteDraft, toast, useCompanion } from '../store';
 import { CodeBlock } from './guide/Codes';
 import { Conf, EventGuideBlock, RussianOnlyNote, SourceLinks } from './guide/parts';
@@ -265,13 +265,12 @@ export function PointSheet() {
                           <p lang="en">{described.original}</p>
                         </div>
                         <p className="lz-meta" style={{ marginTop: 8 }}>
-                          Перевод может быть неточным. Названия оставлены как в игре, цифры и коды сверены с
-                          оригиналом.
+                          {L('Перевод может быть неточным. Названия оставлены как в игре, цифры и коды сверены с оригиналом.', 'The translation may be inexact. Names are kept as in the game; numbers and codes are checked against the original.')}
                         </p>
                       </>
-                    ) : dataset !== 'personal' && lang === 'ru' ? (
+                    ) : dataset !== 'personal' && readsRussian(lang) ? (
                       <p className="lz-meta" style={{ marginTop: 6 }}>
-                        Перевода пока нет: описание показано как в источнике, на английском.
+                        {L('Перевода пока нет: описание показано как в источнике, на английском.', 'No translation yet: the description is shown as in the source, in English.')}
                       </p>
                     ) : null}
                   </>
@@ -394,7 +393,7 @@ export function PointSheet() {
                     {foundAt ? (
                       <>
                         <dt>{L('Найдено', 'Found')}</dt>
-                        <dd className="num">{new Date(foundAt).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US')}</dd>
+                        <dd className="num">{new Date(foundAt).toLocaleDateString(localeOf(lang))}</dd>
                       </>
                     ) : null}
                   </dl>

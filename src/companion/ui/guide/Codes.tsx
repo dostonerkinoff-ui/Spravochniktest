@@ -12,6 +12,7 @@ import { Icon } from '../Icon';
 import { Chip, Note, PageHead, Status, usePlaceKindName } from '../primitives';
 import { Conf, RussianOnlyNote, SourceLinks, Steps } from './parts';
 import { HelpButton } from '../Help';
+import { placeRu } from '../../geo/map-names';
 
 type CodedPlace = Place & { kind: string | null };
 
@@ -194,7 +195,7 @@ export function CodesPage() {
       entries
         .map((entry) => {
           const name = entry.place ? nameOf(entry.place) : entry.extra!.name;
-          const sub = entry.place ? `${kindName(entry.place)}${entry.place.region ? `, ${entry.place.region}` : ''}` : entry.extra!.area;
+          const sub = entry.place ? `${kindName(entry.place)}${entry.place.region ? `, ${L(placeRu(entry.place.region), entry.place.region)}` : ''}` : entry.extra!.area;
           const text = `${name} ${entry.place?.title ?? ''} ${sub} ${entry.info.values.map((item) => item.value).join(' ')} ${entry.info.mission ?? ''}`.toLowerCase();
           return { entry, name, sub, text };
         })

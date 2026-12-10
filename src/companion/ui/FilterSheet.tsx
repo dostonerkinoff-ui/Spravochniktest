@@ -9,6 +9,7 @@ import { Icon } from './Icon';
 import { COLLECTIONS } from '../data/collections';
 import { Chip, Segmented, Sheet, Switch } from './primitives';
 import { CommunityChips } from './CommunityChips';
+import { placeRu } from '../geo/map-names';
 
 export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?: () => void }) {
   const L = useL();
@@ -92,14 +93,14 @@ export function FilterSheet({ onClose, onShow }: { onClose: () => void; onShow?:
               count={town.total}
               onClick={() => patch({ regions: toggleValue(filters.regions, town.name) })}
             >
-              {town.name}
+              {L(placeRu(town.name), town.name)}
             </Chip>
           ))}
         </div>
         <p className="lz-meta" style={{ marginTop: 6 }}>
           {L(
-            'Город определяется по ближайшему названному центру — это ориентир, а не точная граница.',
-            'The town is the nearest named centre: a guide, not an exact border.',
+            'Город или округ берётся из адресов ближайших мест сообщества (GTADB). Это ориентир, а не точная граница.',
+            'The town or county is read from the addresses of the nearest community places (GTADB). A guide, not an exact border.',
           )}
         </p>
       </div>

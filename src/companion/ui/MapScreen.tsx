@@ -228,7 +228,19 @@ export function MapScreen() {
             approximate: 'Положение приблизительное',
             useCenter: 'Поставить в центр экрана',
           }
-        : {},
+        : lang === 'uz'
+          ? {
+              inView: (count) => `${formatNumber(count, 'uz')} ta obyekt ekranda`,
+              grouped: 'Belgilar tezlik uchun guruhlangan',
+              zoomIn: 'Yaqinlashtirish',
+              zoomOut: 'Uzoqlashtirish',
+              fit: 'Butun shtatni koʻrsatish',
+              explore: (count) => `Guruh: ${formatNumber(count, 'uz')} ta obyekt`,
+              atPosition: (count) => `Shu nuqtada: ${count}`,
+              approximate: 'Joylashuv taxminiy',
+              useCenter: 'Ekran markaziga qoʻyish',
+            }
+          : {},
     [lang],
   );
 

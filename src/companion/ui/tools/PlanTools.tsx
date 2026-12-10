@@ -23,7 +23,7 @@ import {
 import { moneyTargets, rankMoneyTargets, type MoneySort } from '../../tools/money';
 import { openPlace, pickOnMap } from '../actions';
 import { Icon } from '../Icon';
-import { Chip, Empty, Note, PlaceGlyph, PlaceRow, Segmented, Status, Switch } from '../primitives';
+import { Chip, Empty, Glyph, Note, PlaceGlyph, PlaceRow, Segmented, Status, Switch } from '../primitives';
 
 function build(ids: readonly string[], byId: ReadonlyMap<string, { position: Position | null }>, start: Position | null) {
   const stops = ids
@@ -322,7 +322,7 @@ export function SessionTool() {
         <div className="lz-chips is-wrap">
           {data.towns.map((item) => (
             <Chip key={item.name} active={town === item.name} onClick={() => setTown(item.name)}>
-              {item.name}
+              {L(placeRu(item.name), item.name)}
             </Chip>
           ))}
         </div>
@@ -404,6 +404,36 @@ export function MoneyTool() {
     [all, kinds, sort],
   );
   const money = (value: number) => `$${value.toLocaleString('en-US')}`;
+  // The current base states no sums: say so, and send the reader to what does work.
+  if (!all.length)
+    return (
+      <>
+        <Note>
+          {L(
+            'В базе мест сейчас нет сумм добычи: открытые источники, из которых она собрана, их не публикуют, а выдумывать суммы справочник не будет. Список появится, когда суммы будут в загруженной базе.',
+            'The point base states no takes at the moment: the open sources it is built from do not publish them, and this companion does not make sums up. The list appears once a loaded base states them.',
+          )}
+        </Note>
+        <div className="lz-panel" style={{ marginTop: 12 }}>
+          <button className="lz-row" onClick={() => go('db', { guide: 'codes' })}>
+            <Glyph icon="lock-open" color="#ffc04d" />
+            <span className="body">
+              <span className="title">{L('Коды и сейфы', 'Codes and safes')}</span>
+              <span className="sub">{L('Сейфы, к которым известен код', 'Safes with a known code')}</span>
+            </span>
+            <Icon name="chevron-right" size={16} />
+          </button>
+          <button className="lz-row" onClick={() => go('db', { dbGroup: 'robbery', dbList: false })}>
+            <Glyph icon="moneybag" color="#ff8a5c" />
+            <span className="body">
+              <span className="title">{L('Ограбления и добыча', 'Robberies and loot')}</span>
+              <span className="sub">{L('Сейфы, банкоматы, магазины, банки: все места на карте', 'Safes, ATMs, shops, banks: every place on the map')}</span>
+            </span>
+            <Icon name="chevron-right" size={16} />
+          </button>
+        </div>
+      </>
+    );
   return (
     <>
       <Note>

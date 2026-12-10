@@ -349,6 +349,7 @@ describe('bugs and glitches', () => {
     expect(PATCH_LATEST.version).toBe('01.003.001');
     for (const id of PATCH_LATEST_EFFECT.fixed) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('fixed');
     for (const id of PATCH_LATEST_EFFECT.closed) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('closed');
+    for (const id of PATCH_LATEST_EFFECT.after) expect(GLITCH_BY_ID.get(id)!.state, id).toBe('works');
     expect(GLITCH_BY_ID.get('stash-bag')!.note).toContain('не «исправлено Rockstar»');
     // The stash bag glitch is not in the notes: only an unrelated fix is, and the row says so.
     expect(GLITCH_BY_ID.get('stash-bag')!.note).toContain('этого способа нет');
@@ -364,7 +365,18 @@ describe('bugs and glitches', () => {
     const van = GLITCH_BY_ID.get('car-dupe-burrito')!;
     expect(bag.version).toBe('01.003.001');
     expect(copy.version).toBe('01.003.000');
-    expect(copy.note).toContain('издания пока не сообщали');
+    // One outlet says the copy still works after the December 8 update; the row names it and says it stands alone.
+    expect(copy.note).toContain('Power Up Gaming');
+    expect(copy.note).toContain('других подтверждений мы не нашли');
+    // The trick found after that update: two outlets, the same steps, and every caveat they give.
+    const handover = GLITCH_BY_ID.get('bag-handover')!;
+    expect(handover).toMatchObject({ type: 'money', state: 'works', conf: 'multi', version: '01.003.001' });
+    expect(handover.src).toEqual(['gg-handover', 'cl-handover']);
+    expect(handover.how!.length).toBeGreaterThan(5);
+    expect(handover.note).toContain('Сами мы его не проверяли');
+    expect(handover.note).toContain('Сохранитесь в отдельный слот');
+    // A claim about a third outlet that was not read is said to be second-hand.
+    expect(handover.note).toContain('саму заметку GamesRadar+ мы не читали');
     for (const item of [bag, copy]) {
       expect(item.conf, item.id).toBe('multi');
       expect(item.note, item.id).toContain('Сами мы способ не проверяли');
@@ -402,6 +414,10 @@ describe('guide search and progress keys', () => {
     expect(top('Kalinga')?.ref).toMatch(/^(weapon|unique):/);
     expect(search(index, 'thrax', 5).map((hit) => hit.doc.title)).toContain('Andrew Node’s Thrax');
     expect(search(index, 'Apollo Aggregates', 5).map((hit) => hit.doc.ref)).toContain('glitch:apollo');
+    // Secrets are found by name and by their spoiler-free line; steps and outcomes are not in the index.
+    expect(search(index, 'Backrooms', 5).map((hit) => hit.doc.ref)).toContain('secret:mushroom-trip');
+    expect(search(index, 'Killer Karen', 5).map((hit) => hit.doc.ref)).toContain('secret:killer-karen');
+    expect(search(index, 'перцовым баллончиком', 5).map((hit) => hit.doc.ref)).not.toContain('secret:killer-karen');
     expect(top('трофеи')?.ref).toBe('page:trophies');
     expect(top('концовки')?.ref).toBe('page:endings');
   });

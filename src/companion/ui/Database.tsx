@@ -329,8 +329,8 @@ export function Database() {
       <div className="lz-panel is-pad">
         <p className="lz-sub">
           {L(
-            'Персонажи, предметы и одежда пока не внесены: по ним нет данных, сверенных хотя бы по двум источникам. Страниц с выдуманными сведениями здесь не будет.',
-            'Characters, items and clothing are not in yet: there is no data checked against at least two sources. There will be no pages with made-up facts.',
+            'Предметы, одежда по магазинам, недвижимость и животные пока не внесены: по ним нет данных, сверенных хотя бы по двум источникам. Страниц с выдуманными сведениями здесь не будет.',
+            'Items, clothing by shop, property and animals are not in yet: there is no data checked against at least two sources. There will be no pages with made-up facts.',
           )}
         </p>
       </div>
