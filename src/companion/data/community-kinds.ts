@@ -1,5 +1,5 @@
 import type { Place } from '../../domain/types';
-import type { Lang } from '../i18n';
+import { translate, type Lang } from '../i18n';
 
 /**
  * What a GTADB record says about a place besides its address, for the line under its name.
@@ -97,7 +97,7 @@ const PROTOTYPE = /Real-world reference \(analogue only\):\s*([^,]+)/;
 
 /** Kinds of the place in the reader's language, without repeats; empty when the tags name none. */
 export function communityKinds(tags: readonly string[], lang: Lang): string[] {
-  const names = tags.flatMap((tag) => (KIND[tag] ? [KIND[tag]![lang === 'ru' ? 0 : 1]] : []));
+  const names = tags.flatMap((tag) => (KIND[tag] ? [translate(lang, KIND[tag]![0], KIND[tag]![1])] : []));
   return [...new Set(names)];
 }
 
@@ -106,11 +106,10 @@ export function communityKinds(tags: readonly string[], lang: Lang): string[] {
  * GTADB compares it with. Empty when the record holds none of these.
  */
 export function communityLine(place: Pick<Place, 'tags' | 'description'>, lang: Lang): string {
-  const index = lang === 'ru' ? 0 : 1;
   const parts = [communityKinds(place.tags, lang).slice(0, 2).join(', ')];
-  for (const tag of place.tags) if (STATE[tag]) parts.push(STATE[tag]![index]);
+  for (const tag of place.tags) if (STATE[tag]) parts.push(translate(lang, STATE[tag]![0], STATE[tag]![1]));
   const prototype = PROTOTYPE.exec(place.description)?.[1]?.trim();
-  if (prototype) parts.push(`${lang === 'ru' ? 'прототип' : 'based on'}: ${prototype}`);
+  if (prototype) parts.push(`${translate(lang, 'прототип', 'based on')}: ${prototype}`);
   return [...new Set(parts.filter(Boolean))].join(' · ');
 }
 

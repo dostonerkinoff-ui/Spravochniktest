@@ -21,7 +21,7 @@ import { sortKinds } from './data/categories';
 import { APP_TITLE } from './brand';
 import { LEONIDA_SOURCE_ID, MissingBaseError, kindOf } from './data/points';
 import { Wordmark } from './ui/Wordmark';
-import { useL, useLangStore } from './i18n';
+import { readsRussian, useL, useLangStore } from './i18n';
 import { SECTIONS, closeSearch, go, hydrateCompanion, openSearch, showMap, useCompanion, type Section } from './store';
 import { withMainBase } from './filters';
 import { IS_PREVIEW, openPlace } from './ui/actions';
@@ -135,7 +135,7 @@ export default function CompanionApp() {
 
   // Russian descriptions are a separate file: fetched only when Russian is the chosen language.
   useEffect(() => {
-    if (lang === 'ru') void loadDescriptions();
+    if (readsRussian(lang)) void loadDescriptions();
   }, [lang]);
 
   const data = useMemo<CompanionData>(() => {

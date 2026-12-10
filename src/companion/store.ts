@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { Position } from '../domain/types';
 import { atlasRepository, type SavedRouteRecord } from '../db/repository';
-import { useLangStore, type Lang } from './i18n';
+import { applyLang, pick, type Lang } from './i18n';
 import { GROUPS, type GroupId } from './data/categories';
 import { collectionDef } from './data/collections';
 import { knownCommunitySets } from './data/community-kinds';
@@ -193,9 +193,7 @@ export function toast(text: string): void {
 function storageFailed(): void {
   set({
     storageError:
-      useLangStore.getState().lang === 'ru'
-        ? 'Не удалось сохранить на устройстве. Проверьте свободное место и настройки хранения в браузере.'
-        : 'Could not save to this device. Check free space and browser storage settings.',
+      pick('Не удалось сохранить на устройстве. Проверьте свободное место и настройки хранения в браузере.', 'Could not save to this device. Check free space and browser storage settings.'),
   });
 }
 
@@ -250,7 +248,7 @@ export function sanitizeSettings(input: unknown): CompanionSettings {
   const item = (input && typeof input === 'object' ? input : {}) as Record<string, unknown>;
   const chapter = finite(item.chapter);
   return {
-    lang: item.lang === 'en' ? 'en' : 'ru',
+    lang: item.lang === 'en' ? 'en' : item.lang === 'uz' ? 'uz' : 'ru',
     spoilerLevel: item.spoilerLevel === 1 || item.spoilerLevel === 2 || item.spoilerLevel === 3 ? item.spoilerLevel : 0,
     chapter: chapter !== null && Number.isInteger(chapter) && chapter >= 1 && chapter <= 99 ? chapter : null,
     platform: item.platform === 'ps5' || item.platform === 'xbox' ? item.platform : null,
@@ -360,8 +358,7 @@ export async function hydrateCompanion(): Promise<void> {
     if (request !== hydration || repository !== atlasRepository) return;
     const kv = new Map(kvRows.map((row) => [row.key, row.value]));
     const settings = sanitizeSettings(kv.get('settings'));
-    useLangStore.setState({ lang: settings.lang });
-    if (typeof document !== 'undefined') document.documentElement.lang = settings.lang;
+    applyLang(settings.lang);
     set({
       ready: true,
       storageError: '',
@@ -505,9 +502,7 @@ export function setFoundMany(ids: readonly string[], value: boolean): void {
 export function updateSettings(patch: Partial<CompanionSettings>): void {
   const settings = sanitizeSettings({ ...get().settings, ...patch });
   set({ settings });
-  useLangStore.setState({ lang: settings.lang });
-  // Browsers and translators read the page language from here.
-  if (typeof document !== 'undefined') document.documentElement.lang = settings.lang;
+  applyLang(settings.lang);
   putKv('settings', settings);
 }
 

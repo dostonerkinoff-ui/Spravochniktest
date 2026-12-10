@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { OTHER_LANGUAGES, isMachineTranslated, translatedUrl } from '../../src/companion/translate';
 
 describe('other languages by machine translation', () => {
-  it('offers popular languages by their own names, without the two the app is written in', () => {
+  it('offers popular languages by their own names, without the three the app speaks itself', () => {
     expect(OTHER_LANGUAGES.length).toBeGreaterThanOrEqual(10);
     const codes = OTHER_LANGUAGES.map((item) => item.code);
     expect(new Set(codes).size).toBe(codes.length);
-    for (const code of ['ru', 'en']) expect(codes).not.toContain(code);
-    for (const code of ['uz', 'es', 'tr', 'de', 'fr']) expect(codes).toContain(code);
+    // Russian and English are written by hand, and Uzbek has its own dictionary: none of them is machine translated.
+    for (const code of ['ru', 'en', 'uz']) expect(codes).not.toContain(code);
+    for (const code of ['es', 'tr', 'de', 'fr', 'kk']) expect(codes).toContain(code);
     for (const item of OTHER_LANGUAGES) expect(item.name.length, item.code).toBeGreaterThan(1);
   });
 

@@ -1,4 +1,5 @@
 import type { Position } from '../../domain/types';
+import { formatNumber, translate, type Lang } from '../i18n';
 import {
   BASEMAP_BOUNDS,
   DATA_BOUNDS,
@@ -73,9 +74,9 @@ export function parsePosition(text: string): Position | null {
 }
 
 /** Straight-line distance only. The app has no road network, so this is never a travel time. */
-export function formatDistance(units: number, lang: 'ru' | 'en'): string {
+export function formatDistance(units: number, lang: Lang): string {
   const rounded = units >= 100 ? Math.round(units / 10) * 10 : Math.round(units);
-  return lang === 'ru' ? `${rounded.toLocaleString('ru-RU')} ед.` : `${rounded.toLocaleString('en-US')} units`;
+  return `${formatNumber(rounded, lang)} ${translate(lang, 'ед.', 'units')}`;
 }
 
 export function boundsAround(center: Position, radius: number): MapBounds {

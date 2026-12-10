@@ -296,16 +296,18 @@ test('other languages are offered as a machine translation and the page says whi
   await expect(block).toContainText('Перевод машинный и может ошибаться');
   await expect(block).toContainText('названия, коды и кнопки оставлены как в игре');
   // Each language is a link to the same site read through Google Translate, from the current language.
-  const uzbek = block.getByRole('link', { name: 'Oʻzbekcha' });
-  const href = new URL((await uzbek.getAttribute('href'))!);
+  const turkish = block.getByRole('link', { name: 'Türkçe' });
+  const href = new URL((await turkish.getAttribute('href'))!);
   expect(href.origin).toBe('https://translate.google.com');
   expect(href.searchParams.get('sl')).toBe('ru');
-  expect(href.searchParams.get('tl')).toBe('uz');
+  expect(href.searchParams.get('tl')).toBe('tr');
   expect(href.searchParams.get('u')).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/);
-  await expect(uzbek).toHaveAttribute('target', '_blank');
+  await expect(turkish).toHaveAttribute('target', '_blank');
   expect(await block.getByRole('link').count()).toBeGreaterThanOrEqual(10);
   // Language names are never translated themselves.
-  await expect(uzbek).toHaveAttribute('translate', 'no');
+  await expect(turkish).toHaveAttribute('translate', 'no');
+  // Uzbek is an interface language of the app itself, not a machine translation.
+  await expect(block.getByRole('link', { name: 'Oʻzbekcha' })).toHaveCount(0);
 
   await page.getByRole('group', { name: 'Язык' }).getByRole('button', { name: 'English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -530,5 +532,50 @@ test('the secrets page lists every guide, keeps steps closed, and links a guide 
   await page.getByRole('button', { name: /Killer Karen.*Секрет или тайное задание/ }).click();
   await expect(page.locator('details[open]', { hasText: 'Killer Karen (Lake Bonner)' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('Uzbek can be chosen: the interface is in Uzbek, names stay as in the game, guides say they are in Russian', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await open(page);
+  await tab(page, 'Моя игра').click();
+  await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+  await page.getByRole('group', { name: 'Язык' }).getByRole('button', { name: 'Oʻzbekcha' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'uz');
+  // The dictionary is fetched on demand; the sections are then named in Uzbek.
+  const nav = page.getByRole('navigation');
+  for (const name of ['Bosh sahifa', 'Missiyalar', 'Xarita', 'Baza', 'Asboblar', 'Oʻyinim']) await expect(nav.getByRole('button', { name, exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sozlamalar' })).toBeVisible();
+  await expect(page.getByText(/qoʻllanma matnlari va joylar tavsiflari hozircha rus tilida/)).toBeVisible();
+
+  // Tools: Uzbek names, and towns as the game writes them.
+  await nav.getByRole('button', { name: 'Asboblar', exact: true }).click();
+  await page.getByRole('button', { name: /^Seans rejasi/ }).click();
+  await expect(page.getByRole('heading', { name: 'Qayerda oʻynayapsiz' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Vice City', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Вайс-Сити', exact: true })).toHaveCount(0);
+
+  // The map counts in Uzbek; a wording with a number inside is translated too.
+  await nav.getByRole('button', { name: 'Xarita', exact: true }).click();
+  await expect(page.locator('.atlas-map-caption')).toContainText(/6\s129 ta obyekt ekranda/);
+
+  // A reference page: Uzbek around, the guide text in Russian, and a note that says so.
+  await nav.getByRole('button', { name: 'Baza', exact: true }).click();
+  await page.getByRole('button', { name: /^Sirlar va yashirin topshiriqlar/ }).click();
+  await expect(page.getByText(/Qoʻllanma matnlari hozircha faqat rus tilida/)).toBeVisible();
+  await expect(page.getByText('Xaritada belgilanmagan').first()).toBeVisible();
+  await expect(page.getByText('Xaritada: 4')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+  // The choice is remembered, and Russian comes back whole.
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'uz');
+  await expect(page.getByRole('navigation').getByRole('button', { name: 'Asboblar', exact: true })).toBeVisible();
+  await page.getByRole('navigation').getByRole('button', { name: 'Oʻyinim', exact: true }).click();
+  await page.getByRole('button', { name: 'Sozlamalar', exact: true }).click();
+  await page.getByRole('group', { name: 'Til' }).getByRole('button', { name: 'Русский' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  await expect(page.getByRole('heading', { name: 'Настройки' })).toBeVisible();
   expect(errors).toEqual([]);
 });

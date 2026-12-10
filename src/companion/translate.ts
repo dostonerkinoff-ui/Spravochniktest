@@ -14,7 +14,6 @@ export interface OtherLanguage {
 }
 
 export const OTHER_LANGUAGES: OtherLanguage[] = [
-  { code: 'uz', name: 'Oʻzbekcha' },
   { code: 'es', name: 'Español' },
   { code: 'pt', name: 'Português' },
   { code: 'de', name: 'Deutsch' },

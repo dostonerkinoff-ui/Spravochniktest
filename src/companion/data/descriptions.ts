@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { Place } from '../../domain/types';
-import { useLangStore, type Lang } from '../i18n';
+import { readsRussian, translate, useLangStore, type Lang } from '../i18n';
 import { datasetOf } from './points';
 
 /**
@@ -162,7 +162,8 @@ type NamedPlace = Pick<Place, 'title' | 'layerId'>;
 export function describe(place: DescribedPlace, lang: Lang, ru: ReadonlyMap<string, string> | null): Described {
   const original = place.description;
   const same: Described = { text: original, translated: false, original };
-  if (lang !== 'ru' || !original) return same;
+  // Uzbek has no descriptions of its own: it reads the Russian ones.
+  if (!readsRussian(lang) || !original) return same;
   const dataset = datasetOf(place);
   // Personal markers are the owner's own words.
   if (dataset === 'personal') return same;
@@ -195,7 +196,7 @@ export function nameOf(place: NamedPlace, lang: Lang, names: ReadonlyMap<string,
   // GTADB writes "?" where the name of a building is not known: "?, Ocean Beach, Vice Beach".
   // A bare question mark reads as missing data, so the app says what it means.
   if (datasetOf(place) === 'gtadb' && /^\?\s*(,|$)/.test(original)) {
-    const text = original.replace(/^\?/, lang === 'ru' ? 'Без названия' : 'Unnamed');
+    const text = original.replace(/^\?/, translate(lang, 'Без названия', 'Unnamed'));
     return { text, translated: false, original };
   }
   const same: Described = { text: original, translated: false, original };

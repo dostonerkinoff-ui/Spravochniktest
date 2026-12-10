@@ -4,7 +4,7 @@
   "private": false,
   "type": "module",
   "license": "AGPL-3.0-only",
-  "description": "LEONIDA \u2014 GTA VI companion built on Leonida Atlas: local-first map, point base, tracker and tools.",
+  "description": "LEONIDA — GTA VI companion built on Leonida Atlas: local-first map, point base, tracker and tools.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lmdatech/gta6-leonida-atlas.git"
@@ -30,7 +30,8 @@
     "data:import": "node scripts/import-leonida-points.mjs",
     "data:descriptions": "node scripts/build-leonida-auto-names.mjs && node scripts/build-leonida-descriptions.mjs",
     "icons:build": "node scripts/build-leonida-icons.mjs && node scripts/build-leonida-pwa-assets.mjs",
-    "build:preview": "node scripts/build-leonida-preview.mjs"
+    "build:preview": "node scripts/build-leonida-preview.mjs",
+    "i18n:missing": "node scripts/list-ui-strings.mjs"
   },
   "dependencies": {
     "@fontsource/golos-text": "^5.3.0",

@@ -662,3 +662,44 @@ New categories: `rare-animal`, `legendary-animal`, `keypad-door`, `shop`. Catego
 already named and now have places: `vehicle-spawn`, `vehicle-rental`, `clothing` and its kinds,
 `footwear`, `luxury-watch`, `wyman-car`, `kitty-litter-lab`, `nightclub`, `car-meet`,
 `unique-weapon`.
+
+## Audit of 11 December 2026: what was repaired and added
+
+- **Towns.** The GTAVIMap base marks no towns. `src/companion/geo/areas.ts` gives every place the
+  area named by the community addresses around it (GTADB, CC BY 4.0): a vote of the five nearest
+  community places within 400 units, else the nearest name. `computeTowns` in `context.tsx` then
+  lists every area that has places. A base that marks its own towns (`city-town`) keeps them.
+- **Earnings tool.** It ranks takes stated in descriptions; the current base states none, so the
+  tile is hidden (`Tools.tsx`) and the screen explains why.
+- **Event guides.** `points` of a guide in `guide/events-secret.ts` hold ids of the base. A guide is
+  attached only where the point's own name says it is the same thing. Every guide, attached or not,
+  is listed on the page "Secrets and hidden missions" (`ui/guide/Secrets.tsx`, guide id `secrets`).
+- **100% counter** also shows story missions, trophies and cheats, read from the same marks.
+
+## Uzbek (11 December 2026)
+
+Uzbek is the third interface language (`Lang = 'ru' | 'en' | 'uz'`, Latin alphabet).
+
+- Russian and English still sit next to each other at every call site: `L('Карта', 'Map')`.
+  Uzbek is a dictionary keyed by the Russian wording, `src/companion/i18n-uz.json`, fetched the
+  first time Uzbek is chosen. A wording the dictionary lacks is shown in Russian, so a new string
+  works before it is translated.
+- A wording with values inside is stored with numbered holes: `"На карте: {0}"`. At run time the
+  finished Russian string is matched against these (`lookup` in `i18n.ts`); a value that is itself
+  a known wording (a town in its Russian spelling) is translated too. A pattern needs three letters
+  of its own, so `"{0} / {1}"` is never taken for one.
+- Names stay as the game writes them: towns, places, missions, weapons. Place descriptions and
+  guide texts exist only in Russian and are shown in Russian (`readsRussian`), with a note.
+- `pnpm i18n:missing` (`scripts/list-ui-strings.mjs`) lists the interface wordings that have no
+  Uzbek translation yet. It reads `L(ru, en)` and `pick(ru, en)` calls, data fields `ru` / `...Ru`
+  with an English twin, `[ru, en]` rows, category rows and `..._RU` constants. Run it after adding
+  interface text, translate what it prints and add the pairs to the dictionary.
+- Letters: `oʻ` and `gʻ` are written with U+02BB; the glottal stop with the apostrophe U+2019,
+  because the heading font has no U+02BC.
+- A test can ask which wordings were shown untranslated: set `window.__uzMissing = new Set()`
+  before the app starts and read it after walking the screens.
+
+Not translated: guide texts (missions, tips, bugs, secrets, characters), place descriptions, and
+the status names on the bugs page. Uzbek was translated by the assistant, not by a native speaker;
+a native reader should look it over before it is advertised.
+
